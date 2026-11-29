@@ -269,10 +269,7 @@ function isAfter2030() {
 }
 let sepia = (function () {
   const pref = lsGet('tgt_sk_sepia_v1', null);
-  if (pref && typeof pref.on === 'boolean') {
-    if (pref.day === todayKey() || !isAfter2030()) return pref.on;
-  }
-  return isAfter2030();
+  return !!(pref && pref.on === true);
 })();
 function applyTheme() {
   document.body.classList.toggle('sepia', !!sepia);

@@ -128,6 +128,11 @@
   .shell.sepia .tb-cell.won, .shell.sepia .cl-chip.won { background: #423113; border-color: #F59E0B; color: #FDE68A; }
   .shell.sepia .cl-chip { background: #2B251E; border-color: #4A4035; color: #D6CBB5; }
   .shell.sepia .cnt-n { color: #86EFAC; }
+  /* Master Khel Mode Gate (Default OFF until user taps top toggle) */
+  body:not(.khel-on) #modeBar,
+  body:not(.khel-on) .tbl-play-bar,
+  body:not(.khel-on) .khel-only-el { display: none !important; }
+  .hb.khel-on-btn { background: #FEF3C7; border-color: #F59E0B; color: #78350F; font-weight: 900; }
 </style>
 </head>
 <body>
@@ -137,8 +142,9 @@
       <a class="hb" href="./index.html">← होम</a>
       <span class="hd-ttl" id="hdTitle">📖 संस्कृत पढ़ाई</span>
       <a class="hb" href="./mock.html">📝 मॉक</a>
+      <button class="hb" id="btnKhelMaster" data-act="tog-khel-master">🎮 खेल: OFF</button>
       <button class="hb" id="btnSound" data-act="sound">🔊</button>
-      <button class="hb" id="btnSepia" data-act="sepia">🌙 सेपिया</button>
+      <button class="hb" id="btnSepia" data-act="sepia">🌙</button>
       <span class="zm"><button data-act="z" data-d="-10">अ−</button><button data-act="z" data-d="10">अ+</button></span>
     </div>
     <div class="mode-bar" id="modeBar">
@@ -150,7 +156,7 @@
   <div class="body" id="root">
     <div id="gameStage" style="display:none;"></div>
     <div id="readStage">
-    <div class="card intro"><b>रोज़ का क्रम</b><br>1. पिछले मॉक के गलत और छोड़े सवालों की व्याख्या (मॉक के परिणाम पेज पर “✗ गलत” दबाएँ)<br>2. किसी भी टेबल के नीचे <b>“🎮 खेल में पक्का करें”</b> दबाकर <b>🕳️ 3×3 स्पॉटलाइट</b> या <b>🎟️ संस्कृत तंबोला</b> खेलें<br>3. पढ़ या खेल लें तो “✓ आज पढ़ लिया” दबाएँ</div>
+    <div class="card intro"><b>रोज़ का क्रम</b><br>1. पिछले मॉक के गलत और छोड़े सवालों की व्याख्या (मॉक के परिणाम पेज पर “✗ गलत” दबाएँ)<br>2. नीचे से आज का विषय खोलकर टेबल ध्यान से पढ़ें<span class="khel-only-el"><br>2b. किसी भी टेबल के नीचे <b>“🎮 खेल में पक्का करें”</b> दबाकर <b>🕳️ 3×3 स्पॉटलाइट</b> या <b>🎟️ संस्कृत तंबोला</b> खेलें</span><br>3. पढ़ लें तो “✓ आज पढ़ लिया” दबाएँ</div>
 <details class="card sec" data-sid="dhatu"><summary><span class="st" id="st-dhatu"></span><span class="tt">1. धातुरूप — 16 धातु, 5 लकार</span></summary>
 <div class="why">मॉक 1 में धातुरूप + वाच्य = 8 में 4 सही। हर धातु खोलकर लट्, लोट्, लृट्, लङ्, विधिलिङ् देखें।</div>
 <div class="cnt"><details class="sub"><summary>भू</summary><div class="lk">लट्</div>
@@ -521,13 +527,10 @@
     return m >= (20 * 60 + 30) || m < (5 * 60);
   }
 
-  /* Sepia Mode (#181512 bg / #FAF0CA text, auto after 20:30 unless manually overridden) */
+  /* Sepia Mode (#181512 bg / #FAF0CA text — manual opt-in) */
   var sepia = (function () {
     var pref = g('tgt_sk_sepia_v1', null);
-    if (pref && typeof pref.on === 'boolean') {
-      if (pref.day === today() || !isAfter2030()) return pref.on;
-    }
-    return isAfter2030();
+    return !!(pref && pref.on === true);
   })();
   function applySepia() {
     if (document.body && document.body.classList) document.body.classList.toggle('sepia', !!sepia);
@@ -536,13 +539,34 @@
     var bs = document.getElementById('btnSepia');
     if (bs) {
       bs.className = 'hb' + (sepia ? ' sep-on' : '');
-      bs.textContent = '🌙 सेपिया' + (sepia ? ' ✓' : '');
+      bs.textContent = sepia ? '🌙✓' : '🌙';
     }
   }
   function toggleSepia(forceVal) {
     sepia = typeof forceVal === 'boolean' ? forceVal : !sepia;
     s('tgt_sk_sepia_v1', { on: sepia, day: today() });
     applySepia();
+  }
+
+  /* Master Khel Mode Switch (Default OFF — shared with index.html via tgt_gk_khel_enabled_v1) */
+  function isKhelEnabled() {
+    try { return localStorage.getItem('tgt_gk_khel_enabled_v1') === '1'; } catch (_) { return false; }
+  }
+  function applyKhelMaster() {
+    var on = isKhelEnabled();
+    if (document.body && document.body.classList) document.body.classList.toggle('khel-on', on);
+    var bk = document.getElementById('btnKhelMaster');
+    if (bk) {
+      bk.className = 'hb' + (on ? ' khel-on-btn' : '');
+      bk.textContent = on ? '🎮 खेल: ON' : '🎮 खेल: OFF';
+    }
+    if (!on && G && G.mode !== 'read') setMode('read');
+  }
+  function toggleKhelMaster() {
+    var next = isKhelEnabled() ? '0' : '1';
+    try { localStorage.setItem('tgt_gk_khel_enabled_v1', next); } catch (_) {}
+    applyKhelMaster();
+    showToast(next === '1' ? '🎮 खेल मोड चालू हो गया' : '🎮 खेल मोड बंद (साफ़ पढ़ाई शीट)');
   }
 
   /* Soft Sine/Triangle WebAudio (240-520 Hz, ZERO harsh waveforms) */
@@ -909,14 +933,14 @@
       var dRow = secEl.querySelector('.done-row');
       if (dRow) {
         var playBtn = document.createElement('button');
-        playBtn.className = 'btn p sm';
+        playBtn.className = 'btn p sm khel-only-el';
         playBtn.setAttribute('data-act', 'play-sec');
         playBtn.setAttribute('data-sid', sid);
         playBtn.textContent = '🎮 खेल मोड (खेल में पक्का करें)';
         dRow.insertBefore(playBtn, dRow.firstChild);
 
         var tbBtn = document.createElement('button');
-        tbBtn.className = 'btn o sm';
+        tbBtn.className = 'btn o sm khel-only-el';
         tbBtn.setAttribute('data-act', 'play-sec-tb');
         tbBtn.setAttribute('data-sid', sid);
         tbBtn.textContent = '🎟️ तंबोला';
@@ -1641,6 +1665,7 @@
       markSectionDone(t.getAttribute('data-sid'));
       return;
     }
+    if (act === 'tog-khel-master') { toggleKhelMaster(); return; }
     if (act === 'sepia') { toggleSepia(); return; }
     if (act === 'sound') { soundOn = !soundOn; s('tgt_sk_sound_v1', soundOn); updateSoundBtn(); return; }
     if (act === 'z') {
@@ -1704,6 +1729,7 @@
   }
 
   applySepia();
+  applyKhelMaster();
   updateSoundBtn();
   syncModeBars();
   paint();

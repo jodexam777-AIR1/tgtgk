@@ -1562,14 +1562,36 @@ function buildUp30MockRefs() {
   return applyFlowThermostat(picked.slice(0, 30));
 }
 
+function isKhelModeEnabled() {
+  return safeLS('tgt_gk_khel_enabled_v1', '0') === '1';
+}
+
+function toggleKhelModeMaster() {
+  const next = isKhelModeEnabled() ? '0' : '1';
+  saveLS('tgt_gk_khel_enabled_v1', next);
+  if (next === '0') {
+    app.modeSheet = null;
+    app.modeSwOpen = false;
+    if (typeof stopTwinTimer === 'function') stopTwinTimer();
+    app.twinActive = null;
+    app.twinQueue = [];
+    if (typeof closeSleepLock === 'function') closeSleepLock();
+    if (typeof isArcadeModeId === 'function' && isArcadeModeId(app.duel.mode)) {
+      app.duel.mode = 'duel';
+      try { localStorage.setItem('tgt_gk_duel_mode_v1', 'duel'); } catch (_) {}
+    }
+  }
+  showToast(next === '1' ? '🎮 खेल मोड चालू हो गया' : '🎮 खेल मोड बंद (साफ़ क्लासिक मोड)');
+  render();
+}
+
+function khelHdrToggleBtnHtml() {
+  const on = isKhelModeEnabled();
+  return '<button type="button" class="hd-btn" style="' + (on ? 'background:#FEF3C7;color:#78350F;border-color:#F59E0B;font-weight:900;' : 'opacity:.9;') + '" data-act="tog-khel-master" title="खेल मोड चालू या बंद करें">' + (on ? '🎮 खेल: ON' : '🎮 खेल: OFF') + '</button>';
+}
+
 function isSepiaActive() {
-  if (app.sepiaPref === 'on') return true;
-  if (app.sepiaPref === 'off') return false;
-  try {
-    const now = new Date();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    return mins >= (20 * 60 + 30) || mins < (5 * 60);
-  } catch (_) { return false; }
+  return app.sepiaPref === 'on';
 }
 
 function toggleSepiaMode() {
@@ -1577,7 +1599,8 @@ function toggleSepiaMode() {
   app.sepiaPref = next;
   try { localStorage.setItem('tgt_gk_sepia_v1', next); } catch (_) {}
   syncSepiaShellClass();
-  showToast(next === 'on' ? '🌙 रात्रि सेपिया मोड चालू (आँखों व नींद की सुरक्षा)' : '☀️ दिन का उजला रंग चालू');
+  showToast(next === 'on' ? '🌙 रात्रि सेपिया मोड चालू' : '☀️ दिन का उजला रंग चालू');
+  render();
 }
 
 function syncSepiaShellClass() {
@@ -1588,7 +1611,7 @@ function syncSepiaShellClass() {
 
 function sepiaHdrBtnHtml() {
   const on = isSepiaActive();
-  return '<button type="button" class="hd-btn" style="' + (on ? 'background:#FEF3C7;color:#78350F;border-color:#F59E0B;' : '') + '" data-act="tog-sepia" title="रात्रि सेपिया मोड">' + (on ? '🌙 सेपिया ON' : '🌙 सेपिया') + '</button>';
+  return '<button type="button" class="hd-btn" style="' + (on ? 'background:#FEF3C7;color:#78350F;border-color:#F59E0B;' : '') + '" data-act="tog-sepia" title="रात्रि सेपिया रंग">' + (on ? '🌙✓' : '🌙') + '</button>';
 }
 
 function getVaultItems(kind, chFilter) {
@@ -1835,7 +1858,7 @@ function renderSniperToggleBarHtml(where) {
       '<span style="font-size:11px;font-weight:800;color:#C2410C;background:#FFF;padding:1px 7px;border-radius:99px;border:1px solid #FDBA74;">82% फ़्लो संतुलन</span>' +
     '</div>' +
     '<div class="snp-chips">' +
-      '<button type="button" class="snp-chip pri" data-act="open-sniper-deck">▶ आज का स्निपर डेक (' + sInfo.refs.length + ' · मोड चुनें ›)</button>' +
+      '<button type="button" class="snp-chip pri" data-act="open-sniper-deck">▶ आज का स्निपर डेक (' + sInfo.refs.length + (isKhelModeEnabled() ? ' · मोड चुनें ›' : ' सवाल ›') + ')</button>' +
       '<button type="button" class="snp-chip" data-act="open-sniper-ca">🔥 UP बजट व 2026 CA</button>' +
       '<button type="button" class="snp-chip" data-act="open-up-mock">📝 30-GK मॉक (UP)</button>' +
     '</div>' +
@@ -1869,6 +1892,7 @@ function renderWelcomeView() {
 }
 
 function khelModeHomeBanner() {
+  if (!isKhelModeEnabled()) return '';
   return '<button type="button" class="cm-res" data-act="open-khel-hub" style="background:linear-gradient(90deg,#FFFBEB,#FEF3C7);border-bottom-color:#FCD34D;">' +
     '<div style="min-width:0;"><div style="font-size:13px;font-weight:900;color:#78350F;">🎮 खेल मोड (अलग नया मोड — सोलो या 2-फ़ोन)</div>' +
     '<div style="font-size:11.5px;color:#92400E;font-weight:800;">🎟️ तंबोला 25 · 🕊️ चिड़िया उड़ · 🕳️ अंधेरा लैडर · 🪜 पड़ाव तिजोरी</div></div>' +
@@ -1986,7 +2010,7 @@ function renderHomeView() {
         '<div style="font-size:11px;color:#0578A3;font-weight:700;">' + (ansCnt > 0 ? (ansCnt + ' हो गए · ' + soloRem + ' बाकी (कुल ' + resCh.total_questions + ')') : ('कुल ' + resCh.total_questions + ' सवाल')) + '</div>' +
       '</button>' +
       '<div style="display:flex;gap:5px;flex:none;">' +
-        '<button type="button" class="u-btn" style="background:#FFFBEB;border-color:#F59E0B;color:#92400E;font-weight:800;font-size:11.5px;padding:4px 8px;" data-act="open-mode-sheet" data-cid="' + resCh.id + '">🎮 खेल मोड</button>' +
+        (isKhelModeEnabled() ? '<button type="button" class="u-btn" style="background:#FFFBEB;border-color:#F59E0B;color:#92400E;font-weight:800;font-size:11.5px;padding:4px 8px;" data-act="open-mode-sheet" data-cid="' + resCh.id + '">🎮 खेल मोड</button>' : '') +
         '<button type="button" class="cm-res-b" style="border:none;cursor:pointer;" data-act="open-ch" data-cid="' + resCh.id + '" data-mode="resume">' + (ansCnt > 0 ? (soloRem > 0 ? 'बाकी ' + soloRem + ' ›' : 'दोहराएँ') : 'शुरू करें') + '</button>' +
       '</div>' +
     '</div>';
@@ -2043,8 +2067,8 @@ function renderHomeView() {
     } else if (ch.isUpMock && hasAnyBank) {
       cls = 'glow';
       inner = '<button type="button" class="cm-lbtn" data-act="open-up-mock">' +
-        '<div style="min-width:0;"><div style="font-size:13.5px;font-weight:900;color:#B91C1C;">🎯 ' + esc(ch.t) + '</div><div style="font-size:11.5px;color:#475569;font-weight:700;">30 सवाल · UPESSC +3/−1 · क्लासिक टेस्ट या पड़ाव तिजोरी</div></div>' +
-        '<span style="background:#C62828;color:#fff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:800;flex:none;">मोड चुनें ›</span>' +
+        '<div style="min-width:0;"><div style="font-size:13.5px;font-weight:900;color:#B91C1C;">🎯 ' + esc(ch.t) + '</div><div style="font-size:11.5px;color:#475569;font-weight:700;">30 सवाल · UPESSC +3/−1 · असली परीक्षा पैटर्न</div></div>' +
+        '<span style="background:#C62828;color:#fff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:800;flex:none;">' + (isKhelModeEnabled() ? 'मोड चुनें ›' : 'शुरू ›') + '</span>' +
       '</button>';
     } else if (bank) {
       const p = getChProg(bank.id);
@@ -2068,7 +2092,7 @@ function renderHomeView() {
             '<div style="min-width:0;"><div style="font-size:13px;font-weight:800;color:#0F172A;">✅ ' + esc(ch.t) + '</div><div style="font-size:11px;color:#546E7A;">' + esc(ch.p) + ' · ' + bank.total_questions + ' सवाल पूरा</div>' + (duelPill ? '<div>' + duelPill + '</div>' : '') + '</div>' +
             '<span style="background:#E8F5E9;color:#1B5E20;border:1px solid #A5D6A7;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:800;flex:none;">' + rightCount + '/' + bank.total_questions + ' ' + (exp ? '▴' : '▾') + '</span>' +
           '</button>' +
-          '<button type="button" class="u-btn" style="background:#FFFBEB;border-color:#F59E0B;color:#92400E;font-weight:800;padding:4px 7px;flex:none;" data-act="open-mode-sheet" data-cid="' + bank.id + '">🎮 खेल मोड</button>' +
+          (isKhelModeEnabled() ? '<button type="button" class="u-btn" style="background:#FFFBEB;border-color:#F59E0B;color:#92400E;font-weight:800;padding:4px 7px;flex:none;" data-act="open-mode-sheet" data-cid="' + bank.id + '">🎮 खेल मोड</button>' : '') +
         '</div>' +
         (exp ? '<div class="cm-twigs">' +
           '<svg width="100%" height="12" viewBox="0 0 180 12" preserveAspectRatio="none"><path class="cm-draw" pathLength="100" d="M 18,0 C 18,8 30,8 30,12" stroke="#D32F2F"/><path class="cm-draw" pathLength="100" d="M 18,0 C 18,8 90,8 90,12" stroke="#D97706"/><path class="cm-draw" pathLength="100" d="M 18,0 C 18,8 150,8 150,12" stroke="#0794C7"/></svg>' +
@@ -2087,7 +2111,7 @@ function renderHomeView() {
             '<div style="min-width:0;"><div style="font-size:13px;font-weight:800;color:#0F172A;">🟢 ' + esc(ch.t) + '</div><div style="font-size:11px;color:#546E7A;">' + esc(ch.p) + ' · कुल ' + bank.total_questions + ' सवाल</div>' + ((soloPill || duelPill) ? '<div>' + soloPill + duelPill + '</div>' : '') + '</div>' +
             '<span style="background:#0794C7;color:#fff;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:800;flex:none;">' + (inProg ? 'बाकी ' + soloRem : 'शुरू') + '</span>' +
           '</button>' +
-          '<button type="button" class="u-btn" style="background:#FFFBEB;border-color:#F59E0B;color:#92400E;font-weight:800;padding:4px 7px;flex:none;" data-act="open-mode-sheet" data-cid="' + bank.id + '">🎮 खेल मोड</button>' +
+          (isKhelModeEnabled() ? '<button type="button" class="u-btn" style="background:#FFFBEB;border-color:#F59E0B;color:#92400E;font-weight:800;padding:4px 7px;flex:none;" data-act="open-mode-sheet" data-cid="' + bank.id + '">🎮 खेल मोड</button>' : '') +
         '</div>';
       }
     } else {
@@ -2105,6 +2129,7 @@ function renderHomeView() {
   return '<div class="hd">' +
       '<div class="hd-l"><span style="font-size:17px;">📖</span><span class="hd-ttl">TGT GK अभ्यास</span></div>' +
       '<div class="hd-r">' +
+        khelHdrToggleBtnHtml() +
         sepiaHdrBtnHtml() +
         '<button type="button" class="hd-btn" data-act="trigger-import" title="नया पाठ जोड़ें">📥</button>' +
         '<button type="button" class="usr-pill" data-act="open-welcome">' + avImg(app.userId, 'av-xs') + ' ' + myName + ' · ' + tot.rdy + '/' + tot.tot + '</button>' +
@@ -2124,7 +2149,7 @@ function renderHomeView() {
     '<div class="ft">' +
       '<span style="font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:5px;min-width:0;">⚔️ 1v1 · ' + avImg(otherId, 'av-xs', 'border-color:#1E7E4E') + ' <b style="color:#1E7E4E;">' + otherName + '</b>' + (app.duel.opOnline ? ' <span style="background:#DCFCE7;color:#15803D;padding:1px 6px;border-radius:99px;font-size:10px;font-weight:800;">🟢 ऑनलाइन</span>' : '') + '</span>' +
       '<div style="display:flex;gap:5px;flex:none;">' +
-        '<button type="button" class="btn-pri" style="padding:6px 9px;font-size:11.5px;background:#D97706;" data-act="open-khel-hub">🎮 खेल मोड</button>' +
+        (isKhelModeEnabled() ? '<button type="button" class="btn-pri" style="padding:6px 9px;font-size:11.5px;background:#D97706;" data-act="open-khel-hub">🎮 खेल मोड</button>' : '') +
         (vc.hist > 0 ? '<button type="button" class="btn-sec" style="padding:6px 8px;font-size:11.5px;font-weight:800;border-color:#8B5CF6;color:#5B21B6;background:#F5F3FF;" data-act="open-dhist">📜 (' + vc.hist + ')</button>' : '') +
         '<button type="button" class="btn-grn" style="padding:6px 11px;" data-act="open-duel">चैलेंज ›</button>' +
       '</div>' +
@@ -2443,7 +2468,7 @@ function renderQuizView() {
       '<div class="hd-l"><button type="button" class="hd-btn" data-act="' + (app.quiz.isVault ? 'open-vault-back' : 'back-home') + '">←</button><span class="hd-ttl">' + esc(app.quiz.title) + '</span></div>' +
       '<div class="hd-r">' +
         sepiaHdrBtnHtml() +
-        '<button type="button" class="hd-btn" style="background:rgba(245,158,11,.28);border-color:#FCD34D;" data-act="open-mode-sheet" data-cid="' + esc(curItem.chId) + '">🎮 खेल</button>' +
+        (isKhelModeEnabled() ? '<button type="button" class="hd-btn" style="background:rgba(245,158,11,.28);border-color:#FCD34D;" data-act="open-mode-sheet" data-cid="' + esc(curItem.chId) + '">🎮 खेल</button>' : '') +
         '<button type="button" class="hd-btn ' + (app.quiz.zoomOpen ? 'zoom-on' : '') + '" data-act="q-ztog">अ ' + z + '%</button>' +
         '<button type="button" class="hd-btn" data-act="q-pal-tog">▦ सूची</button>' +
       '</div>' +
@@ -4969,9 +4994,19 @@ async function teamEnd() {
 
 /* ---- dikhana ---- */
 function teamModeSwitchHtml(modeNow, withStreak) {
-  const cur = normGameMode(modeNow);
+  const khelOn = isKhelModeEnabled();
+  const rawCur = normGameMode(modeNow);
+  const cur = (!khelOn && isArcadeModeId(rawCur)) ? 'duel' : rawCur;
   const t = cur === 'team';
-  const isArc = isArcadeModeId(cur);
+  const isArc = khelOn && isArcadeModeId(cur);
+  if (!khelOn) {
+    return '<div class="tm-sw">' +
+        '<button type="button" class="tm-sw-b ' + (!t ? 'on' : '') + '" data-act="d-mode" data-v="duel">⚔️ मुक़ाबला<small>अलग-अलग</small></button>' +
+        '<button type="button" class="tm-sw-b ' + (t ? 'on tm' : '') + '" data-act="d-mode" data-v="team">🤝 साथ-साथ<small>टीम मोड</small></button>' +
+      '</div>' +
+      (t ? '<div class="tm-sw-note">🤝 दोनों फ़ोन पर एक ही सवाल · दोनों एक ही चुनें तो उत्तर अपने-आप खुलेगा · 🪃 गलत सवाल 4 सवाल बाद विकल्प बदलकर लौटेगा · ✂️ 50-50 और 🤫 आधी-आधी पर्ची · 🔔 उधार (अधिकतम 4)</div>' + (withStreak ? teamStreakHtml() : '') : '') +
+      (withStreak && t ? teamUdSwitchHtml(true) : '');
+  }
   const arcPick = isArc ? cur : (app.duel.lastArcMode || 'tambola');
   const arcCards = [
     ['tambola', '🎟️ तंबोला 25', '3×3 टिकट + उल्टा तंबोला'],
@@ -5392,6 +5427,7 @@ function shuffleDetArc(arr, seedNum) {
 
 /* Selective 20% (1-in-5) Vocal Production Effect Badge */
 function vocalBadgeHtml(q, stepIdx) {
+  if (!isKhelModeEnabled()) return '';
   const n = Number(stepIdx) || 0;
   if (n % 5 !== 0) return '';
   const whoTurn = (Math.floor(n / 5) % 2 === 0) ? '🎤 मंजू बोलें!' : '🎤 प्रियंका बोलें!';
@@ -5434,6 +5470,7 @@ function normAnsKey(s) {
 }
 
 function checkAndQueueTwinConfusion(q, wrongIdx, chId) {
+  if (!isKhelModeEnabled()) return false;
   if (!q || wrongIdx === undefined || wrongIdx < 0 || wrongIdx === q.ans) return false;
   const cid = chId || q._chId || '';
   const ch = CHAPTER_BANK[cid];
@@ -5472,6 +5509,7 @@ function stopTwinTimer() {
 }
 
 function advanceTwinStepCounter() {
+  if (!isKhelModeEnabled()) return;
   app.twinStepCount = (app.twinStepCount || 0) + 1;
   if (app.twinActive || !app.twinQueue.length) return;
   const idx = app.twinQueue.findIndex(item => item.dueAtStep <= app.twinStepCount);
@@ -5505,6 +5543,7 @@ function advanceTwinStepCounter() {
 }
 
 function renderTwinModalHtml() {
+  if (!isKhelModeEnabled()) return '';
   const tw = app.twinActive;
   if (!tw) return '';
   const done = tw.picked !== null;
@@ -5541,6 +5580,7 @@ function renderTwinModalHtml() {
 
 /* ===== 🌙 90s संध्या-निद्रा ताला (90s Evening Sleep-Consolidation Lock) ===== */
 function sleepLockCtaHtml(src) {
+  if (!isKhelModeEnabled()) return '';
   return '<button type="button" class="btn-sec" style="width:100%;padding:11px 12px;background:#1C1712;color:#FAF0CA;border:1.5px solid #D97706;border-radius:12px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;" data-act="open-sleep-lock" data-src="' + esc(src || 'res') + '">' +
     '<span>🌙 90s संध्या-निद्रा ताला (3 धीमी साँसें + 5 मुख्य तथ्य)</span>' +
     '<span style="background:#D97706;color:#FFF;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:900;">शांत रिप्ले ›</span>' +
@@ -7895,8 +7935,10 @@ function renderDuelView() {
         '</div>'
       : '';
 
+    const khelOnMenu = isKhelModeEnabled();
+    if (!khelOnMenu && isArcadeModeId(d.mode)) d.mode = 'duel';
     const curMenuMode = normGameMode(d.mode);
-    const isMenuArc = isArcadeModeId(curMenuMode);
+    const isMenuArc = khelOnMenu && isArcadeModeId(curMenuMode);
     const createBtnLbl = d.submitting ? 'Room बन रहा है…' : (isMenuArc ? ('🎮 2-फ़ोन खेल Room बनाएँ — ' + gameModeShortTitle(curMenuMode)) : (curMenuMode === 'team' ? ('🤝 टीम Room बनाएँ (' + eff + ' सवाल)') : ('⚔️ Room बनाएँ (' + eff + ' सवाल)')));
     const soloBtnLbl = isMenuArc ? ('🎮 अकेले खेल मोड चलाएँ — ' + gameModeShortTitle(curMenuMode) + ' (बिना इंतज़ार)') : ('⚡ अकेले प्रैक्टिस टेस्ट चलाएँ (' + eff + ' सवाल · बिना इंतज़ार)');
 
@@ -7905,7 +7947,7 @@ function renderDuelView() {
       renderSniperToggleBarHtml('duel') +
       teamModeSwitchHtml(d.mode, true) +  /* TEAM_MODE_V1 + ARCADE_V33 */
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #DCE5EC;border-radius:13px;padding:10px 12px;">' +
-        '<div style="display:flex;align-items:center;gap:9px;"><span style="width:36px;height:36px;border-radius:10px;background:#7C3AED;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;">⚔</span><div><div style="font-size:15px;font-weight:800;">1v1 · टीम · खेल मोड (JOD Lab)</div><div style="font-size:11px;color:#475569;font-weight:700;">समान सवाल · 6 मोड विकल्प · कभी भी मोड बदलें</div></div></div>' +
+        '<div style="display:flex;align-items:center;gap:9px;"><span style="width:36px;height:36px;border-radius:10px;background:#7C3AED;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;">⚔</span><div><div style="font-size:15px;font-weight:800;">' + (khelOnMenu ? '1v1 · टीम · खेल मोड (JOD Lab)' : '1v1 और साथ-साथ (JOD Lab)') + '</div><div style="font-size:11px;color:#475569;font-weight:700;">' + (khelOnMenu ? 'समान सवाल · 6 मोड विकल्प · कभी भी मोड बदलें' : 'समान सवाल · साथ मिलकर या अलग-अलग (+3 / −1)') + '</div></div></div>' +
         statusPill +
       '</div>' +
       openInvBanner +
@@ -7991,10 +8033,11 @@ function renderDuelView() {
 
   const histLen = Array.isArray(app.userData.duelHistory) ? app.userData.duelHistory.length : 0;
   return '<div class="hd">' +
-      '<div class="hd-l"><button type="button" class="hd-btn" data-act="d-back">←</button><span class="hd-ttl">' + (d.stage === 'result' ? ((d.room && d.room.mode === 'team' && !d.soloPractice) ? '👯‍♀️ जोड़ी रिपोर्ट' : (isArcadeModeId(d.mode) ? ('🎮 ' + gameModeShortTitle(d.mode) + ' रिपोर्ट') : 'Score · 1v1 परिणाम')) : '⚔️ 1v1 · टीम · खेल मोड') + '</span></div>' +
+      '<div class="hd-l"><button type="button" class="hd-btn" data-act="d-back">←</button><span class="hd-ttl">' + (d.stage === 'result' ? ((d.room && d.room.mode === 'team' && !d.soloPractice) ? '👯‍♀️ जोड़ी रिपोर्ट' : (isArcadeModeId(d.mode) ? ('🎮 ' + gameModeShortTitle(d.mode) + ' रिपोर्ट') : 'Score · 1v1 परिणाम')) : (isKhelModeEnabled() ? '⚔️ 1v1 · टीम · खेल मोड' : '⚔️ 1v1 और साथ-साथ')) + '</span></div>' +
       '<div class="hd-r">' +
+        (d.stage === 'menu' ? khelHdrToggleBtnHtml() : '') +
         sepiaHdrBtnHtml() +
-        (d.stage === 'menu' ? '<button type="button" class="hd-btn" data-act="open-dhist">📜 रिज़ल्ट (' + histLen + ')</button>' : '') +
+        (d.stage === 'menu' ? '<button type="button" class="hd-btn" data-act="open-dhist">📜 (' + histLen + ')</button>' : '') +
         '<button type="button" class="hd-btn ' + (d.zoomOpen ? 'zoom-on' : '') + '" data-act="d-ztog">अ ' + z + '%</button>' +
       '</div>' +
     '</div>' +
@@ -8261,6 +8304,7 @@ function handleAction(el, ev) {
     app.view = 'home';
     render(); return;
   }
+  if (act === 'tog-khel-master') { toggleKhelModeMaster(); return; }
   if (act === 'tog-sepia') { toggleSepiaMode(); return; }
   if (act === 'tog-sniper') {
     const wantUp = el.getAttribute('data-v') === '1';
@@ -8271,11 +8315,16 @@ function handleAction(el, ev) {
       app.duel.subTab = getDuelSubIdForScope(app.duel.scope);
     }
     showToast(wantUp ? '🎯 UP TGT स्निपर चालू: सिर्फ़ UP परीक्षा के मुख्य पाठ व डेली डेक!' : '📚 सभी ' + Object.keys(CHAPTER_BANK).length + ' पाठ खुल गए!');
+    render();
     return;
   }
   if (act === 'open-sniper-deck') {
     const sInfo = buildDailySniperInfo(35);
-    openModeSheet({ scope: 'sniper_daily', title: '🎯 UP TGT आज का स्निपर डेक (' + sInfo.refs.length + ' सवाल)', refs: sInfo.refs, isSniperDeck: true });
+    if (!isKhelModeEnabled()) {
+      launchCustomRefsClassicQuiz(sInfo.refs, '🎯 UP TGT आज का स्निपर डेक (' + sInfo.refs.length + ' सवाल)', 'sniper');
+    } else {
+      openModeSheet({ scope: 'sniper_daily', title: '🎯 UP TGT आज का स्निपर डेक (' + sInfo.refs.length + ' सवाल)', refs: sInfo.refs, isSniperDeck: true });
+    }
     return;
   }
   if (act === 'open-sniper-ca') {
@@ -8299,7 +8348,11 @@ function handleAction(el, ev) {
   }
   if (act === 'open-up-mock') {
     const mRefs = buildUp30MockRefs();
-    openModeSheet({ scope: 'up_mock_30', title: '🎯 असली 30-GK मॉक टेस्ट (UP · ' + mRefs.length + ' सवाल)', refs: mRefs, isUpMock: true });
+    if (!isKhelModeEnabled()) {
+      launchCustomRefsClassicQuiz(mRefs, '🎯 असली 30-GK मॉक टेस्ट (UP · ' + mRefs.length + ' सवाल)', 'upmock');
+    } else {
+      openModeSheet({ scope: 'up_mock_30', title: '🎯 असली 30-GK मॉक टेस्ट (UP · ' + mRefs.length + ' सवाल)', refs: mRefs, isUpMock: true });
+    }
     return;
   }
   if (act === 'open-khel-hub') {
@@ -9265,7 +9318,7 @@ if (typeof globalThis !== 'undefined') {
     createDuelRoom, joinDuelRoom, startDuelRoom, handleDuelPick, handleDuelSkip, stepDuel, finishDuelRun, rematchDuelRoom, leaveDuelRoom,
     pauseDuelToHome, probeResumableDuel, buildResumeInfoFromRoom, scopeChapterIds, formatDuelScopeTitle,
     startDuelMatch, sendPresence, syncLiveState, sendDuelInvite, acceptDuelInvite, rejectDuelInvite, cancelDuelInvite, advanceDuelNext,
-    buildDailySniperInfo, buildUp30MockRefs, applyFlowThermostat, toggleSepiaMode, isSepiaActive, openModeSheet, launchModeFromSheet,
+    buildDailySniperInfo, buildUp30MockRefs, applyFlowThermostat, toggleSepiaMode, isSepiaActive, isKhelModeEnabled, toggleKhelModeMaster, openModeSheet, launchModeFromSheet,
     switchLiveGameMode, splitGraphemes, compactTileText, checkAndQueueTwinConfusion, advanceTwinStepCounter, openSleepLock, closeSleepLock,
     tambolaTapCell, tambolaTapShield, tambolaStepCall, tambolaUltaPick,
     chidiyaStepFlash, chidiyaDecide, chidiyaAdvanceStreamCard, chidiyaBossPick, chidiyaNextBossOrSet,
