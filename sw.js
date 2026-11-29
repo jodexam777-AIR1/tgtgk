@@ -11,7 +11,8 @@
 /* v34 (29 Nov, Antigravity): टीम मोड V3 — 🪃 4 सवाल बाद बूमरैंग वापसी (एनीमेशन + विकल्प ऊपर-नीचे) + रिवीज़न व उधार में विकल्प शफल + अधिकतम 4 उधार */
 /* v35 (29 Nov, Claude): संस्कृत मॉक 14 जोड़ा — data/sanskrit_mocks.js (14 mock) */
 /* v36 (29 Nov, Antigravity): 🎮 खेल मोड Master Toggle ऊपर हेडर में — बाय डिफ़ॉल्ट OFF (साफ़ क्लासिक ऐप, सिर्फ़ ऊपर से ON करने पर खुलेगा) */
-const C='tgtgk-v36';
+/* v37 (29 Nov, Claude): कमज़ोर-टॉपिक ड्रिल सिर्फ़ दिए हुए मॉक से — mock.html (Nitesh: ना-दिए मॉक नए रहें) */
+const C='tgtgk-v37';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='tgtgk-kitab').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

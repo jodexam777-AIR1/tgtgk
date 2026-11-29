@@ -497,7 +497,7 @@ function showToast(t) {
 }
 
 /* ===== 1-Tap Cross-Mock 10-Q Weak-Topic Mini-Drill ===== */
-/* दिए हुए मॉक के गलत/छोड़े सवाल सबसे पहले; ज़रूरत पड़ने पर आख़िरी मॉक (SM13..SM10) से पूरा 10-सवाल सेट ताकि अगला मॉक (SM02..) नया रहे! */
+/* सिर्फ़ दिए हुए मॉक के सवाल — पहले गलत/छोड़े। जो मॉक अभी नहीं दिया, उसके सवाल ड्रिल में नहीं आते (Nitesh, 29 Nov 2026) */
 function mockTaken(m) { const s = store.mocks[m.code]; return !!(s && s.attempts && s.attempts.length); }
 function computeTopicStats() {
   const map = {};
@@ -523,7 +523,7 @@ function computeTopicStats() {
     const o = map[k];
     o.acc = o.seen > 0 ? (o.r / o.seen) : null;
     return o;
-  });
+  }).filter(o => o.takenTotal > 0); /* सिर्फ़ वही विषय जिनके सवाल दिए हुए मॉक में हैं */
   const priorityOrder = ['vachya', 'kadambari', 'dhatu', 'raghu', 'samas', 'sandhi', 'karak', 'ashuddhi', 'shikshan', 'shabdroop', 'sarvanaam', 'sahityadarpan'];
   list.sort((a, b) => {
     if (a.k === 'GK') return 1;
@@ -571,7 +571,7 @@ function buildDrillDeck(tpKey, count) {
     });
   });
 
-  /* Pass 1: Taken mocks first; Pass 2 (top-up from SM13 backwards so SM02/SM03 stay fresh!) */
+  /* सिर्फ़ दिए हुए मॉक के सवाल (Nitesh, 29 Nov) */
   MOCKS.forEach(m => {
     if (!mockTaken(m)) return;
     m.qs.forEach((q, idx) => {
@@ -585,18 +585,7 @@ function buildDrillDeck(tpKey, count) {
     });
   });
 
-  MOCKS.slice().reverse().forEach(m => {
-    if (mockTaken(m)) return;
-    m.qs.forEach((q, idx) => {
-      const qid = m.code + '#' + idx;
-      const item = { qid: qid, mCode: m.code, mTitle: m.title, idx: idx, q: q };
-      const match = tpKey === '__weak__' ? (q.s !== 'G' && weakKeys.indexOf(q.tp) >= 0)
-        : tpKey === 'GK' ? (q.s === 'G')
-        : (q.s !== 'G' && q.tp === tpKey);
-      if (match) backExact.push(item);
-      else if (tpKey !== 'GK' && q.s !== 'G') fallback.push(item);
-    });
-  });
+  /* Nitesh, 29 Nov 2026: na-diye mock ke sawaal drill me NAHI — warna Mummy ko woh mock dete waqt sawaal pehle se dekhe hue milte. (Claude) */
 
   const bucketWrong = [], bucketTakenUnseen = [], bucketTakenSeen = [];
   shuffleArr(takenExact).forEach(it => {
@@ -650,7 +639,7 @@ function renderList() {
   const stats = computeTopicStats();
   const topWeak = stats.filter(x => x.k !== 'GK').slice(0, 5);
   const weakPills = topWeak.map(t => {
-    const badge = t.seen > 0 ? (' · ' + Math.round(t.acc * 100) + '%') : (' · ' + t.total + ' प्र.');
+    const badge = t.seen > 0 ? (' · ' + Math.round(t.acc * 100) + '%') : (' · ' + t.takenTotal + ' प्र.');
     return '<button class="tp-chip" data-act="drill-start" data-tp="' + esc(t.k) + '">⚡ ' + esc(t.name) + badge + '</button>';
   }).join('');
 
@@ -711,11 +700,11 @@ function renderDrillHub() {
   const stats = computeTopicStats();
   const rows = stats.map(t => {
     const pc = t.seen > 0 ? Math.round(t.acc * 100) : null;
-    const statusTxt = pc !== null ? (pc + '% सही (' + t.r + '/' + t.seen + ')') : (t.total + ' सवाल उपलब्ध');
+    const statusTxt = pc !== null ? (pc + '% सही (' + t.r + '/' + t.seen + ')') : (t.takenTotal + ' सवाल उपलब्ध');
     const cls = pc !== null ? (pc < 60 ? 'weak' : (pc >= 80 ? 'good' : '')) : '';
     const pHref = padhaiHref(t.k);
     return '<tr class="tp-row" data-act="drill-start" data-tp="' + esc(t.k) + '">' +
-      '<td class="' + cls + '" style="font-size:' + zp(16) + '">' + esc(t.name) + '<div style="font-size:14px;color:#64748B;font-weight:700;">' + statusTxt + ' · कुल ' + t.total + '</div></td>' +
+      '<td class="' + cls + '" style="font-size:' + zp(16) + '">' + esc(t.name) + '<div style="font-size:14px;color:#64748B;font-weight:700;">' + statusTxt + ' · कुल ' + t.takenTotal + '</div></td>' +
       '<td class="n">' +
         (pHref ? '<a class="hb" style="margin-right:5px;" href="' + pHref + '" data-stop-row="1">📖 शीट</a>' : '') +
         '<button class="btn o sm" data-act="drill-start" data-tp="' + esc(t.k) + '">⚡ 10-सवाल</button>' +
