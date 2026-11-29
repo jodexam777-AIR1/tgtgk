@@ -869,7 +869,19 @@ function saveLS(key, val) {
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
+function normUserId(u) {
+  return (u === 'p' || u === 'x') ? u : 'm';
+}
+function userDisplayName(u) {
+  if (u === 'p') return 'प्रियंका';
+  if (u === 'x') return 'XYZ';
+  return 'मंजू';
+}
 function avImg(who, cls, st) {
+  if (who === 'x') {
+    const isLg = String(cls || '').includes('lg');
+    return '<span class="' + (cls || 'av-xs') + '" style="display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#6366F1,#7C3AED);color:#fff;font-weight:900;flex:none;letter-spacing:.3px;' + (isLg ? 'width:52px;height:52px;font-size:15px;' : 'width:20px;height:20px;font-size:8.5px;') + (st ? ';' + st : '') + '">XYZ</span>';
+  }
   const av = (typeof window !== 'undefined' && window.TGT_AVATARS) ? window.TGT_AVATARS : {};
   const src = (who === 'p' ? av.priyanka : av.manju) || '';
   const alt = who === 'p' ? 'प्रियंका' : 'मंजू';
@@ -1869,6 +1881,7 @@ function renderSniperToggleBarHtml(where) {
 function renderWelcomeView() {
   const mSt = getUserStats('m');
   const pSt = getUserStats('p');
+  const xSt = getUserStats('x');
   const card = (uid, name, st, note) => {
     const sub = st.seen > 0 ? (st.doneCh + '/64 पाठ · ' + st.acc + '% सटीकता') : note;
     return '<button style="width:100%;background:#fff;border-radius:16px;padding:13px 14px;display:flex;align-items:center;gap:13px;text-align:left;font:inherit;cursor:pointer;border:2px solid ' + (app.userId === uid ? '#0794C7' : 'transparent') + ';box-shadow:0 2px 14px rgba(15,23,42,.07);" data-act="choose-user" data-u="' + uid + '">' +
@@ -1885,6 +1898,7 @@ function renderWelcomeView() {
       '</div>' +
       card('m', 'मंजू', mSt, roadmapTotals().rdy + ' पाठ तैयार · अभ्यास शुरू करें') +
       card('p', 'प्रियंका', pSt, roadmapTotals().rdy + ' पाठ तैयार · अभ्यास शुरू करें') +
+      card('x', 'XYZ', xSt, 'तीसरी प्रोफ़ाइल · अलग डेटा व 1v1 टेस्ट') +
       '<div style="margin-top:auto;background:#fff;border-radius:12px;padding:11px 13px;font-size:12px;color:#475569;line-height:1.55;text-align:center;">' +
         '📚 फ़ैटमैन 2026 + UP & दिल्ली TGT असली सवाल · बिना इंटरनेट ऑफ़लाइन चलता है' +
       '</div>' +
@@ -1992,7 +2006,7 @@ function renderHomeView() {
   const rdyN = allCh.filter(isChReady).length;
   const list = ud.onlyReady ? allCh.filter(isChReady) : allCh;
   const pageBg = ud.paperTint ? '#FAFBFD' : '#FFFFFF';
-  const myName = app.userId === 'p' ? 'प्रियंका' : 'मंजू';
+  const myName = userDisplayName(app.userId);
   const otherId = app.userId === 'p' ? 'm' : 'p';
   const otherName = app.userId === 'p' ? 'मंजू' : 'प्रियंका';
   const vc = getVaultCounts();
@@ -2594,20 +2608,23 @@ function renderResultView() {
 
 /* ================= JOD 2028 EXPERIMENT (JOD LAB) 1v1 CHALLENGE ENGINE ================= */
 function duelPid() {
-  if (app.duel.pid) return app.duel.pid;
-  let id = safeLS('tgt_gk_duel_pid_v2', '');
+  const uid = normUserId(app.userId);
+  if (app.duel.pid && app.duel.pidFor === uid) return app.duel.pid;
+  const key = 'tgt_gk_duel_pid_v3_' + uid;
+  let id = safeLS(key, '');
   if (!id || typeof id !== 'string') {
-    id = 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
-    saveLS('tgt_gk_duel_pid_v2', id);
+    id = 'p_' + uid + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    saveLS(key, id);
   }
   app.duel.pid = id;
+  app.duel.pidFor = uid;
   return id;
 }
 
 function defaultPlayerName() {
   const saved = safeLS('tgt_gk_duel_name_' + app.userId, '');
   if (saved && String(saved).trim()) return String(saved).trim().slice(0, 16);
-  return app.userId === 'p' ? 'प्रियंका' : 'मंजू';
+  return userDisplayName(app.userId);
 }
 
 function getDuelSubIdForScope(scope) {
@@ -2878,7 +2895,7 @@ async function fbReq(subPath, method, bodyObj, keepalive) {
 
 async function sendPresence(isOnline, keepalive) {
   if (!FIREBASE_DB_URL || app.view === 'welcome') return null;
-  const uid = app.userId === 'p' ? 'p' : 'm';
+  const uid = normUserId(app.userId);
   const t0 = Date.now();
   const res = await fbReq('presence/' + uid, 'PUT', {
     ts: { '.sv': 'timestamp' },
@@ -2949,6 +2966,7 @@ function playerAvatarHtml(pObj, cls) {
   const who = pObj && pObj.who;
   if (nm === 'मंजू' || (who === 'm' && (!nm || nm === 'मंजू'))) return avImg('m', cls || 'av-xs');
   if (nm === 'प्रियंका' || (who === 'p' && (!nm || nm === 'प्रियंका'))) return avImg('p', cls || 'av-xs');
+  if (nm.toUpperCase() === 'XYZ' || (who === 'x' && (!nm || nm.toUpperCase() === 'XYZ'))) return avImg('x', cls || 'av-xs');
   const ch = nm ? Array.from(nm)[0].toUpperCase() : '?';
   return '<span class="bav-init">' + esc(ch) + '</span>';
 }
@@ -3633,12 +3651,21 @@ async function joinDuelRoom(explicitCode) {
   let pid = duelPid();
   const existingPlayers = Object.keys(r.p || {});
   let alreadyIn = existingPlayers.includes(pid);
-  if (!alreadyIn) {
+  if (alreadyIn && r.st === 'wait' && existingPlayers.length === 1 && d.code !== code) {
+    /* Same browser 2-tab test (e.g. Host in Tab 1, Guest joining in Tab 2): give Guest a fresh tab-scoped pid so both show 2/2 */
+    pid = 'p_g_' + normUserId(app.userId) + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    app.duel.pid = pid;
+    app.duel.pidFor = normUserId(app.userId);
+    alreadyIn = false;
+  }
+  if (!alreadyIn && (r.st === 'go' || existingPlayers.length >= 2)) {
+    /* Cross-WebView mid-match rejoin ONLY when match started or room full (NEVER hijack waiting Host in 1/2 lobby!) */
     const sameWhoPid = existingPlayers.find(k => r.p[k] && r.p[k].who === app.userId);
     if (sameWhoPid) {
       pid = sameWhoPid;
       app.duel.pid = pid;
-      saveLS('tgt_gk_duel_pid_v2', pid);
+      app.duel.pidFor = normUserId(app.userId);
+      saveLS('tgt_gk_duel_pid_v3_' + normUserId(app.userId), pid);
       alreadyIn = true;
     }
   }
@@ -3966,8 +3993,8 @@ function advanceDuelNext() { return stepDuel(1, false); }
 
 function renderIncomingModal(inv) {
   if (!inv) return '';
-  const fromWho = inv.fromWho === 'p' ? 'p' : 'm';
-  const fromName = inv.fromName || (fromWho === 'p' ? 'प्रियंका' : 'मंजू');
+  const fromWho = normUserId(inv.fromWho);
+  const fromName = inv.fromName || userDisplayName(fromWho);
   const invMode = normGameMode(inv.mode);
   const isTeamInv = invMode === 'team';
   const isArcInv = isArcadeModeId(invMode);
@@ -4564,8 +4591,10 @@ async function teamUdhaarPrep() {   /* host / solo: shuru karte waqt pichhle com
   const rMode = normGameMode(r.mode || d.mode);
   const udPref = r.ud !== undefined ? r.ud : (function () { try { return localStorage.getItem('tgt_gk_udhaar_v1') === '0' ? 0 : 1; } catch (_) { return 1; } })();
   if ((rMode !== 'team' && !isArcadeModeId(rMode)) || udPref === 0) return {};
-  let list = (!d.soloPractice && FIREBASE_DB_URL) ? await fbReq('udhaar', 'GET') : null;
-  const localUd = safeLS('tgt_gk_udhaar_local_v1', {}) || {};
+  const isXyz = app.userId === 'x';
+  const udLsKey = isXyz ? 'tgt_gk_udhaar_local_v1_x' : 'tgt_gk_udhaar_local_v1';
+  let list = (!isXyz && !d.soloPractice && FIREBASE_DB_URL) ? await fbReq('udhaar', 'GET') : null;
+  const localUd = safeLS(udLsKey, {}) || {};
   list = Object.assign({}, localUd, (list && typeof list === 'object') ? list : {});
   if (!list || typeof list !== 'object' || !Object.keys(list).length) return {};
   const refs = (r.qRefs ? (Array.isArray(r.qRefs) ? r.qRefs : Object.values(r.qRefs)) : (d.qRefs || [])).slice();
@@ -5437,29 +5466,33 @@ function vocalBadgeHtml(q, stepIdx) {
 /* Persistent Local + Firebase Udhaar Sync */
 function saveUdhaarItem(q) {
   if (!q || !q._chId || q.id === undefined) return;
+  const isXyz = app.userId === 'x';
+  const lsKey = isXyz ? 'tgt_gk_udhaar_local_v1_x' : 'tgt_gk_udhaar_local_v1';
   const uk = teamUdKey(q);
   const entry = { c: q._chId, q: q.id, t: Date.now() };
-  const loc = safeLS('tgt_gk_udhaar_local_v1', {}) || {};
+  const loc = safeLS(lsKey, {}) || {};
   loc[uk] = entry;
   const keys = Object.keys(loc);
   if (keys.length > 40) {
     keys.sort((a, b) => (loc[a].t || 0) - (loc[b].t || 0)).slice(0, keys.length - 40).forEach(k => { delete loc[k]; });
   }
-  saveLS('tgt_gk_udhaar_local_v1', loc);
-  if (FIREBASE_DB_URL && (typeof window === 'undefined' || !window.__DISABLE_TIMERS)) {
+  saveLS(lsKey, loc);
+  if (!isXyz && FIREBASE_DB_URL && (typeof window === 'undefined' || !window.__DISABLE_TIMERS)) {
     fbReq('udhaar/' + uk, 'PUT', entry);
   }
 }
 
 function clearUdhaarItem(q) {
   if (!q || !q._chId || q.id === undefined) return;
+  const isXyz = app.userId === 'x';
+  const lsKey = isXyz ? 'tgt_gk_udhaar_local_v1_x' : 'tgt_gk_udhaar_local_v1';
   const uk = teamUdKey(q);
-  const loc = safeLS('tgt_gk_udhaar_local_v1', {}) || {};
+  const loc = safeLS(lsKey, {}) || {};
   if (loc[uk]) {
     delete loc[uk];
-    saveLS('tgt_gk_udhaar_local_v1', loc);
+    saveLS(lsKey, loc);
   }
-  if (FIREBASE_DB_URL && (typeof window === 'undefined' || !window.__DISABLE_TIMERS)) {
+  if (!isXyz && FIREBASE_DB_URL && (typeof window === 'undefined' || !window.__DISABLE_TIMERS)) {
     fbReq('udhaar/' + uk, 'DELETE');
   }
 }
@@ -5922,10 +5955,9 @@ function isArcTwoPhone() {
 function arcRole() {
   const d = app.duel;
   if (!isArcTwoPhone()) return app.userId === 'p' ? 'p' : 'm';
-  const ps = duelPlayers();
   const me = duelMePlayer();
   const op = duelOppPlayer();
-  if (me && op && me.who && op.who && me.who !== op.who) {
+  if (me && op && ((me.who === 'm' && op.who === 'p') || (me.who === 'p' && op.who === 'm'))) {
     return me.who === 'p' ? 'p' : 'm';
   }
   return (me && me.role === 'host') ? 'm' : 'p';
@@ -8277,11 +8309,13 @@ function handleAction(el, ev) {
   if (act === 'kb-open') { try { openKitab(JSON.parse(el.getAttribute('data-kp'))); } catch (_) {} return; }
 
   if (act === 'choose-user') {
-    app.userId = el.getAttribute('data-u') === 'p' ? 'p' : 'm';
+    app.userId = normUserId(el.getAttribute('data-u'));
     saveLS('tgt_gk_active_user_v1', app.userId);
     app.userData = loadUserData(app.userId);
     app.zoomPct = loadGlobalZoom(app.userId);
     app.userData.zoomPct = app.zoomPct;
+    app.duel.pid = '';
+    app.duel.pidFor = '';
     app.duel.customName = defaultPlayerName();
     app.duel.resumeRoom = null;
     app.view = app.duel.prefillCode ? 'duel' : 'home';
@@ -9294,7 +9328,7 @@ if (urlRoomMatch) {
 }
 
 const savedUid = safeLS('tgt_gk_active_user_v1', '');
-if (savedUid === 'm' || savedUid === 'p') {
+if (savedUid === 'm' || savedUid === 'p' || savedUid === 'x') {
   app.userId = savedUid;
   app.userData = loadUserData(savedUid);
   app.zoomPct = loadGlobalZoom(savedUid);

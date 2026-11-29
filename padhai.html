@@ -496,8 +496,9 @@
   function s(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
   function esc(str) { return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-  var uid = g('tgt_gk_active_user_v1', 'm') === 'p' ? 'p' : 'm';
-  var uname = uid === 'p' ? 'प्रियंका' : 'मंजू';
+  var _rawU = g('tgt_gk_active_user_v1', 'm');
+  var uid = (_rawU === 'p' || _rawU === 'x') ? _rawU : 'm';
+  var uname = uid === 'p' ? 'प्रियंका' : (uid === 'x' ? 'XYZ' : 'मंजू');
   var KEY = 'tgt_sk_padhai_v1_' + uid;
   var st = g(KEY, null) || { done: {} };
   if (!st.done) st.done = {};

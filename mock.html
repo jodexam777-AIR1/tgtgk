@@ -219,8 +219,8 @@ function lsGet(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-const uid = (function () { const u = lsGet('tgt_gk_active_user_v1', 'm'); return (u === 'p') ? 'p' : 'm'; })();
-const uname = uid === 'p' ? 'प्रियंका' : 'मंजू';
+const uid = (function () { const u = lsGet('tgt_gk_active_user_v1', 'm'); return (u === 'p' || u === 'x') ? u : 'm'; })();
+const uname = uid === 'p' ? 'प्रियंका' : (uid === 'x' ? 'XYZ' : 'मंजू');
 const SKEY = 'tgt_sk_mock_v1_' + uid;
 const store = lsGet(SKEY, null) || { mocks: {} };
 if (!store.mocks) store.mocks = {};
