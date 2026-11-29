@@ -31,11 +31,13 @@
   var busy = false;
   function send(force, why) {
     if (busy || typeof fetch !== 'function') return;
+    var rawAct = ls('tgt_gk_active_user_v1');
+    var active = null; try { active = JSON.parse(rawAct); } catch (_) { active = rawAct; }
+    if (active === 'x') return; /* XYZ test profile: never upload test data to Mummy/Mausi sync */
     var data = collect(), hs = hash(JSON.stringify(data)), now = Date.now(), last = {};
     try { last = JSON.parse(ls(LAST_K) || '{}') || {}; } catch (_) {}
     if (!force && last.h === hs) return;                                   /* kuch nahi badla */
     if (!force && why === 'timer' && last.t && now - last.t < GAP) return;
-    var active = null; try { active = JSON.parse(ls('tgt_gk_active_user_v1')); } catch (_) {}
     var body = JSON.stringify({ dev: devId(), t: now, iso: new Date(now).toISOString(), why: why || '',
       page: (location.pathname.split('/').pop() || 'index.html'), active: active,
       ua: String(navigator.userAgent || '').slice(0, 120), data: data });

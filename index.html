@@ -343,7 +343,7 @@
   .p-pick.me { background: #0794C7; color: #FFFFFF; }
   .p-pick.op { background: #7C3AED; color: #FFFFFF; }
 
-  .toast { position: absolute; left: 12px; right: 12px; bottom: 54px; z-index: 60; background: #1E293B; color: #fff; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 9px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.28); pointer-events: none; }
+  .toast { position: absolute; left: 12px; right: 12px; bottom: 54px; z-index: 1005; background: #1E293B; color: #fff; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 9px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.28); pointer-events: none; }
   .shell-inner { width: 100%; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden; }
   .no-anim, .no-anim .cm-draw { animation: none !important; stroke-dashoffset: 0 !important; }
 </style>
@@ -359,7 +359,8 @@
   .tm-plus { color: #16A34A; font-weight: 800; }
   .tm-sc { margin-left: auto; background: #16A34A; color: #fff; border-radius: 99px; padding: 3px 10px; font-weight: 800; }
   .tm-fire { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; border-radius: 99px; padding: 2px 8px; font-weight: 800; }
-  .tm-dots { display: flex; gap: 4px; padding: 7px 11px; flex-wrap: wrap; background: #fff; border-bottom: 1px solid #E2E8F0; flex: none; }
+  .tm-dots { position: relative; display: flex; gap: 4px; padding: 7px 11px; flex-wrap: wrap; background: #fff; border-bottom: 1px solid #E2E8F0; flex: none; }
+  .tm-dots.many { max-height: 44px; overflow-y: auto; align-content: flex-start; }
   .tm-dot { width: 12px; height: 12px; border-radius: 99px; background: #E2E8F0; display: inline-block; }
   .tm-dot.ok { background: #16A34A; } .tm-dot.bad { background: #DC2626; } .tm-dot.bfix { background: #0D9488; outline: 2px solid #FACC15; outline-offset: 0; }
   .tm-dot.cur { background: #FDE68A; outline: 2px solid #F59E0B; outline-offset: 1px; }
@@ -372,11 +373,12 @@
   .tm-boom-t { font-size: 15.5px; font-weight: 900; color: #9A3412; line-height: 1.3; }
   .tm-boom-s { font-size: 12px; font-weight: 800; color: #C2410C; margin-top: 2px; display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,.78); padding: 2px 8px; border-radius: 99px; border: 1px solid #FDBA74; }
   .tm-boom-enter .tm-boom-card { animation: tmBoomCard .58s cubic-bezier(.22, 1.24, .36, 1) both; }
-  .tm-boom-enter .tm-boom-opt { animation: tmOptCascade .42s cubic-bezier(.2, 1.15, .36, 1) both; }
-  .tm-boom-enter .tm-boom-opt:nth-of-type(1) { animation-delay: .10s; }
-  .tm-boom-enter .tm-boom-opt:nth-of-type(2) { animation-delay: .18s; }
-  .tm-boom-enter .tm-boom-opt:nth-of-type(3) { animation-delay: .26s; }
-  .tm-boom-enter .tm-boom-opt:nth-of-type(4) { animation-delay: .34s; }
+  .tm-opts-wrap { display: flex; flex-direction: column; }
+  .tm-boom-enter .tm-opts-wrap > .tm-boom-opt { animation: tmOptCascade .42s cubic-bezier(.2, 1.15, .36, 1) both; }
+  .tm-boom-enter .tm-opts-wrap > .tm-boom-opt:nth-child(1) { animation-delay: .10s; }
+  .tm-boom-enter .tm-opts-wrap > .tm-boom-opt:nth-child(2) { animation-delay: .18s; }
+  .tm-boom-enter .tm-opts-wrap > .tm-boom-opt:nth-child(3) { animation-delay: .26s; }
+  .tm-boom-enter .tm-opts-wrap > .tm-boom-opt:nth-child(4) { animation-delay: .34s; }
   .tm-shuf-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; color: #7C2D12; background: #FFEDD5; border: 1px solid #FDBA74; border-radius: 99px; padding: 3px 9px; margin: 0 0 8px; }
   .tm-boom-warn { background: #FFF7ED; border: 1.5px dashed #FB923C; color: #9A3412; border-radius: 11px; padding: 8px 10px; font-size: 13px; font-weight: 800; text-align: center; margin: 6px 0; animation: tmPop .35s ease; }
   .tm-boom-win { background: linear-gradient(90deg, #DCFCE7, #CCFBF1); border: 2px solid #0D9488; color: #115E59; border-radius: 12px; padding: 9px 11px; font-size: 14.5px; font-weight: 900; text-align: center; margin: 6px 0; animation: tmPop .4s ease; }
@@ -390,6 +392,7 @@
   .app-shell.sepia-night .tm-boom-s { background: rgba(0,0,0,.28); color: #FDBA74; border-color: #B45309; }
   .app-shell.sepia-night .tm-shuf-pill, .app-shell.sepia-night .tm-boom-warn { background: #2D2116; color: #FDBA74; border-color: #B45309; }
   .app-shell.sepia-night .tm-boom-win { background: #142B26; color: #5EEAD4; border-color: #0D9488; }
+  .app-shell.sepia-night .tm-boom-retry { background: #331919; color: #FCA5A5; border-color: #EF4444; }
   .tm-life { display: flex; gap: 8px; margin-bottom: 10px; }
   .tm-lbtn { flex: 1; border: 2px solid #7C3AED; background: #F5F3FF; color: #5B21B6; border-radius: 12px; padding: 9px 6px; font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
   .tm-lbtn small { font-size: 11px; font-weight: 700; }
@@ -499,7 +502,7 @@
 
   /* 6-Mode Explicit Chooser Grid & 3-Tab Separate Mode Bar */
   .tm-sw3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .tm-sw-b.on.arc { border-color: #D97706; background: #FFFBEB; color: #92400E; }
+  .tm-sw-b.on.arc, .tm-sw-b.on.gm { border-color: #D97706; background: #FFFBEB; color: #92400E; }
   .mc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
   .mc-card {
     border: 2px solid #CBD5E1; background: #FFFFFF; color: #0F172A; border-radius: 12px;
@@ -671,11 +674,11 @@
     position: absolute; inset: 0; z-index: 55; background: #120F0C; color: #FAF0CA;
     display: flex; flex-direction: column; padding: 16px 14px; overflow-y: auto;
   }
-  .sleep-ring {
-    width: 92px; height: 92px; border-radius: 999px; margin: 10px auto;
+  .sleep-ring, .sleep-orb {
+    width: 112px; height: 112px; border-radius: 999px; margin: 10px auto; padding: 10px; text-align: center;
     border: 3px solid #D97706; background: radial-gradient(circle, rgba(217,119,6,.28), rgba(18,15,12,.9));
-    display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900;
-    color: #FDE68A; animation: arcBreath 10s ease-in-out infinite;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 16px; font-weight: 900;
+    color: #FDE68A; animation: arcBreath 10s ease-in-out infinite; flex: none;
   }
 
   /* Circadian Low-Melanopsin Night Sepia Mode (#181512 bg / #FAF0CA text) */
@@ -726,6 +729,36 @@
   .app-shell.sepia-night .zoom-bar { background: #29221B !important; border-color: #57493A !important; color: #FAF0CA !important; }
   .app-shell.sepia-night .trick-bar,
   .app-shell.sepia-night .arc-chaabi { background: #2E2415 !important; border-color: #D97706 !important; color: #FDE68A !important; }
+  .app-shell.sepia-night .tm-bar { background: #231D15; border-color: #4A3E31; color: #FAF0CA; }
+  .app-shell.sepia-night .tm-dots { background: #1D1813; border-color: #4A3E31; }
+  .app-shell.sepia-night .tm-dot { background: #3D3329; }
+  .app-shell.sepia-night .tm-rep-big, .app-shell.sepia-night .tm-rr-v, .app-shell.sepia-night .tm-rr-m b { color: #FAF0CA !important; }
+  .app-shell.sepia-night .tm-rep-big span, .app-shell.sepia-night .tm-rep-sub, .app-shell.sepia-night .tm-rr-m small, .app-shell.sepia-night .tm-rep-life { color: #D6C59A !important; }
+  .app-shell.sepia-night .tm-rr { border-color: #3D3329; }
+  .app-shell.sepia-night .tm-rep-after { background: #143222; color: #86EFAC; }
+  .app-shell.sepia-night .tm-st { background: #251F18; border-color: #57493A; color: #FAF0CA; }
+  .app-shell.sepia-night .tm-diff { background: #2F2114; border-color: #EA580C; color: #FED7AA; }
+  .app-shell.sepia-night .tm-open-sm { color: #7DD3FC; }
+  .app-shell.sepia-night .tm-lbtn { background: #271E38; border-color: #8B5CF6; color: #DDD6FE; }
+  .app-shell.sepia-night .tm-life-note { color: #C4B5FD; }
+  .app-shell.sepia-night .tm-hint { background: #2D2414; border-color: #B45309; color: #FDE68A; }
+  .app-shell.sepia-night .tm-hint-ask { background: #3A2513; color: #FED7AA; }
+  .app-shell.sepia-night .tm-ud { background: linear-gradient(90deg, #5C3A0B, #784B0E); color: #FEF3C7; }
+  .app-shell.sepia-night .tm-ud-ok { background: #2D2610; border-color: #CA8A04; color: #FEF08A; }
+  .app-shell.sepia-night .tm-ud-no { background: #25201B; border-color: #6B5D4D; color: #E5D6B8; }
+  .app-shell.sepia-night .tm-crown.ok { background: #14311E; border-color: #22C55E; color: #BBF7D0; }
+  .app-shell.sepia-night .tm-crown.bad { background: #381719; border-color: #F87171; color: #FECACA; }
+  .app-shell.sepia-night .tm-revask { background: #2A2116; border-color: #D97706; }
+  .app-shell.sepia-night .tm-ra-t { color: #FDE68A; } .app-shell.sepia-night .tm-ra-s { color: #E5D6B8; }
+  .app-shell.sepia-night .tm-streak { background: #2B2014; border-color: #B45309; color: #FED7AA; }
+  .app-shell.sepia-night .tm-sw-b { background: #251F18; border-color: #4A3E31; color: #E5D6B8; }
+  .app-shell.sepia-night .tm-sw-b small { color: #B8A682; }
+  .app-shell.sepia-night .tm-sw-b.on { background: #182C38; border-color: #38BDF8; color: #BAE6FD; }
+  .app-shell.sepia-night .tm-sw-b.on.tm { background: #142E20; border-color: #22C55E; color: #BBF7D0; }
+  .app-shell.sepia-night .tm-sw-b.on.arc, .app-shell.sepia-night .tm-sw-b.on.gm { background: #332412; border-color: #F59E0B; color: #FDE68A; }
+  .app-shell.sepia-night .tm-sw-note { background: #142B1E; border-color: #22C55E; color: #BBF7D0; }
+  .app-shell.sepia-night .twin-card { background: #251E15; border-color: #D97706; color: #FAF0CA; }
+  .app-shell.sepia-night .twin-box { background: #1D1812; border-color: #78350F; color: #FAF0CA; }
 </style>
 </head>
 <body>
@@ -744,6 +777,7 @@
 
 // Live 2-phone Firebase Realtime Database room (REST API — works offline gracefully for solo study)
 const FIREBASE_DB_URL = 'https://tgtgk-live-default-rtdb.asia-southeast1.firebasedatabase.app/tgtgk_mp_live_84k9x2';
+const APP_BUILD_VER = 39;
 
 const ROADMAP = [
   { id:'env', icon:'🌿', short:'पर्यावरण', name:'पर्यावरण', color:'#1E7E4E', soft:'#E8F6EE',
@@ -877,10 +911,26 @@ function userDisplayName(u) {
   if (u === 'x') return 'XYZ';
   return 'मंजू';
 }
+function partnerProfileId(u, pres) {
+  const me = normUserId(u);
+  if (me === 'p') return 'm';
+  if (me === 'm') return 'p';
+  if (pres && typeof pres === 'object') {
+    const nowTs = (typeof serverNow === 'function') ? serverNow() : Date.now();
+    const isOn = (id) => { const o = pres[id]; return !!(o && o.online !== false && typeof o.ts === 'number' && (nowTs - o.ts) < 18000); };
+    if (isOn('m')) return 'm';
+    if (isOn('p')) return 'p';
+  }
+  return 'm';
+}
+function invitePathForUser(u) {
+  return normUserId(u) === 'x' ? 'activeInvite_x' : 'activeInvite';
+}
 function avImg(who, cls, st) {
   if (who === 'x') {
     const isLg = String(cls || '').includes('lg');
-    return '<span class="' + (cls || 'av-xs') + '" style="display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#6366F1,#7C3AED);color:#fff;font-weight:900;flex:none;letter-spacing:.3px;' + (isLg ? 'width:52px;height:52px;font-size:15px;' : 'width:20px;height:20px;font-size:8.5px;') + (st ? ';' + st : '') + '">XYZ</span>';
+    const extra = String(st || '').replace(/^\s*;+/, '');
+    return '<span class="' + (cls || 'av-xs') + '" style="display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#6366F1,#7C3AED);color:#fff;font-weight:900;flex:none;letter-spacing:.3px;' + (isLg ? 'width:52px;height:52px;font-size:15px;' : 'width:20px;height:20px;font-size:8.5px;') + (extra ? extra : '') + '">XYZ</span>';
   }
   const av = (typeof window !== 'undefined' && window.TGT_AVATARS) ? window.TGT_AVATARS : {};
   const src = (who === 'p' ? av.priyanka : av.manju) || '';
@@ -1078,6 +1128,32 @@ function initChapterStore() {
   const extra = safeLS('tgt_gk_extra_chapters_v1', {});
   Object.keys(extra).forEach(k => { try { CHAPTER_BANK[k] = normalizeRawChapter(extra[k]); } catch (_) {} });
   attachChaptersToRoadmap();
+}
+
+function countMissingDuelRefs(qRefs) {
+  const list = Array.isArray(qRefs) ? qRefs : Object.values(qRefs || {});
+  let miss = 0;
+  list.forEach(r => {
+    const ch = r && CHAPTER_BANK[r.chId];
+    if (!ch || !ch.questions.some(q => q.id === r.qId)) miss++;
+  });
+  return miss;
+}
+
+async function ensureChaptersBundleForRefs(qRefs) {
+  if (countMissingDuelRefs(qRefs) === 0) return true;
+  if (typeof fetch !== 'function' || typeof document === 'undefined') return false;
+  try {
+    const resp = await fetch('./data/chapters_bundle.js?v=' + Date.now(), { cache: 'no-store' });
+    if (!resp || !resp.ok) return false;
+    const code = await resp.text();
+    if (!code || code.indexOf('TGT_CHAPTERS') < 0) return false;
+    (new Function(code))();
+    initChapterStore();
+  } catch (_) {
+    return false;
+  }
+  return countMissingDuelRefs(qRefs) === 0;
 }
 
 function normTitle(t) {
@@ -1882,8 +1958,9 @@ function renderWelcomeView() {
   const mSt = getUserStats('m');
   const pSt = getUserStats('p');
   const xSt = getUserStats('x');
+  const totCh = Math.max(1, Object.keys(CHAPTER_BANK).length || 75);
   const card = (uid, name, st, note) => {
-    const sub = st.seen > 0 ? (st.doneCh + '/64 पाठ · ' + st.acc + '% सटीकता') : note;
+    const sub = st.seen > 0 ? (st.doneCh + '/' + totCh + ' पाठ · ' + st.acc + '% सटीकता') : note;
     return '<button style="width:100%;background:#fff;border-radius:16px;padding:13px 14px;display:flex;align-items:center;gap:13px;text-align:left;font:inherit;cursor:pointer;border:2px solid ' + (app.userId === uid ? '#0794C7' : 'transparent') + ';box-shadow:0 2px 14px rgba(15,23,42,.07);" data-act="choose-user" data-u="' + uid + '">' +
       avImg(uid, 'av-lg') +
       '<div style="flex:1;min-width:0;"><div style="font-size:17px;font-weight:800;color:#0F172A;">' + name + '</div><div style="font-size:12px;font-weight:700;color:#475569;margin-top:2px;">' + sub + '</div></div>' +
@@ -2007,8 +2084,8 @@ function renderHomeView() {
   const list = ud.onlyReady ? allCh.filter(isChReady) : allCh;
   const pageBg = ud.paperTint ? '#FAFBFD' : '#FFFFFF';
   const myName = userDisplayName(app.userId);
-  const otherId = app.userId === 'p' ? 'm' : 'p';
-  const otherName = app.userId === 'p' ? 'मंजू' : 'प्रियंका';
+  const otherId = partnerProfileId(app.userId, app.duel.remotePresence);
+  const otherName = userDisplayName(otherId);
   const vc = getVaultCounts();
 
   // Resume bar target
@@ -2734,10 +2811,22 @@ function upsertDuelHistoryFromCurrent() {
   const curName = d.customName || defaultPlayerName();
   const meP = duelMePlayer() || { name: curName, who: app.userId };
   const opP = duelOppPlayer();
-  const opDefaultName = app.userId === 'p' ? 'मंजू' : 'प्रियंका';
-  const opId = app.userId === 'p' ? 'm' : 'p';
+  const roomRoundMismatch = !!(d.room && Number(d.room.round || 0) !== Number(d.round || 0));
+  const opId = (opP && opP.who) ? normUserId(opP.who) : partnerProfileId(app.userId, d.remotePresence);
+  const opDefaultName = userDisplayName(opId);
 
-  const scopeTitle = (d.room && d.room.scopeTitle) || formatDuelScopeTitle(d.scope);
+  const scopeTitle = (d.room && !roomRoundMismatch && d.room.scopeTitle) || (existing && existing.title) || formatDuelScopeTitle(d.scope);
+  const activeMode = normGameMode((d.room && !roomRoundMismatch ? d.room.mode : 0) || d.mode);
+
+  let opAns = (!roomRoundMismatch && opP) ? Object.assign({}, opP.ans || {}) : null;
+  if (opAns && activeMode === 'team' && d.room && d.room.tm && opP && opP.id) {
+    d.qs.forEach((_, qi) => {
+      const e = d.room.tm[qi] || d.room.tm[String(qi)];
+      if (e && e.c && e.c[opP.id] !== undefined && e.c[opP.id] !== null) {
+        opAns[qi] = Number(e.c[opP.id]);
+      }
+    });
+  }
 
   const rec = {
     id: mid,
@@ -2761,7 +2850,7 @@ function upsertDuelHistoryFromCurrent() {
       ms: myMs,
       ans: Object.assign({}, d.myAns)
     },
-    op: opP ? {
+    op: (roomRoundMismatch && existing && existing.op) ? existing.op : (opP ? {
       name: opP.name || opDefaultName,
       who: opP.who || opId,
       pts: Number(opP.pts || 0),
@@ -2771,17 +2860,21 @@ function upsertDuelHistoryFromCurrent() {
       k: Number(opP.k || 0),
       ms: Number(opP.ms || 0),
       fin: !!opP.fin,
-      ans: Object.assign({}, opP.ans || {})
-    } : (existing ? existing.op : null)
+      ans: opAns || {}
+    } : (existing ? existing.op : null))
   };
-  const activeMode = normGameMode((d.room && d.room.mode) || d.mode);
-  if (d.room && d.room.mode === 'team' && !d.soloPractice) {  /* TEAM_MODE_V1: purana round reset ho to purani report rakho */
+  if (activeMode === 'team') {  /* TEAM_MODE_V1: purana round reset ho to purani report rakho */
     rec.mode = 'team';
-    rec.team = (existing && existing.team && teamOpenCount() === 0) ? existing.team : teamReportData();
+    rec.team = (existing && existing.team && (roomRoundMismatch || teamOpenCount() === 0)) ? existing.team : teamReportData();
+    if (d.room && !roomRoundMismatch) {
+      rec.teamEnd = (d.room.ph === 'done');
+    } else if (existing && existing.teamEnd) {
+      rec.teamEnd = true;
+    }
   } else if (isArcadeModeId(activeMode)) {
     rec.mode = activeMode;
     rec.arcSummary = buildArcHistorySummary(activeMode);
-  } else if (existing && existing.mode === 'team') { rec.mode = 'team'; rec.team = existing.team; }
+  } else if (existing && existing.mode === 'team' && !d.room) { rec.mode = 'team'; rec.team = existing.team; }
 
   if (existIdx >= 0) {
     app.userData.duelHistory[existIdx] = rec;
@@ -2830,18 +2923,30 @@ function verdictOfRecord(rec) {
 function buildDuelPool(scope, count) {
   return buildDuelRefs(scope, count).map(r => {
     const ch = CHAPTER_BANK[r.chId];
-    return ch ? ch.questions.find(q => q.id === r.qId) : null;
+    const found = ch ? ch.questions.find(q => q.id === r.qId) : null;
+    return found ? Object.assign({ _chId: r.chId }, found) : null;
   }).filter(Boolean);
 }
 
-function resolveDuelQuestions(qRefs) {
+function resolveDuelQuestions(qRefs, keepSlots) {
   const list = Array.isArray(qRefs) ? qRefs : Object.values(qRefs || {});
-  return list.map(r => {
+  const mapped = list.map((r, idx) => {
     const ch = r && CHAPTER_BANK[r.chId];
-    if (!ch) return null;
-    const found = ch.questions.find(q => q.id === r.qId);
-    return found ? Object.assign({ _chId: r.chId }, found) : null;
-  }).filter(Boolean);
+    const found = ch ? ch.questions.find(q => q.id === r.qId) : null;
+    if (found) return Object.assign({ _chId: r.chId }, found);
+    if (!keepSlots) return null;
+    return {
+      id: (r && r.qId !== undefined) ? r.qId : ('miss_' + idx),
+      _chId: (r && r.chId) || 'ch01',
+      _missing: true,
+      q: '⚠️ यह सवाल नए पाठ (' + ((r && r.chId) || '—') + ') का है — ऊपर ऐप रीफ़्रेश करें ताकि सही सवाल दिखे।',
+      opts: ['नया अपडेट लोड करें', 'विकल्प 2', 'विकल्प 3', 'विकल्प 4'],
+      ans: 0,
+      exp: 'कृपया ऐप रीफ़्रेश करें ताकि दोनों फ़ोन पर समान प्रश्न बैंक लोड हो जाए।',
+      src: 'संस्करण सिंक'
+    };
+  });
+  return keepSlots ? mapped : mapped.filter(Boolean);
 }
 
 function serverNow() {
@@ -3074,15 +3179,20 @@ function beginDuelLivePlay(isRejoin) {
   const d = app.duel;
   const r = d.room;
   const refs = (r && r.qRefs) ? r.qRefs : d.qRefs;
-  const qs = resolveDuelQuestions(refs);
+  const isSyncedRoom = !!(d.code && !d.soloPractice && r && r.qRefs);
+  const qs = resolveDuelQuestions(refs, isSyncedRoom);
   if (qs.length) d.qs = qs;
   if (!d.qs.length) {
     d.qs = buildDuelPool(d.scope, duelEffCount());
   }
-  d.round = (r && r.round) ? Number(r.round) : d.round;
+  d.round = (r && r.round !== undefined) ? Number(r.round) : d.round;
+  d.mEpoch = (r && r.mEpoch !== undefined) ? Number(r.mEpoch) : 0;
   d.myAns = {};
   d.qIdx = 0;
-  d.startedAt = (r && r.go && Number(r.go) <= Date.now()) ? Number(r.go) : Date.now();
+  const srvGo = (r && r.go) ? Number(r.go) : 0;
+  const srvNow = serverNow();
+  const localGo = srvGo ? (srvGo - (d.serverOffset || 0)) : Date.now();
+  d.startedAt = (srvGo && srvGo <= srvNow) ? Math.min(Date.now(), localGo) : Date.now();
   d.elapsedMs = Math.max(0, Date.now() - d.startedAt);
   d.finishedMs = 0;
   d.fin = 0;
@@ -3095,9 +3205,20 @@ function beginDuelLivePlay(isRejoin) {
   d.stage = 'live';
   const liveMode = normGameMode((r && r.mode) || d.mode);
   d.mode = liveMode;
+  d._liveMode = liveMode;
   if (isArcadeModeId(liveMode)) {
     d.team = null;
     initOrSyncArcadeLive(liveMode, isRejoin);
+    if (isRejoin) {
+      const savedMeArc = r && r.p && r.p[duelPid()];
+      if (savedMeArc && savedMeArc.ans && typeof savedMeArc.ans === 'object') {
+        Object.keys(savedMeArc.ans).forEach(k => {
+          const qi = Number(k);
+          const av = savedMeArc.ans[k];
+          if (Number.isFinite(qi) && av !== null && av !== undefined) d.myAns[qi] = Number(av);
+        });
+      }
+    }
     if (d.code && !d.soloPractice) saveActiveDuelSession();
     app.view = 'duel';
     startDuelStopwatch();
@@ -3107,17 +3228,37 @@ function beginDuelLivePlay(isRejoin) {
     return;
   }
   stopArcadeHeartbeat();
-  if (r && r.mode === 'team' && !d.soloPractice) {
+  if (r && r.mode === 'team') {
     d.mode = 'team';
     d.team = teamFresh();
     for (let k = 0; k < d.qs.length; k++) {
       if (teamIsOpen(k, false)) {
         d.team.applied['m' + k] = 1;
+        d.team.celebrated['m' + k] = 1;
         const st = teamQStat(k, false);
         d.myAns[k] = (st.a === undefined) ? -1 : st.a;
       }
+      if (teamIsOpen(k, 'boom')) {
+        d.team.applied['b' + k] = 1;
+        d.team.celebrated['b' + k] = 1;
+        d.team.boomIntro[k] = 1;
+        d.team.boomAnimDone[k] = 1;
+        const bst = teamQStat(k, 'boom');
+        if (bst.team && bst.a !== undefined) d.myAns[k] = bst.a;
+      }
     }
-    teamRq().forEach(k => { if (teamIsOpen(k, true)) d.team.applied['r' + k] = 1; });
+    teamRq().forEach(k => {
+      if (teamIsOpen(k, true)) {
+        d.team.applied['r' + k] = 1;
+        d.team.celebrated['r' + k] = 1;
+        const rst = teamQStat(k, true);
+        if (rst.team && rst.a !== undefined) d.myAns[k] = rst.a;
+      }
+    });
+    if (teamPh() === 'boom') {
+      const bi = teamCurIdx();
+      if (!d.team.boomIntro[bi] && isRejoin) { d.team.boomIntro[bi] = 1; d.team.boomAnimDone[bi] = 1; }
+    }
     d.qIdx = teamCurIdx();
     if (teamPh() === 'done') {
       saveActiveDuelSession();
@@ -3157,24 +3298,38 @@ function beginDuelLivePlay(isRejoin) {
   if (!isRejoin) pushMyDuelProgress(false);
 }
 
-function onDuelRoomUpdate() {
+function onDuelRoomUpdate(fromRemote) {
   const d = app.duel;
   const r = d.room;
   if (!r) {
-    if (d.stage === 'lobby' || d.stage === 'count') {
+    if (d.stage === 'lobby' || d.stage === 'count' || d.stage === 'live') {
+      clearActiveDuelSession(d.code ? (d.code + ':' + Number(d.round || 0)) : '');
+      stopDuelTimer();
+      stopArcadeHeartbeat();
       stopDuelRoomStream();
       d.stage = 'menu';
       d.code = '';
+      d.team = null;
+      d.arcLocal = null;
       showToast('Room बंद हो गया है');
     }
     return;
   }
   if (r.scope) d.scope = r.scope;
   if (r.count) d.count = Number(r.count);
-  if (r.mode) d.mode = normGameMode(r.mode);  /* TEAM_MODE_V1 + ARCADE_V33 */
+  const nextMode = normGameMode(r.mode || d.mode);
+  d.mode = nextMode;  /* TEAM_MODE_V1 + ARCADE_V33 */
 
   if (r.st === 'go' && d.stage === 'lobby') {
     d.round = Number(r.round || 0);
+    if (r.qRefs && countMissingDuelRefs(r.qRefs) > 0) {
+      ensureChaptersBundleForRefs(r.qRefs).then(ok => {
+        if (ok && d.room && d.room.qRefs) {
+          d.qs = resolveDuelQuestions(d.room.qRefs, true);
+          render();
+        }
+      });
+    }
     d.stage = 'count';
     app.view = 'duel';
     render();
@@ -3191,24 +3346,49 @@ function onDuelRoomUpdate() {
     d.round = Number(r.round || 0);
     d.myAns = {};
     d.fin = 0;
+    d.team = null;
+    d.arcLocal = null;
     d.stage = 'lobby';
-    if (r.qRefs) d.qs = resolveDuelQuestions(r.qRefs);
+    if (r.qRefs) {
+      d.qRefs = r.qRefs;
+      d.qs = resolveDuelQuestions(r.qRefs, true);
+    }
     saveActiveDuelSession();
     app.view = 'duel';
     render();
     showToast('⚔️ नया राउंड तैयार है!');
     return;
   }
+  /* Live mode switch from partner/host while already in live/result */
+  if ((d.stage === 'live' || d.stage === 'result') && r.st === 'go' && (nextMode !== d._liveMode || Number(r.mEpoch || 0) !== Number(d.mEpoch || 0))) {
+    if (d.qs && d.qs.length && d._liveMode) upsertDuelHistoryFromCurrent();
+    stopDuelTimer();
+    stopArcadeHeartbeat();
+    d.team = null;
+    d.arcLocal = null;
+    beginDuelLivePlay(false);
+    showToast('🎮 मोड बदला गया: ' + gameModeShortTitle(nextMode));
+    return;
+  }
   if (d.stage === 'result') {
-    upsertDuelHistoryFromCurrent();
+    if (!fromRemote || !d._lastResRoomSig || d._lastResRoomSig !== JSON.stringify(r.p || {})) {
+      d._lastResRoomSig = JSON.stringify(r.p || {});
+      upsertDuelHistoryFromCurrent();
+      if (app.view === 'duel' && !hasFocusedInputInRoot()) render();
+    }
+    return;
   }
   if (app.view === 'duel') {
     if (d.stage === 'live') {
       if (isArcadeLiveMode()) arcadeOnRoomUpdate(false);
       else if (isTeamMode()) teamOnRoomUpdate(false);
       else updateLiveBattleDomOnly();
-    } else if (d.stage === 'lobby' || d.stage === 'result') {
-      if (!hasFocusedInputInRoot()) render();
+    } else if (d.stage === 'lobby') {
+      const lobbySig = JSON.stringify([r.mode, r.ud, r.scope, r.count, r.p]);
+      if (!fromRemote || lobbySig !== d._lastLobbySig) {
+        d._lastLobbySig = lobbySig;
+        if (!hasFocusedInputInRoot()) render();
+      }
     }
   } else if ((app.view === 'duel_sol' && app.duelSol.fromLive) || app.view === 'duel_hist_res') {
     if (!hasFocusedInputInRoot()) render();
@@ -3218,36 +3398,62 @@ function onDuelRoomUpdate() {
 function listenDuelRoom(code) {
   stopDuelRoomStream();
   if (!FIREBASE_DB_URL || !code) return;
+  const d = app.duel;
+  d._pollGen = (d._pollGen || 0) + 1;
+  d._pollBusy = false;
+  d._nullStrikes = 0;
   if (typeof EventSource === 'function' && (typeof window === 'undefined' || !window.__DISABLE_TIMERS)) {
     try {
       const es = new EventSource(fbUrl('rooms/' + code));
-      app.duel.es = es;
+      d.es = es;
       es.addEventListener('put', (e) => {
+        if (app.duel.code !== code) return;
         try {
           const m = JSON.parse(e.data);
           app.duel.room = setNestedAt(app.duel.room, m.path, m.data);
-          onDuelRoomUpdate();
+          if (isTeamMode()) teamApplyPend();
+          else if (isArcadeLiveMode()) arcApplyPend();
+          onDuelRoomUpdate(true);
         } catch (_) {}
       });
       es.addEventListener('patch', (e) => {
+        if (app.duel.code !== code) return;
         try {
           const m = JSON.parse(e.data);
           const base = m.path === '/' ? '' : m.path;
           Object.keys(m.data || {}).forEach(k => {
             app.duel.room = setNestedAt(app.duel.room, base + '/' + k, m.data[k]);
           });
-          onDuelRoomUpdate();
+          if (isTeamMode()) teamApplyPend();
+          else if (isArcadeLiveMode()) arcApplyPend();
+          onDuelRoomUpdate(true);
         } catch (_) {}
       });
     } catch (_) {}
   }
   if (typeof setInterval === 'function' && (typeof window === 'undefined' || !window.__DISABLE_TIMERS)) {
+    const gen = d._pollGen;
     app.duel.roomPollId = setInterval(async () => {
-      if (!app.duel.code) return;
-      const snap = await fbReq('rooms/' + app.duel.code, 'GET');
-      if (snap !== null || !app.duel.netOk) {
+      if (!app.duel.code || app.duel.code !== code || app.duel._pollGen !== gen || app.duel._pollBusy) return;
+      app.duel._pollBusy = true;
+      try {
+        const snap = await fbReq('rooms/' + code, 'GET');
+        if (app.duel.code !== code || app.duel._pollGen !== gen) return;
+        if (!app.duel.netOk) return;  /* Network drop par kabhi local room mat mitao */
+        if (snap === null) {
+          app.duel._nullStrikes = (app.duel._nullStrikes || 0) + 1;
+          if (app.duel._nullStrikes < 2) return;  /* 1 glitch par room band mat karo */
+          app.duel.room = null;
+          onDuelRoomUpdate(true);
+          return;
+        }
+        app.duel._nullStrikes = 0;
         app.duel.room = snap;
-        onDuelRoomUpdate();
+        if (isTeamMode()) teamApplyPend();
+        else if (isArcadeLiveMode()) arcApplyPend();
+        onDuelRoomUpdate(true);
+      } finally {
+        app.duel._pollBusy = false;
       }
     }, 1150);
   }
@@ -3255,15 +3461,24 @@ function listenDuelRoom(code) {
 
 function applyRemoteState(data) {
   const d = app.duel;
-  const opId = app.userId === 'p' ? 'm' : 'p';
+  const pres = data && data.presence ? data.presence : null;
+  d.remotePresence = pres;
+  const opId = partnerProfileId(app.userId, pres);
   const prevOnline = d.opOnline;
   const prevPopup = hasIncomingChallenge();
   const prevInvSig = d.activeInvite ? (d.activeInvite.code + ':' + d.activeInvite.status + ':' + d.activeInvite.count) : '';
 
-  const pres = data && data.presence ? data.presence : null;
-  d.remotePresence = pres;
-  const opP = pres ? pres[opId] : null;
-  d.opOnline = !!(opP && opP.online !== false && typeof opP.ts === 'number' && (serverNow() - opP.ts) < 18000);
+  const nowTs = serverNow();
+  if (normUserId(app.userId) === 'x') {
+    const mP = pres ? pres.m : null, pP = pres ? pres.p : null;
+    d.opOnline = !!(
+      (mP && mP.online !== false && typeof mP.ts === 'number' && (nowTs - mP.ts) < 18000) ||
+      (pP && pP.online !== false && typeof pP.ts === 'number' && (nowTs - pP.ts) < 18000)
+    );
+  } else {
+    const opP = pres ? pres[opId] : null;
+    d.opOnline = !!(opP && opP.online !== false && typeof opP.ts === 'number' && (nowTs - opP.ts) < 18000);
+  }
 
   d.activeInvite = data && data.activeInvite ? data.activeInvite : null;
   const nextInvSig = d.activeInvite ? (d.activeInvite.code + ':' + d.activeInvite.status + ':' + d.activeInvite.count) : '';
@@ -3322,7 +3537,7 @@ function buildResumeInfoFromRoom(code, r) {
   const myKey = pMap[myPid] ? myPid : (pKeys.find(k => pMap[k].who === app.userId) || '');
   const saved = safeLS(activeDuelKey(), null);
   const inv = app.duel.activeInvite;
-  const invMatchesMe = !!(inv && inv.code === code && (inv.fromWho === app.userId || inv.guestWho === app.userId || inv.status === 'started' || inv.status === 'joined'));
+  const invMatchesMe = !!(inv && inv.code === code && (inv.fromWho === app.userId || inv.guestWho === app.userId || (inv.status === 'wait' && normUserId(app.userId) !== 'x')));
   if (!myKey) {
     if (pKeys.length >= 2) return null;
     if (!(saved && saved.code === code) && !invMatchesMe) return null;
@@ -3339,7 +3554,8 @@ function buildResumeInfoFromRoom(code, r) {
   } else if (r.st === 'go') {
     if (isTeam) {
       if (r.ph === 'done') return null;
-      if (r.ph === 'revask' || r.ph === 'rev') progTxt = '⚡ रिवीज़न राउंड चल रहा है';
+      if (r.ph === 'boom') progTxt = '🪃 बूमरैंग सवाल #' + (Number(r.bq || 0) + 1) + ' चल रहा है';
+      else if (r.ph === 'revask' || r.ph === 'rev') progTxt = '⚡ रिवीज़न राउंड चल रहा है';
       else progTxt = 'सवाल ' + Math.min(tot, Number(r.tq || 0) + 1) + ' / ' + tot + ' चल रहा है';
     } else if (isArc) {
       if (r.arc && r.arc.done) return null;
@@ -3355,7 +3571,7 @@ function buildResumeInfoFromRoom(code, r) {
   }
 
   const opKey = pKeys.find(k => k !== myKey && pMap[k].who !== app.userId) || pKeys.find(k => k !== myKey) || '';
-  const partner = (opKey && pMap[opKey] && pMap[opKey].name) || (app.userId === 'p' ? 'मंजू' : 'प्रियंका');
+  const partner = (opKey && pMap[opKey] && pMap[opKey].name) || userDisplayName(partnerProfileId(app.userId, app.duel.remotePresence));
   const scopeTitle = r.scopeTitle || formatDuelScopeTitle(r.scope);
   return {
     code: String(code),
@@ -3394,7 +3610,9 @@ async function probeResumableDuel(force) {
   }
   d._probeCode = candCode;
   d._probeTs = now;
+  const probeUid = app.userId;
   const rSnap = await fbReq('rooms/' + candCode, 'GET');
+  if (app.userId !== probeUid || (d.code && d.stage !== 'menu')) return d.resumeRoom;
   if (!app.duel.netOk && rSnap === null) return d.resumeRoom;
   const nextInfo = buildResumeInfoFromRoom(candCode, rSnap);
   if (!nextInfo && savedFresh && saved.code === candCode) {
@@ -3445,8 +3663,11 @@ function pauseDuelToHome() {
   stopDuelTimer();
   stopArcadeHeartbeat();
   stopDuelRoomStream();
+  app.modeSwOpen = false;
   d.code = '';
   d.room = null;
+  d.team = null;
+  d.arcLocal = null;
   d.soloPractice = false;
   d.leaveOpen = false;
   d.finishConfirmOpen = false;
@@ -3461,9 +3682,10 @@ function pauseDuelToHome() {
 
 async function syncLiveState() {
   if (!FIREBASE_DB_URL) return null;
+  const invPath = invitePathForUser(app.userId);
   const [pres, inv] = await Promise.all([
     fbReq('presence', 'GET'),
-    fbReq('activeInvite', 'GET')
+    fbReq(invPath, 'GET')
   ]);
   applyRemoteState({ presence: pres, activeInvite: inv });
   await probeResumableDuel(false);
@@ -3471,7 +3693,9 @@ async function syncLiveState() {
     const rSnap = await fbReq('rooms/' + app.duel.code, 'GET');
     if (rSnap) {
       app.duel.room = rSnap;
-      onDuelRoomUpdate();
+      if (isTeamMode()) teamApplyPend();
+      else if (isArcadeLiveMode()) arcApplyPend();
+      onDuelRoomUpdate(true);
     }
   }
   return { presence: pres, activeInvite: inv };
@@ -3526,7 +3750,8 @@ async function createDuelRoom(soloDirect) {
     const udxSolo = (isArcadeModeId(selMode) || selMode === 'team') ? await teamUdhaarPrep() : {};
     if (udxSolo.qRefs) { d.qRefs = udxSolo.qRefs; d.qs = resolveDuelQuestions(udxSolo.qRefs); d.count = udxSolo.count; }
     d.room = {
-      v: 2, st: 'go', mode: selMode, round: 0, scope: d.scope, scopeTitle, count: d.qRefs.length, qRefs: d.qRefs, uq: udxSolo.uq || null,
+      v: 2, appVer: APP_BUILD_VER, st: 'go', mode: selMode, round: 0, scope: d.scope, scopeTitle,
+      baseCount: cnt, count: d.qRefs.length, qRefs: d.qRefs, uq: udxSolo.uq || null,
       arc: isArcadeModeId(selMode) ? buildInitialArcState(selMode, d.qs, false) : null,
       p: { [duelPid()]: { name: nm, who: app.userId, role: 'host', pts: 0, k: 0, ok: 0, wr: 0, sk: 0, fin: 0, ans: {} } }
     };
@@ -3538,66 +3763,72 @@ async function createDuelRoom(soloDirect) {
   d.submitting = true;
   render();
 
-  const pid = duelPid();
-  let code = '';
-  for (let t = 0; t < 8; t++) {
-    const c = String(1000 + Math.floor(Math.random() * 9000));
-    const ex = await fbReq('rooms/' + c, 'GET');
-    if (!ex || !ex.exp || ex.exp < Date.now()) { code = c; break; }
-  }
-  if (!code) code = String(1000 + Math.floor(Math.random() * 9000));
-
-  const roomObj = {
-    v: 2,
-    code,
-    exp: Date.now() + 3 * 3600 * 1000,
-    st: 'wait',
-    round: 0,
-    scope: d.scope,
-    scopeTitle,
-    count: qRefs.length,
-    createdAt: { '.sv': 'timestamp' },
-    mode: normGameMode(d.mode),
-    tq: 0,
-    ph: 'main',
-    ud: (function () { try { return localStorage.getItem('tgt_gk_udhaar_v1') === '0' ? 0 : 1; } catch (_) { return 1; } })(),  /* TEAM_MODE_V2 */
-    qRefs,
-    p: {
-      [pid]: { name: nm, who: app.userId, role: 'host', pts: 0, k: 0, ok: 0, wr: 0, sk: 0, fin: 0, ans: {} }
+  try {
+    const pid = duelPid();
+    let code = '';
+    for (let t = 0; t < 8; t++) {
+      const c = String(1000 + Math.floor(Math.random() * 9000));
+      const ex = await fbReq('rooms/' + c, 'GET');
+      if (!ex || !ex.exp || ex.exp < Date.now()) { code = c; break; }
     }
-  };
+    if (!code) code = String(1000 + Math.floor(Math.random() * 9000));
 
-  const res = await fbReq('rooms/' + code, 'PUT', roomObj);
-  d.submitting = false;
-  if (!res) {
-    d.err = 'Room नहीं बन सका — इंटरनेट चालू करें (या नीचे "अकेले प्रैक्टिस" दबाएँ)';
+    const roomObj = {
+      v: 2,
+      appVer: APP_BUILD_VER,
+      code,
+      exp: Date.now() + 3 * 3600 * 1000,
+      st: 'wait',
+      round: 0,
+      mEpoch: 0,
+      scope: d.scope,
+      scopeTitle,
+      baseCount: qRefs.length,
+      count: qRefs.length,
+      createdAt: { '.sv': 'timestamp' },
+      mode: normGameMode(d.mode),
+      tq: 0,
+      ph: 'main',
+      ud: (function () { try { return localStorage.getItem('tgt_gk_udhaar_v1') === '0' ? 0 : 1; } catch (_) { return 1; } })(),  /* TEAM_MODE_V2 */
+      qRefs,
+      p: {
+        [pid]: { name: nm, who: app.userId, role: 'host', pts: 0, k: 0, ok: 0, wr: 0, sk: 0, fin: 0, ans: {} }
+      }
+    };
+
+    const res = await fbReq('rooms/' + code, 'PUT', roomObj);
+    if (!res) {
+      d.err = 'Room नहीं बन सका — इंटरनेट चालू करें (या नीचे "अकेले प्रैक्टिस" दबाएँ)';
+      return null;
+    }
+
+    await fbReq(invitePathForUser(app.userId), 'PUT', {
+      code,
+      status: 'wait',
+      mode: roomObj.mode,
+      fromPid: pid,
+      fromWho: app.userId,
+      fromName: nm,
+      scope: d.scope,
+      scopeTitle,
+      count: qRefs.length,
+      createdAt: { '.sv': 'timestamp' }
+    });
+
+    d.code = code;
+    d.round = 0;
+    d.mEpoch = 0;
+    d.room = res;
+    d.resumeRoom = null;
+    d.stage = 'lobby';
+    saveActiveDuelSession();
+    app.view = 'duel';
+    listenDuelRoom(code);
+    return res;
+  } finally {
+    d.submitting = false;
     render();
-    return null;
   }
-
-  await fbReq('activeInvite', 'PUT', {
-    code,
-    status: 'wait',
-    mode: roomObj.mode,
-    fromPid: pid,
-    fromWho: app.userId,
-    fromName: nm,
-    scope: d.scope,
-    scopeTitle,
-    count: qRefs.length,
-    createdAt: { '.sv': 'timestamp' }
-  });
-
-  d.code = code;
-  d.round = 0;
-  d.room = res;
-  d.resumeRoom = null;
-  d.stage = 'lobby';
-  saveActiveDuelSession();
-  app.view = 'duel';
-  listenDuelRoom(code);
-  render();
-  return res;
 }
 
 async function updateHostLobbySetup() {
@@ -3612,11 +3843,14 @@ async function updateHostLobbySetup() {
   d.count = qRefs.length;
   d.room.scope = d.scope;
   d.room.scopeTitle = scopeTitle;
+  d.room.baseCount = qRefs.length;
   d.room.count = qRefs.length;
   d.room.qRefs = qRefs;
   render();
-  await fbReq('rooms/' + d.code, 'PATCH', { scope: d.scope, scopeTitle, count: qRefs.length, qRefs });
-  await fbReq('activeInvite', 'PATCH', { scope: d.scope, scopeTitle, count: qRefs.length });
+  await fbReq('rooms/' + d.code, 'PATCH', { scope: d.scope, scopeTitle, baseCount: qRefs.length, count: qRefs.length, qRefs });
+  if (d.activeInvite && d.activeInvite.code === d.code) {
+    await fbReq(invitePathForUser(app.userId), 'PATCH', { scope: d.scope, scopeTitle, count: qRefs.length });
+  }
 }
 
 async function joinDuelRoom(explicitCode) {
@@ -3640,115 +3874,157 @@ async function joinDuelRoom(explicitCode) {
   d.submitting = true;
   render();
 
-  const r = await fbReq('rooms/' + code, 'GET');
-  d.submitting = false;
-  if (!r || (r.exp && r.exp < Date.now())) {
-    d.err = 'कोड ' + code + ' वाला कोई चालू Room नहीं मिला!';
-    render();
-    return null;
-  }
+  try {
+    const r = await fbReq('rooms/' + code, 'GET');
+    if (!r || (r.exp && r.exp < Date.now())) {
+      d.err = 'कोड ' + code + ' वाला कोई चालू Room नहीं मिला!';
+      return null;
+    }
 
-  let pid = duelPid();
-  const existingPlayers = Object.keys(r.p || {});
-  let alreadyIn = existingPlayers.includes(pid);
-  if (alreadyIn && r.st === 'wait' && existingPlayers.length === 1 && d.code !== code) {
-    /* Same browser 2-tab test (e.g. Host in Tab 1, Guest joining in Tab 2): give Guest a fresh tab-scoped pid so both show 2/2 */
-    pid = 'p_g_' + normUserId(app.userId) + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
-    app.duel.pid = pid;
-    app.duel.pidFor = normUserId(app.userId);
-    alreadyIn = false;
-  }
-  if (!alreadyIn && (r.st === 'go' || existingPlayers.length >= 2)) {
-    /* Cross-WebView mid-match rejoin ONLY when match started or room full (NEVER hijack waiting Host in 1/2 lobby!) */
-    const sameWhoPid = existingPlayers.find(k => r.p[k] && r.p[k].who === app.userId);
-    if (sameWhoPid) {
-      pid = sameWhoPid;
+    if (r.qRefs && countMissingDuelRefs(r.qRefs) > 0) {
+      await ensureChaptersBundleForRefs(r.qRefs);
+    }
+    const qs = resolveDuelQuestions(r.qRefs, true);
+    if (!qs.length || qs.every(q => q._missing)) {
+      d.err = 'इस Room के पाठ इस फ़ोन में लोड नहीं हो सके — इंटरनेट चालू करके पेज रीफ़्रेश करें।';
+      return null;
+    }
+
+    let pid = duelPid();
+    const existingPlayers = Object.keys(r.p || {});
+    let alreadyIn = existingPlayers.includes(pid);
+    if (alreadyIn && r.st === 'wait' && existingPlayers.length === 1 && d.code !== code) {
+      /* Same browser 2-tab test: preserve tab-scoped guest pid in sessionStorage so reload stays guest */
+      let tabPid = '';
+      try { tabPid = sessionStorage.getItem('tgt_gk_tab_pid_' + code) || ''; } catch (_) {}
+      pid = tabPid || ('p_g_' + normUserId(app.userId) + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6));
+      try { sessionStorage.setItem('tgt_gk_tab_pid_' + code, pid); } catch (_) {}
       app.duel.pid = pid;
       app.duel.pidFor = normUserId(app.userId);
-      saveLS('tgt_gk_duel_pid_v3_' + normUserId(app.userId), pid);
-      alreadyIn = true;
+      alreadyIn = existingPlayers.includes(pid);
     }
-  }
-  if (!alreadyIn && existingPlayers.length >= 2) {
-    d.err = 'यह Room पहले से भरा हुआ है (2/2 खिलाड़ी)।';
+    if (!alreadyIn && (r.st === 'go' || existingPlayers.length >= 2)) {
+      const sameWhoPid = existingPlayers.find(k => r.p[k] && r.p[k].who === app.userId);
+      if (sameWhoPid) {
+        pid = sameWhoPid;
+        app.duel.pid = pid;
+        app.duel.pidFor = normUserId(app.userId);
+        saveLS('tgt_gk_duel_pid_v3_' + normUserId(app.userId), pid);
+        alreadyIn = true;
+      }
+    }
+    if (!alreadyIn && existingPlayers.length >= 2) {
+      d.err = 'यह Room पहले से भरा हुआ है (2/2 खिलाड़ी)।';
+      return null;
+    }
+
+    const role = alreadyIn ? ((r.p[pid] && r.p[pid].role) || 'guest') : 'guest';
+    const myPlayerObj = alreadyIn && r.p[pid]
+      ? Object.assign({}, r.p[pid], { name: nm, who: app.userId })
+      : { name: nm, who: app.userId, role, pts: 0, k: 0, ok: 0, wr: 0, sk: 0, fin: 0, ans: {} };
+
+    const putRes = await fbReq('rooms/' + code + '/p/' + pid, 'PUT', myPlayerObj);
+    if (!putRes) {
+      d.err = 'इंटरनेट से Room में जुड़ नहीं पाया — दोबारा कोशिश करें!';
+      return null;
+    }
+    if (!r.p) r.p = {};
+    r.p[pid] = myPlayerObj;
+
+    d.soloPractice = false;
+    d.code = code;
+    d.prefillCode = '';
+    d.mode = normGameMode(r.mode);
+    d.scope = r.scope || 'ch01';
+    d.count = r.count || qs.length;
+    d.round = Number(r.round || 0);
+    d.mEpoch = Number(r.mEpoch || 0);
+    d.qs = qs;
+    d.qRefs = r.qRefs;
+    d.customRefs = Array.isArray(r.qRefs) ? r.qRefs.slice() : null;
+    d.room = r;
+    d.resumeRoom = null;
+    saveActiveDuelSession();
+    app.view = 'duel';
+    listenDuelRoom(code);
+
+    const hostPl = Object.values(r.p).find(x => x && x.role === 'host');
+    const invPath = invitePathForUser(hostPl ? hostPl.who : app.userId);
+    const curInv = await fbReq(invPath, 'GET');
+    if (curInv && curInv.code === code) {
+      const invPatch = { status: r.st === 'go' ? 'started' : 'joined', mode: d.mode };
+      if (role !== 'host') {
+        invPatch.guestPid = pid;
+        invPatch.guestWho = app.userId;
+        invPatch.guestName = nm;
+      }
+      await fbReq(invPath, 'PATCH', invPatch);
+    }
+
+    if (r.st === 'go') {
+      if (r.go && Number(r.go) > serverNow() && !(typeof window !== 'undefined' && window.__DISABLE_TIMERS)) {
+        d.stage = 'count';
+        render();
+        runDuelCountdown();
+      } else {
+        beginDuelLivePlay(true);
+      }
+    } else {
+      d.stage = 'lobby';
+    }
+    return r;
+  } finally {
+    d.submitting = false;
     render();
-    return null;
   }
-
-  const qs = resolveDuelQuestions(r.qRefs);
-  if (!qs.length) {
-    d.err = 'इस Room का पाठ इस फ़ोन में उपलब्ध नहीं है।';
-    render();
-    return null;
-  }
-
-  const role = alreadyIn ? ((r.p[pid] && r.p[pid].role) || 'guest') : 'guest';
-  const myPlayerObj = alreadyIn && r.p[pid]
-    ? Object.assign({}, r.p[pid], { name: nm, who: app.userId })
-    : { name: nm, who: app.userId, role, pts: 0, k: 0, ok: 0, wr: 0, sk: 0, fin: 0, ans: {} };
-
-  await fbReq('rooms/' + code + '/p/' + pid, 'PUT', myPlayerObj);
-  if (!r.p) r.p = {};
-  r.p[pid] = myPlayerObj;
-
-  d.soloPractice = false;
-  d.code = code;
-  d.prefillCode = '';
-  d.mode = normGameMode(r.mode);
-  d.scope = r.scope || 'ch01';
-  d.count = r.count || qs.length;
-  d.round = Number(r.round || 0);
-  d.qs = qs;
-  d.qRefs = r.qRefs;
-  d.room = r;
-  d.resumeRoom = null;
-  saveActiveDuelSession();
-  app.view = 'duel';
-  listenDuelRoom(code);
-
-  const invPatch = { status: r.st === 'go' ? 'started' : 'joined', mode: d.mode };
-  if (role !== 'host') {
-    invPatch.guestPid = pid;
-    invPatch.guestWho = app.userId;
-    invPatch.guestName = nm;
-  }
-  await fbReq('activeInvite', 'PATCH', invPatch);
-
-  if (r.st === 'go') {
-    beginDuelLivePlay(true);
-  } else {
-    d.stage = 'lobby';
-    render();
-  }
-  return r;
 }
 
 async function startDuelRoom(allowSingle) {
   const d = app.duel;
-  if (!d.code || !d.room) return;
+  if (d.submitting || d.stage !== 'lobby' || !d.code || !d.room || d.room.st !== 'wait') return;
   const ps = duelPlayers();
   if (!allowSingle && ps.length < 2) {
     showToast('पहले दूसरे खिलाड़ी को जुड़ने दें (या "अकेले शुरू करें" दबाएँ)');
     return;
   }
-  if (ps.length < 2) d.soloPractice = true;
-  await sendPresence(true);
-  const rMode = normGameMode(d.room.mode || d.mode);
-  d.room.mode = rMode;
-  d.mode = rMode;
-  const udx = ((rMode === 'team' || isArcadeModeId(rMode)) && d.room.ud !== 0) ? await teamUdhaarPrep() : {};
-  if (udx.qRefs) { d.room.qRefs = udx.qRefs; d.room.count = udx.count; d.room.uq = udx.uq; d.qRefs = udx.qRefs; d.qs = resolveDuelQuestions(udx.qRefs); d.count = udx.count; } else if (d.room) { delete d.room.uq; }
-  const arcInit = isArcadeModeId(rMode) ? buildInitialArcState(rMode, d.qs, ps.length >= 2) : null;
-  if (arcInit) d.room.arc = arcInit; else delete d.room.arc;
-  const goTime = Math.round(serverNow() + 3200);
-  d.room.st = 'go';
-  d.room.go = goTime;
-  d.stage = 'count';
-  if (!d.soloPractice) saveActiveDuelSession();
+  d.submitting = true;
   render();
-  runDuelCountdown();
-  await fbReq('rooms/' + d.code, 'PATCH', Object.assign({ st: 'go', go: goTime, mode: rMode, arc: arcInit }, udx.qRefs ? udx : { uq: null }));
-  await fbReq('activeInvite', 'PATCH', { status: 'started', mode: rMode, count: d.count });
+  try {
+    const wentSolo = ps.length < 2;
+    if (wentSolo) d.soloPractice = true;
+    await sendPresence(true);
+    const rMode = normGameMode(d.room.mode || d.mode);
+    d.room.mode = rMode;
+    d.mode = rMode;
+    if (!d.room.baseCount) d.room.baseCount = d.room.count || d.count || d.qs.length;
+    const udx = ((rMode === 'team' || isArcadeModeId(rMode)) && d.room.ud !== 0) ? await teamUdhaarPrep() : {};
+    if (udx.qRefs) {
+      d.room.qRefs = udx.qRefs; d.room.count = udx.count; d.room.uq = udx.uq;
+      d.qRefs = udx.qRefs; d.qs = resolveDuelQuestions(udx.qRefs, !wentSolo); d.count = udx.count;
+    } else if (d.room) { delete d.room.uq; }
+    const arcInit = isArcadeModeId(rMode) ? buildInitialArcState(rMode, d.qs, ps.length >= 2) : null;
+    if (arcInit) d.room.arc = arcInit; else delete d.room.arc;
+    const goTime = Math.round(serverNow() + 3200);
+    const patchPayload = Object.assign({ st: 'go', go: goTime, mode: rMode, appVer: APP_BUILD_VER, baseCount: d.room.baseCount, arc: arcInit }, udx.qRefs ? udx : { uq: null });
+    const patchRes = await fbReq('rooms/' + d.code, 'PATCH', patchPayload);
+    if (!patchRes) {
+      if (wentSolo) d.soloPractice = false;
+      showToast('इंटरनेट समस्या — खेल शुरू नहीं हो सका, दोबारा दबाएँ!');
+      return;
+    }
+    d.room.st = 'go';
+    d.room.go = goTime;
+    d.stage = 'count';
+    if (!d.soloPractice) saveActiveDuelSession();
+    const invPath = invitePathForUser(app.userId);
+    if (d.activeInvite && d.activeInvite.code === d.code) {
+      await fbReq(invPath, 'PATCH', { status: wentSolo ? 'closed' : 'started', mode: rMode, count: d.count });
+    }
+    render();
+    runDuelCountdown();
+  } finally {
+    d.submitting = false;
+  }
 }
 
 async function pushMyDuelProgress(isFinished) {
@@ -3870,92 +4146,134 @@ async function finishDuelRun() {
 
 async function rematchDuelRoom() {
   const d = app.duel;
+  if (d.submitting) return;
   const avail = duelPoolMax(d.scope);
   if (avail <= 0) {
     showToast('बचे नए सवाल पूरे हो गए — "नया चक्र रीसेट" या "सारे सवाल फिर से" चुनें!');
     return;
   }
-  const cnt = Math.max(1, Math.min(avail, d.allScope ? avail : (Number(d.count) || 30)));
+  const baseCnt = (d.room && d.room.baseCount) ? Number(d.room.baseCount) : (Number(d.count) || 30);
+  const cnt = Math.max(1, Math.min(avail, d.allScope ? avail : baseCnt));
   const qRefs = buildDuelRefs(d.scope, cnt);
   if (!qRefs.length) {
     showToast('बचे हुए सवाल नहीं मिले — नया चक्र रीसेट करें!');
     return;
   }
-  const scopeTitle = formatDuelScopeTitle(d.scope);
-  if (d.soloPractice || !d.code) {
-    const nextSoloRound = Number(d.round || 0) + 1;
-    const selMode = normGameMode(d.mode);
-    d.round = nextSoloRound;
-    d.qRefs = qRefs;
-    d.qs = resolveDuelQuestions(qRefs);
-    d.room = {
-      v: 2, st: 'go', mode: selMode, round: nextSoloRound, scope: d.scope, scopeTitle, count: qRefs.length, qRefs,
-      arc: isArcadeModeId(selMode) ? buildInitialArcState(selMode, d.qs, false) : null,
-      p: { [duelPid()]: { name: d.customName || defaultPlayerName(), who: app.userId, role: 'host', pts: 0, k: 0, ok: 0, wr: 0, sk: 0, fin: 0, ans: {} } }
-    };
-    beginDuelLivePlay();
-    return;
-  }
-  const nextRound = Number((d.room && d.room.round) || 0) + 1;
-  const upd = {
-    st: 'wait',
-    round: nextRound,
-    go: null,
-    scope: d.scope,
-    scopeTitle,
-    count: qRefs.length,
-    qRefs,
-    tq: 0, tm: null, ph: 'main', rq: null, rt: 0, rm: null, bq: null, bm: null, bDone: null, bLast: -99, uq: null, arc: null
-  };
-  const myPid = duelPid();
-  duelPlayers().forEach(p => {
-    const newRole = (p.id === myPid ? 'host' : 'guest');
-    upd['p/' + p.id + '/role'] = newRole;
-    upd['p/' + p.id + '/pts'] = 0;
-    upd['p/' + p.id + '/k'] = 0;
-    upd['p/' + p.id + '/ok'] = 0;
-    upd['p/' + p.id + '/wr'] = 0;
-    upd['p/' + p.id + '/sk'] = 0;
-    upd['p/' + p.id + '/fin'] = 0;
-    upd['p/' + p.id + '/ms'] = null;
-    upd['p/' + p.id + '/ans'] = null;
-    if (d.room && d.room.p && d.room.p[p.id]) {
-      d.room.p[p.id].role = newRole;
-    }
-  });
-  d.round = nextRound;
-  d.qRefs = qRefs;
-  d.qs = resolveDuelQuestions(qRefs);
-  d.myAns = {};
-  d.fin = 0;
-  d.stage = 'lobby';
-  if (d.room) {
-    d.room.st = 'wait';
-    d.room.round = nextRound;
-    d.room.qRefs = qRefs;
-    d.room.count = qRefs.length;
-    d.room.tq = 0; d.room.ph = 'main'; d.room.rt = 0; delete d.room.tm; delete d.room.rq; delete d.room.rm; delete d.room.uq; delete d.room.arc;  /* TEAM_MODE_V1 + ARCADE_V33 */
-  }
-  d.team = null;
-  d.arcLocal = null;
-  saveActiveDuelSession();
+  d.submitting = true;
   render();
-  await fbReq('rooms/' + d.code, 'PATCH', upd);
+  try {
+    const scopeTitle = formatDuelScopeTitle(d.scope);
+    if (d.soloPractice || !d.code) {
+      const nextSoloRound = Number(d.round || 0) + 1;
+      const selMode = normGameMode(d.mode);
+      d.round = nextSoloRound;
+      d.qRefs = qRefs;
+      d.qs = resolveDuelQuestions(qRefs);
+      d.count = d.qs.length;
+      const udxSolo = (isArcadeModeId(selMode) || selMode === 'team') ? await teamUdhaarPrep() : {};
+      if (udxSolo.qRefs) { d.qRefs = udxSolo.qRefs; d.qs = resolveDuelQuestions(udxSolo.qRefs); d.count = udxSolo.count; }
+      d.room = {
+        v: 2, appVer: APP_BUILD_VER, st: 'go', mode: selMode, round: nextSoloRound, scope: d.scope, scopeTitle,
+        baseCount: cnt, count: d.qRefs.length, qRefs: d.qRefs, uq: udxSolo.uq || null,
+        arc: isArcadeModeId(selMode) ? buildInitialArcState(selMode, d.qs, false) : null,
+        p: { [duelPid()]: { name: d.customName || defaultPlayerName(), who: app.userId, role: 'host', pts: 0, k: 0, ok: 0, wr: 0, sk: 0, fin: 0, ans: {} } }
+      };
+      beginDuelLivePlay();
+      return;
+    }
+    const nextRound = Number((d.room && d.room.round) || 0) + 1;
+    const upd = {
+      st: 'wait',
+      round: nextRound,
+      mEpoch: 0,
+      go: null,
+      scope: d.scope,
+      scopeTitle,
+      baseCount: qRefs.length,
+      count: qRefs.length,
+      qRefs,
+      tq: 0, tm: null, ph: 'main', rq: null, rt: 0, rm: null, bq: null, bm: null, bDone: null, bLast: -99, uq: null, arc: null
+    };
+    const myPid = duelPid();
+    duelPlayers().forEach(p => {
+      const newRole = (p.id === myPid ? 'host' : 'guest');
+      upd['p/' + p.id + '/role'] = newRole;
+      upd['p/' + p.id + '/pts'] = 0;
+      upd['p/' + p.id + '/k'] = 0;
+      upd['p/' + p.id + '/ok'] = 0;
+      upd['p/' + p.id + '/wr'] = 0;
+      upd['p/' + p.id + '/sk'] = 0;
+      upd['p/' + p.id + '/fin'] = 0;
+      upd['p/' + p.id + '/ms'] = null;
+      upd['p/' + p.id + '/ans'] = null;
+    });
+    const res = await fbReq('rooms/' + d.code, 'PATCH', upd);
+    if (!res) {
+      showToast('नेट समस्या — नया राउंड नहीं बन पाया, दोबारा दबाएँ!');
+      return;
+    }
+    duelPlayers().forEach(p => {
+      const newRole = (p.id === myPid ? 'host' : 'guest');
+      if (d.room && d.room.p && d.room.p[p.id]) {
+        Object.assign(d.room.p[p.id], { role: newRole, pts: 0, k: 0, ok: 0, wr: 0, sk: 0, fin: 0, ms: null, ans: {} });
+      }
+    });
+    d.round = nextRound;
+    d.mEpoch = 0;
+    d.qRefs = qRefs;
+    d.qs = resolveDuelQuestions(qRefs, true);
+    d.count = qRefs.length;
+    d.myAns = {};
+    d.fin = 0;
+    d.stage = 'lobby';
+    if (d.room) {
+      d.room.st = 'wait';
+      d.room.round = nextRound;
+      d.room.mEpoch = 0;
+      d.room.qRefs = qRefs;
+      d.room.baseCount = qRefs.length;
+      d.room.count = qRefs.length;
+      d.room.tq = 0; d.room.ph = 'main'; d.room.rt = 0; d.room.bLast = -99;
+      delete d.room.go; delete d.room.tm; delete d.room.rq; delete d.room.rm; delete d.room.bq; delete d.room.bm; delete d.room.bDone; delete d.room.uq; delete d.room.arc;
+    }
+    d.team = null;
+    d.arcLocal = null;
+    saveActiveDuelSession();
+    const invPath = invitePathForUser(app.userId);
+    if (d.activeInvite && d.activeInvite.code === d.code) {
+      await fbReq(invPath, 'PATCH', { status: 'wait', mode: normGameMode(d.mode), scope: d.scope, scopeTitle, count: qRefs.length });
+    }
+  } finally {
+    d.submitting = false;
+    render();
+  }
 }
 
 async function leaveDuelRoom(goHome) {
   const d = app.duel;
   const code = d.code;
   const wasStage = d.stage;
-  const wasRound = Number((d.room && d.room.round) || d.round || 0);
+  const wasRoom = d.room;
+  const wasRound = Number((wasRoom && wasRoom.round) || d.round || 0);
+  const hostPl = wasRoom && wasRoom.p ? Object.values(wasRoom.p).find(p => p && p.role === 'host') : null;
   const pid = duelPid();
   const host = isDuelHost();
+  const invPath = invitePathForUser((hostPl && hostPl.who) || app.userId);
   clearActiveDuelSession(code ? (code + ':' + wasRound) : '');
   stopDuelTimer();
   stopArcadeHeartbeat();
   stopDuelRoomStream();
+  app.modeSwOpen = false;
   d.code = '';
   d.room = null;
+  d.team = null;
+  d.arcLocal = null;
+  d.qs = [];
+  d.qRefs = [];
+  d.myAns = {};
+  d.fin = 0;
+  d.finishedMs = 0;
+  d.mEpoch = 0;
   d.soloPractice = false;
   d.leaveOpen = false;
   d.finishConfirmOpen = false;
@@ -3964,14 +4282,24 @@ async function leaveDuelRoom(goHome) {
   d.err = '';
   if (goHome) app.view = 'home';
   render();
-  if (code && wasStage === 'lobby') {
-    if (host) {
-      await fbReq('rooms/' + code, 'DELETE');
-      if (d.activeInvite && d.activeInvite.code === code) {
-        await fbReq('activeInvite', 'PATCH', { status: 'closed' });
+  if (code) {
+    if (wasStage === 'lobby') {
+      if (host) {
+        await fbReq('rooms/' + code, 'DELETE');
+        if (d.activeInvite && d.activeInvite.code === code) {
+          await fbReq(invPath, 'PATCH', { status: 'closed' });
+        }
+      } else {
+        await fbReq('rooms/' + code + '/p/' + pid, 'DELETE');
+        const curInv = await fbReq(invPath, 'GET');
+        if (curInv && curInv.code === code) {
+          await fbReq(invPath, 'PATCH', { status: 'wait', guestPid: null, guestWho: null, guestName: null });
+        }
       }
-    } else {
-      await fbReq('rooms/' + code + '/p/' + pid, 'DELETE');
+    } else if ((wasStage === 'live' || wasStage === 'count') && host) {
+      if (d.activeInvite && d.activeInvite.code === code) {
+        await fbReq(invPath, 'PATCH', { status: 'closed' });
+      }
     }
   }
 }
@@ -4203,12 +4531,13 @@ function renderDuelOverviewBody(rec, isLive) {
     const avail = duelPoolMax(rec.scope);
     const nextN = avail > 0 ? Math.min(avail, app.duel.allScope ? avail : (Number(app.duel.count) || 30)) : 0;
     const canRematch = isDuelHost() || app.duel.soloPractice || isFinal;
+    const disAttr = app.duel.submitting ? ' disabled' : '';
     const rematchBlk = canRematch
       ? (avail > 0
-          ? '<button type="button" class="btn-pri" style="width:100%;height:48px;font-size:14px;border-radius:11px;" data-act="d-rematch">⚔️ अगला राउंड — ' + (app.duel.includeSeen ? (nextN + ' सवाल (फिर से अभ्यास)') : ('बचे हुए ' + nextN + ' नए सवाल (' + sc.unseen + ' बाकी)')) + '</button>'
+          ? '<button type="button" class="btn-pri" style="width:100%;height:48px;font-size:14px;border-radius:11px;" data-act="d-rematch"' + disAttr + '>⚔️ अगला राउंड — ' + (app.duel.includeSeen ? (nextN + ' सवाल (फिर से अभ्यास)') : ('बचे हुए ' + nextN + ' नए सवाल (' + sc.unseen + ' बाकी)')) + '</button>'
           : '<div style="background:#ECFDF5;border:1.5px solid #16A34A;border-radius:12px;padding:11px;text-align:center;display:flex;flex-direction:column;gap:7px;">' +
               '<div style="font-size:13px;font-weight:800;color:#14532D;">🎉 इस सेट के सभी ' + sc.total + ' सवाल पूरे हो गए! (0 बाकी)</div>' +
-              '<button type="button" class="btn-grn" style="width:100%;padding:10px;" data-act="d-reset-rematch">🔄 फिर से खेलें (' + Math.min(30, sc.total) + ' सवाल)</button>' +
+              '<button type="button" class="btn-grn" style="width:100%;padding:10px;" data-act="d-reset-rematch"' + disAttr + '>🔄 फिर से खेलें (' + Math.min(30, sc.total) + ' सवाल)</button>' +
             '</div>')
       : '<div style="background:#fff;border:1px solid #DCE5EC;border-radius:11px;padding:10px;text-align:center;font-size:12.5px;font-weight:700;color:#475569;">⏳ ' + esc(op ? op.name : 'दोस्त') + ' का खेल पूरा होते ही आप अगला राउंड शुरू कर सकेंगी</div>';
 
@@ -4256,6 +4585,12 @@ function renderDuelHistListView() {
     const me = m.me || { name: defaultPlayerName(), pts: 0, ok: 0, wr: 0, sk: 0, ms: 0 };
     const op = m.op;
     const vCol = vKind === 'win' ? '#15803D' : (vKind === 'lose' ? '#BE123C' : '#0578A3');
+    const isTeamRec = m.mode === 'team' && m.team;
+    const rightScoreHtml = isTeamRec
+      ? ('🤝 ' + (m.team.after || m.team.score || 0) + ' / ' + (m.team.n || m.total || 0) + ' पक्के')
+      : (m.mode && isArcadeModeId(m.mode)
+          ? (esc(me.name) + ' ' + Number((m.arcSummary && m.arcSummary.pts) || me.pts || 0) + ' अंक')
+          : (esc(me.name) + ' ' + me.pts + (op ? ' — ' + Number(op.pts || 0) + ' ' + esc(op.name) : ' अंक')));
     return '<button type="button" class="hm-card ' + (vKind === 'win' ? 'win' : (vKind === 'lose' ? 'lose' : 'draw')) + '" data-act="open-dhist-res" data-mid="' + esc(m.id) + '">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#64748B;">' +
         '<span>📅 ' + esc(m.dateStr || 'आज') + (m.code ? ' · Room ' + esc(m.code) : ' · प्रैक्टिस') + '</span>' +
@@ -4264,9 +4599,11 @@ function renderDuelHistListView() {
       '<div style="font-size:14.5px;font-weight:800;color:#0F172A;">📘 ' + esc(m.title || 'पाठ') + ' (' + (m.total || 0) + ' सवाल)</div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:7px 10px;flex-wrap:wrap;">' +
         '<span style="font-size:13px;font-weight:800;color:' + vCol + ';">' + esc(vTxt) + '</span>' +
-        '<span style="font-size:13.5px;font-weight:800;color:#0F172A;" class="tnum">' + esc(me.name) + ' ' + me.pts + (op ? ' — ' + Number(op.pts || 0) + ' ' + esc(op.name) : ' अंक') + '</span>' +
+        '<span style="font-size:13.5px;font-weight:800;color:#0F172A;" class="tnum">' + rightScoreHtml + '</span>' +
       '</div>' +
-      '<div style="font-size:11.5px;color:#475569;font-weight:700;">✅ ' + me.ok + ' सही · ❌ ' + me.wr + ' गलत · ⏱ ' + fmtDuelDur(me.ms) + '</div>' +
+      (isTeamRec
+        ? '<div style="font-size:11.5px;color:#475569;font-weight:700;">🤝 एक सुर: ' + (m.team.unison || 0) + ' · 🪃 बूमरैंग: ' + (m.team.boomFixed || 0) + '/' + (m.team.boomTried || 0) + ' · ⏱ ' + fmtDuelDur(me.ms) + '</div>'
+        : '<div style="font-size:11.5px;color:#475569;font-weight:700;">✅ ' + me.ok + ' सही · ❌ ' + me.wr + ' गलत · ⏱ ' + fmtDuelDur(me.ms) + '</div>') +
     '</button>';
   }).join('') : '<div style="background:#fff;border:1.5px dashed #CBD5E1;border-radius:14px;padding:26px 16px;text-align:center;color:#475569;font-size:13.5px;font-weight:700;line-height:1.6;">' +
     '📜 अभी कोई 1 vs 1 रिज़ल्ट सेव नहीं है!<br><span style="font-size:12px;font-weight:600;color:#64748B;">जैसे ही आप कोई भी 1 vs 1 मुक़ाबला पूरा करेंगी, उसका पूरा स्कोर व हर सवाल हमेशा के लिए यहीं सेव हो जाएगा।</span>' +
@@ -4346,9 +4683,10 @@ function renderDuelSolView() {
   const qs = resolveDuelQuestions(rec.qRefs);
   if (!qs.length) return renderDuelHistListView();
   const z = app.zoomPct || 100;
+  const isTeamSol = rec.mode === 'team';
   const me = rec.me || { name: defaultPlayerName(), ans: {} };
   const op = rec.op || null;
-  const isFinal = !op || !!op.fin || !!rec.solo;
+  const isFinal = !op || !!op.fin || !!rec.solo || !!rec.teamEnd || (isTeamSol && rec.team && rec.team.n > 0);
 
   const wrList = getDuelSolFilteredList(rec, qs, 'wrong');
   const skList = getDuelSolFilteredList(rec, qs, 'skip');
@@ -4401,8 +4739,11 @@ function renderDuelSolView() {
     return '<button type="button" class="' + cls + '" data-act="dsol-jump" data-i="' + qi + '">' + (qi + 1) + '</button>';
   }).join('') + '</div>';
 
-  const stCls = mSkipped ? 'skip' : (mOk ? 'ok' : 'bad');
-  const stTxt = mSkipped ? '⬜ छोड़ा (0 अंक)' : (mOk ? '✓ सही (+3 अंक)' : '✗ गलत (−1 अंक)');
+  const teamHit = isTeamSol && (mOk || (oPick !== undefined && oPick === q.ans));
+  const stCls = isTeamSol ? (teamHit ? 'ok' : (mSkipped && (oPick === undefined || oPick === -1) ? 'skip' : 'bad')) : (mSkipped ? 'skip' : (mOk ? 'ok' : 'bad'));
+  const stTxt = isTeamSol
+    ? (teamHit ? '🤝 टीम सही' : (mSkipped && (oPick === undefined || oPick === -1) ? '⬜ दोनों ने छोड़ा' : '🙈 टीम गलत'))
+    : (mSkipped ? '⬜ छोड़ा (0 अंक)' : (mOk ? '✓ सही (+3 अंक)' : '✗ गलत (−1 अंक)'));
   const pageLbl = extractPageLabel(q, chObj);
 
   const matchHtml = renderMatchTableHtml(q, 15.5);
@@ -4425,8 +4766,8 @@ function renderDuelSolView() {
   }).join('');
 
   const skipNotes = [];
-  if (mSkipped) skipNotes.push('⬜ <b>' + esc(me.name) + '</b> ने यह सवाल छोड़ा (0 अंक)');
-  if (op && isFinal && (oPick === undefined || oPick === -1)) skipNotes.push('⬜ <b>' + esc(op.name) + '</b> ने यह सवाल छोड़ा (0 अंक)');
+  if (mSkipped) skipNotes.push('⬜ <b>' + esc(me.name) + '</b> ने यह सवाल छोड़ा' + (isTeamSol ? '' : ' (0 अंक)'));
+  if (op && isFinal && (oPick === undefined || oPick === -1)) skipNotes.push('⬜ <b>' + esc(op.name) + '</b> ने यह सवाल छोड़ा' + (isTeamSol ? '' : ' (0 अंक)'));
 
   const pts = splitReadablePoints(q.exp);
   const kpItems = pts.length ? pts : ['सही उत्तर: ' + q.opts[q.ans]];
@@ -4482,8 +4823,8 @@ function renderDuelSolView() {
    · 🔔 कल का उधार सवाल — team-galat sawaal Firebase /udhaar me; agle khel me (lobby switch ✅/❌) beech me max 2; sahi hote hi "उधार चुकता" aur list se hata
    · 🔥 जोड़ी की लड़ी (Claude ka idea) — lagataar kitne din saath khelin; aaj na khele to "lad़i toot jayegi" yaad
    Room me naya: ud (0/1), uq:[i..] (udhaar sawaal kis number par) */
-function isTeamMode() { const d = app.duel; return !!(d.room && d.room.mode === 'team') && !d.soloPractice; }
-function teamFresh() { return { applied: {}, sig: '', pend: [], ffFix: {}, boomIntro: {}, boomAnimDone: {} }; }
+function isTeamMode() { const d = app.duel; return !!(d.room && d.room.mode === 'team'); }
+function teamFresh() { return { applied: {}, syncedStat: {}, celebrated: {}, sig: '', pend: [], ffFix: {}, boomIntro: {}, boomAnimDone: {}, busy: false }; }
 function teamPh() { const r = app.duel.room || {}; return r.ph || 'main'; }
 function teamLifeMax(n) { return Math.max(1, Math.round((n || 0) / 4)); }
 function teamMap(rev) { const r = app.duel.room || {}; if (rev === 'boom') return r.bm || {}; return (rev ? r.rm : r.tm) || {}; }
@@ -4502,13 +4843,13 @@ function teamCurIdx() {
   if (ph === 'boom') return Math.max(0, Math.min(Number(r.bq || 0), n - 1));
   if (ph === 'rev') {
     const rq = teamRq();
-    const rt = Math.min(Number(r.rt || 0), Math.max(0, rq.length - 1));
-    return rq.length ? Math.min(rq[rt], n - 1) : 0;
+    const rt = Math.max(0, Math.min(Number(r.rt || 0), Math.max(0, rq.length - 1)));
+    return rq.length ? Math.max(0, Math.min(Number(rq[rt] || 0), n - 1)) : 0;
   }
-  return Math.min(Number(r.tq || 0), n - 1);
+  return Math.max(0, Math.min(Number(r.tq || 0), n - 1));
 }
 function teamOptPinned(txt) {
-  return /उपर्युक्त\s*सभी|उपरोक्त\s*सभी|इनमें\s*से\s*सभी|सभी\s*सही|इनमें\s*से\s*कोई\s*नहीं|उपरोक्त\s*में\s*से\s*कोई\s*नहीं|कोई\s*नहीं|दोनों|A\s*और\s*B|B\s*और\s*C|1\s*और\s*2|2\s*और\s*3/i.test(String(txt || ''));
+  return /उपर्युक्त\s*सभी|उपरोक्त\s*सभी|इनमें\s*से\s*सभी|ये\s*सभी|सभी\s*(विकल्प\s*)?सही|इनमें\s*से\s*कोई\s*नहीं|उपरोक्त\s*में\s*से\s*कोई\s*नहीं|कोई\s*नहीं|दोनों|न\s*तो\s*1|केवल\s*[12]|A\s*(और|व|तथा|एवं)\s*B|B\s*(और|व|तथा|एवं)\s*C|1\s*(और|व|तथा|एवं)\s*2|2\s*(और|व|तथा|एवं)\s*3|\(1\)\s*(और|व)\s*\(2\)/i.test(String(txt || ''));
 }
 function teamOptOrder(q, i, kind) {
   const opts = (q && Array.isArray(q.opts)) ? q.opts : [];
@@ -4551,10 +4892,16 @@ function teamFindDueBoomerang(nextTq) {
 }
 function teamPartner() { return duelOppPlayer(); }
 function teamPick2(i, rev) {
-  const c = teamEntry(i, rev).c || {};
+  const e = teamEntry(i, rev);
+  const c = e.c || {};
+  const ff = (!rev && !e.o) ? teamFf(i) : [];
   const me = duelPid(), op = teamPartner();
-  const a = (c[me] !== undefined && c[me] !== null) ? Number(c[me]) : undefined;
-  const b = (op && c[op.id] !== undefined && c[op.id] !== null) ? Number(c[op.id]) : undefined;
+  let a = (c[me] !== undefined && c[me] !== null) ? Number(c[me]) : undefined;
+  let b = (op && c[op.id] !== undefined && c[op.id] !== null) ? Number(c[op.id]) : undefined;
+  if (ff.length) {
+    if (a !== undefined && ff.indexOf(a) >= 0) a = undefined;
+    if (b !== undefined && ff.indexOf(b) >= 0) b = undefined;
+  }
   return { a, b, op };
 }
 function teamIsOpen(i, rev) {
@@ -4563,12 +4910,12 @@ function teamIsOpen(i, rev) {
   const { a, b, op } = teamPick2(i, rev);
   if (a === undefined) return false;
   if (!op) return true;
-  if (b === undefined) return false;
-  return a === b;
+  return b !== undefined;
 }
 function teamQStat(i, rev) {
   const q = app.duel.qs[i];
   const { a, b } = teamPick2(i, rev);
+  if (!q) return { a, b, aR: false, bR: false, kind: 'none', team: false };
   const aR = a !== undefined && a === q.ans, bR = b !== undefined && b === q.ans;
   let kind = 'miss';
   if (a === undefined && b === undefined) kind = 'none';
@@ -4593,10 +4940,20 @@ async function teamUdhaarPrep() {   /* host / solo: shuru karte waqt pichhle com
   if ((rMode !== 'team' && !isArcadeModeId(rMode)) || udPref === 0) return {};
   const isXyz = app.userId === 'x';
   const udLsKey = isXyz ? 'tgt_gk_udhaar_local_v1_x' : 'tgt_gk_udhaar_local_v1';
-  let list = (!isXyz && !d.soloPractice && FIREBASE_DB_URL) ? await fbReq('udhaar', 'GET') : null;
+  const clrLsKey = isXyz ? 'tgt_gk_udhaar_cleared_v1_x' : 'tgt_gk_udhaar_cleared_v1';
+  let fbList = (!isXyz && !d.soloPractice && FIREBASE_DB_URL) ? await fbReq('udhaar', 'GET') : null;
   const localUd = safeLS(udLsKey, {}) || {};
-  list = Object.assign({}, localUd, (list && typeof list === 'object') ? list : {});
-  if (!list || typeof list !== 'object' || !Object.keys(list).length) return {};
+  const clearedMap = safeLS(clrLsKey, {}) || {};
+  const nowTs = Date.now();
+  const list = {};
+  if (fbList && typeof fbList === 'object') Object.assign(list, fbList);
+  Object.keys(localUd).forEach(k => {
+    const it = localUd[k];
+    const ct = clearedMap[k] || 0;
+    if (fbList && !fbList[k] && (nowTs - ct) < 7 * 86400000) return;  /* Partner cleared on Firebase -> don't resurrect */
+    if (it && (!it.t || it.t > ct) && !list[k]) list[k] = it;
+  });
+  if (!Object.keys(list).length) return {};
   const refs = (r.qRefs ? (Array.isArray(r.qRefs) ? r.qRefs : Object.values(r.qRefs)) : (d.qRefs || [])).slice();
   const n = refs.length;
   const maxUd = n >= 15 ? 4 : (n >= 10 ? 3 : 2);
@@ -4616,7 +4973,15 @@ async function teamUdhaarPrep() {   /* host / solo: shuru karte waqt pichhle com
   });
   return { qRefs: refs, count: refs.length, uq };
 }
+function teamExtractJaalIdx(ex) {
+  const s = String(ex || '');
+  const m = s.match(/(?:^|[।.\n])\s*जाल\s*[:：]/);
+  if (!m) return -1;
+  const off = m[0].indexOf('जाल');
+  return m.index + (off >= 0 ? off : 0);
+}
 function teamMaskTokens(txt, q) {   /* sahi jawab ke "kaam ke" shabd [ …? ] se chhupao; jo shabd sab vikalpon me hai wo dikhne do (usse kuch pata nahi chalta) */
+  if (!q || !Array.isArray(q.opts)) return { s: String(txt || ''), ok: false };
   let s = String(txt || '');
   const M = '[ …? ]';
   const ans = String(q.opts[q.ans] || '').trim();
@@ -4644,6 +5009,7 @@ function teamMaskTokens(txt, q) {   /* sahi jawab ke "kaam ke" shabd [ …? ] se
   return { s, ok: words.length > 0 && masked / words.length <= 0.4 && left >= 18 };
 }
 function teamWrongOrder(q, i) {
+  if (!q || !Array.isArray(q.opts)) return [];
   const wr = q.opts.map((_, k) => k).filter(k => k !== q.ans && teamFf(i).indexOf(k) < 0);
   wr.sort((a, b) => teamHash(app.duel.code + ':h:' + i + ':' + a) - teamHash(app.duel.code + ':h:' + i + ':' + b));
   return wr;
@@ -4655,17 +5021,19 @@ function teamCutTxt(q, k, i) {
     const pos = ord.indexOf(k);
     if (pos >= 0) num = pos + 1;
   }
-  return 'विकल्प (' + num + ') “' + q.opts[k] + '” गलत है — इसे हटा दो।';
+  const optTxt = (q && q.opts && q.opts[k] !== undefined) ? q.opts[k] : '';
+  return 'विकल्प (' + num + ') “' + optTxt + '” गलत है — इसे हटा दो।';
 }
 function teamParchiPlan(q, i) {   /* दोनों पर्चियाँ एक साथ तय — ताकि दोनों एक ही विकल्प न काटें */
+  if (!q || !Array.isArray(q.opts)) return { A: 'जाल-काट पर्ची: सुराग उपलब्ध नहीं।', B: 'छुपा इशारा पर्ची: ध्यान से सोचें!' };
   const wr = teamWrongOrder(q, i); let used = 0;
   let A, B;
-  const ex = String(q.exp || ''); const j = ex.indexOf('जाल');
-  const ja = (j >= 0) ? teamMaskTokens(ex.slice(j).replace(/^जाल\s*:?\s*/, ''), q) : null;
+  const ex = String(q.exp || ''); const j = teamExtractJaalIdx(ex);
+  const ja = (j >= 0) ? teamMaskTokens(ex.slice(j).replace(/^जाल\s*[:：]?\s*/, ''), q) : null;
   const jaalTxt = (j >= 0) ? ex.slice(j) : '';
   const named = q.opts.filter((o, k) => k !== q.ans && (function () { const w = String(o).trim(); const h = w.split(/[\s(]/)[0]; return jaalTxt.indexOf(w) >= 0 || (h.length >= 3 && jaalTxt.indexOf(h) >= 0); })()).length;
-  if (ja && ja.ok && named <= 1) A = 'जाल-काट पर्ची: ' + ja.s;   /* 2-3 galat vikalp ek saath naam le to jawab hi khul jaata — tab sirf ek kaato */
-  else if (wr.length > used) A = 'जाल-काट पर्ची: ' + teamCutTxt(q, wr[used++], i);
+  if (ja && ja.ok && named <= 1) A = 'जाल-काट पर्ची: ' + ja.s;
+  else if (wr.length > used && q.opts.length > 2) A = 'जाल-काट पर्ची: ' + teamCutTxt(q, wr[used++], i);
   else A = 'जाल-काट पर्ची: इस सवाल में काटने लायक विकल्प नहीं बचा।';
   let tb = q.trick ? teamMaskTokens(q.trick, q) : null;
   if (!(tb && tb.ok)) {
@@ -4675,14 +5043,15 @@ function teamParchiPlan(q, i) {   /* दोनों पर्चियाँ �
     if (tb.ok && tb.s.length > 230) tb.s = tb.s.slice(0, 230) + '…';
   }
   if (tb && tb.ok) B = 'छुपा इशारा पर्ची: ' + tb.s;
-  else if (wr.length > used) B = 'छुपा इशारा पर्ची: ' + teamCutTxt(q, wr[used++], i);
+  else if (wr.length > used && q.opts.length > 2) B = 'छुपा इशारा पर्ची: ' + teamCutTxt(q, wr[used++], i);
   else B = 'छुपा इशारा पर्ची: अब बस दो विकल्प बचे — दिमाग़ लगाओ!';
   return { A, B };
 }
 function teamParchiA(q, i) { return teamParchiPlan(q, i).A; }
 function teamParchiB(q, i) { return teamParchiPlan(q, i).B; }
-function teamMyParchiRole(i) {   /* har sawaal par baari badle: sawaal 1 par मंजू = जाल-काट, sawaal 2 par मंजू = छुपा इशारा ... */
-  const ps = duelPlayers().slice().sort((a, b) => (a.who === b.who ? (a.id < b.id ? -1 : 1) : (a.who === 'm' ? -1 : 1)));
+function teamMyParchiRole(i) {   /* strict weak ordering for m, p, x */
+  const rk = (w) => (w === 'm' ? 0 : (w === 'p' ? 1 : 2));
+  const ps = duelPlayers().slice().sort((a, b) => (rk(a.who) !== rk(b.who) ? rk(a.who) - rk(b.who) : (a.id < b.id ? -1 : (a.id > b.id ? 1 : 0))));
   const idx = Math.max(0, ps.findIndex(p => p.id === duelPid()));
   return ((i + idx) % 2 === 0) ? 'A' : 'B';
 }
@@ -4712,9 +5081,11 @@ function teamUdSwitchHtml(inMenu) {
   if (!inMenu && d.stage === 'lobby' && !isDuelHost()) {
     return '<div class="tm-sw-note" style="text-align:center;">' + (on ? '🔔 पिछले गलत सवाल भी बीच में आएँगे (अधिकतम 4)' : '🔕 आज सिर्फ़ नए सवाल') + '</div>';
   }
-  const key = (d.code || 'menu') + ':' + Number(r.round || 0);
-  const localCnt = Object.keys(safeLS('tgt_gk_udhaar_local_v1', {}) || {}).length;
-  if (d.udFor !== key && FIREBASE_DB_URL) {
+  const isXyz = app.userId === 'x';
+  const udLsKey = isXyz ? 'tgt_gk_udhaar_local_v1_x' : 'tgt_gk_udhaar_local_v1';
+  const key = (d.code || ('menu_' + app.userId)) + ':' + Number(r.round || 0) + ':' + app.userId;
+  const localCnt = Object.keys(safeLS(udLsKey, {}) || {}).length;
+  if (!isXyz && d.udFor !== key && FIREBASE_DB_URL) {
     d.udFor = key;
     fbReq('udhaar', 'GET').then(l => {
       const fbCnt = (l && typeof l === 'object') ? Object.keys(l).length : 0;
@@ -4722,7 +5093,7 @@ function teamUdSwitchHtml(inMenu) {
       if (d.stage === 'lobby' || d.stage === 'menu') render();
     });
   }
-  const cnt = d.udCnt !== undefined ? Math.max(localCnt, d.udCnt) : localCnt;
+  const cnt = isXyz ? localCnt : (d.udCnt !== undefined ? Math.max(localCnt, d.udCnt) : localCnt);
   const cntTxt = cnt ? ' (उधार-सूची में ' + cnt + ')' : ' (अभी कोई उधार नहीं)';
   return '<div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">' +
     '<div style="font-size:12px;font-weight:800;color:#475569;">🔔 पिछले गलत उधार सवाल बीच में जोड़ें?' + esc(cntTxt) + '</div>' +
@@ -4734,16 +5105,19 @@ function teamOpenCount() { let c = 0; for (let k = 0; k < app.duel.qs.length; k+
 function teamNames() {
   const meP = duelMePlayer() || { name: (app.duel.customName || defaultPlayerName()), who: app.userId };
   const opP = teamPartner();
-  return { meP, opP, meNm: meP.name || defaultPlayerName(), opNm: opP ? (opP.name || (app.userId === 'p' ? 'मंजू' : 'प्रियंका')) : 'साथी' };
+  const opFallback = userDisplayName(partnerProfileId(app.userId, app.duel.remotePresence));
+  return { meP, opP, meNm: meP.name || defaultPlayerName(), opNm: opP ? (opP.name || opFallback) : 'साथी' };
 }
 function teamHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function teamFfPick(q, i) {
+  if (!q || !Array.isArray(q.opts) || q.opts.length <= 2) return [];
   const key = String(app.duel.code || 'x') + ':' + i;
   const wrongs = q.opts.map((_, k) => k).filter(k => k !== q.ans);
   wrongs.sort((a, b) => teamHash(key + ':' + a) - teamHash(key + ':' + b));
   return wrongs.slice(0, Math.max(0, Math.min(2, q.opts.length - 2))).sort((a, b) => a - b);
 }
 function teamMask(txt, q) {
+  if (!q || !Array.isArray(q.opts)) return String(txt || '');
   let s = String(txt || '');
   const ans = String(q.opts[q.ans] || '').trim();
   const parts = [ans, ans.split(/\s*[(—–]\s*/)[0].trim()].filter(x => x && x.length >= 2);
@@ -4751,15 +5125,16 @@ function teamMask(txt, q) {
   return s;
 }
 function teamHintText(q, i) {
+  if (!q || !Array.isArray(q.opts)) return '💡 इस सवाल पर सुराग नहीं है।';
   const ex = String(q.exp || '');
-  const j = ex.indexOf('जाल');
-  if (j >= 0) return '⚠️ ' + teamMask(ex.slice(j).replace(/^जाल\s*:?\s*/, 'जाल से बचें: '), q);
+  const j = teamExtractJaalIdx(ex);
+  if (j >= 0) return '⚠️ ' + teamMask(ex.slice(j).replace(/^जाल\s*[:：]?\s*/, 'जाल से बचें: '), q);
   if (q.trick) return '💡 इशारा: ' + teamMask(q.trick, q);
   const ff = teamFf(i);
   const wr = q.opts.map((_, k) => k).filter(k => k !== q.ans && ff.indexOf(k) < 0);
   if (wr.length) {
     wr.sort((a, b) => teamHash(app.duel.code + ':h:' + i + ':' + a) - teamHash(app.duel.code + ':h:' + i + ':' + b));
-    return '💡 सुराग: विकल्प (' + (wr[0] + 1) + ') “' + q.opts[wr[0]] + '” पक्का गलत है।';
+    return '💡 सुराग: ' + teamCutTxt(q, wr[0], i);
   }
   return '💡 इस सवाल पर सुराग नहीं है।';
 }
@@ -4793,9 +5168,11 @@ function teamReportData() {
 /* ---- likhna (pehle apne phone par, phir Firebase par; 3 sec tak apna likha hua pakka rakhte hain taaki purana poll na palte) ---- */
 function teamPend(path, val) {
   const d = app.duel; if (!d.team) d.team = teamFresh();
-  const item = { p: path, v: val, u: Date.now() + 3000 };
+  const p = String(path || '');
+  d.team.pend = d.team.pend.filter(x => x && x.p !== p && x.p.indexOf(p + '/') !== 0 && p.indexOf(x.p + '/') !== 0);
+  const item = { p, v: val, u: Date.now() + 3000 };
   d.team.pend.push(item);
-  d.room = setNestedAt(d.room, path, val);
+  d.room = setNestedAt(d.room, p, val);
   return item;
 }
 function teamApplyPend() {
@@ -4803,8 +5180,12 @@ function teamApplyPend() {
   const now = Date.now();
   const getAt = (obj, path) => String(path || '').split('/').filter(Boolean).reduce((c, k) => (c && typeof c === 'object' ? c[k] : undefined), obj);
   d.team.pend = d.team.pend.filter(x => {
-    if (x.u <= now) return false;
-    try { if (JSON.stringify(getAt(d.room, x.p)) === JSON.stringify(x.v)) return false; } catch (_) {}
+    if (!x || x.u <= now) return false;
+    try {
+      const curVal = getAt(d.room, x.p);
+      if (x.v === null && curVal === undefined) return false;
+      if (JSON.stringify(curVal) === JSON.stringify(x.v)) return false;
+    } catch (_) {}
     return true;
   });
   d.team.pend.forEach(x => { d.room = setNestedAt(d.room, x.p, x.v); });
@@ -4818,13 +5199,27 @@ async function teamWrite(base, obj) {
   const d = app.duel;
   const items = Object.keys(obj).map(k => teamPend('/' + base + '/' + k, obj[k]));
   teamOnRoomUpdate(true);
-  if (d.code) { await fbReq('rooms/' + d.code + '/' + base, 'PATCH', obj); teamAckPend(items); }
+  if (d.code && !d.soloPractice) {
+    const res = await fbReq('rooms/' + d.code + '/' + base, 'PATCH', obj);
+    if (res !== null) teamAckPend(items);
+    else showToast('⚠️ नेट कमज़ोर है — अभी दोबारा दबाएँ');
+    return res !== null;
+  }
+  teamAckPend(items);
+  return true;
 }
 async function teamRoomPatch(obj) {
   const d = app.duel;
   const items = Object.keys(obj).map(k => teamPend('/' + k, obj[k]));
   teamOnRoomUpdate(true);
-  if (d.code) { await fbReq('rooms/' + d.code, 'PATCH', obj); teamAckPend(items); }
+  if (d.code && !d.soloPractice) {
+    const res = await fbReq('rooms/' + d.code, 'PATCH', obj);
+    if (res !== null) teamAckPend(items);
+    else showToast('⚠️ नेट कमज़ोर है — आगे नहीं बढ़ा, दोबारा दबाएँ');
+    return res !== null;
+  }
+  teamAckPend(items);
+  return true;
 }
 
 /* ---- awaaz + jashn (halki beep, koi gaana nahi) ---- */
@@ -4864,7 +5259,8 @@ function teamOnRoomUpdate(force) {
   if (!d.team) d.team = teamFresh();
   if (!d.team.boomIntro) d.team.boomIntro = {};
   if (!d.team.boomAnimDone) d.team.boomAnimDone = {};
-  teamApplyPend();
+  if (!d.team.syncedStat) d.team.syncedStat = {};
+  if (!d.team.celebrated) d.team.celebrated = {};
   const ph = teamPh();
   if (ph === 'done') { teamFinish(); return; }
   const isBoom = ph === 'boom';
@@ -4876,7 +5272,7 @@ function teamOnRoomUpdate(force) {
     d.team.boomIntro[i] = 1;
     teamBeep('boom');
     if (typeof window === 'undefined' || !window.__DISABLE_TIMERS) {
-      setTimeout(() => { if (app.duel && app.duel.team && app.duel.team.boomAnimDone) app.duel.team.boomAnimDone[i] = 1; }, 720);
+      setTimeout(() => { if (app.duel && app.duel.team && app.duel.team.boomAnimDone) app.duel.team.boomAnimDone[i] = 1; }, 1250);
     }
   }
   if (ph === 'main') {   // 50-50 ne mera chuna hua vikalp hata diya to mera chunav hatao
@@ -4886,7 +5282,15 @@ function teamOnRoomUpdate(force) {
     }
   }
   const key = (isBoom ? 'b' : (rev ? 'r' : 'm')) + i;
-  if ((ph === 'main' || rev || isBoom) && teamIsOpen(i, mode) && !d.team.applied[key]) { d.team.applied[key] = 1; teamApplyReveal(i, mode); }
+  if ((ph === 'main' || rev || isBoom) && teamIsOpen(i, mode)) {
+    const stObj = teamQStat(i, mode);
+    const statSig = JSON.stringify([stObj.a, stObj.team, stObj.kind]);
+    if (d.team.syncedStat[key] !== statSig) {
+      d.team.syncedStat[key] = statSig;
+      d.team.applied[key] = 1;
+      teamApplyReveal(i, mode);
+    }
+  }
   const op = teamPartner();
   const sig = JSON.stringify([ph, i, teamEntry(i, mode), op ? op.id : '', op ? op.name : '', !!d.leaveOpen, (d.room || {}).rt, (d.room || {}).bq, (d.room || {}).tq]);
   if (force || sig !== d.team.sig) { d.team.sig = sig; render(); }
@@ -4895,33 +5299,56 @@ function teamApplyReveal(i, rev) {
   const d = app.duel; const q = d.qs[i]; if (!q) return;
   const isBoom = rev === 'boom';
   const isMain = !rev;
+  const isRev = rev === true;
+  if (!d.team) d.team = teamFresh();
+  if (!d.team.celebrated) d.team.celebrated = {};
+  const key = (isBoom ? 'b' : (isRev ? 'r' : 'm')) + i;
+  const firstCeleb = !d.team.celebrated[key];
+  d.team.celebrated[key] = 1;
   const s = teamQStat(i, rev);
+  const cid = q._chId || (CHAPTER_BANK[d.scope] ? d.scope : '');
   if (isMain) {
     d.myAns[i] = (s.a === undefined) ? -1 : s.a;
     markDuelQuestionSeen(q);
-    const cid = q._chId || (CHAPTER_BANK[d.scope] ? d.scope : '');
     if (cid && CHAPTER_BANK[cid]) {
       const prog = getChProg(cid);
       if (s.a === q.ans) { delete prog.duelWrongs[q.id]; delete prog.duelSkips[q.id]; }
       else if (s.a === undefined) { prog.duelSkips[q.id] = 1; }
-      else { prog.duelWrongs[q.id] = s.a; delete prog.duelSkips[q.id]; checkAndQueueTwinConfusion(q, s.a, cid); }
-      recordSniperSpacedTouch(cid, q.id, s.team, 4200);
+      else { prog.duelWrongs[q.id] = s.a; delete prog.duelSkips[q.id]; if (!s.team && firstCeleb) checkAndQueueTwinConfusion(q, s.a, cid); }
+      if (firstCeleb) recordSniperSpacedTouch(cid, q.id, s.team, 4200);
     }
-    advanceTwinStepCounter();
+    if (firstCeleb) advanceTwinStepCounter();
     upsertDuelHistoryFromCurrent();
     saveUserData(app.userId, app.userData);
     pushMyDuelProgress(false);
     /* TEAM_MODE_V2: उधार — team-galat = suchi me; udhaar sawaal sahi = suchi se bahar (dono phone same likhte hain, koi farak nahi) */
-    if (teamIsUd(i)) { if (s.team) { clearUdhaarItem(q); setTimeout(() => showToast('🎉 उधार चुकता!'), 500); } }
+    if (teamIsUd(i)) { if (s.team) { clearUdhaarItem(q); if (firstCeleb) setTimeout(() => showToast('🎉 उधार चुकता!'), 500); } }
     else if (!s.team && s.kind !== 'none' && q._chId) { saveUdhaarItem(q); }
+    else if (s.team && !firstCeleb && q._chId) { clearUdhaarItem(q); }
+  } else if (isBoom || isRev) {
+    if (s.team) {
+      if (s.a !== undefined) d.myAns[i] = s.a;
+      if (cid && CHAPTER_BANK[cid]) {
+        const prog = getChProg(cid);
+        delete prog.duelWrongs[q.id];
+        delete prog.duelSkips[q.id];
+        if (firstCeleb) recordSniperSpacedTouch(cid, q.id, true, 4200);
+      }
+      clearUdhaarItem(q);
+      upsertDuelHistoryFromCurrent();
+      saveUserData(app.userId, app.userData);
+      pushMyDuelProgress(false);
+    }
   }
-  if (s.team) {
-    teamBeep('ok'); teamConfetti();
-    if (isBoom) setTimeout(() => showToast('🪃 बूमरैंग पार — पक्का याद हो गया!'), 420);
-  } else teamBeep('bad');
-  if (isMain) {
-    const st = teamStreak();
-    if (s.team && [3, 5, 10, 15, 20].indexOf(st) >= 0) { setTimeout(() => showToast('🔥 लगातार ' + st + ' सही — क्या जोड़ी है!'), 400); }
+  if (firstCeleb) {
+    if (s.team) {
+      teamBeep('ok'); teamConfetti();
+      if (isBoom) setTimeout(() => showToast('🪃 बूमरैंग पार — पक्का याद हो गया!'), 420);
+    } else teamBeep('bad');
+    if (isMain) {
+      const st = teamStreak();
+      if (s.team && [3, 5, 10, 15, 20].indexOf(st) >= 0) { setTimeout(() => showToast('🔥 लगातार ' + st + ' सही — क्या जोड़ी है!'), 400); }
+    }
   }
 }
 function teamFinish() {
@@ -4935,7 +5362,7 @@ function teamFinish() {
   });
   clearActiveDuelSession(d.code ? (d.code + ':' + Number((d.room && d.room.round) || d.round || 0)) : '');
   if (d.code && d.activeInvite && d.activeInvite.code === d.code) {
-    fbReq('activeInvite', 'PATCH', { status: 'ended' });
+    fbReq(invitePathForUser(app.userId), 'PATCH', { status: 'ended' });
   }
   d.stage = 'result';
   upsertDuelHistoryFromCurrent();
@@ -4946,79 +5373,124 @@ function teamFinish() {
 
 /* ---- dabane wale kaam ---- */
 async function teamPick(idx) {
+  const d = app.duel; if (!d.team) d.team = teamFresh();
+  if (d.team.busy) return;
   const ph = teamPh(); const isBoom = ph === 'boom'; const rev = ph === 'rev';
   if (ph !== 'main' && !rev && !isBoom) return;
   const mode = isBoom ? 'boom' : (rev ? true : false);
   const i = teamCurIdx();
   if (teamIsOpen(i, mode)) return;
   if (!rev && !isBoom && teamFf(i).indexOf(idx) >= 0) return;
-  if (isBoom && app.duel.team && app.duel.team.boomAnimDone) app.duel.team.boomAnimDone[i] = 1;
-  teamBeep('tap');
-  const mapKey = isBoom ? 'bm/' : (rev ? 'rm/' : 'tm/');
-  await teamWrite(mapKey + i + '/c', { [duelPid()]: idx });
+  d.team.busy = true;
+  try {
+    if (isBoom && d.team.boomAnimDone) d.team.boomAnimDone[i] = 1;
+    teamBeep('tap');
+    const mapKey = isBoom ? 'bm/' : (rev ? 'rm/' : 'tm/');
+    await teamWrite(mapKey + i + '/c', { [duelPid()]: idx });
+  } finally {
+    if (app.duel && app.duel.team) app.duel.team.busy = false;
+  }
 }
 async function teamOpen() {
+  const d = app.duel; if (!d.team) d.team = teamFresh();
+  if (d.team.busy) return;
   const ph = teamPh(); const isBoom = ph === 'boom'; const rev = ph === 'rev';
+  if (ph !== 'main' && !rev && !isBoom) return;
   const mode = isBoom ? 'boom' : (rev ? true : false);
   const i = teamCurIdx();
   if (teamIsOpen(i, mode)) return;
-  if (isBoom && app.duel.team && app.duel.team.boomAnimDone) app.duel.team.boomAnimDone[i] = 1;
-  const mapKey = isBoom ? 'bm/' : (rev ? 'rm/' : 'tm/');
-  await teamWrite(mapKey + i, { o: 1 });
+  d.team.busy = true;
+  try {
+    if (isBoom && d.team.boomAnimDone) d.team.boomAnimDone[i] = 1;
+    const mapKey = isBoom ? 'bm/' : (rev ? 'rm/' : 'tm/');
+    await teamWrite(mapKey + i, { o: 1 });
+  } finally {
+    if (app.duel && app.duel.team) app.duel.team.busy = false;
+  }
 }
 async function teamFfUse() {
   if (teamPh() !== 'main') return;
-  const d = app.duel; const i = teamCurIdx(); const q = d.qs[i];
-  if (!q || teamIsOpen(i, false) || teamFf(i).length || teamEntry(i, false).h) return;   /* ek sawaal par ek hi madad (50-50 + सुराग mil ke jawab bata dete the) */
+  const d = app.duel; if (!d.team) d.team = teamFresh();
+  if (d.team.busy) return;
+  const i = teamCurIdx(); const q = d.qs[i];
+  if (!q || !Array.isArray(q.opts) || q.opts.length <= 2 || teamIsOpen(i, false) || teamFf(i).length || teamEntry(i, false).h) return;   /* ek sawaal par ek hi madad (50-50 + सुराग mil ke jawab bata dete the) */
   if (teamLifeUsed('ff') >= teamLifeMax(d.qs.length)) { showToast('✂️ 50-50 इस राउंड में ख़त्म हो गया'); return; }
   const ff = teamFfPick(q, i);
   if (!ff.length) { showToast('इस सवाल में 50-50 नहीं हो सकता'); return; }
-  teamBeep('life');
-  await teamWrite('tm/' + i, { ff });
+  d.team.busy = true;
+  try {
+    teamBeep('life');
+    await teamWrite('tm/' + i, { ff });
+  } finally {
+    if (app.duel && app.duel.team) app.duel.team.busy = false;
+  }
 }
 async function teamHintUse() {
   if (teamPh() !== 'main') return;
-  const d = app.duel; const i = teamCurIdx();
+  const d = app.duel; if (!d.team) d.team = teamFresh();
+  if (d.team.busy) return;
+  const i = teamCurIdx();
   if (teamIsOpen(i, false) || teamEntry(i, false).h || teamFf(i).length) return;
   if (teamLifeUsed('h') >= teamLifeMax(d.qs.length)) { showToast('🤫 पर्चियाँ इस राउंड में ख़त्म हो गईं'); return; }
-  teamBeep('life');
-  await teamWrite('tm/' + i, { h: 1 });
+  d.team.busy = true;
+  try {
+    teamBeep('life');
+    await teamWrite('tm/' + i, { h: 1 });
+  } finally {
+    if (app.duel && app.duel.team) app.duel.team.busy = false;
+  }
 }
 async function teamNext() {
-  const d = app.duel; const ph = teamPh(); const r = d.room || {}; const n = d.qs.length;
+  const d = app.duel; if (!d.team) d.team = teamFresh();
+  if (d.team.busy) return;
+  const ph = teamPh(); const r = d.room || {}; const n = d.qs.length;
   const isBoom = ph === 'boom'; const rev = ph === 'rev';
   const mode = isBoom ? 'boom' : (rev ? true : false);
   const i = teamCurIdx();
-  if ((ph !== 'main' && !rev && !isBoom) || !teamIsOpen(i, mode)) return;
-  teamBeep('tap');
-  if (isBoom) {
-    await teamRoomPatch({ ph: 'main' });
-    return;
+  if (!d.room || (ph !== 'main' && !rev && !isBoom) || !teamIsOpen(i, mode)) return;
+  d.team.busy = true;
+  try {
+    teamBeep('tap');
+    if (!d.room || teamPh() !== ph || teamCurIdx() !== i) return;
+    if (isBoom) {
+      await teamRoomPatch({ ph: 'main' });
+      return;
+    }
+    if (rev) {
+      const rq = teamRq(); const rt = Number(r.rt || 0);
+      await teamRoomPatch(rt + 1 >= rq.length ? { ph: 'done' } : { rt: rt + 1 });
+      return;
+    }
+    const nextTq = i + 1;
+    if (nextTq >= n) { await teamEnd(true); return; }
+    const due = teamFindDueBoomerang(nextTq);
+    if (due >= 0) {
+      const nextBDone = Object.assign({}, (r.bDone && typeof r.bDone === 'object') ? r.bDone : {});
+      nextBDone[due] = 1;
+      await teamRoomPatch({ ph: 'boom', bq: due, tq: nextTq, bLast: nextTq, bDone: nextBDone });
+      return;
+    }
+    await teamRoomPatch({ tq: nextTq });
+  } finally {
+    if (app.duel && app.duel.team) app.duel.team.busy = false;
   }
-  if (rev) {
-    const rq = teamRq(); const rt = Number(r.rt || 0);
-    await teamRoomPatch(rt + 1 >= rq.length ? { ph: 'done' } : { rt: rt + 1 });
-    return;
-  }
-  const nextTq = i + 1;
-  if (nextTq >= n) { await teamEnd(); return; }
-  const due = teamFindDueBoomerang(nextTq);
-  if (due >= 0) {
-    const nextBDone = Object.assign({}, (r.bDone && typeof r.bDone === 'object') ? r.bDone : {});
-    nextBDone[due] = 1;
-    await teamRoomPatch({ ph: 'boom', bq: due, tq: nextTq, bLast: nextTq, bDone: nextBDone });
-    return;
-  }
-  await teamRoomPatch({ tq: nextTq });
 }
-async function teamEnd() {
-  const d = app.duel; const n = d.qs.length; const i = teamCurIdx();
-  if (teamPh() !== 'main' || !teamIsOpen(i, false)) return;
-  const wl = [];
-  for (let k = 0; k < n; k++) {
-    if ((!teamIsOpen(k, false) || !teamQStat(k, false).team) && !teamIsBoomFixed(k)) wl.push(k);
+async function teamEnd(fromNext) {
+  const d = app.duel; if (!d.team) d.team = teamFresh();
+  if (!fromNext && d.team.busy) return;
+  const n = d.qs.length; const i = teamCurIdx();
+  if (!d.room || teamPh() !== 'main' || !teamIsOpen(i, false)) return;
+  const ownBusy = !fromNext;
+  if (ownBusy) d.team.busy = true;
+  try {
+    const wl = [];
+    for (let k = 0; k < n; k++) {
+      if ((!teamIsOpen(k, false) || !teamQStat(k, false).team) && !teamIsBoomFixed(k)) wl.push(k);
+    }
+    await teamRoomPatch(wl.length ? { ph: 'revask', rq: wl, rt: 0 } : { ph: 'done' });
+  } finally {
+    if (ownBusy && app.duel && app.duel.team) app.duel.team.busy = false;
   }
-  await teamRoomPatch(wl.length ? { ph: 'revask', rq: wl, rt: 0 } : { ph: 'done' });
 }
 
 /* ---- dikhana ---- */
@@ -5130,7 +5602,7 @@ function renderTeamLiveView() {
       (nm.opP ? playerAvatarHtml(nm.opP, 'av-xs') : '') + '<b>' + esc(nm.opNm) + '</b>' +
       (streak >= 2 ? '<span class="tm-fire">🔥 ' + streak + '</span>' : '') +
       '<span class="tm-sc">🏆 ' + sc + ' / ' + dn + '</span></div>';
-  const dots = rev ? '' : '<div class="tm-dots">' + d.qs.map((x, k) => {
+  const dots = rev ? '' : '<div class="tm-dots' + (n > 45 ? ' many' : '') + '">' + d.qs.map((x, k) => {
       let cls = 'tm-dot';
       if (k === i) cls += ' cur';
       else if (teamIsOpen(k, false)) cls += teamQStat(k, false).team ? ' ok' : (teamIsBoomFixed(k) ? ' bfix' : ' bad');
@@ -5150,12 +5622,13 @@ function renderTeamLiveView() {
       '</div>'
     : '';
   const shufPill = (!isBoom && isShuffled) ? '<div class="tm-shuf-pill">🔀 विकल्प ऊपर-नीचे किए गए हैं</div>' : '';
+  const canFf = Array.isArray(q.opts) && q.opts.length > 2;
   const life = (!rev && !isBoom && !open) ? '<div class="tm-life">' +
-      '<button type="button" class="tm-lbtn" data-act="t-ff"' + ((ffLeft <= 0 || ff.length || e.h) ? ' disabled' : '') + '>✂️ 50-50 <small>(' + ffLeft + ' बचे)</small></button>' +
+      '<button type="button" class="tm-lbtn" data-act="t-ff"' + ((!canFf || ffLeft <= 0 || ff.length || e.h) ? ' disabled' : '') + '>✂️ 50-50 <small>(' + ffLeft + ' बचे)</small></button>' +
       '<button type="button" class="tm-lbtn" data-act="t-hint"' + ((hLeft <= 0 || e.h || ff.length) ? ' disabled' : '') + '>🤫 आधी-आधी पर्ची <small>(' + hLeft + ' बचे)</small></button>' +
     '</div>' + ((ff.length || e.h) ? '<div class="tm-life-note">एक सवाल पर एक ही मदद</div>' : '') : '';
   let hint = '';
-  if (e.h && !rev && !isBoom) {   /* TEAM_MODE_V2: आधी-आधी पर्ची */
+  if (e.h && !ff.length && !rev && !isBoom) {   /* TEAM_MODE_V2: आधी-आधी पर्ची */
     if (!nm.opP) hint = '<div class="tm-hint" id="teamHint">🤫 ' + esc(teamParchiA(q, i)) + '<br><br>🤫 ' + esc(teamParchiB(q, i)) + '</div>';
     else {
       const role = teamMyParchiRole(i);
@@ -5171,7 +5644,7 @@ function renderTeamLiveView() {
     if (opC === k) h += '<span class="tm-bdg op">' + (nm.opP ? playerAvatarHtml(nm.opP, 'av-xs') : '') + esc(nm.opNm) + (open ? '' : ' ने चुना') + '</span>';
     return h;
   };
-  const optsHtml = optOrder.map((origK, dispPos) => {
+  const optsHtml = '<div class="tm-opts-wrap">' + optOrder.map((origK, dispPos) => {
     const opt = q.opts[origK];
     const gone = ff.indexOf(origK) >= 0;
     let cls = 'opt-card tm-opt' + (isBoom ? ' tm-boom-opt' : '');
@@ -5183,14 +5656,13 @@ function renderTeamLiveView() {
     return '<div class="' + cls + '"><button type="button" class="opt-btn" style="font-size:' + zPx(19) + ';" data-act="t-pick" data-i="' + origK + '"' + ((gone || open) ? ' disabled' : '') + '>' +
         '<span class="opt-pill">' + (dispPos + 1) + '</span><span style="flex:1;min-width:0;">' + esc(opt) + '</span></button>' +
       (bd ? '<div class="tm-bdgs">' + bd + '</div>' : '') + '</div>';
-  }).join('');
+  }).join('') + '</div>';
 
   let status = '';
   if (!open) {
-    if (myC === undefined && opC === undefined) status = '<div class="tm-st">🤔 दोनों अपना जवाब चुनें — दोनों एक ही चुनेंगी तो उत्तर अपने-आप खुल जाएगा</div>';
+    if (myC === undefined && opC === undefined) status = '<div class="tm-st">🤔 दोनों अपना जवाब चुनें — दोनों के चुनते ही उत्तर अपने-आप खुल जाएगा</div>';
     else if (myC !== undefined && opC === undefined) status = '<div class="tm-st">✋ आपने (' + dispNo(myC) + ') चुना — अब <b>' + esc(nm.opNm) + '</b> की बारी…</div><button type="button" class="tm-open-sm" data-act="t-open">👀 इंतज़ार नहीं — सीधे उत्तर खोलें</button>';
     else if (myC === undefined && opC !== undefined) status = '<div class="tm-st">👉 <b>' + esc(nm.opNm) + '</b> ने (' + dispNo(opC) + ') चुना — अब आपकी बारी!</div>';
-    else status = '<div class="tm-diff">🤔 दोनों की राय अलग है! बात करके एक पर आएँ — या देखें किसकी बात सही है!<button type="button" class="tm-open" data-act="t-open">👀 उत्तर खोलें</button></div>';
   }
 
   let reveal = '';
@@ -5211,7 +5683,7 @@ function renderTeamLiveView() {
           ? '<div class="tm-boom-win">🎯 बूमरैंग पार! अब यह पक्का याद हो गया ✅</div>'
           : '<div class="tm-boom-retry">📌 ज़िद्दी सवाल! आख़िर के रिवीज़न राउंड में फिर पक्का करेंगे।</div>')
       : ((!rev && !s.team && i + 4 < n)
-          ? '<div class="tm-boom-warn">🪃 यह सवाल 4 सवाल बाद विकल्प बदलकर फिर लौटेगा — अभी ध्यान से पढ़ लो!</div>'
+          ? '<div class="tm-boom-warn">🪃 यह सवाल आगे फिर लौटेगा (विकल्प बदलकर) — अभी ध्यान से पढ़ लो!</div>'
           : '');
     reveal = '<div id="teamReveal" class="tm-crown ' + (s.team ? 'ok' : 'bad') + '">' + esc(crown) + '</div>' +
       boomStatus +
@@ -5251,7 +5723,10 @@ function renderTeamLiveView() {
 function renderTeamReportBody(rec, isLive) {
   const t = rec.team || {}; const n = t.n || rec.total || 0;
   const row = (ic, lbl, val, sub) => '<div class="tm-rr"><span class="tm-rr-ic">' + ic + '</span><div class="tm-rr-m"><b>' + esc(lbl) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div><span class="tm-rr-v tnum">' + (val || 0) + '</span></div>';
-  const meFirst = !(rec.me && rec.me.who === 'p');   /* dono phone par ek hi kram: पहले मंजू (m), फिर प्रियंका (p) */
+  const rk = (w) => (w === 'm' ? 0 : (w === 'p' ? 1 : 2));
+  const meWho = (rec.me && rec.me.who) || '';
+  const opWho = (rec.op && rec.op.who) || '';
+  const meFirst = rk(meWho) <= rk(opWho);   /* dono phone par ek hi kram: मंजू (m) -> प्रियंका (p) -> XYZ (x) */
   const saves = [{ nm: t.meName || 'आप', v: t.saveMe }, { nm: t.opName || 'साथी', v: t.saveOp }];
   if (!meFirst) saves.reverse();
   const chips = (t.trapList || []).map(k => '<button type="button" class="m-ch r tnum" data-act="open-dsol" data-mid="' + esc(rec.id) + '" data-f="all" data-i="' + k + '" data-live="' + (isLive ? '1' : '0') + '">' + (k + 1) + '</button>').join('');
@@ -5273,7 +5748,7 @@ function renderTeamReportBody(rec, isLive) {
     (isLive ? (function () { const st = teamDayStreak(); return '<div class="tm-streak big" id="teamStreakRep">🔥 जोड़ी की लड़ी: <b>' + st.n + ' दिन</b> लगातार' + ([3, 7, 14, 21].indexOf(st.n) >= 0 ? ' — 🏅 शाबाश, ' + st.n + ' दिन की लड़ी!' : ' — कल फिर साथ खेलकर ' + (st.n + 1) + ' करो!') + '</div>'; })() : '') +
     '<div style="margin-top:10px;">' + sleepLockCtaHtml('duel') + '</div>' +
     '<button type="button" class="btn-pri" style="width:100%;margin-top:10px;padding:12px;" data-act="open-dsol" data-mid="' + esc(rec.id) + '" data-f="all" data-i="0" data-live="' + (isLive ? '1' : '0') + '">📋 सभी सवाल व व्याख्या</button>' +
-    (isLive ? (function () { const hasAv = duelPoolMax(app.duel.scope) > 0; return '<div style="display:flex;gap:8px;margin-top:10px;"><button type="button" class="btn-grn" style="flex:1;padding:11px;" data-act="' + (hasAv ? 'd-rematch' : 'd-reset-rematch') + '">' + (hasAv ? (app.duel.includeSeen ? '🔁 अगला राउंड (फिर से)' : '🔁 अगला राउंड (नए सवाल)') : '🔄 फिर से खेलें (सारे सवाल)') + '</button><button type="button" class="btn-sec" style="flex:1;padding:11px;" data-act="d-lobby">🏠 होम</button></div>'; })() : '');
+    (isLive ? (function () { const hasAv = duelPoolMax(app.duel.scope) > 0; const disAttr = app.duel.submitting ? ' disabled' : ''; return '<div style="display:flex;gap:8px;margin-top:10px;"><button type="button" class="btn-grn" style="flex:1;padding:11px;" data-act="' + (hasAv ? 'd-rematch' : 'd-reset-rematch') + '"' + disAttr + '>' + (hasAv ? (app.duel.includeSeen ? '🔁 अगला राउंड (फिर से)' : '🔁 अगला राउंड (नए सवाल)') : '🔄 फिर से खेलें (सारे सवाल)') + '</button><button type="button" class="btn-sec" style="flex:1;padding:11px;" data-act="d-lobby">🏠 होम</button></div>'; })() : '');
 }
 /* ===== /TEAM_MODE_V1 ===== */
 
@@ -5468,6 +5943,7 @@ function saveUdhaarItem(q) {
   if (!q || !q._chId || q.id === undefined) return;
   const isXyz = app.userId === 'x';
   const lsKey = isXyz ? 'tgt_gk_udhaar_local_v1_x' : 'tgt_gk_udhaar_local_v1';
+  const clrLsKey = isXyz ? 'tgt_gk_udhaar_cleared_v1_x' : 'tgt_gk_udhaar_cleared_v1';
   const uk = teamUdKey(q);
   const entry = { c: q._chId, q: q.id, t: Date.now() };
   const loc = safeLS(lsKey, {}) || {};
@@ -5477,6 +5953,11 @@ function saveUdhaarItem(q) {
     keys.sort((a, b) => (loc[a].t || 0) - (loc[b].t || 0)).slice(0, keys.length - 40).forEach(k => { delete loc[k]; });
   }
   saveLS(lsKey, loc);
+  const clr = safeLS(clrLsKey, {}) || {};
+  if (clr[uk]) {
+    delete clr[uk];
+    saveLS(clrLsKey, clr);
+  }
   if (!isXyz && FIREBASE_DB_URL && (typeof window === 'undefined' || !window.__DISABLE_TIMERS)) {
     fbReq('udhaar/' + uk, 'PUT', entry);
   }
@@ -5486,12 +5967,20 @@ function clearUdhaarItem(q) {
   if (!q || !q._chId || q.id === undefined) return;
   const isXyz = app.userId === 'x';
   const lsKey = isXyz ? 'tgt_gk_udhaar_local_v1_x' : 'tgt_gk_udhaar_local_v1';
+  const clrLsKey = isXyz ? 'tgt_gk_udhaar_cleared_v1_x' : 'tgt_gk_udhaar_cleared_v1';
   const uk = teamUdKey(q);
   const loc = safeLS(lsKey, {}) || {};
   if (loc[uk]) {
     delete loc[uk];
     saveLS(lsKey, loc);
   }
+  const clr = safeLS(clrLsKey, {}) || {};
+  clr[uk] = Date.now();
+  const cKeys = Object.keys(clr);
+  if (cKeys.length > 80) {
+    cKeys.sort((a, b) => (clr[a] || 0) - (clr[b] || 0)).slice(0, cKeys.length - 80).forEach(k => { delete clr[k]; });
+  }
+  saveLS(clrLsKey, clr);
   if (!isXyz && FIREBASE_DB_URL && (typeof window === 'undefined' || !window.__DISABLE_TIMERS)) {
     fbReq('udhaar/' + uk, 'DELETE');
   }
@@ -5622,12 +6111,25 @@ function sleepLockCtaHtml(src) {
 
 function collectHardestFiveFacts(src) {
   const pool = [];
-  if (src === 'duel' && app.duel.qs && app.duel.qs.length) {
-    app.duel.qs.forEach((q, i) => {
-      const a = app.duel.myAns[i];
-      const missed = (a !== undefined && a !== q.ans);
-      pool.push({ q, prio: missed ? 3 : (q.vip ? 2 : 1) });
-    });
+  if (src === 'duel') {
+    const rec = (app.view === 'duel_hist_res' || !(app.duel.qs && app.duel.qs.length)) ? getDuelRecordById(app.duelHist.activeId) : null;
+    if (rec && Array.isArray(rec.qRefs) && rec.qRefs.length) {
+      const rQs = resolveDuelQuestions(rec.qRefs);
+      const rAns = (rec.me && rec.me.ans) || {};
+      rQs.forEach((q, i) => {
+        if (!q) return;
+        const a = ansOfMap(rAns, i);
+        const missed = (a !== undefined && a !== q.ans);
+        pool.push({ q, prio: missed ? 3 : (q.vip ? 2 : 1) });
+      });
+    } else if (app.duel.qs && app.duel.qs.length) {
+      app.duel.qs.forEach((q, i) => {
+        if (!q) return;
+        const a = app.duel.myAns[i];
+        const missed = (a !== undefined && a !== q.ans);
+        pool.push({ q, prio: missed ? 3 : (q.vip ? 2 : 1) });
+      });
+    }
   } else {
     const len = getQuizLength();
     for (let i = 0; i < len; i++) {
@@ -5881,6 +6383,11 @@ async function switchLiveGameMode(newMode) {
   app.modeSwOpen = false;
   d.leaveOpen = false;
   d.arcLocal = null;
+  d.myAns = {};
+  d.qIdx = 0;
+  d.fin = 0;
+  d.finishedMs = 0;
+  d.team = null;
   d.mode = target;
   if (isArcadeModeId(target)) d.lastArcMode = target;
   try { localStorage.setItem('tgt_gk_duel_mode_v1', target); } catch (_) {}
@@ -5890,20 +6397,54 @@ async function switchLiveGameMode(newMode) {
   }
   const twoP = !!(d.code && !d.soloPractice && duelPlayers().length >= 2);
   if (d.room) {
+    const nextEpoch = Number(d.room.mEpoch || 0) + 1;
+    const newGo = Math.round(serverNow());
+    const nextArc = isArcadeModeId(target) ? buildInitialArcState(target, d.qs, twoP) : null;
     d.room.mode = target;
-    if (isArcadeModeId(target)) {
-      d.room.arc = buildInitialArcState(target, d.qs, twoP);
-    } else {
-      delete d.room.arc;
-      if (target === 'team') { d.room.ph = 'main'; d.room.tq = 0; d.room.tm = {}; }
-    }
+    d.room.mEpoch = nextEpoch;
+    d.room.ph = 'main';
+    d.room.tq = 0;
+    d.room.rt = 0;
+    d.room.bLast = -99;
+    d.room.go = newGo;
+    delete d.room.tm; delete d.room.rq; delete d.room.rm; delete d.room.bq; delete d.room.bm; delete d.room.bDone; delete d.room.uq;
+    if (nextArc) d.room.arc = nextArc;
+    else delete d.room.arc;
+    const upd = {
+      mode: target,
+      mEpoch: nextEpoch,
+      arc: nextArc,
+      ph: 'main',
+      tq: 0,
+      rt: 0,
+      bLast: -99,
+      go: newGo,
+      tm: null,
+      rq: null,
+      rm: null,
+      bq: null,
+      bm: null,
+      bDone: null,
+      uq: null
+    };
+    duelPlayers().forEach(p => {
+      if (d.room.p && d.room.p[p.id]) {
+        Object.assign(d.room.p[p.id], { pts: 0, k: 0, ok: 0, wr: 0, sk: 0, fin: 0, ms: null, ans: {} });
+      }
+      upd['p/' + p.id + '/pts'] = 0;
+      upd['p/' + p.id + '/k'] = 0;
+      upd['p/' + p.id + '/ok'] = 0;
+      upd['p/' + p.id + '/wr'] = 0;
+      upd['p/' + p.id + '/sk'] = 0;
+      upd['p/' + p.id + '/fin'] = 0;
+      upd['p/' + p.id + '/ms'] = null;
+      upd['p/' + p.id + '/ans'] = null;
+    });
     if (d.code && !d.soloPractice) {
-      await fbReq('rooms/' + d.code, 'PATCH', {
-        mode: target,
-        arc: isArcadeModeId(target) ? d.room.arc : null,
-        ph: 'main',
-        tq: 0
-      });
+      await fbReq('rooms/' + d.code, 'PATCH', upd);
+      if (d.activeInvite && d.activeInvite.code === d.code) {
+        await fbReq(invitePathForUser(app.userId), 'PATCH', { mode: target });
+      }
     }
   }
   beginDuelLivePlay(false);
@@ -5915,14 +6456,17 @@ function renderModeSwitcherModalHtml() {
   const d = app.duel;
   const cur = normGameMode((d.room && d.room.mode) || d.mode);
   const canSwitchLive = d.soloPractice || !d.code || isDuelHost();
-  const allModes = [
+  const baseModes = [
     ['duel', '⚔️ मुक़ाबला', 'क्लासिक 1v1 अलग-अलग'],
-    ['team', '🤝 साथ-साथ', 'क्लासिक टीम + पर्ची'],
+    ['team', '🤝 साथ-साथ', 'क्लासिक टीम + पर्ची']
+  ];
+  const arcModes = [
     ['tambola', '🎟️ तंबोला 25', '3×3 टिकट + उल्टा तंबोला'],
     ['chidiya', '🕊️ चिड़िया उड़', '50/50 सच-भैंस रिफ़्लेक्स'],
     ['andhera', '🕳️ अंधेरा लैडर', 'अक्षर-घोस्ट 3 स्टेज'],
     ['padav', '🪜 पड़ाव तिजोरी', '15 सीढ़ी + लाल-झंडी वीटो']
   ];
+  const allModes = isKhelModeEnabled() ? baseModes.concat(arcModes) : baseModes;
   return '<div class="modal-bg" style="z-index:992;" data-act="arc-close-exit"><div class="modal-card" style="max-width:388px;border-color:#D97706;gap:9px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;">' +
       '<span style="font-size:16px;font-weight:900;color:#0F172A;">⇄ मोड बदलें या खेल बंद करें</span>' +
@@ -7656,8 +8200,9 @@ function renderArcadeReportBody(rec, isLive) {
 
 function renderDuelView() {
   const d = app.duel;
-  const myId = app.userId === 'p' ? 'p' : 'm', opId = myId === 'p' ? 'm' : 'p';
-  const opDefaultName = myId === 'p' ? 'मंजू' : 'प्रियंका';
+  const myId = normUserId(app.userId);
+  const opId = partnerProfileId(myId, d.presMap);
+  const opDefaultName = userDisplayName(opId);
   const curName = d.customName || defaultPlayerName();
   const z = app.zoomPct || 100;
 
@@ -8000,10 +8545,10 @@ function renderDuelView() {
         '</div>' +
         renderDuelCountSelector() +
         (availCur > 0 ? (
-          '<button type="button" class="btn-pri" id="duelCreateBtn" style="width:100%;height:48px;font-size:14.5px;border-radius:11px;margin-top:4px;' + (isMenuArc ? 'background:#D97706;' : '') + '" data-act="d-create">' +
+          '<button type="button" class="btn-pri" id="duelCreateBtn" style="width:100%;height:48px;font-size:14.5px;border-radius:11px;margin-top:4px;' + (isMenuArc ? 'background:#D97706;' : '') + '" data-act="d-create"' + (d.submitting ? ' disabled' : '') + '>' +
             esc(createBtnLbl) +
           '</button>' +
-          '<button type="button" class="btn-sec" id="duelSoloBtn" style="width:100%;padding:9px;font-size:12.5px;font-weight:800;' + (isMenuArc ? 'background:#FFFBEB;border-color:#F59E0B;color:#92400E;' : '') + '" data-act="d-solo">' +
+          '<button type="button" class="btn-sec" id="duelSoloBtn" style="width:100%;padding:9px;font-size:12.5px;font-weight:800;' + (isMenuArc ? 'background:#FFFBEB;border-color:#F59E0B;color:#92400E;' : '') + '" data-act="d-solo"' + (d.submitting ? ' disabled' : '') + '>' +
             esc(soloBtnLbl) +
           '</button>'
         ) : '') +
@@ -8011,7 +8556,7 @@ function renderDuelView() {
       '<div style="font-size:11.5px;font-weight:800;color:#475569;letter-spacing:.4px;padding:0 2px;">दोस्त ने 4 अंक का कोड भेजा है?</div>' +
       '<div style="background:#fff;border:1px solid #DCE5EC;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;">' +
         '<input id="duelCodeInp" class="code-inp tnum" type="tel" inputmode="numeric" maxlength="4" placeholder="4 अंक का कोड" value="' + esc(d.prefillCode || '') + '">' +
-        '<button type="button" class="btn-grn" style="width:100%;height:46px;font-size:14px;border-radius:11px;" data-act="d-join">कोड से जुड़ें ▶</button>' +
+        '<button type="button" class="btn-grn" style="width:100%;height:46px;font-size:14px;border-radius:11px;" data-act="d-join"' + (d.submitting ? ' disabled' : '') + '>कोड से जुड़ें ▶</button>' +
       '</div>' +
     '</div>';
   } else if (d.stage === 'lobby') {
@@ -8023,8 +8568,12 @@ function renderDuelView() {
       ? (location.origin + location.pathname)
       : 'https://jodexam777-air1.github.io/tgtgk/';
     const roomLink = baseHref + '?room=' + d.code;
+    const verWarnHtml = (Number(r.appVer || 0) > APP_BUILD_VER)
+      ? '<div style="background:#FFFBEB;border:1.5px solid #F59E0B;color:#92400E;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800;text-align:center;">🆕 साथी नए ऐप वर्ज़न (v' + Number(r.appVer) + ') पर हैं — पेज रिफ़्रेश करें ताकि सारे नए सवाल व फीचर सिंक रहें!</div>'
+      : '';
 
     body = '<div style="display:flex;flex-direction:column;gap:11px;">' +
+      verWarnHtml +
       '<div style="background:#fff;border:1.5px solid #0794C7;border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:7px;">' +
         '<div style="font-size:12px;font-weight:800;color:#64748B;">Room Code (दूसरे फ़ोन में डालें या लिंक भेजें)</div>' +
         '<div class="chcode tnum">' + esc(d.code) + '</div>' +
@@ -8045,10 +8594,10 @@ function renderDuelView() {
         (ps.length < 2 ? '<div class="chp" style="color:#64748B;font-size:12.5px;font-weight:700;">⏳ दूसरे खिलाड़ी के जुड़ने का इंतज़ार… (उनके फ़ोन पर पॉपअप भी गया है)</div>' : '') +
       '</div>' +
       (isDuelHost()
-        ? '<button type="button" class="btn-pri" style="width:100%;height:50px;font-size:15px;border-radius:12px;' + (ps.length < 2 ? 'opacity:.55;' : '') + '" data-act="d-start-room">' +
+        ? '<button type="button" class="btn-pri" style="width:100%;height:50px;font-size:15px;border-radius:12px;' + (ps.length < 2 ? 'opacity:.55;' : '') + '" data-act="d-start-room"' + (d.submitting ? ' disabled' : '') + '>' +
             (ps.length < 2 ? '⏳ दूसरे खिलाड़ी के जुड़ने का इंतज़ार…' : ((isArcadeModeId(r.mode) ? ('🎮 ' + gameModeShortTitle(r.mode) + ' शुरू करो ▶ (') : (r.mode === 'team' ? '🤝 साथ में शुरू करो ▶ (' : '⚔️ शुरू करो ▶ (')) + cnt + ' सवाल)')) +
           '</button>' +
-          (ps.length < 2 ? '<button type="button" class="btn-sec" style="width:100%;padding:10px;font-weight:800;" data-act="d-start-solo-room">⚡ अभी अकेले ही शुरू करें</button>' : '')
+          (ps.length < 2 ? '<button type="button" class="btn-sec" style="width:100%;padding:10px;font-weight:800;" data-act="d-start-solo-room"' + (d.submitting ? ' disabled' : '') + '>⚡ अभी अकेले ही शुरू करें</button>' : '')
         : '<div style="background:#fff;border:1px solid #DCE5EC;border-radius:12px;padding:12px;text-align:center;font-size:13px;font-weight:700;color:#475569;">⏳ Host के <b>"शुरू करो ▶"</b> दबाने का इंतज़ार…</div>') +
       '<button type="button" class="btn-sec" style="width:100%;padding:10px;" data-act="d-leave-room">Room छोड़ें</button>' +
     '</div>';
@@ -8141,7 +8690,7 @@ function handleBackNavigation() {
       if (isArcadeLiveMode()) { app.modeSwOpen = true; render(); return true; }
       app.duel.leaveOpen = true; render(); return true;
     }
-    if (app.duel.stage === 'lobby') { leaveDuelRoom(false); return true; }
+    if (app.duel.stage === 'lobby' || app.duel.stage === 'count') { leaveDuelRoom(false); return true; }
     if (app.duel.stage === 'result') { leaveDuelRoom(true); return true; }
     app.view = 'home';
     render();
@@ -8167,7 +8716,25 @@ function render() {
   } else if (app.view === 'vault') {
     renderKey = 'vault:' + app.vault.tab + ':' + app.vault.chFilter;
   } else if (app.view === 'duel') {
-    renderKey = 'duel:' + app.duel.stage + ':' + app.duel.mode + ':' + app.duel.qIdx;
+    const d = app.duel; const r = d.room || {};
+    const rMode = normGameMode(r.mode || d.mode);
+    let extraKey = '';
+    if (d.stage === 'live') {
+      if (rMode === 'team') {
+        const ph = teamPh();
+        const mMode = ph === 'boom' ? 'boom' : (ph === 'rev' ? true : false);
+        const cur = teamCurIdx();
+        const opFlag = (ph === 'main' || ph === 'rev' || ph === 'boom') ? (teamIsOpen(cur, mMode) ? 1 : 0) : 0;
+        extraKey = ':' + ph + ':' + (ph === 'rev' ? Number(r.rt || 0) : (ph === 'boom' ? Number(r.bq || 0) : cur)) + ':' + opFlag;
+      } else if (isArcadeModeId(rMode) && r.arc) {
+        const a = r.arc; const role = arcRole();
+        if (rMode === 'tambola' && a.tb) extraKey = ':' + a.tb.ph + ':' + a.tb.ci + ':' + ((a.tb[role] && a.tb[role].uIdx) || 0);
+        else if (rMode === 'chidiya' && a.cu) extraKey = ':' + a.cu.beat + ':' + a.cu.si + ':' + (a.cu.bossIdx || 0);
+        else if (rMode === 'andhera' && a.al) extraKey = ':' + a.al.stage + ':' + (a.al.qi || 0);
+        else if (rMode === 'padav' && a.pd) extraKey = ':' + a.pd.ph + ':' + (a.pd.forgeIdx || 0) + ':' + (a.pd.step || 0);
+      }
+    }
+    renderKey = 'duel:' + d.stage + ':' + rMode + ':' + d.qIdx + extraKey;
   } else if (app.view === 'duel_hist') {
     renderKey = 'duel_hist';
   } else if (app.view === 'duel_hist_res') {
@@ -8208,6 +8775,11 @@ function render() {
     const active = strip && strip.querySelector ? strip.querySelector('.q-num.cur') : null;
     if (strip && active && typeof active.offsetLeft === 'number') {
       strip.scrollLeft = Math.max(0, active.offsetLeft - (strip.clientWidth || 0) / 2 + (active.offsetWidth || 0) / 2);
+    }
+    const dots = root.querySelector('.tm-dots.many');
+    const activeDot = dots && dots.querySelector ? dots.querySelector('.tm-dot.cur') : null;
+    if (dots && activeDot && typeof activeDot.offsetTop === 'number') {
+      dots.scrollTop = Math.max(0, activeDot.offsetTop - 8);
     }
   }
   return root.innerHTML;
@@ -8302,6 +8874,41 @@ function openWaUrl(msg) {
   showToast('📲 WhatsApp तैयार: ' + msg);
 }
 
+function resetLiveProfileSession(keepPrefill) {
+  stopDuelTimer();
+  stopArcadeHeartbeat();
+  stopDuelRoomStream();
+  stopSleepTimer();
+  stopTwinTimer();
+  app.sleepLock = null;
+  app.twinActive = null;
+  app.modeSwOpen = false;
+  app.modeSheet = null;
+  const d = app.duel;
+  const prefill = keepPrefill ? d.prefillCode : '';
+  d.code = ''; d.room = null; d.team = null; d.arcLocal = null;
+  d.qs = []; d.qRefs = []; d.myAns = {}; d.qIdx = 0;
+  d.fin = 0; d.finishedMs = 0; d.mEpoch = 0; d.soloPractice = false;
+  d.leaveOpen = false; d.finishConfirmOpen = false; d.palOpen = false;
+  d.stage = 'menu'; d.err = ''; d.resumeRoom = null;
+  d.activeInvite = null; d.lastRejectedId = '';
+  d.opOnline = false; d.opPres = null; d.presMap = null;
+  d.udFor = ''; d.udCnt = undefined;
+  d.prefillCode = prefill;
+}
+
+function patchHostLobbyMeta(roomPatch, invPatch) {
+  const d = app.duel;
+  if (!(d.stage === 'lobby' && d.code && d.room && isDuelHost())) return;
+  const targetCode = d.code;
+  const invPath = invitePathForUser(app.userId);
+  const hasInv = !!(invPatch && d.activeInvite && d.activeInvite.code === targetCode);
+  d._lobbyPatchQ = (d._lobbyPatchQ || Promise.resolve()).then(async () => {
+    await fbReq('rooms/' + targetCode, 'PATCH', roomPatch);
+    if (hasInv) await fbReq(invPath, 'PATCH', invPatch);
+  }).catch(() => {});
+}
+
 function handleAction(el, ev) {
   const act = el.getAttribute('data-act');
   if (!act) return;
@@ -8309,15 +8916,18 @@ function handleAction(el, ev) {
   if (act === 'kb-open') { try { openKitab(JSON.parse(el.getAttribute('data-kp'))); } catch (_) {} return; }
 
   if (act === 'choose-user') {
-    app.userId = normUserId(el.getAttribute('data-u'));
+    const nextU = normUserId(el.getAttribute('data-u'));
+    if (app.userId && app.userId !== nextU) sendPresence(false, true);
+    resetLiveProfileSession(true);
+    app.userId = nextU;
     saveLS('tgt_gk_active_user_v1', app.userId);
     app.userData = loadUserData(app.userId);
     app.zoomPct = loadGlobalZoom(app.userId);
     app.userData.zoomPct = app.zoomPct;
     app.duel.pid = '';
     app.duel.pidFor = '';
+    duelPid();
     app.duel.customName = defaultPlayerName();
-    app.duel.resumeRoom = null;
     app.view = app.duel.prefillCode ? 'duel' : 'home';
     render();
     sendPresence(true);
@@ -8327,8 +8937,7 @@ function handleAction(el, ev) {
   }
   if (act === 'open-welcome') {
     sendPresence(false, true);
-    stopDuelTimer();
-    stopArcadeHeartbeat();
+    resetLiveProfileSession(true);
     app.view = 'welcome';
     render(); return;
   }
@@ -8431,6 +9040,7 @@ function handleAction(el, ev) {
   }
   if (act === 'arc-finish-now') {
     app.modeSwOpen = false;
+    if (app.duel.stage !== 'live') { render(); return; }
     if (isArcadeLiveMode()) finishArcadeRun();
     else if (isTeamMode()) teamRoomPatch({ ph: 'done' });
     else finishDuelRun();
@@ -8824,7 +9434,7 @@ function handleAction(el, ev) {
     render(); return;
   }
   if (act === 'dsol-home') {
-    if (app.duelSol.fromLive && app.duel.code) {
+    if (app.duelSol.fromLive) {
       leaveDuelRoom(true);
     } else {
       app.view = 'home';
@@ -8843,6 +9453,7 @@ function handleAction(el, ev) {
       if (prog.stars[q.id]) prog.starFrom[q.id] = 'duel';
       saveUserData(app.userId, app.userData);
       showToast(prog.stars[q.id] ? '★ स्टार में सहेजा गया' : '☆ स्टार हटाया गया');
+      render();
     }
     return;
   }
@@ -8880,7 +9491,7 @@ function handleAction(el, ev) {
     return;
   }
   if (act === 'd-back') {
-    if (app.duel.stage === 'lobby') { leaveDuelRoom(false); return; }
+    if (app.duel.stage === 'lobby' || app.duel.stage === 'count') { leaveDuelRoom(false); return; }
     if (app.duel.stage === 'result') { leaveDuelRoom(true); return; }
     app.view = 'home'; render(); return;
   }
@@ -9015,6 +9626,7 @@ function handleAction(el, ev) {
     app.duel.allScope = false;
     app.duel.count = Math.min(30, Math.max(1, mx));
     showToast('🔄 नया चक्र शुरू: सभी ' + mx + ' सवाल फिर से खुल गए!');
+    render();
     return;
   }
   if (act === 'd-reset-rematch') {
@@ -9049,7 +9661,7 @@ function handleAction(el, ev) {
   if (act === 'd-solo') { createDuelRoom(true); return; }
   if (act === 'd-join') { joinDuelRoom(''); return; }
   if (act === 'd-accept') { acceptDuelInvite(); return; }
-  if (act === 'd-reject') { rejectDuelInvite(); return; }
+  if (act === 'd-reject') { rejectDuelInvite(); render(); return; }
   if (act === 'd-start-room' || act === 'd-start') { startDuelRoom(false); return; }
   if (act === 'd-start-solo-room') { startDuelRoom(true); return; }
   if (act === 'd-resume-room') {
@@ -9083,8 +9695,7 @@ function handleAction(el, ev) {
     try { localStorage.setItem('tgt_gk_duel_mode_v1', v); } catch (_) {}
     if (d.stage === 'lobby' && d.code && d.room && isDuelHost()) {
       d.room.mode = v;
-      fbReq('rooms/' + d.code, 'PATCH', { mode: v });
-      fbReq('activeInvite', 'PATCH', { mode: v });
+      patchHostLobbyMeta({ mode: v }, { mode: v });
     }
     render(); return;
   }
@@ -9096,15 +9707,17 @@ function handleAction(el, ev) {
     try { localStorage.setItem('tgt_gk_duel_mode_v1', v); } catch (_) {}
     if (d.stage === 'lobby' && d.code && d.room && isDuelHost()) {
       d.room.mode = v;
-      fbReq('rooms/' + d.code, 'PATCH', { mode: v });
-      fbReq('activeInvite', 'PATCH', { mode: v });
+      patchHostLobbyMeta({ mode: v }, { mode: v });
     }
     render(); return;
   }
   if (act === 't-ud') {  /* TEAM_MODE_V2 */
     const v = el.getAttribute('data-v') === '0' ? 0 : 1; const d = app.duel;
     try { localStorage.setItem('tgt_gk_udhaar_v1', String(v)); } catch (_) {}
-    if (d.room && d.code && isDuelHost()) { d.room.ud = v; fbReq('rooms/' + d.code, 'PATCH', { ud: v }); }
+    if (d.room && d.code && isDuelHost()) {
+      d.room.ud = v;
+      patchHostLobbyMeta({ ud: v });
+    }
     render(); return;
   }
   if (act === 't-pick') { teamPick(Number(el.getAttribute('data-i'))); return; }
@@ -9133,6 +9746,7 @@ function handleAction(el, ev) {
       if (prog.stars[q.id]) prog.starFrom[q.id] = 'duel';
       saveUserData(app.userId, app.userData);
       showToast(prog.stars[q.id] ? '★ स्टार में सहेजा गया' : '☆ स्टार हटाया गया');
+      render();
     }
     return;
   }
@@ -9260,7 +9874,26 @@ function startLiveSyncLoop() {
   if (typeof document !== 'undefined' && document.addEventListener) {
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') sendPresence(false, true);
-      else { sendPresence(true); syncLiveState(); }
+      else {
+        sendPresence(true);
+        syncLiveState();
+        const d = app.duel;
+        const code = d && d.code;
+        if (code && !d.soloPractice && (d.stage === 'lobby' || d.stage === 'count' || d.stage === 'live')) {
+          fbReq('rooms/' + code, 'GET').then(r => {
+            if (r && typeof r === 'object' && app.duel && app.duel.code === code) {
+              app.duel.room = r;
+              if (isTeamMode()) teamApplyPend();
+              else if (isArcadeLiveMode()) arcApplyPend();
+              onDuelRoomUpdate(true);
+            }
+          }).catch(() => {});
+          if (!d.es || d.es.readyState === 2) listenDuelRoom(code);
+        }
+        if (app._swReg && typeof app._swReg.update === 'function') {
+          try { app._swReg.update(); } catch (_) {}
+        }
+      }
     });
   }
   if (window.addEventListener) {
@@ -9289,6 +9922,7 @@ function bindQuizSwipe() {
     if (!t) { tracking = false; return; }
     sx = t.clientX; sy = t.clientY; st = Date.now(); tracking = true;
   }, { passive: true });
+  root.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
   root.addEventListener('touchend', (e) => {
     if (!tracking) return;
     tracking = false;
@@ -9362,7 +9996,37 @@ if (typeof globalThis !== 'undefined') {
 }
 </script>
 <script src="./sync.js"></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}</script>
+<script>
+if ('serviceWorker' in navigator) {
+  let _swRefreshing = false;
+  const _canAutoSwReload = () => (typeof app === 'undefined' || app.view === 'welcome' || app.view === 'home');
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (_swRefreshing) return;
+    if (_canAutoSwReload()) { _swRefreshing = true; location.reload(); }
+    else if (typeof showToast === 'function') { showToast('🆕 नया वर्ज़न तैयार — होम पर आते ही अपडेट होगा'); }
+  });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      if (!reg) return;
+      if (typeof app !== 'undefined') app._swReg = reg;
+      const askActivate = (w) => {
+        if (!w) return;
+        if (_canAutoSwReload()) { try { w.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {} }
+        else if (typeof showToast === 'function') { showToast('🆕 नया ऐप अपडेट तैयार है!'); }
+      };
+      if (reg.waiting) askActivate(reg.waiting);
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) askActivate(nw);
+        });
+      });
+      try { reg.update(); } catch (_) {}
+    }).catch(() => {});
+  });
+}
+</script>
 
 <!-- KITAB_V1: "📖 किताब में देखें" (Claude, 25 Nov 2026) -->
 <style>

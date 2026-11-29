@@ -12,10 +12,15 @@
 /* v35 (29 Nov, Claude): संस्कृत मॉक 14 जोड़ा — data/sanskrit_mocks.js (14 mock) */
 /* v36 (29 Nov, Antigravity): 🎮 खेल मोड Master Toggle ऊपर हेडर में — बाय डिफ़ॉल्ट OFF (साफ़ क्लासिक ऐप, सिर्फ़ ऊपर से ON करने पर खुलेगा) */
 /* v37 (29 Nov, Claude): कमज़ोर-टॉपिक ड्रिल सिर्फ़ दिए हुए मॉक से — mock.html (Nitesh: ना-दिए मॉक नए रहें) */
-/* v38 (29 Nov, Antigravity): तीसरी प्रोफ़ाइल XYZ (अलग डेटा व उधार) + 1v1 लॉबी 1/2 खिलाड़ी बग फ़िक्स (per-profile pid + waiting-lobby hijack fix + 2-tab join) */
-const C='tgtgk-v38';
+/* v39 (29 Nov, Antigravity): टीम मोड बुलेटप्रूफ अपग्रेड — बूमरैंग/इंडेक्स/पोल रेस फ़िक्स + बंडल ऑटो-सिंक + XYZ पूरी तरह अलग + सेपिया फिक्स */
+const C='tgtgk-v39';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{
+  e.waitUntil(
+    caches.open(C).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(res=>{if(res&&res.ok)return c.put(f,res);throw new Error('bad');})))).catch(()=>caches.open(C).then(c=>c.addAll(FILES))).then(()=>self.skipWaiting())
+  );
+});
+self.addEventListener('message',e=>{if(e&&e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='tgtgk-kitab').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET') return;
@@ -26,12 +31,14 @@ self.addEventListener('fetch',e=>{
   const isMock=u.pathname.endsWith('/mock.html'), isPadhai=u.pathname.endsWith('/padhai.html');
   const own=isMock||isPadhai;
   const page=!own&&(r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('/index.html'));
+  const isBig=u.pathname.indexOf('chapters_bundle.js')>=0||u.pathname.indexOf('sanskrit_mocks.js')>=0;
   const key=isMock?'./mock.html':(isPadhai?'./padhai.html':(page?'./index.html':r));
+  const waitMs=isBig?7000:3500;
   e.respondWith(new Promise(resolve=>{
     let done=false;
     const fromCache=()=>caches.match(key).then(m=>m||(page?caches.match('./'):undefined));
-    const t=setTimeout(()=>{fromCache().then(m=>{if(m&&!done){done=true;resolve(m)}})},3500);
-    fetch(r).then(res=>{clearTimeout(t); if(res&&res.ok){const cp=res.clone(); caches.open(C).then(c=>c.put(key,cp))} if(!done){done=true;resolve(res)}})
+    const t=setTimeout(()=>{fromCache().then(m=>{if(m&&!done){done=true;resolve(m)}})},waitMs);
+    fetch(r,{cache:page?'no-cache':'default'}).then(res=>{clearTimeout(t); if(res&&res.ok){const cp=res.clone(); caches.open(C).then(c=>c.put(key,cp))} if(!done){done=true;resolve(res)}})
       .catch(()=>{clearTimeout(t); fromCache().then(m=>{if(!done){done=true;resolve(m||Response.error())}})});
   }));
 });
