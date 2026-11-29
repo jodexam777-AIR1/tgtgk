@@ -7,7 +7,10 @@
 /* v29 (29 Nov, Antigravity): Live 1v1 & साथ-साथ Resume Banner + Non-destructive Back/Pause + Cross-WebView Rejoin */
 /* v30 (29 Nov, Claude): संस्कृत मॉक 12 + 13 जोड़े — data/sanskrit_mocks.js (13 mock) */
 /* v32 (29 Nov, Antigravity): 1v1 Multi-Subject & Multi-Chapter Picker + Repeat/Include-Seen Toggle */
-const C='tgtgk-v32';
+/* v33 (29 Nov, Claude + Antigravity): बाईं पट्टी में 🕉️ संस्कृत डिब्बा + अलग 🎮 खेल मोड (तंबोला 25, चिड़िया उड़, अंधेरा लैडर, पड़ाव तिजोरी) + 🎯 UP TGT स्निपर + 🌙 सेपिया व निद्रा ताला */
+/* v34 (29 Nov, Antigravity): टीम मोड V3 — 🪃 4 सवाल बाद बूमरैंग वापसी (एनीमेशन + विकल्प ऊपर-नीचे) + रिवीज़न व उधार में विकल्प शफल + अधिकतम 4 उधार */
+/* v35 (29 Nov, Claude): संस्कृत मॉक 14 जोड़ा — data/sanskrit_mocks.js (14 mock) */
+const C='tgtgk-v35';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='tgtgk-kitab').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

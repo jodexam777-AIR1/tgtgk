@@ -7,46 +7,150 @@
 <title>संस्कृत पढ़ाई — TGT</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
-<!-- संस्कृत पढ़ाई (UP TGT) — Claude, 27 Nov 2026. Bana: MUMMY GK MASTERY/24_SANSKRIT_MOCKS/_work/make_padhai.py (haath se mat badlo, script badlo). -->
+<!-- संस्कृत पढ़ाई (UP TGT) — मंजू व प्रियंका इंटरैक्टिव संस्करण (टेबल पढ़ें + 3×3 स्पॉटलाइट + संस्कृत तंबोला). -->
 <style>
   *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; background: #DCE5EE; color: #0F172A; font-family: Arial, "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
-  .shell { max-width: 520px; margin: 0 auto; min-height: 100vh; background: #F5F8FA; }
-  .hd { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 9px 11px; background: #fff; border-bottom: 1px solid #E2E8F0; }
-  .hd-ttl { font-weight: 800; font-size: 15px; flex: 1; }
-  .hb { background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 9px; padding: 6px 10px; font-weight: 800; font-size: 13px; color: #334155; text-decoration: none; }
-  .body { padding: 11px; }
+  html, body { margin: 0; padding: 0; background: #DCE5EE; color: #0F172A; font-family: Arial, "Noto Sans Devanagari", "Nirmala UI", sans-serif; font-size: 16px; line-height: 1.52; }
+  button, select { font: inherit; cursor: pointer; }
+  .shell { max-width: 540px; margin: 0 auto; min-height: 100dvh; background: #F5F8FA; display: flex; flex-direction: column; }
+  .top-sticky { position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #CBD5E1; box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+  .hd { display: flex; align-items: center; gap: 6px; padding: 8px 10px; flex-wrap: wrap; }
+  .hd-ttl { font-weight: 800; font-size: 16px; flex: 1; min-width: 120px; }
+  .hb { background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 9px; padding: 6px 10px; font-weight: 800; font-size: 14px; color: #334155; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; white-space: nowrap; }
+  .hb.sep-on { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+  .hb.play-top { background: #16A34A; border-color: #16A34A; color: #fff; }
+  .zm { display: inline-flex; gap: 4px; }
+  .zm button { border: 1px solid #CBD5E1; background: #fff; border-radius: 7px; padding: 4px 8px; font-weight: 800; font-size: 14px; min-height: 32px; }
+  .mode-bar { display: flex; gap: 6px; padding: 6px 10px 8px; background: #F8FAFC; border-top: 1px solid #EEF2F6; flex-wrap: wrap; align-items: center; }
+  .m-btn { flex: 1; min-width: 108px; min-height: 42px; border-radius: 10px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #334155; font-weight: 800; font-size: 14.5px; padding: 6px 8px; text-align: center; }
+  .m-btn.on { background: #0F172A; border-color: #0F172A; color: #FFFFFF; box-shadow: 0 2px 6px rgba(15,23,42,.18); }
+  .m-btn.close-gm { flex: none; background: #FEF2F2; border-color: #EF4444; color: #B91C1C; font-weight: 900; }
+  .body { padding: 11px; flex: 1; }
   .card { background: #fff; border: 1px solid #E3E8EE; border-radius: 14px; padding: 12px 13px; margin-bottom: 10px; box-shadow: 0 1px 5px rgba(15,23,42,.04); }
-  .intro { background: #F0FDF4; border-color: #BBF7D0; line-height: 1.7; }
-  summary { cursor: pointer; font-weight: 800; list-style: none; display: flex; align-items: center; gap: 8px; }
+  .intro { background: #F0FDF4; border-color: #BBF7D0; line-height: 1.65; font-size: 16px; }
+  summary { cursor: pointer; font-weight: 800; list-style: none; display: flex; align-items: center; gap: 8px; font-size: 16.5px; line-height: 1.45; }
   summary::-webkit-details-marker { display: none; }
-  .sec > summary { font-size: 1.05em; }
+  .sec > summary { font-size: 1.06em; }
   .sec > summary::after { content: "▾"; margin-left: auto; color: #64748B; }
   .sec[open] > summary::after { content: "▴"; }
-  .st { min-width: 22px; height: 22px; border-radius: 99px; background: #E2E8F0; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+  .st { min-width: 24px; height: 24px; border-radius: 99px; background: #E2E8F0; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
   .st.ok { background: #16A34A; color: #fff; }
-  .why { font-size: .85em; color: #9A3412; background: #FFF7ED; border-radius: 9px; padding: 6px 9px; margin: 9px 0; font-weight: 700; }
-  .sub { border: 1px solid #E2E8F0; border-radius: 10px; padding: 8px 10px; margin: 7px 0; background: #FAFCFE; }
-  .sub > summary { color: #0F766E; }
-  .lk { font-weight: 800; color: #1D4ED8; margin: 10px 0 4px; }
-  table.t { border-collapse: collapse; width: 100%; font-size: .92em; margin: 4px 0 8px; }
-  table.t th, table.t td { border: 1px solid #E2E8F0; padding: 5px 4px; text-align: center; }
-  table.t th { background: #F1F5F9; }
-  table.t td:first-child { font-weight: 700; color: #475569; }
-  ul { padding-left: 20px; line-height: 1.75; } p { line-height: 1.7; margin: 6px 0; }
-  p.v { line-height: 1.9; margin: 10px 0; }
-  .note { background: #EFF6FF; border-radius: 9px; padding: 8px 10px; color: #1E3A8A; font-weight: 700; }
-  .done-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-  .btn { border: 1px solid #CBD5E1; background: #fff; color: #334155; border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 14px; }
+  .why { font-size: 16px; color: #9A3412; background: #FFF7ED; border-radius: 9px; padding: 7px 10px; margin: 9px 0; font-weight: 700; line-height: 1.5; }
+  .sub { border: 1px solid #E2E8F0; border-radius: 10px; padding: 8px 10px; margin: 8px 0; background: #FAFCFE; }
+  .sub > summary { color: #0F766E; font-size: 16.5px; }
+  .lk { font-weight: 800; color: #1D4ED8; margin: 10px 0 4px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.5; margin: 4px 0 6px; }
+  table.t th, table.t td { border: 1px solid #CBD5E1; padding: 7px 5px; text-align: center; }
+  table.t th { background: #F1F5F9; font-weight: 800; }
+  table.t td:first-child { font-weight: 800; color: #334155; }
+  .tbl-play-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 10px; }
+  .tbl-play-btn { border: 1.5px solid #0284C7; background: #F0F9FF; color: #0369A1; border-radius: 8px; padding: 5px 10px; font-size: 14.5px; font-weight: 800; min-height: 36px; }
+  .tbl-play-btn.tb { border-color: #D97706; background: #FFFBEB; color: #92400E; }
+  ul { padding-left: 20px; line-height: 1.65; font-size: 16px; }
+  p { line-height: 1.65; margin: 6px 0; font-size: 16px; }
+  p.v { line-height: 1.85; margin: 10px 0; font-size: 16.5px; }
+  .note { background: #EFF6FF; border-radius: 9px; padding: 8px 10px; color: #1E3A8A; font-weight: 700; font-size: 16px; }
+  .done-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .btn { border: 1.5px solid #CBD5E1; background: #fff; color: #334155; border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 15px; min-height: 42px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
   .btn.g { background: #16A34A; border-color: #16A34A; color: #fff; }
-  .cnt-n { font-size: .85em; color: #15803D; font-weight: 800; }
+  .btn.p { background: #0794C7; border-color: #0794C7; color: #fff; }
+  .btn.o { background: #EA580C; border-color: #EA580C; color: #fff; }
+  .btn.r { background: #FEF2F2; border-color: #EF4444; color: #B91C1C; }
+  .btn.sm { padding: 6px 10px; font-size: 14px; min-height: 36px; }
+  .cnt-n { font-size: 15px; color: #15803D; font-weight: 800; }
+
+  /* Active Game Modes: 3x3 Spotlight & Sanskrit Tambola */
+  .gm-card { background: #FFFFFF; border: 2px solid #0794C7; border-radius: 16px; padding: 13px; margin-bottom: 12px; box-shadow: 0 6px 20px rgba(15,23,42,.08); }
+  .gm-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #E2E8F0; }
+  .gm-sel { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #94A3B8; font-size: 16px; font-weight: 800; background: #F8FAFC; color: #0F172A; }
+  .sp-grid { width: 100%; border-collapse: collapse; margin: 8px 0 10px; border: 2px solid #93C5FD; border-radius: 12px; overflow: hidden; }
+  .sp-grid th, .sp-grid td { border: 1px solid #CBD5E1; padding: 9px 6px; text-align: center; font-size: 17px; font-weight: 800; line-height: 1.42; }
+  .sp-grid th { background: #E0F2FE; color: #0369A1; font-size: 15px; }
+  .sp-grid td.rh { background: #F8FAFC; color: #475569; font-size: 15px; width: 23%; }
+  .sp-grid td.sp-active { background: #FEF3C7; border: 3px solid #D97706; color: #92400E; font-size: 18px; }
+  .sp-grid td.sp-blank { background: #0F172A; border: 3px solid #F59E0B; color: #FDE047; font-size: 19px; }
+  .sp-grid td.sp-done { background: #DCFCE7; color: #14532D; }
+  .smash-box { width: 100%; min-height: 52px; border-radius: 12px; border: 2px dashed #DC2626; background: #FFF1F2; color: #991B1B; font-weight: 900; font-size: 16.5px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .pill-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  @media (max-width: 390px) { .pill-3 { grid-template-columns: 1fr; } }
+  .tap-pill { min-height: 50px; border-radius: 12px; border: 2px solid #0284C7; background: #F0F9FF; color: #0F172A; font-size: 17px; font-weight: 900; padding: 9px 8px; line-height: 1.35; }
+  .tap-pill.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+  .tap-pill.bad { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+  .vocal-pill { display: inline-flex; align-items: center; gap: 5px; background: #FEF3C7; border: 1.5px solid #F59E0B; color: #92400E; border-radius: 99px; padding: 4px 11px; font-size: 15px; font-weight: 900; margin-top: 6px; }
+
+  /* Sanskrit Tambola 3x3 */
+  .bohani-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 10px; padding: 7px 10px; margin-bottom: 8px; font-size: 15px; font-weight: 800; color: #78350F; flex-wrap: wrap; }
+  .caller-box { background: #EFF6FF; border: 1.5px solid #93C5FD; border-left: 5px solid #0284C7; border-radius: 12px; padding: 10px 12px; margin-bottom: 9px; }
+  .t-bar { width: 100%; height: 7px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-top: 7px; }
+  .t-fill { height: 100%; background: linear-gradient(90deg, #0284C7, #16A34A); transition: width .25s linear; }
+  .t-fill.low { background: linear-gradient(90deg, #F59E0B, #DC2626); }
+  .tb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0; }
+  .tb-cell { min-height: 66px; border-radius: 12px; border: 2px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 16.5px; font-weight: 800; line-height: 1.32; padding: 7px 5px; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; word-break: break-word; }
+  .tb-cell.dab { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+  .tb-cell.dab::after { content: "✓"; position: absolute; top: 3px; right: 6px; font-size: 13px; font-weight: 900; color: #15803D; }
+  .tb-cell.bogey { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+  .tb-cell.cold { background: #1E293B; border-color: #475569; color: #FDE047; font-size: 19px; }
+  .tb-cell.won { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+  .shield-btn { width: 100%; min-height: 48px; border-radius: 11px; border: 2px solid #0284C7; background: #F0F9FF; color: #0369A1; font-size: 16px; font-weight: 900; padding: 9px 10px; margin-bottom: 8px; }
+  .shield-btn.hit { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+  .claims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+  .cl-chip { border-radius: 9px; padding: 6px 5px; text-align: center; font-size: 14px; font-weight: 800; background: #F1F5F9; border: 1px solid #CBD5E1; color: #475569; }
+  .cl-chip.won { background: #FEF3C7; border-color: #F59E0B; color: #92400E; font-weight: 900; }
+  .err-hold-box { background: #FEF2F2; border: 2px solid #DC2626; border-radius: 12px; padding: 10px 12px; margin-top: 8px; color: #991B1B; font-size: 16px; font-weight: 800; line-height: 1.5; }
+  .toast-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; width: calc(100% - 28px); max-width: 480px; z-index: 60; background: #1E293B; color: #fff; font-size: 15.5px; font-weight: 800; padding: 10px 14px; border-radius: 11px; text-align: center; pointer-events: none; }
+
+  /* Night Dark-Sepia Mode (#181512 bg / #FAF0CA text) */
+  body.sepia, .shell.sepia { background: #181512; color: #FAF0CA; }
+  .shell.sepia .top-sticky { background: #1F1B17; border-bottom-color: #3B332A; }
+  .shell.sepia .mode-bar { background: #1A1613; border-top-color: #3B332A; }
+  .shell.sepia .m-btn, .shell.sepia .hb, .shell.sepia .btn, .shell.sepia .zm button, .shell.sepia .gm-sel { background: #2B251E; border-color: #4A4035; color: #FAF0CA; }
+  .shell.sepia .m-btn.on { background: #FAF0CA; border-color: #FAF0CA; color: #181512; }
+  .shell.sepia .m-btn.close-gm, .shell.sepia .btn.r { background: #451515; border-color: #EF4444; color: #FCA5A5; }
+  .shell.sepia .hb.sep-on { background: #F59E0B; border-color: #FBBF24; color: #181512; }
+  .shell.sepia .hb.play-top, .shell.sepia .btn.g { background: #15803D; border-color: #16A34A; color: #fff; }
+  .shell.sepia .btn.p { background: #0369A1; border-color: #0284C7; color: #fff; }
+  .shell.sepia .btn.o { background: #C2410C; border-color: #EA580C; color: #fff; }
+  .shell.sepia .card, .shell.sepia .gm-card { background: #231E19; border-color: #3B332A; color: #FAF0CA; }
+  .shell.sepia .intro { background: #172B1F; border-color: #166534; color: #DCFCE7; }
+  .shell.sepia .why, .shell.sepia .bohani-bar { background: #2D2316; border-color: #785525; color: #FDE68A; }
+  .shell.sepia .sub { background: #1D1915; border-color: #3B332A; }
+  .shell.sepia .sub > summary { color: #5EEAD4; }
+  .shell.sepia .lk { color: #7DD3FC; }
+  .shell.sepia .note, .shell.sepia .caller-box { background: #1B2738; border-color: #38BDF8; color: #E0F2FE; }
+  .shell.sepia table.t th, .shell.sepia .sp-grid th { background: #2B251E; color: #BAE6FD; border-color: #4A4035; }
+  .shell.sepia table.t td, .shell.sepia .sp-grid td { border-color: #4A4035; color: #FAF0CA; }
+  .shell.sepia table.t td:first-child, .shell.sepia .sp-grid td.rh { background: #26201A; color: #D6CBB5; }
+  .shell.sepia .sp-grid td.sp-active { background: #423113; border-color: #F59E0B; color: #FDE68A; }
+  .shell.sepia .sp-grid td.sp-done, .shell.sepia .tb-cell.dab, .shell.sepia .tap-pill.ok, .shell.sepia .shield-btn.hit { background: #143823; border-color: #22C55E; color: #DCFCE7; }
+  .shell.sepia .tb-cell, .shell.sepia .tap-pill, .shell.sepia .shield-btn, .shell.sepia .tbl-play-btn { background: #2B251E; border-color: #38BDF8; color: #FAF0CA; }
+  .shell.sepia .tbl-play-btn.tb { border-color: #F59E0B; color: #FDE68A; }
+  .shell.sepia .tb-cell.bogey, .shell.sepia .tap-pill.bad, .shell.sepia .smash-box, .shell.sepia .err-hold-box { background: #421818; border-color: #EF4444; color: #FECACA; }
+  .shell.sepia .tb-cell.won, .shell.sepia .cl-chip.won { background: #423113; border-color: #F59E0B; color: #FDE68A; }
+  .shell.sepia .cl-chip { background: #2B251E; border-color: #4A4035; color: #D6CBB5; }
+  .shell.sepia .cnt-n { color: #86EFAC; }
 </style>
 </head>
 <body>
-<div class="shell">
-  <div class="hd"><a class="hb" href="./index.html">← होम</a><span class="hd-ttl">📖 संस्कृत पढ़ाई (UP TGT)</span></div>
+<div class="shell" id="shellRoot">
+  <div class="top-sticky">
+    <div class="hd">
+      <a class="hb" href="./index.html">← होम</a>
+      <span class="hd-ttl" id="hdTitle">📖 संस्कृत पढ़ाई</span>
+      <a class="hb" href="./mock.html">📝 मॉक</a>
+      <button class="hb" id="btnSound" data-act="sound">🔊</button>
+      <button class="hb" id="btnSepia" data-act="sepia">🌙 सेपिया</button>
+      <span class="zm"><button data-act="z" data-d="-10">अ−</button><button data-act="z" data-d="10">अ+</button></span>
+    </div>
+    <div class="mode-bar" id="modeBar">
+      <button class="m-btn on" data-act="set-mode" data-mode="read">📖 टेबल पढ़ें</button>
+      <button class="m-btn" data-act="set-mode" data-mode="game">🎮 खेल मोड (खेल में पक्का करें)</button>
+      <button class="m-btn close-gm" id="btnCloseTop" data-act="close-game" style="display:none;">← टेबल पर वापस / ✖ खेल बंद करें</button>
+    </div>
+  </div>
   <div class="body" id="root">
-    <div class="card intro"><b>रोज़ का क्रम</b><br>1. पिछले मॉक के गलत और छोड़े सवालों की व्याख्या (मॉक के परिणाम पेज पर “✗ गलत” दबाएँ)<br>2. नीचे से अगला विषय — ऊपर से नीचे के क्रम में<br>3. पढ़ लें तो “✓ आज पढ़ लिया” दबाएँ<br>4. GK ऐप पर रोज़ थोड़ा</div>
+    <div id="gameStage" style="display:none;"></div>
+    <div id="readStage">
+    <div class="card intro"><b>रोज़ का क्रम</b><br>1. पिछले मॉक के गलत और छोड़े सवालों की व्याख्या (मॉक के परिणाम पेज पर “✗ गलत” दबाएँ)<br>2. किसी भी टेबल के नीचे <b>“🎮 खेल में पक्का करें”</b> दबाकर <b>🕳️ 3×3 स्पॉटलाइट</b> या <b>🎟️ संस्कृत तंबोला</b> खेलें<br>3. पढ़ या खेल लें तो “✓ आज पढ़ लिया” दबाएँ</div>
 <details class="card sec" data-sid="dhatu"><summary><span class="st" id="st-dhatu"></span><span class="tt">1. धातुरूप — 16 धातु, 5 लकार</span></summary>
 <div class="why">मॉक 1 में धातुरूप + वाच्य = 8 में 4 सही। हर धातु खोलकर लट्, लोट्, लृट्, लङ्, विधिलिङ् देखें।</div>
 <div class="cnt"><details class="sub"><summary>भू</summary><div class="lk">लट्</div>
@@ -375,25 +479,135 @@
 <details class="sub"><summary>अस्मद् — सर्वनाम (तीनों लिङ्ग समान)</summary><table class="t"><tr><th>विभक्ति</th><th>एकवचन</th><th>द्विवचन</th><th>बहुवचन</th></tr><tr><td>प्रथमा</td><td>अहम्</td><td>आवाम्</td><td>वयम्</td></tr><tr><td>द्वितीया</td><td>माम्</td><td>आवाम्</td><td>अस्मान्</td></tr><tr><td>तृतीया</td><td>मया</td><td>आवाभ्याम्</td><td>अस्माभिः</td></tr><tr><td>चतुर्थी</td><td>मह्यम्</td><td>आवाभ्याम्</td><td>अस्मभ्यम्</td></tr><tr><td>पञ्चमी</td><td>मत्</td><td>आवाभ्याम्</td><td>अस्मत्</td></tr><tr><td>षष्ठी</td><td>मम</td><td>आवयोः</td><td>अस्माकम्</td></tr><tr><td>सप्तमी</td><td>मयि</td><td>आवयोः</td><td>अस्मासु</td></tr></table></details></div>
 <div class="done-row"><button class="btn g" data-act="done" data-sid="shabd">✓ आज पढ़ लिया</button><span class="cnt-n" id="n-shabd"></span></div>
 </details>
+    </div>
   </div>
 </div>
+<div id="toastRoot"></div>
 <script>
 (function () {
   'use strict';
   function g(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
   function s(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+  function esc(str) { return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
   var uid = g('tgt_gk_active_user_v1', 'm') === 'p' ? 'p' : 'm';
+  var uname = uid === 'p' ? 'प्रियंका' : 'मंजू';
   var KEY = 'tgt_sk_padhai_v1_' + uid;
-  var st = g(KEY, null) || { done: {} }; if (!st.done) st.done = {};
-  var z = Number(g('tgt_gk_zoom_pct_v1', 100)); if (z >= 75 && z <= 150) document.documentElement.style.fontSize = (16 * z / 100) + 'px';
-  document.body.style.fontSize = '1rem';
-  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var st = g(KEY, null) || { done: {} };
+  if (!st.done) st.done = {};
+
+  /* Age-40 >=16px readable floor + 120% zoom friendly */
+  var rawZoom = g('tgt_gk_zoom_pct_v1', null);
+  var defZoom = uid === 'm' ? 115 : 100;
+  var z = rawZoom === null ? defZoom : Number(rawZoom);
+  if (!(z >= 85 && z <= 150)) z = defZoom;
+  function applyZoom() {
+    var px = Math.max(16, Math.round(16 * z / 10) / 10);
+    if (document.documentElement && document.documentElement.style) document.documentElement.style.fontSize = px + 'px';
+    if (document.body && document.body.style) document.body.style.fontSize = '1rem';
+  }
+  applyZoom();
+
+  var hdTitleEl = document.getElementById('hdTitle');
+  if (hdTitleEl) hdTitleEl.textContent = '📖 संस्कृत पढ़ाई · ' + uname;
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function isAfter2030() {
+    var d = new Date();
+    var m = d.getHours() * 60 + d.getMinutes();
+    return m >= (20 * 60 + 30) || m < (5 * 60);
+  }
+
+  /* Sepia Mode (#181512 bg / #FAF0CA text, auto after 20:30 unless manually overridden) */
+  var sepia = (function () {
+    var pref = g('tgt_sk_sepia_v1', null);
+    if (pref && typeof pref.on === 'boolean') {
+      if (pref.day === today() || !isAfter2030()) return pref.on;
+    }
+    return isAfter2030();
+  })();
+  function applySepia() {
+    if (document.body && document.body.classList) document.body.classList.toggle('sepia', !!sepia);
+    var sh = document.getElementById('shellRoot');
+    if (sh && sh.classList) sh.classList.toggle('sepia', !!sepia);
+    var bs = document.getElementById('btnSepia');
+    if (bs) {
+      bs.className = 'hb' + (sepia ? ' sep-on' : '');
+      bs.textContent = '🌙 सेपिया' + (sepia ? ' ✓' : '');
+    }
+  }
+  function toggleSepia(forceVal) {
+    sepia = typeof forceVal === 'boolean' ? forceVal : !sepia;
+    s('tgt_sk_sepia_v1', { on: sepia, day: today() });
+    applySepia();
+  }
+
+  /* Soft Sine/Triangle WebAudio (240-520 Hz, ZERO harsh waveforms) */
+  var soundOn = g('tgt_sk_sound_v1', true) !== false;
+  var audioCtx = null;
+  function updateSoundBtn() {
+    var b = document.getElementById('btnSound');
+    if (b) b.textContent = soundOn ? '🔊' : '🔇';
+  }
+  function playChime(kind) {
+    if (!soundOn) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var now = audioCtx.currentTime;
+      var seq = kind === 'ok' ? [[384, 0, 0.08, 'triangle'], [512, 0.07, 0.10, 'sine']]
+        : kind === 'jackpot' ? [[330, 0, 0.08, 'triangle'], [415, 0.08, 0.09, 'triangle'], [520, 0.16, 0.14, 'sine']]
+        : kind === 'bad' ? [[285, 0, 0.09, 'triangle'], [242, 0.08, 0.10, 'sine']]
+        : [[440, 0, 0.06, 'sine']];
+      for (var i = 0; i < seq.length; i++) {
+        var n = seq[i];
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = n[3];
+        osc.frequency.setValueAtTime(n[0], now + n[1]);
+        gain.gain.setValueAtTime(0.055, now + n[1]);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + n[1] + n[2]);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + n[1]);
+        osc.stop(now + n[1] + n[2] + 0.01);
+      }
+    } catch (_) {}
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var tr = document.getElementById('toastRoot');
+    if (!tr) return;
+    if (toastTimer) clearTimeout(toastTimer);
+    if (!msg) { tr.innerHTML = ''; return; }
+    tr.innerHTML = '<div class="toast-bar">' + esc(msg) + '</div>';
+    toastTimer = setTimeout(function () { tr.innerHTML = ''; }, 2700);
+  }
+
   var MON = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुला', 'अग', 'सितं', 'अक्टू', 'नवं', 'दिसं'];
   function pretty(t) { var p = t.split('-'); return Number(p[2]) + ' ' + MON[Number(p[1]) - 1]; }
+  function markSectionDone(sid) {
+    if (!sid) return;
+    var arr = st.done[sid] || [];
+    if (arr.indexOf(today()) < 0) arr.push(today());
+    st.done[sid] = arr;
+    st.t = Date.now();
+    s(KEY, st);
+    paint();
+    try { if (window.tgtSync) window.tgtSync(true, 'padhai'); } catch (_) {}
+  }
   function paint() {
+    if (!document.querySelectorAll) return;
     var els = document.querySelectorAll('[data-sid]');
     for (var i = 0; i < els.length; i++) {
-      var id = els[i].getAttribute('data-sid'); if (els[i].tagName !== 'DETAILS') continue;
+      var id = els[i].getAttribute('data-sid');
+      if (els[i].tagName !== 'DETAILS') continue;
       var arr = st.done[id] || [], b = document.getElementById('st-' + id), n = document.getElementById('n-' + id);
       if (b) { b.className = 'st' + (arr.length ? ' ok' : ''); b.textContent = arr.length ? '✓' : ''; }
       if (n) n.textContent = arr.length ? ('पढ़ा: ' + arr.length + ' बार · आख़िरी ' + pretty(arr[arr.length - 1])) : '';
@@ -401,14 +615,1115 @@
       if (btn) btn.textContent = (arr.indexOf(today()) >= 0) ? '✓ आज पढ़ लिया (हो गया)' : '✓ आज पढ़ लिया';
     }
   }
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('[data-act="done"]') : null; if (!t) return;
-    var id = t.getAttribute('data-sid'), arr = st.done[id] || [];
-    if (arr.indexOf(today()) < 0) arr.push(today());
-    st.done[id] = arr; st.t = Date.now(); s(KEY, st); paint();
-    try { if (window.tgtSync) window.tgtSync(true, 'padhai'); } catch (_) {}
+
+  /* ===== Grapheme-Safe Short Form (<=18 chars) & Confusable Trap Engine ===== */
+  function splitGraphemes(str) {
+    var clean = String(str || '').trim();
+    if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+      var seg = new Intl.Segmenter('hi', { granularity: 'grapheme' });
+      return Array.from(seg.segment(clean), function (x) { return x.segment; });
+    }
+    return clean.match(/[\u0900-\u097F](?:[\u093C\u094D][\u0900-\u097F])*[\u093E-\u094C\u0901-\u0903]?|[0-9]+|[A-Za-z]+|\s+|./gu) || [clean];
+  }
+
+  function compactForm(raw) {
+    var c = String(raw || '').replace(/\s+/g, ' ').trim();
+    c = c.replace(/\s*\([^)]*\)/g, '').trim();
+    if (c.length <= 18) return c;
+    if (c.indexOf('/') >= 0) {
+      var parts = c.split('/').map(function (x) { return x.trim(); }).filter(Boolean);
+      var best = null;
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].length <= 18 && !/तात्$/.test(parts[i])) { best = parts[i]; break; }
+      }
+      if (!best) best = parts[0] || c;
+      if (best.length <= 18) return best;
+      c = best;
+    }
+    var gs = splitGraphemes(c), out = '';
+    for (var j = 0; j < gs.length; j++) {
+      if ((out + gs[j]).length > 17) { out += '…'; break; }
+      out += gs[j];
+    }
+    return out || c.slice(0, 18);
+  }
+
+  var TRAP_MAP = {
+    'घ्नन्ति': 'हनन्ति', 'हन्ति': 'हनति', 'हंसि': 'हनसि', 'हन्मि': 'हनामि', 'घ्नन्तु': 'हनन्तु',
+    'जहि / हतात्': 'हन / हनतात्', 'जहि': 'हन', 'हतात् / हन्तु': 'हनतु', 'अघ्नन्': 'अहनन्',
+    'अहन्': 'अहनत्', 'हन्यात्': 'हनेत्', 'हन्युः': 'हनेयुः', 'ददति / ददते': 'ददान्ति',
+    'ददति': 'ददान्ति', 'दत्ते / ददाति': 'ददति', 'देहि': 'दद', 'दद्यात्': 'ददेत्', 'ददीत / दद्यात्': 'ददेत्',
+    'बिभेति': 'भयति', 'बिभ्यति': 'बिभयन्ति', 'बिभियात् / बिभीयात्': 'बिभेत्', 'अबिभयुः': 'अबिभन्',
+    'पृच्छति': 'प्रच्छति', 'प्रक्ष्यति': 'पृच्छिष्यति', 'अपृच्छत्': 'अप्रच्छत्',
+    'पिबति': 'पाति', 'पास्यति': 'पिबिष्यति', 'दीव्यति': 'दिव्यति', 'देविष्यति': 'दीविष्यति',
+    'धोक्ष्यति': 'दुहिष्यति', 'वक्ष्यति': 'ब्रविष्यति', 'रोत्स्यति': 'रुधिष्यति',
+    'पत्युः': 'पतेः', 'पत्या': 'पतिना', 'पत्यौ': 'पतौ', 'हरये': 'हरिणे', 'हरेः': 'हरिस्य',
+    'नदीः': 'नदीन्', 'पितॄन्': 'पितृन्', 'पितॄणाम्': 'पितृणाम्', 'रामाणाम्': 'रामानाम्',
+    'सर्वे': 'सर्वाः', 'सर्वस्मै': 'सर्वाय', 'तुभ्यम्': 'त्वया', 'मह्यम्': 'मया'
+  };
+
+  function makeTrap(form, raw, flatPeers) {
+    if (TRAP_MAP[raw]) return TRAP_MAP[raw];
+    if (TRAP_MAP[form]) return TRAP_MAP[form];
+    var base = form.split('/')[0].trim();
+    if (TRAP_MAP[base]) return TRAP_MAP[base];
+    if (/ः$/.test(base)) return base.slice(0, -1);
+    if (/ाम$/.test(base) || /ाव$/.test(base) || /थ$/.test(base)) return base + 'ः';
+    if (/त्$/.test(base)) return base.slice(0, -1);
+    if (/न्ति$/.test(base)) return base.replace(/न्ति$/, 'ति');
+    for (var i = 0; i < flatPeers.length; i++) {
+      if (flatPeers[i] && flatPeers[i] !== form) return flatPeers[i];
+    }
+    return base + 'ः';
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ===== 100% Auto-Parser of Existing HTML Tables & Lists ===== */
+  var GRIDS = [];
+  var ITEMS = [];
+  var SID_MOCK_TP = {
+    dhatu: 'dhatu', vachya: 'vachya', shukanas: 'kadambari', shivraj: 'shivraj',
+    sahitya: 'sahityadarpan', raghu: 'raghu', karak: 'karak', shabd: 'shabdroop'
+  };
+
+  function registerGrid(sid, title, colHdrs, rowHdrs, raw3x3, tblEl) {
+    var gid = 'g' + GRIDS.length;
+    var flatForms = [];
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 3; c++) {
+        flatForms.push(compactForm((raw3x3[r] && raw3x3[r][c]) || '—'));
+      }
+    }
+    var cells = [];
+    for (var r2 = 0; r2 < 3; r2++) {
+      var rowArr = [];
+      for (var c2 = 0; c2 < 3; c2++) {
+        var raw = String((raw3x3[r2] && raw3x3[r2][c2]) || '').trim();
+        var fm = compactForm(raw);
+        var pr = title + ' · ' + rowHdrs[r2] + ' ' + colHdrs[c2];
+        var peers = flatForms.filter(function (x) { return x && x !== fm; });
+        var trp = compactForm(makeTrap(fm, raw, peers));
+        if (trp === fm) trp = peers[0] || (fm + 'ः');
+        var sib = peers.find(function (x) { return x !== trp; }) || (peers[0] && peers[0] !== trp ? peers[0] : 'न कोऽपि');
+        var cellObj = {
+          r: r2, c: c2, raw: raw, form: fm, prompt: pr, trap: trp,
+          pills: [fm, trp, sib]
+        };
+        rowArr.push(cellObj);
+        if (fm && fm !== '—') {
+          ITEMS.push({
+            id: gid + '_' + r2 + '_' + c2,
+            gid: gid, sid: sid, prompt: pr, form: fm, raw: raw, trap: trp, sib: sib
+          });
+        }
+      }
+      cells.push(rowArr);
+    }
+    var keyCoords = [[0, 2], [1, 0], [1, 2], [2, 2], [0, 0], [2, 0]];
+    var spots = [];
+    for (var k = 0; k < keyCoords.length && spots.length < 4; k++) {
+      var rr = keyCoords[k][0], cc = keyCoords[k][1];
+      if (cells[rr] && cells[rr][cc] && cells[rr][cc].form) spots.push({ r: rr, c: cc });
+    }
+    var gObj = { gid: gid, sid: sid, title: title, colHdrs: colHdrs, rowHdrs: rowHdrs, cells: cells, spots: spots };
+    GRIDS.push(gObj);
+    if (tblEl && tblEl.parentNode) {
+      var bar = document.createElement('div');
+      bar.className = 'tbl-play-bar';
+      bar.innerHTML = '<button class="tbl-play-btn" data-act="play-grid" data-gid="' + gid + '" data-mode="spotlight">🎮 खेल मोड · 🕳️ 3×3 स्पॉटलाइट</button>' +
+        '<button class="tbl-play-btn tb" data-act="play-grid" data-gid="' + gid + '" data-mode="tambola">🎟️ तंबोला</button>';
+      if (tblEl.nextSibling) tblEl.parentNode.insertBefore(bar, tblEl.nextSibling);
+      else tblEl.parentNode.appendChild(bar);
+    }
+    return gObj;
+  }
+
+  function registerPairPack(sid, secTitle, pairs, anchorEl) {
+    if (!pairs || pairs.length < 3) return;
+    var padded = pairs.slice();
+    while (padded.length < 9) padded.push(pairs[padded.length % pairs.length]);
+    for (var offset = 0; offset + 9 <= padded.length; offset += 9) {
+      var chunk = padded.slice(offset, offset + 9);
+      var gid = 'g' + GRIDS.length;
+      var allForms = chunk.map(function (p) { return compactForm(p.a); });
+      var cells = [];
+      for (var r = 0; r < 3; r++) {
+        var rowArr = [];
+        for (var c = 0; c < 3; c++) {
+          var p = chunk[r * 3 + c];
+          var fm = compactForm(p.a);
+          var peers = allForms.filter(function (x) { return x && x !== fm; });
+          var trp = compactForm(makeTrap(fm, p.a, peers));
+          var sib = peers.find(function (x) { return x !== trp; }) || 'अन्य रूप';
+          rowArr.push({
+            r: r, c: c, raw: p.a, form: fm, prompt: p.q, trap: trp,
+            pills: [fm, trp, sib]
+          });
+          ITEMS.push({ id: gid + '_' + r + '_' + c, gid: gid, sid: sid, prompt: p.q, form: fm, raw: p.a, trap: trp, sib: sib });
+        }
+        cells.push(rowArr);
+      }
+      var ttl = secTitle + (padded.length > 9 ? ' (भाग ' + (Math.floor(offset / 9) + 1) + ')' : '');
+      GRIDS.push({
+        gid: gid, sid: sid, title: ttl,
+        colHdrs: ['स्तम्भ १', 'स्तम्भ २', 'स्तम्भ ३'],
+        rowHdrs: ['पंक्ति १', 'पंक्ति २', 'पंक्ति ३'],
+        cells: cells,
+        spots: [{ r: 0, c: 0 }, { r: 0, c: 2 }, { r: 1, c: 1 }, { r: 2, c: 2 }]
+      });
+      if (offset === 0 && anchorEl && anchorEl.parentNode) {
+        var bar = document.createElement('div');
+        bar.className = 'tbl-play-bar';
+        bar.innerHTML = '<button class="tbl-play-btn" data-act="play-grid" data-gid="' + gid + '" data-mode="spotlight">🎮 खेल मोड · 🕳️ 3×3 स्पॉटलाइट</button>' +
+          '<button class="tbl-play-btn tb" data-act="play-grid" data-gid="' + gid + '" data-mode="tambola">🎟️ तंबोला</button>';
+        if (anchorEl.nextSibling) anchorEl.parentNode.insertBefore(bar, anchorEl.nextSibling);
+        else anchorEl.parentNode.appendChild(bar);
+      }
+    }
+  }
+
+  function parseDomTables() {
+    if (!document.querySelectorAll) return;
+    var secs = document.querySelectorAll('details.sec[data-sid]');
+    for (var sIdx = 0; sIdx < secs.length; sIdx++) {
+      var secEl = secs[sIdx];
+      var sid = secEl.getAttribute('data-sid') || 'sec';
+      var secNameEl = secEl.querySelector('.tt');
+      var secName = secNameEl ? secNameEl.textContent.replace(/^\d+\.\s*/, '').trim() : sid;
+
+      if (sid === 'dhatu') {
+        var subs = secEl.querySelectorAll('details.sub');
+        for (var i = 0; i < subs.length; i++) {
+          var sub = subs[i];
+          var sumEl = sub.querySelector('summary');
+          var dName = sumEl ? sumEl.textContent.split('—')[0].trim() : 'धातु';
+          var tbls = sub.querySelectorAll('table.t');
+          if (tbls.length > 0) {
+            for (var t = 0; t < tbls.length; t++) {
+              var tb = tbls[t];
+              var prev = tb.previousElementSibling;
+              var lk = (prev && prev.classList && prev.classList.contains('lk')) ? prev.textContent.trim() : ('लकार ' + (t + 1));
+              var trs = tb.querySelectorAll('tr');
+              if (trs.length >= 4) {
+                var ch = Array.from(trs[0].querySelectorAll('th,td')).slice(1, 4).map(function (x) { return x.textContent.trim(); });
+                var rh = [], mat = [];
+                for (var r = 1; r <= 3; r++) {
+                  var tds = Array.from(trs[r].querySelectorAll('td,th')).map(function (x) { return x.textContent.trim(); });
+                  rh.push(tds[0] || '');
+                  mat.push(tds.slice(1, 4));
+                }
+                registerGrid('dhatu', dName + ' · ' + lk, ch, rh, mat, tb);
+              }
+            }
+          } else {
+            var ps = sub.querySelectorAll('p');
+            for (var pIdx = 0; pIdx < ps.length; pIdx++) {
+              var pTxt = ps[pIdx].textContent.trim();
+              if (pTxt.indexOf('|') > 0) {
+                var segs = pTxt.split('|').map(function (x) { return x.trim(); });
+                if (segs.length >= 4) {
+                  var lkName = segs[0];
+                  var rh2 = [], mat2 = [];
+                  for (var sr = 1; sr <= 3; sr++) {
+                    var kv = segs[sr].split(':');
+                    rh2.push((kv[0] || '').trim());
+                    mat2.push(((kv[1] || '').trim().split(/\s+/)).slice(0, 3));
+                  }
+                  registerGrid('dhatu', dName + ' · ' + lkName, ['एकवचन', 'द्विवचन', 'बहुवचन'], rh2, mat2, pIdx === ps.length - 1 ? ps[pIdx] : null);
+                }
+              }
+            }
+          }
+        }
+      } else if (sid === 'shabd') {
+        var sSubs = secEl.querySelectorAll('details.sub');
+        for (var j = 0; j < sSubs.length; j++) {
+          var sSub = sSubs[j];
+          var sSum = sSub.querySelector('summary');
+          var shName = sSum ? sSum.textContent.split('—')[0].trim() : 'शब्द';
+          var stb = sSub.querySelector('table.t');
+          if (!stb) continue;
+          var strs = stb.querySelectorAll('tr');
+          if (strs.length < 7) continue;
+          var sch = Array.from(strs[0].querySelectorAll('th,td')).slice(1, 4).map(function (x) { return x.textContent.trim(); });
+          var allRows = [];
+          for (var rr = 1; rr < strs.length; rr++) {
+            var stds = Array.from(strs[rr].querySelectorAll('td,th')).map(function (x) { return x.textContent.trim(); });
+            if (stds.length >= 4) allRows.push({ h: stds[0], c: stds.slice(1, 4) });
+          }
+          var slices = [[0, 1, 2], [3, 4, 5], [allRows.length - 3, allRows.length - 2, allRows.length - 1]];
+          for (var sl = 0; sl < slices.length; sl++) {
+            var idxs = slices[sl];
+            var srh = idxs.map(function (ix) { return allRows[ix].h; });
+            var smat = idxs.map(function (ix) { return allRows[ix].c; });
+            registerGrid('shabd', shName + ' (' + srh[0] + '–' + srh[2] + ')', sch, srh, smat, sl === 0 ? stb : null);
+          }
+        }
+      } else {
+        var gTbls = secEl.querySelectorAll('table.t');
+        var secPairs = [];
+        for (var gt = 0; gt < gTbls.length; gt++) {
+          var gtb = gTbls[gt];
+          var gtrs = gtb.querySelectorAll('tr');
+          if (gtrs.length < 2) continue;
+          var hdrs = Array.from(gtrs[0].querySelectorAll('th,td')).map(function (x) { return x.textContent.trim(); });
+          var tPairs = [];
+          if (hdrs.length === 4 && hdrs[0] === 'गण' && hdrs[2] === 'गण') {
+            for (var gr = 1; gr < gtrs.length; gr++) {
+              var gds = Array.from(gtrs[gr].querySelectorAll('td')).map(function (x) { return x.textContent.trim(); });
+              if (gds.length >= 4) {
+                tPairs.push({ q: gds[0] + '-गण का रूप', a: gds[1] });
+                tPairs.push({ q: gds[2] + '-गण का रूप', a: gds[3] });
+              }
+            }
+          } else {
+            for (var gr2 = 1; gr2 < gtrs.length; gr2++) {
+              var gds2 = Array.from(gtrs[gr2].querySelectorAll('td')).map(function (x) { return x.textContent.trim(); });
+              if (gds2.length >= 2 && gds2[0] && gds2[1]) {
+                tPairs.push({ q: hdrs[0] + ': "' + gds2[0] + '" ➔ ' + (hdrs[1] || 'उत्तर'), a: gds2[1] });
+              }
+            }
+          }
+          if (tPairs.length >= 3) registerPairPack(sid, secName.split(',')[0], tPairs, gtb);
+          secPairs = secPairs.concat(tPairs);
+        }
+        if (secPairs.length < 3) {
+          var lis = secEl.querySelectorAll('li');
+          for (var li = 0; li < lis.length; li++) {
+            var lt = lis[li].textContent.replace(/^⭐\s*/, '').trim();
+            var dash = lt.split(/\s*[—→:]\s*/);
+            if (dash.length >= 2) secPairs.push({ q: secName.split(' ')[0] + ' · ' + dash[1].slice(0, 36), a: dash[0] });
+          }
+          if (secPairs.length >= 3) registerPairPack(sid, secName.split(' ')[0], secPairs, null);
+        }
+      }
+
+      var dRow = secEl.querySelector('.done-row');
+      if (dRow) {
+        var playBtn = document.createElement('button');
+        playBtn.className = 'btn p sm';
+        playBtn.setAttribute('data-act', 'play-sec');
+        playBtn.setAttribute('data-sid', sid);
+        playBtn.textContent = '🎮 खेल मोड (खेल में पक्का करें)';
+        dRow.insertBefore(playBtn, dRow.firstChild);
+
+        var tbBtn = document.createElement('button');
+        tbBtn.className = 'btn o sm';
+        tbBtn.setAttribute('data-act', 'play-sec-tb');
+        tbBtn.setAttribute('data-sid', sid);
+        tbBtn.textContent = '🎟️ तंबोला';
+        dRow.insertBefore(tbBtn, playBtn.nextSibling);
+
+        var mockTp = SID_MOCK_TP[sid];
+        if (mockTp) {
+          var mLink = document.createElement('a');
+          mLink.className = 'btn sm';
+          mLink.href = './mock.html?drill=' + mockTp;
+          mLink.textContent = '⚡ 10-सवाल अभ्यास';
+          dRow.appendChild(mLink);
+        }
+      }
+    }
+  }
+
+  /* Regex fallback if executed inside a lightweight HTML-string VM mock */
+  function parseRawHtmlFallback() {
+    if (GRIDS.length > 0) return;
+    var rs = document.getElementById('readStage') || document.getElementById('root') || document.body;
+    var rawH = rs && rs.innerHTML ? String(rs.innerHTML) : '';
+    if (!rawH) return;
+    var subRe = /<details class="sub"><summary>([^<]+)<\/summary>([\s\S]*?)<\/details>/g;
+    var sm;
+    while ((sm = subRe.exec(rawH)) !== null) {
+      var titleBase = sm[1].split('—')[0].trim();
+      var blk = sm[2];
+      var lkTblRe = /(?:<div class="lk">([^<]+)<\/div>\s*)?<table class="t">([\s\S]*?)<\/table>/g;
+      var tm;
+      while ((tm = lkTblRe.exec(blk)) !== null) {
+        var lk = (tm[1] || '').trim();
+        var trs = [];
+        var trRe = /<tr>([\s\S]*?)<\/tr>/g, trm;
+        while ((trm = trRe.exec(tm[2])) !== null) {
+          var cells = [], tdRe = /<t[hd]>([\s\S]*?)<\/t[hd]>/g, tdm;
+          while ((tdm = tdRe.exec(trm[1])) !== null) cells.push(tdm[1].replace(/<[^>]+>/g, '').trim());
+          trs.push(cells);
+        }
+        if (trs.length === 4 && trs[0].length === 4) {
+          registerGrid('dhatu', titleBase + (lk ? ' · ' + lk : ''), trs[0].slice(1, 4), [trs[1][0], trs[2][0], trs[3][0]], [trs[1].slice(1, 4), trs[2].slice(1, 4), trs[3].slice(1, 4)], null);
+        } else if (trs.length >= 7 && trs[0].length === 4) {
+          registerGrid('shabd', titleBase + ' (' + trs[1][0] + '–' + trs[3][0] + ')', trs[0].slice(1, 4), [trs[1][0], trs[2][0], trs[3][0]], [trs[1].slice(1, 4), trs[2].slice(1, 4), trs[3].slice(1, 4)], null);
+        }
+      }
+    }
+  }
+
+  function ensureFallbackSeed() {
+    if (GRIDS.length > 0) return;
+    registerGrid('dhatu', 'हन् · लट्', ['एकवचन', 'द्विवचन', 'बहुवचन'], ['प्रथम', 'मध्यम', 'उत्तम'], [
+      ['हन्ति', 'हतः', 'घ्नन्ति'],
+      ['हंसि', 'हथः', 'हथ'],
+      ['हन्मि', 'हन्वः', 'हन्मः']
+    ], null);
+    registerGrid('dhatu', 'भू · लट्', ['एकवचन', 'द्विवचन', 'बहुवचन'], ['प्रथम', 'मध्यम', 'उत्तम'], [
+      ['भवति', 'भवतः', 'भवन्ति'],
+      ['भवसि', 'भवथः', 'भवथ'],
+      ['भवामि', 'भवावः', 'भवामः']
+    ], null);
+  }
+
+  parseDomTables();
+  parseRawHtmlFallback();
+  ensureFallbackSeed();
+
+  /* ===== Active Game State (Separate Mode: read vs game [spotlight | tambola]) ===== */
+  var G = {
+    mode: 'read', /* 'read' | 'spotlight' | 'tambola' */
+    lastGame: 'spotlight',
+    pts: 0,
+    stepCnt: 0,
+    sp: null,
+    tb: null
+  };
+  var tbTicker = null;
+
+  function stopTbTicker() {
+    if (tbTicker) { clearInterval(tbTicker); tbTicker = null; }
+  }
+
+  function findDefaultGridIdx(sid) {
+    if (sid) {
+      if (sid === 'dhatu') {
+        for (var h = 0; h < GRIDS.length; h++) {
+          if (GRIDS[h].title.indexOf('हन् · लट्') === 0) return h;
+        }
+      }
+      for (var i = 0; i < GRIDS.length; i++) {
+        if (GRIDS[i].sid === sid) return i;
+      }
+    }
+    for (var j = 0; j < GRIDS.length; j++) {
+      if (GRIDS[j].title.indexOf('हन् · लट्') === 0) return j;
+    }
+    return 0;
+  }
+
+  function initSpotlight(gridIdx) {
+    var idx = (typeof gridIdx === 'number' && GRIDS[gridIdx]) ? gridIdx : findDefaultGridIdx('dhatu');
+    var gr = GRIDS[idx];
+    G.sp = {
+      gIdx: idx,
+      gid: gr.gid,
+      sid: gr.sid,
+      pass: 1,
+      sIdx: 0,
+      allNine: false,
+      doneMap: {},
+      errNeedGreen: null,
+      pillsCache: {}
+    };
+  }
+
+  function activeSpotList() {
+    var gr = GRIDS[G.sp.gIdx];
+    if (!gr) return [];
+    if (G.sp.allNine) {
+      var all = [];
+      for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) all.push({ r: r, c: c });
+      return all;
+    }
+    return gr.spots;
+  }
+
+  function initTambola(filterKey) {
+    stopTbTicker();
+    var fk = filterKey || 'dhatu_star';
+    var pool = [];
+    if (fk === 'dhatu_star') {
+      pool = ITEMS.filter(function (it) {
+        return it.sid === 'dhatu' && /^(हन्|दा|भी|भू|दुह्|प्रच्छ्|गम्|लभ्|पा)\b/.test(it.prompt);
+      });
+    } else if (fk.indexOf('gid:') === 0) {
+      var targetGid = fk.slice(4);
+      var targetG = GRIDS.find(function (x) { return x.gid === targetGid; });
+      var sameSid = ITEMS.filter(function (it) { return targetG ? it.sid === targetG.sid : true; });
+      var primary = ITEMS.filter(function (it) { return it.gid === targetGid; });
+      pool = primary.concat(shuffle(sameSid));
+    } else {
+      pool = ITEMS.filter(function (it) { return it.sid === fk; });
+    }
+    if (pool.length < 12) pool = pool.concat(ITEMS);
+
+    var seenForms = {};
+    var wave = [];
+    var sourceList = fk.indexOf('gid:') === 0 ? pool : shuffle(pool);
+    if (fk === 'dhatu_star') {
+      var hanItem = ITEMS.find(function (it) { return it.form === 'घ्नन्ति' && it.prompt.indexOf('लट्') >= 0; });
+      if (hanItem) { seenForms[hanItem.form] = 1; wave.push(hanItem); }
+    }
+    for (var i = 0; i < sourceList.length && wave.length < 12; i++) {
+      var cand = sourceList[i];
+      if (!cand || !cand.form || cand.form.length > 18 || seenForms[cand.form]) continue;
+      seenForms[cand.form] = 1;
+      wave.push(cand);
+    }
+    while (wave.length < 12 && wave.length > 0) wave.push(wave[wave.length % wave.length]);
+
+    var ticketIdxs = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    var callOrder = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    var firstPresentPos = callOrder.findIndex(function (qIdx) { return qIdx < 9; });
+    if (firstPresentPos > 0) {
+      var tmp = callOrder[0]; callOrder[0] = callOrder[firstPresentPos]; callOrder[firstPresentPos] = tmp;
+    }
+
+    G.tb = {
+      filter: fk,
+      sid: wave[0] ? wave[0].sid : 'dhatu',
+      wave: wave,
+      cells: ticketIdxs,
+      dab: {},
+      bogeyCell: -1,
+      bogeys: 0,
+      shields: 0,
+      shieldUsed: {},
+      claims: { line1: false, corners: false, full: false },
+      callOrder: callOrder,
+      ci: 0,
+      secLeft: 12,
+      paused: false,
+      phase: 'call',
+      ultaOrder: shuffle([0, 1, 2, 3, 4, 5]),
+      ultaIdx: 0,
+      ultaWonCells: {},
+      ultaPillsCache: {},
+      err: null
+    };
+    startTbTicker();
+  }
+
+  function startTbTicker() {
+    stopTbTicker();
+    tbTicker = setInterval(function () {
+      if (G.mode !== 'tambola' || !G.tb || G.tb.phase !== 'call' || G.tb.paused) return;
+      G.tb.secLeft -= 1;
+      if (G.tb.secLeft <= 0) {
+        stepTambolaCall();
+        return;
+      }
+      var secEl = document.getElementById('tbSecTxt');
+      var fillEl = document.getElementById('tbSecFill');
+      if (secEl) secEl.textContent = G.tb.secLeft + 's';
+      if (fillEl) {
+        fillEl.style.width = Math.max(0, Math.round(G.tb.secLeft * 100 / 12)) + '%';
+        fillEl.className = 't-fill' + (G.tb.secLeft <= 4 ? ' low' : '');
+      }
+    }, 1000);
+  }
+
+  function stepTambolaCall() {
+    var tb = G.tb;
+    if (!tb) return;
+    tb.bogeyCell = -1;
+    if (tb.ci + 1 >= tb.callOrder.length || tb.claims.full) {
+      tb.phase = 'ulta';
+      tb.ultaIdx = 0;
+      tb.err = null;
+      stopTbTicker();
+      playChime('jackpot');
+      showToast('🔄 उल्टा तंबोला चालू! सभी 9 खाने [ ? ] पलट गए — अब बिना सहारे सही रूप चुनें!');
+    } else {
+      tb.ci += 1;
+      tb.secLeft = 12;
+    }
+    renderGame();
+  }
+
+  function checkTbMilestones() {
+    var tb = G.tb;
+    var lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8]];
+    if (!tb.claims.line1 && lines.some(function (ln) { return ln.every(function (c) { return !!tb.dab[c]; }); })) {
+      tb.claims.line1 = true;
+      G.pts += 5;
+      playChime('jackpot');
+      showToast('🎉 पहली लाइन पूरी! (+5 बोनस)');
+    }
+    if (!tb.claims.corners && [0, 2, 6, 8].every(function (c) { return !!tb.dab[c]; })) {
+      tb.claims.corners = true;
+      G.pts += 5;
+      playChime('jackpot');
+      showToast('🎊 चारों कोने पूरे! (+5 बोनस)');
+    }
+    if (!tb.claims.full && [0, 1, 2, 3, 4, 5, 6, 7, 8].every(function (c) { return !!tb.dab[c]; })) {
+      tb.claims.full = true;
+      G.pts += 10;
+      playChime('jackpot');
+    }
+  }
+
+  function syncModeBars() {
+    var inGame = G.mode !== 'read';
+    var bar = document.getElementById('modeBar');
+    if (bar && bar.querySelectorAll) {
+      var btns = bar.querySelectorAll('[data-act="set-mode"]');
+      for (var i = 0; i < btns.length; i++) {
+        var md = btns[i].getAttribute('data-mode');
+        var active = (md === 'read' && !inGame) || (md === 'game' && inGame) || (md === G.mode);
+        btns[i].className = 'm-btn' + (active ? ' on' : '');
+      }
+    }
+    var closeBtn = document.getElementById('btnCloseTop');
+    if (closeBtn) closeBtn.style.display = inGame ? 'inline-flex' : 'none';
+
+    var gs = document.getElementById('gameStage');
+    var rs = document.getElementById('readStage');
+    if (gs && gs.style) gs.style.display = inGame ? 'block' : 'none';
+    if (rs && rs.style) rs.style.display = inGame ? 'none' : 'block';
+  }
+
+  function setMode(newMode, opts) {
+    opts = opts || {};
+    if (newMode === 'read') {
+      stopTbTicker();
+      G.mode = 'read';
+      syncModeBars();
+      return;
+    }
+    var sub = newMode === 'game' ? (G.lastGame || 'spotlight') : (newMode === 'tambola' ? 'tambola' : 'spotlight');
+    G.mode = sub;
+    G.lastGame = sub;
+    if (G.mode === 'spotlight') {
+      if (typeof opts.gIdx === 'number') initSpotlight(opts.gIdx);
+      else if (opts.sid) initSpotlight(findDefaultGridIdx(opts.sid));
+      else if (!G.sp) initSpotlight(findDefaultGridIdx('dhatu'));
+      stopTbTicker();
+    } else {
+      if (opts.filter) initTambola(opts.filter);
+      else if (!G.tb) initTambola('dhatu_star');
+      else startTbTicker();
+    }
+    syncModeBars();
+    renderGame();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+  }
+
+  function gameSubChooserHtml() {
+    return '<div class="card" style="padding:9px 10px;margin-bottom:10px;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;flex-wrap:wrap;">' +
+        '<b>🎮 खेल मोड — खेल चुनें:</b>' +
+        '<button class="btn r sm" data-act="close-game">← टेबल पर वापस / ✖ खेल बंद करें</button>' +
+      '</div>' +
+      '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+        '<button class="m-btn' + (G.mode === 'spotlight' ? ' on' : '') + '" data-act="set-mode" data-mode="spotlight">🕳️ 3×3 स्पॉटलाइट खेल</button>' +
+        '<button class="m-btn' + (G.mode === 'tambola' ? ' on' : '') + '" data-act="set-mode" data-mode="tambola">🎟️ संस्कृत तंबोला</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderSpotlight() {
+    if (!G.sp) initSpotlight(0);
+    var sp = G.sp;
+    var gr = GRIDS[sp.gIdx] || GRIDS[0];
+    var list = activeSpotList();
+    var curCoord = list[sp.sIdx] || { r: 0, c: 0 };
+    var target = gr.cells[curCoord.r][curCoord.c];
+    var showVocal = ((G.stepCnt % 5) === 1);
+
+    var optsHtml = GRIDS.map(function (gItem, idx) {
+      return '<option value="' + idx + '"' + (idx === sp.gIdx ? ' selected' : '') + '>' + esc(gItem.title) + '</option>';
+    }).join('');
+
+    var tblRows = '<tr><th></th>' + gr.colHdrs.map(function (ch) { return '<th>' + esc(ch) + '</th>'; }).join('') + '</tr>';
+    for (var r = 0; r < 3; r++) {
+      tblRows += '<tr><td class="rh">' + esc(gr.rowHdrs[r]) + '</td>';
+      for (var c = 0; c < 3; c++) {
+        var cell = gr.cells[r][c];
+        var key = r + '_' + c;
+        var isTarget = (sp.pass < 3 && curCoord.r === r && curCoord.c === c);
+        var cls = '';
+        var txt = esc(cell.form);
+        if (isTarget && sp.pass === 1) {
+          cls = 'sp-active';
+        } else if (isTarget && sp.pass === 2) {
+          cls = 'sp-blank';
+          txt = '[ ? ]';
+        } else if (sp.doneMap[key]) {
+          cls = 'sp-done';
+          txt = '✓ ' + esc(cell.form);
+        }
+        tblRows += '<td class="' + cls + '">' + txt + '</td>';
+      }
+      tblRows += '</tr>';
+    }
+
+    var actionHtml = '';
+    if (sp.pass === 1) {
+      actionHtml = '<div class="caller-box">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<b>🔆 पास 1 (जाल तोड़ो · ' + (sp.sIdx + 1) + '/' + list.length + '): ' + esc(target.prompt) + '</b>' +
+            (showVocal ? '<span class="vocal-pill">🎤 ज़ोर से बोलें!</span>' : '') +
+          '</div>' +
+          '<div style="margin-top:6px;font-size:17px;">✅ सही रूप: <b style="color:#15803D;">' + esc(target.form) + '</b></div>' +
+          '<button class="smash-box" data-act="spot-smash">' +
+            '<span>❌ जाल तोड़ो: <s>' + esc(target.trap) + '</s></span>' +
+            '<span>टैप कर हटाएँ ➔</span>' +
+          '</button>' +
+        '</div>';
+    } else if (sp.pass === 2) {
+      var pKey = sp.gIdx + '_' + curCoord.r + '_' + curCoord.c;
+      if (!sp.pillsCache[pKey]) sp.pillsCache[pKey] = shuffle(target.pills);
+      var pills = sp.pillsCache[pKey];
+      var btns = pills.map(function (val) {
+        var cls = 'tap-pill';
+        if (sp.errNeedGreen) {
+          if (val === target.form) cls += ' ok';
+          else if (val === sp.errNeedGreen) cls += ' bad';
+        }
+        return '<button class="' + cls + '" data-act="spot-pill" data-val="' + esc(val) + '">' +
+          (sp.errNeedGreen && val === target.form ? '✅ ' : '') + esc(val) + '</button>';
+      }).join('');
+
+      actionHtml = '<div class="caller-box">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<b>🌑 पास 2 ([ ? ] खाली खाना भरो · ' + (sp.sIdx + 1) + '/' + list.length + '): ' + esc(target.prompt) + '</b>' +
+            '<span class="vocal-pill">' + (showVocal ? '🎤 ज़ोर से बोलें!' : '+3 / −1') + '</span>' +
+          '</div>' +
+          (sp.errNeedGreen ? '<div class="err-hold-box">ध्यान दें! "' + esc(sp.errNeedGreen) + '" जाल था — आगे बढ़ने के लिए हरे सही रूप <b>"' + esc(target.form) + '"</b> को टैप करें!</div>' : '') +
+          '<div class="pill-3">' + btns + '</div>' +
+        '</div>';
+    } else {
+      actionHtml = '<div class="card intro" style="text-align:center;">' +
+          '<div style="font-size:20px;font-weight:900;color:#15803D;">🏆 शाबाश! ' + esc(gr.title) + ' स्पॉटलाइट पक्का!</div>' +
+          '<div class="done-row" style="justify-content:center;margin-top:10px;">' +
+            '<button class="btn p" data-act="spot-next-grid">अगली 3×3 टेबल खेलें ›</button>' +
+            '<button class="btn o" data-act="spot-to-tb">🎟️ इसी का तंबोला खेलें</button>' +
+            '<button class="btn g" data-act="spot-mark-done">✓ आज पढ़ लिया दर्ज करें</button>' +
+            '<button class="btn r" data-act="close-game">← टेबल पर वापस</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    return gameSubChooserHtml() + '<div class="gm-card">' +
+      '<div class="gm-hd">' +
+        '<div><b style="font-size:17px;">🕳️ 3×3 स्पॉटलाइट · ' + esc(gr.title) + '</b> <span style="font-size:14.5px;font-weight:800;color:#0369A1;">(स्कोर: ' + G.pts + ')</span></div>' +
+        '<button class="btn r sm" data-act="close-game">✖ खेल बंद करें</button>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;margin-bottom:8px;align-items:center;flex-wrap:wrap;">' +
+        '<select class="gm-sel" style="flex:1;min-width:180px;" id="spotSelect">' + optsHtml + '</select>' +
+        '<button class="btn sm" data-act="spot-rand">🎲 रैंडम</button>' +
+        '<button class="btn sm" data-act="spot-nine">' + (sp.allNine ? '4 मुख्य खाने' : 'पूरे 9 खाने') + '</button>' +
+      '</div>' +
+      '<table class="sp-grid">' + tblRows + '</table>' +
+      actionHtml +
+    '</div>';
+  }
+
+  function renderTambola() {
+    if (!G.tb) initTambola('dhatu_star');
+    var tb = G.tb;
+    var dabCnt = Object.keys(tb.dab).length;
+    var endowed = dabCnt + 1;
+
+    var filterBar = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+      '<button class="btn sm' + (tb.filter === 'dhatu_star' ? ' p' : '') + '" data-act="tb-deck" data-f="dhatu_star">⚡ मुख्य धातुरूप</button>' +
+      '<button class="btn sm' + (tb.filter === 'shabd' ? ' p' : '') + '" data-act="tb-deck" data-f="shabd">📖 शब्दरूप</button>' +
+      '<button class="btn sm' + (tb.filter === 'vachya' ? ' p' : '') + '" data-act="tb-deck" data-f="vachya">🔄 वाच्य</button>' +
+      '<button class="btn sm' + (tb.filter === 'sahitya' ? ' p' : '') + '" data-act="tb-deck" data-f="sahitya">📜 साहित्य व छन्द</button>' +
+      '<button class="btn sm" data-act="tb-deck" data-f="' + esc(tb.filter) + '">🔄 नया टिकट</button>' +
+    '</div>';
+
+    var gridHtml = '<div class="tb-grid">';
+    for (var i = 0; i < 9; i++) {
+      var wIdx = tb.cells[i];
+      var item = tb.wave[wIdx];
+      var cls = 'tb-cell';
+      var txt = esc(item ? item.form : '');
+      if (tb.phase === 'call') {
+        if (tb.dab[i]) cls += ' dab';
+        else if (tb.bogeyCell === i) cls += ' bogey';
+        gridHtml += '<button class="' + cls + '" data-act="tb-cell" data-idx="' + i + '">' + txt + '</button>';
+      } else if (tb.phase === 'ulta') {
+        if (tb.ultaWonCells[wIdx]) {
+          cls += ' won';
+          gridHtml += '<div class="' + cls + '">✓ ' + txt + '</div>';
+        } else {
+          cls += ' cold';
+          gridHtml += '<div class="' + cls + '">[ ? ]</div>';
+        }
+      } else {
+        cls += ' won';
+        gridHtml += '<div class="' + cls + '">✓ ' + txt + '</div>';
+      }
+    }
+    gridHtml += '</div>';
+
+    var claimsHtml = '<div class="claims">' +
+      '<div class="cl-chip' + (tb.claims.line1 ? ' won' : '') + '">🎉 पहली लाइन ' + (tb.claims.line1 ? '✓' : '(+5)') + '</div>' +
+      '<div class="cl-chip' + (tb.claims.corners ? ' won' : '') + '">🎊 चारों कोने ' + (tb.claims.corners ? '✓' : '(+5)') + '</div>' +
+      '<div class="cl-chip' + (tb.claims.full ? ' won' : '') + '">👑 हाउसफुल ' + (tb.claims.full ? '✓' : '(+10)') + '</div>' +
+    '</div>';
+
+    var bodyStage = '';
+    if (tb.phase === 'call') {
+      var curQIdx = tb.callOrder[tb.ci];
+      var callItem = tb.wave[curQIdx];
+      var showVocal = ((tb.ci % 5) === 1);
+      bodyStage = '<div class="bohani-bar">' +
+          '<span>⭐ बोहनी लागू: <b>' + endowed + '/10</b> पक्का</span>' +
+          '<span>🛡️ ढाल: ' + tb.shields + ' · ⚠️ बोगी: ' + tb.bogeys + '</span>' +
+        '</div>' +
+        '<div class="caller-box">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<b>📢 कॉलर (' + (tb.ci + 1) + '/' + tb.callOrder.length + '):</b>' +
+            '<div style="display:flex;gap:6px;align-items:center;">' +
+              '<span id="tbSecTxt" style="font-weight:900;color:#0369A1;">' + tb.secLeft + 's</span>' +
+              '<button class="btn sm" style="padding:3px 8px;min-height:30px;" data-act="tb-pause">' + (tb.paused ? '▶ चलाएँ' : '⏸ रोकें') + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="font-size:18px;font-weight:900;margin-top:5px;">"' + esc(callItem ? callItem.prompt : '') + '"</div>' +
+          (showVocal ? '<div class="vocal-pill">🎤 ज़ोर से बोलें!</div>' : '') +
+          '<div class="t-bar"><div id="tbSecFill" class="t-fill' + (tb.secLeft <= 4 ? ' low' : '') + '" style="width:' + Math.round(tb.secLeft * 100 / 12) + '%"></div></div>' +
+        '</div>' +
+        gridHtml +
+        '<button class="shield-btn' + (tb.shieldUsed[tb.ci] ? ' hit' : '') + '" data-act="tb-shield">🛡️ मेरे टिकट पर नहीं (+1 बोनस · 0 निगेटिव)</button>' +
+        claimsHtml +
+        '<div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap;">' +
+          '<button class="btn sm" data-act="tb-skip-call">अगला कॉल ›</button>' +
+          '<button class="btn o sm" data-act="tb-force-ulta">🔄 अभी उल्टा तंबोला खोलें</button>' +
+        '</div>';
+    } else if (tb.phase === 'ulta') {
+      var uWIdx = tb.ultaOrder[tb.ultaIdx];
+      var uItem = tb.wave[uWIdx];
+      if (!tb.ultaPillsCache[uWIdx]) {
+        tb.ultaPillsCache[uWIdx] = shuffle([uItem.form, uItem.trap, uItem.sib]);
+      }
+      var uPills = tb.ultaPillsCache[uWIdx];
+      var err = tb.err;
+      var holdDone = err ? (!err.holdActive || (Date.now() - err.at >= 2800)) : false;
+
+      var pillBtns = uPills.map(function (val) {
+        var cls = 'tap-pill';
+        var prefix = '';
+        if (err) {
+          if (val === err.truthVal) {
+            cls += ' ok';
+            prefix = holdDone ? '👆 टैप करें ✅ ' : '✅ ';
+          } else if (val === err.wrongVal) {
+            cls += ' bad';
+            prefix = '❌ जाल: ';
+          }
+        }
+        return '<button class="' + cls + '" data-act="tb-ulta-pick" data-val="' + esc(val) + '">' + prefix + esc(val) + '</button>';
+      }).join('');
+
+      bodyStage = '<div class="caller-box">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<b>🌑 उल्टा तंबोला कोल्ड-लॉक (' + (tb.ultaIdx + 1) + '/' + tb.ultaOrder.length + ')</b>' +
+            ((tb.ultaIdx % 5 === 1) ? '<span class="vocal-pill">🎤 ज़ोर से बोलें!</span>' : '') +
+          '</div>' +
+          '<div style="font-size:18px;font-weight:900;margin-top:5px;">"' + esc(uItem.prompt) + '" का शुद्ध रूप चुनें:</div>' +
+          (err ? '<div class="err-hold-box">' +
+            (holdDone
+              ? '✅ 2.8s होल्ड पूरा! अब आगे बढ़ने के लिए हरे सही रूप <b>"' + esc(err.truthVal) + '"</b> को एक बार दोबारा टैप करें!'
+              : '⏳ 2.8 सेकंड रुकें और सही रूप देखें: <b>"' + esc(err.truthVal) + '"</b> ("' + esc(err.wrongVal) + '" गलत जाल था!)') +
+          '</div>' : '') +
+          '<div class="pill-3">' + pillBtns + '</div>' +
+        '</div>' +
+        gridHtml +
+        claimsHtml;
+    } else {
+      bodyStage = '<div class="card intro" style="text-align:center;">' +
+          '<div style="font-size:20px;font-weight:900;color:#15803D;">👑 तंबोला + उल्टा कोल्ड-लॉक पूरा! (स्कोर: ' + G.pts + ')</div>' +
+          '<div class="done-row" style="justify-content:center;margin-top:10px;">' +
+            '<button class="btn o" data-act="tb-deck" data-f="' + esc(tb.filter) + '">🎟️ नया टिकट खेलें</button>' +
+            '<button class="btn g" data-act="tb-mark-done">✓ आज पढ़ लिया दर्ज करें</button>' +
+            '<button class="btn r" data-act="close-game">← टेबल पर वापस</button>' +
+          '</div>' +
+        '</div>' +
+        gridHtml;
+    }
+
+    return gameSubChooserHtml() + '<div class="gm-card">' +
+      '<div class="gm-hd">' +
+        '<div><b style="font-size:17px;">🎟️ संस्कृत तंबोला</b> <span style="font-size:14.5px;font-weight:800;color:#0369A1;">(स्कोर: ' + G.pts + ')</span></div>' +
+        '<button class="btn r sm" data-act="close-game">✖ खेल बंद करें</button>' +
+      '</div>' +
+      filterBar +
+      bodyStage +
+    '</div>';
+  }
+
+  function renderGame() {
+    var gs = document.getElementById('gameStage');
+    if (!gs) return;
+    if (G.mode === 'spotlight') gs.innerHTML = renderSpotlight();
+    else if (G.mode === 'tambola') gs.innerHTML = renderTambola();
+    else gs.innerHTML = '';
+  }
+
+  /* ===== Game Action Handlers ===== */
+  function handleSpotSmash() {
+    if (!G.sp || G.sp.pass !== 1) return;
+    var list = activeSpotList();
+    G.pts += 2;
+    G.stepCnt += 1;
+    playChime('ok');
+    if (G.sp.sIdx + 1 >= list.length) {
+      G.sp.pass = 2;
+      G.sp.sIdx = 0;
+      showToast('🌑 पास 2 चालू: अब [ ? ] खाली खाने का सही रूप बड़े बटन से चुनें!');
+    } else {
+      G.sp.sIdx += 1;
+    }
+    renderGame();
+  }
+
+  function handleSpotPill(val) {
+    if (!G.sp || G.sp.pass !== 2) return;
+    var gr = GRIDS[G.sp.gIdx];
+    var list = activeSpotList();
+    var coord = list[G.sp.sIdx];
+    var target = gr.cells[coord.r][coord.c];
+
+    if (G.sp.errNeedGreen) {
+      if (val === target.form) {
+        G.sp.errNeedGreen = null;
+        G.sp.doneMap[coord.r + '_' + coord.c] = true;
+        G.stepCnt += 1;
+        playChime('ok');
+        if (G.sp.sIdx + 1 >= list.length) { G.sp.pass = 3; playChime('jackpot'); }
+        else G.sp.sIdx += 1;
+        renderGame();
+      }
+      return;
+    }
+
+    if (val === target.form) {
+      G.pts += 3;
+      G.stepCnt += 1;
+      G.sp.doneMap[coord.r + '_' + coord.c] = true;
+      playChime('ok');
+      if (G.sp.sIdx + 1 >= list.length) { G.sp.pass = 3; playChime('jackpot'); }
+      else G.sp.sIdx += 1;
+    } else {
+      G.pts -= 1;
+      G.sp.errNeedGreen = val;
+      playChime('bad');
+    }
+    renderGame();
+  }
+
+  function handleTbCell(cellIdx) {
+    var tb = G.tb;
+    if (!tb || tb.phase !== 'call') return;
+    var calledWIdx = tb.callOrder[tb.ci];
+    var cellWIdx = tb.cells[cellIdx];
+    if (cellWIdx === calledWIdx) {
+      if (tb.dab[cellIdx]) return;
+      tb.dab[cellIdx] = true;
+      tb.bogeyCell = -1;
+      G.pts += 3;
+      playChime('ok');
+      checkTbMilestones();
+      stepTambolaCall();
+    } else {
+      tb.bogeys += 1;
+      tb.bogeyCell = cellIdx;
+      G.pts -= 1;
+      playChime('bad');
+      showToast('⚠️ बोगी! गलत खाना दबाया (−1 अंक)');
+      renderGame();
+    }
+  }
+
+  function handleTbShield() {
+    var tb = G.tb;
+    if (!tb || tb.phase !== 'call' || tb.shieldUsed[tb.ci]) return;
+    var calledWIdx = tb.callOrder[tb.ci];
+    var onTicket = tb.cells.indexOf(calledWIdx) >= 0;
+    if (!onTicket) {
+      tb.shieldUsed[tb.ci] = true;
+      tb.shields += 1;
+      G.pts += 1;
+      playChime('ok');
+      showToast('🛡️ शाबाश! यह रूप टिकट पर नहीं था (+1 ढाल बोनस)');
+      stepTambolaCall();
+    } else {
+      playChime('bad');
+      showToast('🔎 ध्यान से देखें — यह रूप आपके 3×3 टिकट पर मौजूद है!');
+    }
+  }
+
+  function handleTbUltaPick(val) {
+    var tb = G.tb;
+    if (!tb || tb.phase !== 'ulta') return;
+    var wIdx = tb.ultaOrder[tb.ultaIdx];
+    var uItem = tb.wave[wIdx];
+
+    /* Enforce 2.8s Error Hold + Mandatory Green Re-Tap! */
+    if (tb.err) {
+      var unlocked = !tb.err.holdActive || (Date.now() - tb.err.at >= 2800);
+      if (!unlocked) {
+        showToast('⏳ अभी 2.8 सेकंड सही उत्तर को ध्यान से देखें...');
+        return;
+      }
+      if (val === tb.err.truthVal) {
+        tb.err = null;
+        tb.ultaWonCells[wIdx] = true;
+        playChime('ok');
+        if (tb.ultaIdx + 1 >= tb.ultaOrder.length) {
+          tb.phase = 'done';
+          playChime('jackpot');
+        } else {
+          tb.ultaIdx += 1;
+        }
+        renderGame();
+      } else {
+        playChime('bad');
+        showToast('👆 आगे बढ़ने के लिए हरे सही रूप "' + tb.err.truthVal + '" को टैप करें!');
+      }
+      return;
+    }
+
+    if (val === uItem.form) {
+      G.pts += 3;
+      tb.ultaWonCells[wIdx] = true;
+      playChime('ok');
+      if (tb.ultaIdx + 1 >= tb.ultaOrder.length) {
+        tb.phase = 'done';
+        playChime('jackpot');
+      } else {
+        tb.ultaIdx += 1;
+      }
+      renderGame();
+    } else {
+      G.pts -= 1;
+      playChime('bad');
+      var errObj = {
+        wrongVal: val,
+        truthVal: uItem.form,
+        at: Date.now(),
+        holdMs: 2800,
+        holdActive: true,
+        needRetap: true
+      };
+      tb.err = errObj;
+      setTimeout(function () {
+        if (G.tb && G.tb.err === errObj) {
+          errObj.holdActive = false;
+          renderGame();
+        }
+      }, 2800);
+      renderGame();
+    }
+  }
+
+  /* ===== Global Click & Change Delegation ===== */
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'spotSelect') {
+      initSpotlight(Number(e.target.value) || 0);
+      renderGame();
+    }
   });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+
+    if (act === 'done') {
+      markSectionDone(t.getAttribute('data-sid'));
+      return;
+    }
+    if (act === 'sepia') { toggleSepia(); return; }
+    if (act === 'sound') { soundOn = !soundOn; s('tgt_sk_sound_v1', soundOn); updateSoundBtn(); return; }
+    if (act === 'z') {
+      z = Math.max(85, Math.min(150, z + Number(t.getAttribute('data-d'))));
+      s('tgt_gk_zoom_pct_v1', z);
+      applyZoom();
+      return;
+    }
+
+    if (act === 'set-mode') { setMode(t.getAttribute('data-mode')); return; }
+    if (act === 'quick-play') { setMode('game'); return; }
+    if (act === 'close-game') { setMode('read'); return; }
+
+    if (act === 'play-sec') {
+      setMode('spotlight', { sid: t.getAttribute('data-sid') });
+      return;
+    }
+    if (act === 'play-sec-tb') {
+      var sid = t.getAttribute('data-sid') || 'dhatu';
+      setMode('tambola', { filter: sid === 'dhatu' ? 'dhatu_star' : sid });
+      return;
+    }
+    if (act === 'play-grid') {
+      var gid = t.getAttribute('data-gid');
+      var gMode = t.getAttribute('data-mode') || 'spotlight';
+      var gIdx = GRIDS.findIndex(function (x) { return x.gid === gid; });
+      if (gMode === 'tambola') setMode('tambola', { filter: 'gid:' + gid });
+      else setMode('spotlight', { gIdx: gIdx >= 0 ? gIdx : 0 });
+      return;
+    }
+
+    /* Spotlight actions */
+    if (act === 'spot-smash') { handleSpotSmash(); return; }
+    if (act === 'spot-pill') { handleSpotPill(t.getAttribute('data-val')); return; }
+    if (act === 'spot-rand') { initSpotlight(Math.floor(Math.random() * GRIDS.length)); renderGame(); return; }
+    if (act === 'spot-nine' && G.sp) { G.sp.allNine = !G.sp.allNine; G.sp.pass = 1; G.sp.sIdx = 0; G.sp.doneMap = {}; G.sp.errNeedGreen = null; renderGame(); return; }
+    if (act === 'spot-next-grid' && G.sp) { initSpotlight((G.sp.gIdx + 1) % GRIDS.length); renderGame(); return; }
+    if (act === 'spot-to-tb' && G.sp) { setMode('tambola', { filter: 'gid:' + G.sp.gid }); return; }
+    if (act === 'spot-mark-done' && G.sp) { markSectionDone(G.sp.sid); showToast('✓ आज की पढ़ाई दर्ज हो गई!'); return; }
+
+    /* Tambola actions */
+    if (act === 'tb-deck') { initTambola(t.getAttribute('data-f')); renderGame(); return; }
+    if (act === 'tb-cell') { handleTbCell(Number(t.getAttribute('data-idx'))); return; }
+    if (act === 'tb-shield') { handleTbShield(); return; }
+    if (act === 'tb-pause' && G.tb) { G.tb.paused = !G.tb.paused; renderGame(); return; }
+    if (act === 'tb-skip-call') { stepTambolaCall(); return; }
+    if (act === 'tb-force-ulta' && G.tb) { stopTbTicker(); G.tb.phase = 'ulta'; G.tb.ultaIdx = 0; G.tb.err = null; renderGame(); return; }
+    if (act === 'tb-ulta-pick') { handleTbUltaPick(t.getAttribute('data-val')); return; }
+    if (act === 'tb-mark-done' && G.tb) { markSectionDone(G.tb.sid); showToast('✓ आज की पढ़ाई दर्ज हो गई!'); return; }
+  });
+
+  /* #dhatu जैसे लिंक से सीधे वही विषय खुले */
+  function openFromHash() {
+    var h = String(location.hash || '').replace('#', '').replace(/[^a-z_]/g, '');
+    if (!h || !document.querySelector) return;
+    var d = document.querySelector('details[data-sid="' + h + '"]');
+    if (!d) return;
+    if (G.mode !== 'read') setMode('read');
+    d.open = true;
+    setTimeout(function () { try { d.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (_) { if (d.scrollIntoView) d.scrollIntoView(); } }, 80);
+  }
+
+  applySepia();
+  updateSoundBtn();
+  syncModeBars();
   paint();
+  openFromHash();
+  if (window.addEventListener) window.addEventListener('hashchange', openFromHash);
+
+  /* Expose clean programmatic API for automated verification & integration */
+  window.SK_PADHAI_API = {
+    getState: function () { return G; },
+    getGrids: function () { return GRIDS; },
+    getItems: function () { return ITEMS; },
+    setMode: setMode,
+    closeGame: function () { setMode('read'); },
+    spotSmash: handleSpotSmash,
+    spotPick: handleSpotPill,
+    tambolaTapCell: handleTbCell,
+    tambolaShield: handleTbShield,
+    tambolaUltaPick: handleTbUltaPick,
+    toggleSepia: toggleSepia
+  };
 })();
 </script>
 <script src="./sync.js"></script>
