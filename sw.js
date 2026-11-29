@@ -6,8 +6,8 @@
 /* v27 (28 Nov raat, Claude): 1v1 me 🤝 साथ-साथ (टीम मोड) — index.html */
 /* v29 (29 Nov, Antigravity): Live 1v1 & साथ-साथ Resume Banner + Non-destructive Back/Pause + Cross-WebView Rejoin */
 /* v30 (29 Nov, Claude): संस्कृत मॉक 12 + 13 जोड़े — data/sanskrit_mocks.js (13 mock) */
-/* v31 (29 Nov, Antigravity): 1v1 Multi-Subject & Multi-Chapter Picker + Repeat/Include-Seen Toggle */
-const C='tgtgk-v31';
+/* v32 (29 Nov, Antigravity): 1v1 Multi-Subject & Multi-Chapter Picker + Repeat/Include-Seen Toggle */
+const C='tgtgk-v32';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='tgtgk-kitab').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

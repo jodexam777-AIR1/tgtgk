@@ -414,6 +414,14 @@
   .d-res-go { background: #15803D; color: #fff; border: none; border-radius: 9px; padding: 7px 12px; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(21,128,61,.28); }
   .d-res-x { background: rgba(15,23,42,.08); color: #334155; border: none; border-radius: 7px; width: 26px; height: 26px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; flex: none; }
   .d-res-card { background: linear-gradient(160deg, #ECFDF5, #D1FAE5); border: 2px solid #16A34A; border-radius: 15px; padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 14px rgba(22,163,74,.14); }
+  .d-chk { width: 18px; height: 18px; border-radius: 5px; border: 2px solid #94A3B8; background: #fff; color: transparent; font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex: none; line-height: 1; }
+  .d-ch-row.on .d-chk { border-color: #fff; background: #fff; color: #0F172A; }
+  .d-sel-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .d-sel-tag { background: #fff; border: 1px solid #7DD3FC; color: #0C4A6E; border-radius: 99px; padding: 3px 8px; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
+  .d-pool-sw { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #F1F5F9; padding: 4px; border-radius: 11px; border: 1px solid #CBD5E1; }
+  .d-pool-b { border: 1.5px solid transparent; background: transparent; color: #475569; border-radius: 8px; padding: 7px 5px; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center; line-height: 1.3; }
+  .d-pool-b.on-new { background: #fff; border-color: #0794C7; color: #0369A1; box-shadow: 0 1px 4px rgba(15,23,42,.08); }
+  .d-pool-b.on-all { background: #ECFDF5; border-color: #16A34A; color: #14532D; box-shadow: 0 1px 4px rgba(22,163,74,.14); }
 </style>
 </head>
 <body>
@@ -896,6 +904,8 @@ const app = {
     team: null,
     subTab: 'pol',
     scope: 'ch01',
+    selFresh: true,
+    includeSeen: (function () { try { return localStorage.getItem('tgt_gk_duel_inc_seen_v1') === '1'; } catch (_) { return false; } })(),
     customRefs: null,
     customTitle: '',
     count: 30,
@@ -1060,39 +1070,68 @@ function getVaultCounts() {
   };
 }
 
+function isMultiScope(scope) {
+  return String(scope || '').startsWith('multi:');
+}
+
+function scopeChapterIds(scope) {
+  const sc = String(scope || '');
+  if (!sc || sc.startsWith('vault_')) return [];
+  if (sc === 'mix') return orderedChapterIds();
+  if (sc.startsWith('multi:')) {
+    const seen = new Set();
+    const out = [];
+    sc.slice(6).split(',').forEach(raw => {
+      const cid = raw.trim();
+      if (cid && CHAPTER_BANK[cid] && !seen.has(cid)) { seen.add(cid); out.push(cid); }
+    });
+    return out;
+  }
+  if (CHAPTER_BANK[sc]) return [sc];
+  return [];
+}
+
+function encodeScopeFromIds(ids) {
+  const want = new Set((ids || []).filter(cid => CHAPTER_BANK[cid]));
+  const ordered = orderedChapterIds().filter(cid => want.has(cid));
+  if (!ordered.length) return orderedChapterIds()[0] || 'ch01';
+  if (ordered.length === 1) return ordered[0];
+  return 'multi:' + ordered.join(',');
+}
+
+function formatDuelScopeTitle(scope) {
+  const sc = String(scope || '');
+  if (sc.startsWith('vault_')) return app.duel.customTitle || 'मेरे सवाल';
+  if (sc === 'mix') return 'सभी मिक्स सवाल';
+  const ids = scopeChapterIds(sc);
+  if (!ids.length) return 'पाठ';
+  if (ids.length === 1) return CHAPTER_BANK[ids[0]].title;
+  if (ids.length === 2) return CHAPTER_BANK[ids[0]].title + ' + ' + CHAPTER_BANK[ids[1]].title;
+  return CHAPTER_BANK[ids[0]].title + ' व ' + (ids.length - 1) + ' और पाठ (' + ids.length + ' पाठ)';
+}
+
 function getDuelScopeCounts(scope) {
   if (scope && String(scope).startsWith('vault_')) {
     const n = Array.isArray(app.duel.customRefs) ? app.duel.customRefs.length : 0;
     return { total: n, unseen: n, seen: 0 };
   }
-  if (scope === 'mix') {
-    let total = 0, unseen = 0;
-    Object.keys(CHAPTER_BANK).forEach(cid => {
-      const ch = CHAPTER_BANK[cid];
-      const p = getChProg(cid);
-      ch.questions.forEach(q => {
-        total++;
-        if (!p.duelSeen[q.id]) unseen++;
-      });
+  const ids = scopeChapterIds(scope);
+  if (!ids.length) return { total: 0, unseen: 0, seen: 0 };
+  let total = 0, unseen = 0;
+  ids.forEach(cid => {
+    const ch = CHAPTER_BANK[cid];
+    if (!ch) return;
+    const p = getChProg(cid);
+    ch.questions.forEach(q => {
+      total++;
+      if (!p.duelSeen[q.id]) unseen++;
     });
-    return { total, unseen, seen: total - unseen };
-  }
-  const ch = CHAPTER_BANK[scope];
-  if (!ch) return { total: 0, unseen: 0, seen: 0 };
-  const p = getChProg(scope);
-  let unseen = 0;
-  ch.questions.forEach(q => {
-    if (!p.duelSeen[q.id]) unseen++;
   });
-  return { total: ch.questions.length, unseen, seen: ch.questions.length - unseen };
+  return { total, unseen, seen: total - unseen };
 }
 
 function resetDuelScopePool(scope) {
-  if (scope === 'mix') {
-    Object.keys(CHAPTER_BANK).forEach(cid => { getChProg(cid).duelSeen = {}; });
-  } else if (CHAPTER_BANK[scope]) {
-    getChProg(scope).duelSeen = {};
-  }
+  scopeChapterIds(scope).forEach(cid => { getChProg(cid).duelSeen = {}; });
   saveUserData(app.userId, app.userData);
 }
 
@@ -1848,15 +1887,18 @@ function getDuelSubIdForScope(scope) {
   const sc = String(scope || '');
   if (sc.startsWith('vault_')) return 'vault';
   if (sc === 'mix') return 'mix';
+  const firstCid = isMultiScope(sc) ? (scopeChapterIds(sc)[0] || 'ch01') : sc;
   for (const s of ROADMAP) {
-    if (s.chapters.some(c => c.liveId === sc)) return s.id;
+    if (s.chapters.some(c => c.liveId === firstCid)) return s.id;
   }
-  if (CHAPTER_BANK[sc]) return subjectIdFromText(CHAPTER_BANK[sc].subject);
+  if (CHAPTER_BANK[firstCid]) return subjectIdFromText(CHAPTER_BANK[firstCid].subject);
   return 'pol';
 }
 
 function duelPoolMax(scope) {
-  return getDuelScopeCounts(scope).unseen;
+  const sc = getDuelScopeCounts(scope);
+  if (String(scope || '').startsWith('vault_')) return sc.total;
+  return app.duel.includeSeen ? sc.total : sc.unseen;
 }
 
 function duelEffCount() {
@@ -1871,17 +1913,13 @@ function buildDuelRefs(scope, count) {
   let pool = [];
   if (scope && String(scope).startsWith('vault_')) {
     pool = Array.isArray(app.duel.customRefs) ? app.duel.customRefs.slice() : [];
-  } else if (scope === 'mix') {
-    orderedChapterIds().forEach(cid => {
+  } else {
+    const incSeen = !!app.duel.includeSeen;
+    scopeChapterIds(scope).forEach(cid => {
       const p = getChProg(cid);
       CHAPTER_BANK[cid].questions.forEach(q => {
-        if (!p.duelSeen[q.id]) pool.push({ chId: cid, qId: q.id });
+        if (incSeen || !p.duelSeen[q.id]) pool.push({ chId: cid, qId: q.id });
       });
-    });
-  } else if (CHAPTER_BANK[scope]) {
-    const p = getChProg(scope);
-    CHAPTER_BANK[scope].questions.forEach(q => {
-      if (!p.duelSeen[q.id]) pool.push({ chId: scope, qId: q.id });
     });
   }
   if (!pool.length) return [];
@@ -1945,8 +1983,7 @@ function upsertDuelHistoryFromCurrent() {
   const opDefaultName = app.userId === 'p' ? 'मंजू' : 'प्रियंका';
   const opId = app.userId === 'p' ? 'm' : 'p';
 
-  const scopeTitle = (d.room && d.room.scopeTitle)
-    || (String(d.scope || '').startsWith('vault_') ? (d.customTitle || 'मेरे सवाल') : (d.scope === 'mix' ? 'सभी मिक्स सवाल' : (CHAPTER_BANK[d.scope]?.title || 'पाठ')));
+  const scopeTitle = (d.room && d.room.scopeTitle) || formatDuelScopeTitle(d.scope);
 
   const rec = {
     id: mid,
@@ -2533,7 +2570,7 @@ function buildResumeInfoFromRoom(code, r) {
 
   const opKey = pKeys.find(k => k !== myKey && pMap[k].who !== app.userId) || pKeys.find(k => k !== myKey) || '';
   const partner = (opKey && pMap[opKey] && pMap[opKey].name) || (app.userId === 'p' ? 'मंजू' : 'प्रियंका');
-  const scopeTitle = r.scopeTitle || (CHAPTER_BANK[r.scope] ? CHAPTER_BANK[r.scope].title : 'पाठ');
+  const scopeTitle = r.scopeTitle || formatDuelScopeTitle(r.scope);
   return {
     code: String(code),
     round,
@@ -2670,9 +2707,9 @@ async function createDuelRoom(soloDirect) {
   if (app.duel.submitting) return null;
   const d = app.duel;
   const nm = readAndSaveDuelName();
-  const scCounts = getDuelScopeCounts(d.scope);
-  if (scCounts.unseen <= 0) {
-    showToast('इस पाठ के सभी सवाल पूरे हो चुके हैं — पहले नया चक्र रीसेट करें!');
+  const avail = duelPoolMax(d.scope);
+  if (avail <= 0) {
+    showToast('अभी बचे नए सवाल 0 हैं — "सारे सवाल फिर से" चुनें या रीसेट करें!');
     return null;
   }
   if (typeof document !== 'undefined') {
@@ -2681,7 +2718,7 @@ async function createDuelRoom(soloDirect) {
       const raw = parseInt(cInp.value, 10);
       if (Number.isFinite(raw) && raw >= 1) {
         d.allScope = false;
-        d.count = Math.min(scCounts.unseen, raw);
+        d.count = Math.min(avail, raw);
       }
     }
   }
@@ -2689,9 +2726,7 @@ async function createDuelRoom(soloDirect) {
   const qRefs = buildDuelRefs(d.scope, cnt);
   if (!qRefs.length) { showToast('इस पाठ में सवाल उपलब्ध नहीं हैं'); return null; }
 
-  const scopeTitle = String(d.scope || '').startsWith('vault_')
-    ? (d.customTitle || 'मेरे सवाल')
-    : (d.scope === 'mix' ? 'सभी मिक्स सवाल' : (CHAPTER_BANK[d.scope]?.title || 'पाठ'));
+  const scopeTitle = formatDuelScopeTitle(d.scope);
   d.qRefs = qRefs;
   d.qs = resolveDuelQuestions(qRefs);
   d.count = qRefs.length;
@@ -2780,9 +2815,7 @@ async function updateHostLobbySetup() {
   const cnt = duelEffCount();
   const qRefs = buildDuelRefs(d.scope, cnt);
   if (!qRefs.length) return;
-  const scopeTitle = String(d.scope || '').startsWith('vault_')
-    ? (d.customTitle || 'मेरे सवाल')
-    : (d.scope === 'mix' ? 'सभी मिक्स सवाल' : (CHAPTER_BANK[d.scope]?.title || 'पाठ'));
+  const scopeTitle = formatDuelScopeTitle(d.scope);
   d.qRefs = qRefs;
   d.qs = resolveDuelQuestions(qRefs);
   d.count = qRefs.length;
@@ -3024,20 +3057,18 @@ async function finishDuelRun() {
 
 async function rematchDuelRoom() {
   const d = app.duel;
-  const scCounts = getDuelScopeCounts(d.scope);
-  if (scCounts.unseen <= 0) {
-    showToast('इस पाठ के सभी सवाल पूरे हो चुके हैं — नया चक्र रीसेट करें!');
+  const avail = duelPoolMax(d.scope);
+  if (avail <= 0) {
+    showToast('बचे नए सवाल पूरे हो गए — "नया चक्र रीसेट" या "सारे सवाल फिर से" चुनें!');
     return;
   }
-  const cnt = Math.max(1, Math.min(scCounts.unseen, d.allScope ? scCounts.unseen : (Number(d.count) || 30)));
+  const cnt = Math.max(1, Math.min(avail, d.allScope ? avail : (Number(d.count) || 30)));
   const qRefs = buildDuelRefs(d.scope, cnt);
   if (!qRefs.length) {
     showToast('बचे हुए सवाल नहीं मिले — नया चक्र रीसेट करें!');
     return;
   }
-  const scopeTitle = String(d.scope || '').startsWith('vault_')
-    ? (d.customTitle || 'मेरे सवाल')
-    : (d.scope === 'mix' ? 'सभी मिक्स सवाल' : (CHAPTER_BANK[d.scope]?.title || 'पाठ'));
+  const scopeTitle = formatDuelScopeTitle(d.scope);
   if (d.soloPractice || !d.code) {
     const nextSoloRound = Number(d.round || 0) + 1;
     d.round = nextSoloRound;
@@ -3194,32 +3225,45 @@ function renderDuelCountSelector() {
   const d = app.duel;
   const sc = getDuelScopeCounts(d.scope);
   const isVaultScope = String(d.scope || '').startsWith('vault_');
-  if (sc.unseen <= 0) {
-    return '<div style="background:#ECFDF5;border:1.5px solid #16A34A;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:8px;">' +
-      '<div style="font-size:14px;font-weight:800;color:#14532D;">🎉 इस पाठ के सभी ' + sc.total + ' सवाल पूरे हो चुके हैं! (0 बाकी)</div>' +
-      '<div style="font-size:12px;font-weight:700;color:#166534;">एक भी सवाल दोबारा नहीं आया। नया चक्र शुरू करने पर सभी ' + sc.total + ' सवाल फिर खुल जाएँगे।</div>' +
-      '<button type="button" class="btn-grn" style="width:100%;padding:11px;font-size:13.5px;" data-act="d-reset-pool">🔄 नया चक्र शुरू करें (सभी ' + sc.total + ' सवाल फिर खोलें)</button>' +
-    '</div>';
-  }
-  const mx = sc.unseen;
-  const eff = duelEffCount();
-  const presets = [15, 30, 50].filter(n => n < mx);
-  const seenStrip = (!isVaultScope && sc.seen > 0)
-    ? '<div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:9px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;color:#92400E;">' +
-        '<span>📉 ' + sc.seen + ' हो चुके · अब सिर्फ़ <b>' + sc.unseen + ' बचे नए सवाल</b> आएंगे!</span>' +
-        '<button type="button" class="u-btn" style="background:#fff;border-color:#F59E0B;color:#92400E;font-weight:800;flex:none;" data-act="d-reset-pool">↺ रीसेट</button>' +
+  const poolToggleHtml = !isVaultScope
+    ? '<div style="display:flex;flex-direction:column;gap:5px;margin-top:2px;">' +
+        '<div style="font-size:12px;font-weight:800;color:#0F172A;">सवाल कौन-से आएं? (किए हुए भी दोबारा खेलने के लिए दायाँ बटन चुनें):</div>' +
+        '<div class="d-pool-sw">' +
+          '<button type="button" class="d-pool-b ' + (!d.includeSeen ? 'on-new' : '') + '" data-act="d-inc-seen" data-v="0">🆕 सिर्फ़ बचे नए (' + sc.unseen + ')</button>' +
+          '<button type="button" class="d-pool-b ' + (d.includeSeen ? 'on-all' : '') + '" data-act="d-inc-seen" data-v="1">🔁 सारे सवाल फिर से (' + sc.total + ')</button>' +
+        '</div>' +
       '</div>'
     : '';
-  return seenStrip +
+
+  const mx = duelPoolMax(d.scope);
+  if (mx <= 0) {
+    return poolToggleHtml +
+      '<div style="background:#ECFDF5;border:1.5px solid #16A34A;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:8px;">' +
+        '<div style="font-size:14px;font-weight:800;color:#14532D;">🎉 सभी ' + sc.total + ' सवाल एक बार पूरे हो चुके हैं! (0 नए बाकी)</div>' +
+        '<button type="button" class="btn-pri" style="width:100%;padding:11px;font-size:13.5px;background:#15803D;" data-act="d-inc-seen" data-v="1">🔁 सभी ' + sc.total + ' सवाल फिर से खेलें (किए हुए भी शामिल करें)</button>' +
+        '<button type="button" class="btn-sec" style="width:100%;padding:9px;font-size:12.5px;font-weight:800;" data-act="d-reset-pool">🔄 नया चक्र रीसेट करें</button>' +
+      '</div>';
+  }
+  const eff = duelEffCount();
+  const presets = [15, 30, 50].filter(n => n < mx);
+  const seenStrip = (!isVaultScope && !d.includeSeen && sc.seen > 0)
+    ? '<div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:9px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;color:#92400E;">' +
+        '<span>📉 ' + sc.seen + ' हो चुके · अभी सिर्फ़ <b>' + sc.unseen + ' बचे नए</b> आएंगे</span>' +
+        '<button type="button" class="u-btn" style="background:#fff;border-color:#F59E0B;color:#92400E;font-weight:800;flex:none;" data-act="d-reset-pool">↺ रीसेट</button>' +
+      '</div>'
+    : ((!isVaultScope && d.includeSeen)
+        ? '<div style="background:#ECFDF5;border:1px solid #86EFAC;border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:800;color:#14532D;">🔁 दोबारा अभ्यास चालू: किए हुए सवाल भी आएंगे (कुल <b>' + sc.total + ' सवाल</b> उपलब्ध)!</div>'
+        : '');
+  return poolToggleHtml + seenStrip +
     '<div style="font-size:12.5px;font-weight:800;margin-top:4px;display:flex;justify-content:space-between;align-items:center;">' +
       '<span>सवालों की संख्या (डिफ़ॉल्ट 30):</span>' +
-      '<span style="color:#0794C7;">बाकी नए उपलब्ध: ' + mx + (sc.seen > 0 ? ' / ' + sc.total : '') + '</span>' +
+      '<span style="color:#0794C7;">उपलब्ध: ' + mx + (!d.includeSeen && sc.seen > 0 ? ' बाकी / ' + sc.total : ' सवाल') + '</span>' +
     '</div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
       presets.map(c =>
         '<button type="button" class="u-btn ' + (!d.allScope && eff === c ? 'on' : '') + '" style="flex:1;min-width:64px;padding:7px 6px;font-size:12px;font-weight:800;" data-act="d-cnt" data-v="' + c + '">' + c + (c === 30 ? ' (डिफ़ॉल्ट)' : '') + '</button>'
       ).join('') +
-      '<button type="button" class="u-btn ' + (d.allScope || eff === mx ? 'on' : '') + '" style="flex:1;min-width:82px;padding:7px 6px;font-size:12px;font-weight:800;" data-act="d-cnt-all">' + (sc.seen > 0 ? 'बचे पूरे (' + mx + ')' : 'पूरे (' + mx + ')') + '</button>' +
+      '<button type="button" class="u-btn ' + (d.allScope || eff === mx ? 'on' : '') + '" style="flex:1;min-width:82px;padding:7px 6px;font-size:12px;font-weight:800;" data-act="d-cnt-all">' + (!d.includeSeen && sc.seen > 0 ? 'बचे पूरे (' + mx + ')' : 'पूरे (' + mx + ')') + '</button>' +
     '</div>' +
     '<div class="cnt-stepper">' +
       '<span style="font-size:12px;font-weight:700;color:#475569;flex:1;">मनचाहे सवाल (1 से ' + mx + '):</span>' +
@@ -3334,14 +3378,15 @@ function renderDuelOverviewBody(rec, isLive) {
   let actionsHtml = '';
   if (isLive) {
     const sc = getDuelScopeCounts(rec.scope);
-    const nextN = sc.unseen > 0 ? Math.min(sc.unseen, app.duel.allScope ? sc.unseen : (Number(app.duel.count) || 30)) : 0;
+    const avail = duelPoolMax(rec.scope);
+    const nextN = avail > 0 ? Math.min(avail, app.duel.allScope ? avail : (Number(app.duel.count) || 30)) : 0;
     const canRematch = isDuelHost() || app.duel.soloPractice || isFinal;
     const rematchBlk = canRematch
-      ? (sc.unseen > 0
-          ? '<button type="button" class="btn-pri" style="width:100%;height:48px;font-size:14px;border-radius:11px;" data-act="d-rematch">⚔️ अगला राउंड — बचे हुए ' + nextN + ' नए सवाल (' + sc.unseen + ' बाकी)</button>'
+      ? (avail > 0
+          ? '<button type="button" class="btn-pri" style="width:100%;height:48px;font-size:14px;border-radius:11px;" data-act="d-rematch">⚔️ अगला राउंड — ' + (app.duel.includeSeen ? (nextN + ' सवाल (फिर से अभ्यास)') : ('बचे हुए ' + nextN + ' नए सवाल (' + sc.unseen + ' बाकी)')) + '</button>'
           : '<div style="background:#ECFDF5;border:1.5px solid #16A34A;border-radius:12px;padding:11px;text-align:center;display:flex;flex-direction:column;gap:7px;">' +
-              '<div style="font-size:13px;font-weight:800;color:#14532D;">🎉 इस पाठ के सभी ' + sc.total + ' सवाल पूरे हो गए! (0 बाकी)</div>' +
-              '<button type="button" class="btn-grn" style="width:100%;padding:10px;" data-act="d-reset-rematch">🔄 नया चक्र रीसेट करके फिर खेलें (' + Math.min(30, sc.total) + ' सवाल)</button>' +
+              '<div style="font-size:13px;font-weight:800;color:#14532D;">🎉 इस सेट के सभी ' + sc.total + ' सवाल पूरे हो गए! (0 बाकी)</div>' +
+              '<button type="button" class="btn-grn" style="width:100%;padding:10px;" data-act="d-reset-rematch">🔄 फिर से खेलें (' + Math.min(30, sc.total) + ' सवाल)</button>' +
             '</div>')
       : '<div style="background:#fff;border:1px solid #DCE5EC;border-radius:11px;padding:10px;text-align:center;font-size:12.5px;font-weight:700;color:#475569;">⏳ ' + esc(op ? op.name : 'दोस्त') + ' का खेल पूरा होते ही आप अगला राउंड शुरू कर सकेंगी</div>';
 
@@ -3358,8 +3403,8 @@ function renderDuelOverviewBody(rec, isLive) {
         '<button type="button" class="btn-sec" style="font-weight:800;" data-act="open-dhist">← सभी 1v1 मैच</button>' +
         '<button type="button" class="btn-grn" data-act="d-wa-share" data-mid="' + esc(rec.id) + '">📲 WhatsApp परिणाम</button>' +
       '</div>' +
-      (CHAPTER_BANK[rec.scope]
-        ? '<button type="button" class="btn-pri" style="width:100%;padding:11px;font-size:13.5px;" data-act="dhist-play-scope" data-v="' + esc(rec.scope) + '">⚔️ ' + esc(rec.title) + ' पर 1v1 खोलें (' + (sc.unseen > 0 ? sc.unseen + ' बाकी' : '0 बाकी · रीसेट') + ')</button>'
+      ((CHAPTER_BANK[rec.scope] || isMultiScope(rec.scope))
+        ? '<button type="button" class="btn-pri" style="width:100%;padding:11px;font-size:13.5px;" data-act="dhist-play-scope" data-v="' + esc(rec.scope) + '">⚔️ ' + esc(rec.title) + ' पर 1v1 खोलें (' + (sc.unseen > 0 ? sc.unseen + ' बाकी' : 'फिर से खेलें') + ')</button>'
         : '');
   }
 
@@ -4203,7 +4248,7 @@ function renderTeamReportBody(rec, isLive) {
     '</div>' +
     (isLive ? (function () { const st = teamDayStreak(); return '<div class="tm-streak big" id="teamStreakRep">🔥 जोड़ी की लड़ी: <b>' + st.n + ' दिन</b> लगातार' + ([3, 7, 14, 21].indexOf(st.n) >= 0 ? ' — 🏅 शाबाश, ' + st.n + ' दिन की लड़ी!' : ' — कल फिर साथ खेलकर ' + (st.n + 1) + ' करो!') + '</div>'; })() : '') +
     '<button type="button" class="btn-pri" style="width:100%;margin-top:10px;padding:12px;" data-act="open-dsol" data-mid="' + esc(rec.id) + '" data-f="all" data-i="0" data-live="' + (isLive ? '1' : '0') + '">📋 सभी सवाल व व्याख्या</button>' +
-    (isLive ? '<div style="display:flex;gap:8px;margin-top:10px;"><button type="button" class="btn-grn" style="flex:1;padding:11px;" data-act="d-rematch">🔁 अगला राउंड (नए सवाल)</button><button type="button" class="btn-sec" style="flex:1;padding:11px;" data-act="d-lobby">🏠 होम</button></div>' : '');
+    (isLive ? (function () { const hasAv = duelPoolMax(app.duel.scope) > 0; return '<div style="display:flex;gap:8px;margin-top:10px;"><button type="button" class="btn-grn" style="flex:1;padding:11px;" data-act="' + (hasAv ? 'd-rematch' : 'd-reset-rematch') + '">' + (hasAv ? (app.duel.includeSeen ? '🔁 अगला राउंड (फिर से)' : '🔁 अगला राउंड (नए सवाल)') : '🔄 फिर से खेलें (सारे सवाल)') + '</button><button type="button" class="btn-sec" style="flex:1;padding:11px;" data-act="d-lobby">🏠 होम</button></div>'; })() : '');
 }
 /* ===== /TEAM_MODE_V1 ===== */
 
@@ -4402,20 +4447,27 @@ function renderDuelView() {
         '</button>'
       : '';
 
+    const selIds = (!isVaultScope && d.scope !== 'mix') ? scopeChapterIds(d.scope) : [];
+    const selSet = new Set(selIds);
+
     const subGridHtml = '<div class="d-sub-grid">' +
       vaultSubBtn +
       ROADMAP.map(sub => {
-        const liveCnt = sub.chapters.filter(c => c.liveId && CHAPTER_BANK[c.liveId]).length;
+        const liveChIds = sub.chapters.filter(c => c.liveId && CHAPTER_BANK[c.liveId]).map(c => c.liveId);
+        const liveCnt = liveChIds.length;
+        const selInSub = (!d.selFresh && d.scope !== 'mix') ? liveChIds.filter(cid => selSet.has(cid)).length : 0;
         const isOn = curSubId === sub.id;
         const st = isOn
           ? ('background:' + sub.soft + ';border-color:' + sub.color + ';border-width:2px;')
-          : (liveCnt > 0 ? '' : 'opacity:.78;');
-        const ctSt = isOn
-          ? ('background:' + sub.color + ';color:#fff;')
-          : (liveCnt > 0 ? ('background:' + sub.soft + ';color:' + sub.color + ';') : '');
+          : (selInSub > 0 ? ('background:#F0FDF4;border-color:#16A34A;border-width:1.5px;') : (liveCnt > 0 ? '' : 'opacity:.78;'));
+        const ctSt = selInSub > 0
+          ? 'background:#16A34A;color:#fff;'
+          : (isOn
+              ? ('background:' + sub.color + ';color:#fff;')
+              : (liveCnt > 0 ? ('background:' + sub.soft + ';color:' + sub.color + ';') : ''));
         return '<button type="button" class="d-sub-btn ' + (liveCnt > 0 ? 'has-live ' : '') + (isOn ? 'on' : '') + '" style="' + st + '" data-act="d-sub" data-v="' + sub.id + '">' +
           '<span class="d-sub-nm">' + sub.icon + ' ' + esc(sub.short) + '</span>' +
-          '<span class="d-sub-ct" style="' + ctSt + '">' + (liveCnt > 0 ? (liveCnt + ' पाठ') : 'जल्द') + '</span>' +
+          '<span class="d-sub-ct" style="' + ctSt + '">' + (selInSub > 0 ? ('✓ ' + selInSub + ' चुने') : (liveCnt > 0 ? (liveCnt + ' पाठ') : 'जल्द')) + '</span>' +
         '</button>';
       }).join('') +
       (() => {
@@ -4423,7 +4475,7 @@ function renderDuelView() {
         const isOn = curSubId === 'mix';
         return '<button type="button" class="d-sub-btn has-live ' + (isOn ? 'on' : '') + '" style="' + (isOn ? 'background:#F3E8FF;border-color:#7C3AED;border-width:2px;' : '') + '" data-act="d-sub" data-v="mix">' +
           '<span class="d-sub-nm">🎲 सभी मिक्स</span>' +
-          '<span class="d-sub-ct" style="' + (isOn ? 'background:#7C3AED;color:#fff;' : 'background:#F3E8FF;color:#6B21A8;') + '">' + (msc.seen === 0 ? (msc.total + ' सवाल') : (msc.unseen + ' बाकी')) + '</span>' +
+          '<span class="d-sub-ct" style="' + (isOn ? 'background:#7C3AED;color:#fff;' : 'background:#F3E8FF;color:#6B21A8;') + '">' + (d.includeSeen || msc.seen === 0 ? (msc.total + ' सवाल') : (msc.unseen + ' बाकी')) + '</span>' +
         '</button>';
       })() +
     '</div>';
@@ -4434,17 +4486,17 @@ function renderDuelView() {
       subChHeader = '2. चुना गया सेट:';
       subChListHtml = '<div class="d-ch-box scr" style="background:#F5F3FF;border-color:#C4B5FD;">' +
         '<button type="button" class="d-ch-row on" style="background:#7C3AED;border-color:#6D28D9;" data-act="d-scope" data-v="' + esc(d.scope) + '">' +
-          '<span style="display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:800;"><span class="d-ch-rd"></span><span>' + esc(d.customTitle || 'मेरे सवाल') + '</span></span>' +
+          '<span style="display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:800;"><span class="d-chk">✓</span><span>' + esc(d.customTitle || 'मेरे सवाल') + '</span></span>' +
           '<span class="d-ch-pill">' + duelPoolMax(d.scope) + ' सवाल</span>' +
         '</button>' +
       '</div>';
     } else if (curSubId === 'mix') {
       const msc = getDuelScopeCounts('mix');
-      const mlbl = msc.seen === 0 ? (msc.total + ' सवाल') : (msc.unseen + ' बाकी / ' + msc.total);
+      const mlbl = (d.includeSeen || msc.seen === 0) ? (msc.total + ' सवाल') : (msc.unseen + ' बाकी / ' + msc.total);
       subChHeader = '2. मिक्स मोड (सभी तैयार पाठ):';
       subChListHtml = '<div class="d-ch-box scr" style="background:#FAF5FF;border-color:#D8B4FE;">' +
         '<button type="button" class="d-ch-row on" style="background:#7C3AED;border-color:#6D28D9;" data-act="d-scope" data-v="mix">' +
-          '<span style="display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:800;"><span class="d-ch-rd"></span><span>🎲 सभी मिक्स (' + mlbl + ')</span></span>' +
+          '<span style="display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:800;"><span class="d-chk">✓</span><span>🎲 सभी मिक्स (' + mlbl + ')</span></span>' +
           '<span class="d-ch-pill">' + mlbl + '</span>' +
         '</button>' +
       '</div>';
@@ -4452,20 +4504,27 @@ function renderDuelView() {
       const actSub = ROADMAP.find(s => s.id === curSubId) || ROADMAP[0];
       const liveChs = actSub.chapters.filter(c => c.liveId && CHAPTER_BANK[c.liveId]);
       const soonChs = actSub.chapters.filter(c => !(c.liveId && CHAPTER_BANK[c.liveId]));
-      subChHeader = '2. ' + actSub.icon + ' ' + esc(actSub.name) + ' — पाठ चुनें (' + (liveChs.length > 0 ? (liveChs.length + ' तैयार') : 'जल्द जुड़ेंगे') + '):';
+      const allInSubSel = liveChs.length > 0 && liveChs.every(c => selSet.has(c.liveId)) && !d.selFresh;
+      subChHeader = '2. ' + actSub.icon + ' ' + esc(actSub.name) + ' — एक या कई पाठ टिक (✓) करें:';
+      const subQuickBar = liveChs.length > 1
+        ? '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap;">' +
+            '<button type="button" class="u-btn" style="font-weight:800;' + (allInSubSel ? 'background:#16A34A;color:#fff;border-color:#15803D;' : 'background:#fff;border-color:' + actSub.color + ';color:' + actSub.color + ';') + '" data-act="d-sub-all" data-v="' + actSub.id + '">' + (allInSubSel ? '✓ इस विषय के सभी चुने हैं' : ('☑ इस विषय के सभी (' + liveChs.length + ') जोड़ें')) + '</button>' +
+            (selIds.length > 1 ? '<button type="button" class="u-btn" style="background:#fff;color:#BE123C;border-color:#FDA4AF;font-weight:800;" data-act="d-clear-multi">✕ सब हटाएँ</button>' : '<span style="font-size:10.5px;font-weight:700;color:#475569;">कई पाठ व विषय जोड़ सकती हैं</span>') +
+          '</div>'
+        : '';
       const liveRows = liveChs.map(c => {
         const ch = CHAPTER_BANK[c.liveId];
         const sc = getDuelScopeCounts(ch.id);
-        const isSel = d.scope === ch.id;
-        const badgeTxt = sc.seen === 0
+        const isSel = selSet.has(ch.id);
+        const badgeTxt = (d.includeSeen || sc.seen === 0)
           ? (sc.total + ' सवाल')
-          : (sc.unseen === 0 ? '✅ 0 बाकी' : (sc.unseen + ' बाकी / ' + sc.total));
+          : (sc.unseen === 0 ? ('0 नए / ' + sc.total) : (sc.unseen + ' बाकी / ' + sc.total));
         const rowTitle = sc.seen === 0
           ? (esc(ch.title) + ' (' + sc.total + ')')
-          : (sc.unseen === 0 ? ('✅ ' + esc(ch.title) + ' (0 बाकी)') : (esc(ch.title) + ' (' + sc.unseen + ' बाकी / ' + sc.total + ')'));
+          : (sc.unseen === 0 ? ('✅ ' + esc(ch.title) + (d.includeSeen ? ' (' + sc.total + ')' : ' (0 बाकी)')) : (esc(ch.title) + ' (' + sc.unseen + ' बाकी / ' + sc.total + ')'));
         const onCss = isSel ? ('background:' + actSub.color + ';border-color:' + actSub.color + ';') : '';
         return '<button type="button" class="d-ch-row ' + (isSel ? 'on' : '') + '" style="' + onCss + '" data-act="d-scope" data-v="' + ch.id + '">' +
-          '<span style="display:flex;align-items:center;gap:8px;min-width:0;font-size:12.8px;font-weight:800;"><span class="d-ch-rd" style="' + (isSel ? 'box-shadow:inset 0 0 0 3.5px ' + actSub.color + ';' : '') + '"></span><span style="min-width:0;">' + rowTitle + '</span></span>' +
+          '<span style="display:flex;align-items:center;gap:8px;min-width:0;font-size:12.8px;font-weight:800;"><span class="d-chk" style="' + (isSel ? 'color:' + actSub.color + ';' : '') + '">✓</span><span style="min-width:0;">' + rowTitle + '</span></span>' +
           '<span class="d-ch-pill">' + badgeTxt + '</span>' +
         '</button>';
       }).join('');
@@ -4476,18 +4535,22 @@ function renderDuelView() {
         '</button>'
       ).join('');
       const emptyBanner = liveChs.length === 0
-        ? '<div style="background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:8px;padding:7px 9px;font-size:11.5px;font-weight:800;">📚 इस विषय के सवाल जल्द जुड़ेंगे — अभी ऊपर <b>🌿 पर्यावरण</b> या <b>⚖️ राजव्यवस्था</b> चुनें!</div>'
+        ? '<div style="background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:8px;padding:7px 9px;font-size:11.5px;font-weight:800;">📚 इस विषय के सवाल जल्द जुड़ेंगे — अभी ऊपर कोई तैयार विषय चुनें!</div>'
         : '';
       subChListHtml = '<div class="d-ch-box scr" style="background:' + actSub.soft + ';border-color:' + actSub.color + ';">' +
-        emptyBanner + liveRows + soonRows +
+        subQuickBar + emptyBanner + liveRows + soonRows +
       '</div>';
     }
 
     const eff = duelEffCount();
     const scCur = getDuelScopeCounts(d.scope);
-    const curScopeLabel = isVaultScope
-      ? (d.customTitle || 'मेरे सवाल')
-      : (d.scope === 'mix' ? '🎲 सभी मिक्स सवाल' : (CHAPTER_BANK[d.scope]?.title || 'पाठ'));
+    const availCur = duelPoolMax(d.scope);
+    const curScopeLabel = d.scope === 'mix' ? '🎲 सभी मिक्स सवाल' : formatDuelScopeTitle(d.scope);
+    const multiChipsHtml = selIds.length > 1
+      ? '<div class="d-sel-tags">' +
+          selIds.map(cid => '<button type="button" class="d-sel-tag" data-act="d-rm-ch" data-v="' + cid + '"><span>' + esc(CHAPTER_BANK[cid].title) + '</span><span style="color:#E11D48;">✕</span></button>').join('') +
+        '</div>'
+      : '';
     const statusPill = d.opOnline
       ? '<span style="background:#DCFCE7;color:#15803D;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:800;">🟢 ' + opDefaultName + ' ऑनलाइन</span>'
       : '<span style="background:#F1F5F9;color:#475569;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700;">⚪ ' + opDefaultName + ' ऑफ़लाइन</span>';
@@ -4511,16 +4574,19 @@ function renderDuelView() {
       '<div style="background:#fff;border:1px solid #DCE5EC;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;">' +
         '<div style="font-size:12px;font-weight:800;color:#334155;">तुम्हारा नाम (दूसरे फ़ोन पर यही दिखेगा):</div>' +
         '<input id="duelNameInp" class="name-inp" type="text" maxlength="16" value="' + esc(curName) + '" placeholder="जैसे मंजू / NITESH">' +
-        '<div style="font-size:12.5px;font-weight:800;color:#0F172A;margin-top:2px;">1. पहले विषय चुनें:</div>' +
+        '<div style="font-size:12.5px;font-weight:800;color:#0F172A;margin-top:2px;">1. विषय चुनें <span style="font-size:11px;color:#0578A3;font-weight:700;">(कई विषय भी जोड़ सकती हैं)</span>:</div>' +
         subGridHtml +
         '<div style="font-size:12.5px;font-weight:800;color:#0F172A;margin-top:2px;">' + subChHeader + '</div>' +
         subChListHtml +
-        '<div style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:800;color:#0369A1;display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-          '<span>📘 चुना पाठ: <b>' + esc(curScopeLabel) + '</b></span>' +
-          '<span>' + (scCur.unseen > 0 ? (scCur.unseen + ' बाकी') : '0 बाकी') + '</span>' +
+        '<div style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800;color:#0369A1;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+            '<span>📘 ' + (selIds.length > 1 ? ('चुने पाठ (' + selIds.length + '): <b>' + esc(curScopeLabel) + '</b>') : ('चुना पाठ: <b>' + esc(curScopeLabel) + '</b>')) + '</span>' +
+            '<span style="flex:none;">' + (d.includeSeen ? ('कुल ' + scCur.total) : (scCur.unseen > 0 ? (scCur.unseen + ' बाकी / ' + scCur.total) : ('0 बाकी / ' + scCur.total))) + '</span>' +
+          '</div>' +
+          multiChipsHtml +
         '</div>' +
         renderDuelCountSelector() +
-        (scCur.unseen > 0 ? (
+        (availCur > 0 ? (
           '<button type="button" class="btn-pri" id="duelCreateBtn" style="width:100%;height:48px;font-size:14.5px;border-radius:11px;margin-top:4px;" data-act="d-create">' +
             (d.submitting ? 'Room बन रहा है…' : '⚔️ Room बनाएँ (' + eff + ' सवाल)') +
           '</button>' +
@@ -4538,7 +4604,7 @@ function renderDuelView() {
   } else if (d.stage === 'lobby') {
     const ps = duelPlayers();
     const r = d.room || {};
-    const scTitle = r.scopeTitle || (String(d.scope || '').startsWith('vault_') ? (d.customTitle || 'मेरे सवाल') : (d.scope === 'mix' ? 'सभी मिक्स सवाल' : (CHAPTER_BANK[d.scope]?.title || 'पाठ')));
+    const scTitle = r.scopeTitle || formatDuelScopeTitle(d.scope);
     const cnt = r.count || d.qs.length || duelEffCount();
     const baseHref = (typeof location !== 'undefined' && location.origin && location.origin !== 'null')
       ? (location.origin + location.pathname)
@@ -5114,6 +5180,7 @@ function handleAction(el, ev) {
   if (act === 'dhist-play-scope') {
     const sc = el.getAttribute('data-v') || 'ch01';
     app.duel.scope = sc;
+    app.duel.selFresh = false;
     app.duel.subTab = getDuelSubIdForScope(sc);
     app.duel.customRefs = null;
     app.duel.allScope = false;
@@ -5210,9 +5277,11 @@ function handleAction(el, ev) {
   if (act === 'open-duel') {
     if ((app.view === 'quiz' || app.view === 'result') && !app.quiz.isVault && CHAPTER_BANK[app.quiz.chId]) {
       app.duel.scope = app.quiz.chId;
+      app.duel.selFresh = false;
       app.duel.customRefs = null;
-    } else if (String(app.duel.scope || '').startsWith('vault_') || (!CHAPTER_BANK[app.duel.scope] && app.duel.scope !== 'mix')) {
+    } else if (String(app.duel.scope || '').startsWith('vault_') || (!CHAPTER_BANK[app.duel.scope] && !isMultiScope(app.duel.scope) && app.duel.scope !== 'mix')) {
       app.duel.scope = orderedChapterIds()[0] || 'ch01';
+      app.duel.selFresh = true;
       app.duel.customRefs = null;
     }
     app.duel.subTab = getDuelSubIdForScope(app.duel.scope);
@@ -5241,17 +5310,20 @@ function handleAction(el, ev) {
     app.duel.subTab = sid;
     if (sid === 'mix') {
       app.duel.scope = 'mix';
+      app.duel.selFresh = false;
       app.duel.customRefs = null;
       app.duel.allScope = false;
       const mx = duelPoolMax('mix');
       app.duel.count = mx > 0 ? Math.min(30, mx) : 30;
     } else if (sid !== 'vault') {
       const subObj = ROADMAP.find(s => s.id === sid);
-      if (subObj) {
+      if (subObj && (app.duel.scope === 'mix' || String(app.duel.scope || '').startsWith('vault_') || app.duel.selFresh)) {
         const liveCids = subObj.chapters.filter(c => c.liveId && CHAPTER_BANK[c.liveId]).map(c => c.liveId);
-        if (liveCids.length > 0 && !liveCids.includes(app.duel.scope)) {
-          const nextCid = liveCids.find(cid => getDuelScopeCounts(cid).unseen > 0) || liveCids[0];
+        if (liveCids.length > 0) {
+          const nextCid = liveCids.find(cid => duelPoolMax(cid) > 0) || liveCids[0];
+          const wasMixOrVault = (app.duel.scope === 'mix' || String(app.duel.scope || '').startsWith('vault_'));
           app.duel.scope = nextCid;
+          app.duel.selFresh = !wasMixOrVault;
           app.duel.customRefs = null;
           app.duel.allScope = false;
           const mx = duelPoolMax(nextCid);
@@ -5264,12 +5336,95 @@ function handleAction(el, ev) {
   if (act === 'd-scope') {
     readAndSaveDuelName();
     const sc = el.getAttribute('data-v');
-    app.duel.scope = sc;
-    app.duel.subTab = getDuelSubIdForScope(sc);
-    if (!String(sc || '').startsWith('vault_')) app.duel.customRefs = null;
+    if (sc === 'mix' || String(sc || '').startsWith('vault_')) {
+      app.duel.scope = sc;
+      app.duel.selFresh = false;
+      app.duel.subTab = getDuelSubIdForScope(sc);
+      if (!String(sc || '').startsWith('vault_')) app.duel.customRefs = null;
+    } else if (CHAPTER_BANK[sc]) {
+      app.duel.customRefs = null;
+      const prevMax = duelPoolMax(app.duel.scope);
+      let curIds = (app.duel.selFresh || app.duel.scope === 'mix' || String(app.duel.scope || '').startsWith('vault_'))
+        ? []
+        : scopeChapterIds(app.duel.scope);
+      if (curIds.includes(sc)) {
+        if (curIds.length > 1) curIds = curIds.filter(x => x !== sc);
+      } else {
+        curIds.push(sc);
+      }
+      app.duel.selFresh = false;
+      app.duel.scope = encodeScopeFromIds(curIds);
+      const mx = duelPoolMax(app.duel.scope);
+      if (app.duel.allScope) {
+        app.duel.count = mx || 30;
+      } else if (mx > 0) {
+        app.duel.count = (prevMax < 30 && mx >= 30 && app.duel.count === prevMax) ? 30 : Math.min(mx, Math.max(1, Number(app.duel.count) || 30));
+      }
+      render(); return;
+    }
     app.duel.allScope = false;
     const mx = duelPoolMax(app.duel.scope);
     app.duel.count = mx > 0 ? Math.min(30, mx) : 30;
+    render(); return;
+  }
+  if (act === 'd-sub-all') {
+    readAndSaveDuelName();
+    const sid = el.getAttribute('data-v') || app.duel.subTab;
+    const subObj = ROADMAP.find(s => s.id === sid);
+    if (!subObj) return;
+    const liveCids = subObj.chapters.filter(c => c.liveId && CHAPTER_BANK[c.liveId]).map(c => c.liveId);
+    if (!liveCids.length) return;
+    let curIds = (app.duel.selFresh || app.duel.scope === 'mix' || String(app.duel.scope || '').startsWith('vault_'))
+      ? []
+      : scopeChapterIds(app.duel.scope);
+    const allAlready = liveCids.every(cid => curIds.includes(cid));
+    if (allAlready) {
+      const rem = curIds.filter(cid => !liveCids.includes(cid));
+      curIds = rem.length ? rem : [liveCids[0]];
+    } else {
+      liveCids.forEach(cid => { if (!curIds.includes(cid)) curIds.push(cid); });
+    }
+    app.duel.selFresh = false;
+    app.duel.customRefs = null;
+    app.duel.scope = encodeScopeFromIds(curIds);
+    const mx = duelPoolMax(app.duel.scope);
+    if (app.duel.allScope) app.duel.count = mx || 30;
+    else if (mx > 0) app.duel.count = Math.min(mx, Math.max(30, Number(app.duel.count) || 30));
+    render(); return;
+  }
+  if (act === 'd-rm-ch') {
+    readAndSaveDuelName();
+    const rmCid = el.getAttribute('data-v');
+    const curIds = scopeChapterIds(app.duel.scope).filter(cid => cid !== rmCid);
+    if (curIds.length) {
+      app.duel.scope = encodeScopeFromIds(curIds);
+      const mx = duelPoolMax(app.duel.scope);
+      if (mx > 0 && !app.duel.allScope) app.duel.count = Math.min(mx, Math.max(1, Number(app.duel.count) || 30));
+    }
+    render(); return;
+  }
+  if (act === 'd-clear-multi') {
+    readAndSaveDuelName();
+    const subObj = ROADMAP.find(s => s.id === app.duel.subTab) || ROADMAP[0];
+    const firstCid = (subObj && subObj.chapters.find(c => c.liveId && CHAPTER_BANK[c.liveId])?.liveId) || orderedChapterIds()[0] || 'ch01';
+    app.duel.scope = firstCid;
+    app.duel.selFresh = true;
+    app.duel.allScope = false;
+    const mx = duelPoolMax(firstCid);
+    app.duel.count = mx > 0 ? Math.min(30, mx) : 30;
+    render(); return;
+  }
+  if (act === 'd-inc-seen') {
+    readAndSaveDuelName();
+    const wantAll = el.getAttribute('data-v') === '1';
+    app.duel.includeSeen = wantAll;
+    try { localStorage.setItem('tgt_gk_duel_inc_seen_v1', wantAll ? '1' : '0'); } catch (_) {}
+    const mx = duelPoolMax(app.duel.scope);
+    if (app.duel.allScope) {
+      app.duel.count = mx || 30;
+    } else if (mx > 0) {
+      app.duel.count = Math.min(mx, Math.max(1, Number(app.duel.count) || 30));
+    }
     render(); return;
   }
   if (act === 'd-reset-pool') {
@@ -5427,7 +5582,7 @@ function handleAction(el, ev) {
   if (act === 'd-res-exp') { const i = Number(el.getAttribute('data-i')); app.duel.resOpenIdx = app.duel.resOpenIdx === i ? null : i; render(); return; }
   if (act === 'd-wa-room' || act === 'd-wa-invite') {
     const link = el.getAttribute('data-link') || 'https://jodexam777-air1.github.io/tgtgk/';
-    const scTitle = String(app.duel.scope || '').startsWith('vault_') ? (app.duel.customTitle || 'मेरे सवाल') : (app.duel.scope === 'mix' ? 'सभी मिक्स सवाल' : (CHAPTER_BANK[app.duel.scope]?.title || 'पाठ'));
+    const scTitle = formatDuelScopeTitle(app.duel.scope);
     openWaUrl('⚔️ TGT GK 1v1 Challenge!\nपाठ: ' + scTitle + ' (' + duelEffCount() + ' सवाल)\nRoom Code: ' + app.duel.code + '\nसीधे जुड़ने के लिए यह लिंक खोलें:\n' + link);
     return;
   }
@@ -5591,7 +5746,7 @@ if (typeof globalThis !== 'undefined') {
     importChapterData, calcMarks, handleAction, handleBackNavigation, render, getChProg, getUserStats,
     getVaultItems, getVaultCounts, getDuelScopeCounts, resetDuelScopePool, openVaultQuiz, launchVaultDuel, stepDuelSol,
     createDuelRoom, joinDuelRoom, startDuelRoom, handleDuelPick, handleDuelSkip, stepDuel, finishDuelRun, rematchDuelRoom, leaveDuelRoom,
-    pauseDuelToHome, probeResumableDuel, buildResumeInfoFromRoom,
+    pauseDuelToHome, probeResumableDuel, buildResumeInfoFromRoom, scopeChapterIds, formatDuelScopeTitle,
     startDuelMatch, sendPresence, syncLiveState, sendDuelInvite, acceptDuelInvite, rejectDuelInvite, cancelDuelInvite, advanceDuelNext
   };
 }
