@@ -1990,6 +1990,18 @@ function khelModeHomeBanner() {
     '<span class="cm-res-b" style="background:#D97706;">खेल चुनें ›</span></button>';
 }
 
+// हिन्दी मॉक (hindi_mock.html) का बटन — Claude, 2 Dec 2026 (मौसी/प्रियंका का UP TGT हिन्दी; मंजू की प्रोफ़ाइल में नहीं दिखता)
+function hiMockBanner() {
+  if (app.userId === 'm') return '';
+  const hi = safeLS('tgt_hi_mock_v1_' + app.userId, null);
+  const sm = hi && hi.sum ? hi.sum : null;
+  const sub = (sm && sm.done) ? (sm.done + '/' + sm.total + ' मॉक दिए' + (sm.last ? ' · पिछला ' + sm.last : '')) : '30 GK + 90 हिन्दी · 2 घंटे · +3/−1 · असली पेपर जैसा';
+  return '<a class="cm-res" href="./hindi_mock.html" style="background:#EEF2FF;border-bottom-color:#C7D2FE;text-decoration:none;color:inherit;">' +
+    '<div style="min-width:0;"><div style="font-size:12.5px;font-weight:800;color:#0F172A;">📝 हिन्दी मॉक टेस्ट (UP TGT)</div>' +
+    '<div style="font-size:11px;color:#4338CA;font-weight:700;">' + esc(sub) + '</div></div>' +
+    '<span class="cm-res-b" style="background:#4F46E5;">खोलें ›</span></a>';
+}
+
 // संस्कृत मॉक (mock.html) का बटन — Claude, 27 Nov 2026
 function skMockBanner() {
   const sk = safeLS('tgt_sk_mock_v1_' + app.userId, null);
@@ -2231,6 +2243,7 @@ function renderHomeView() {
     resHtml +
     vaultStripHtml +
     khelModeHomeBanner() +
+    hiMockBanner() +
     skMockBanner() +
     skPadhaiBanner() +
     '<div class="cm-book">' +

@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#C2410C">
+<title>हिन्दी मॉक — TGT</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- हिन्दी मॉक (UP TGT, प्रियंका) — 25_HINDI_MOCKS/_work/make_hindi_page.py ne mock.html se banaya; haath se mat badlo. Data: data/hindi_mocks.js -->
+<style>
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100dvh; background: #DCE5EE; color: #0F172A;
+    font-family: Arial, "Noto Sans Devanagari", "Nirmala UI", sans-serif; overflow: hidden; font-size: 16px; line-height: 1.5; }
+  .wrap { position: fixed; inset: 0; display: flex; justify-content: center; }
+  .shell { width: 100%; height: 100%; background: #F5F8FA; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  @media (min-width: 900px) { .wrap { padding: 10px 0; } .shell { max-width: 450px; border-radius: 26px; border: 5px solid #263238; box-shadow: 0 12px 36px rgba(15,23,42,.18); } }
+  .scr { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .scr::-webkit-scrollbar { width: 4px; } .scr::-webkit-scrollbar-thumb { background: rgba(15,23,42,.2); border-radius: 99px; }
+  button { font: inherit; cursor: pointer; }
+  .hd { display: flex; align-items: center; gap: 6px; padding: 9px 10px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; flex: none; flex-wrap: wrap; }
+  .hd-ttl { font-weight: 800; font-size: 16px; flex: 1; min-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hb { background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 9px; padding: 6px 10px; font-weight: 800; font-size: 14px; color: #334155; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; }
+  .hb.or { background: #EA580C; border-color: #EA580C; color: #fff; }
+  .hb.gr { background: #16A34A; border-color: #16A34A; color: #fff; }
+  .hb.bl { background: #0794C7; border-color: #0794C7; color: #fff; }
+  .hb.sep-on { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+  .body { flex: 1; min-height: 0; padding: 11px; }
+  .card { background: #fff; border: 1px solid #E3E8EE; border-radius: 14px; padding: 12px 13px; margin-bottom: 10px; box-shadow: 0 1px 5px rgba(15,23,42,.04); }
+  .rule { background: #FFF7ED; border-color: #FED7AA; font-size: 16px; line-height: 1.55; color: #7C2D12; }
+  .drill-hero { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); border: 1.5px solid #93C5FD; }
+  .mk { display: flex; align-items: center; gap: 10px; }
+  .mk-n { width: 44px; height: 44px; border-radius: 12px; background: #FFEDD5; color: #C2410C; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .mk-n.done { background: #DCFCE7; color: #15803D; } .mk-n.run { background: #DBEAFE; color: #1D4ED8; }
+  .mk-t { font-weight: 800; font-size: 16.5px; line-height: 1.4; }
+  .mk-s { font-size: 15px; color: #475569; font-weight: 700; margin-top: 2px; line-height: 1.45; }
+  .mk-b { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+  .mode-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .mode-opt { width: 100%; text-align: left; border: 2px solid #CBD5E1; background: #F8FAFC; color: #0F172A; border-radius: 12px; padding: 11px 12px; font-weight: 800; font-size: 16px; line-height: 1.45; display: flex; flex-direction: column; gap: 2px; }
+  .mode-opt.pri { border-color: #EA580C; background: #FFF7ED; color: #7C2D12; }
+  .mode-opt.act { border-color: #0794C7; background: #E0F2FE; color: #0C4A6E; }
+  .mode-opt small { font-size: 14px; font-weight: 700; opacity: .88; }
+  .btn { border: 1px solid #CBD5E1; background: #fff; color: #334155; border-radius: 10px; padding: 9px 12px; font-weight: 800; font-size: 15px; line-height: 1.35; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 42px; }
+  .btn.p { background: #0794C7; border-color: #0794C7; color: #fff; }
+  .btn.o { background: #EA580C; border-color: #EA580C; color: #fff; }
+  .btn.g { background: #16A34A; border-color: #16A34A; color: #fff; }
+  .btn.r { color: #B91C1C; border-color: #FCA5A5; background: #FEF2F2; }
+  .btn.sm { padding: 6px 10px; font-size: 14px; min-height: 36px; border-radius: 9px; }
+  .hist { font-size: 14px; color: #64748B; font-weight: 700; margin-top: 6px; line-height: 1.45; }
+  /* exam & drill */
+  .tm { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 15.5px; color: #0F172A; background: #F1F5F9; border-radius: 8px; padding: 5px 8px; }
+  .tm.low { color: #fff; background: #DC2626; }
+  .sb { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; background: #fff; border-bottom: 1px solid #EEF2F6; flex: none; font-size: 14.5px; font-weight: 800; color: #475569; flex-wrap: wrap; }
+  .sec { display: inline-flex; background: #F1F5F9; border-radius: 9px; padding: 2px; gap: 2px; flex-wrap: wrap; }
+  .sec button { border: none; background: transparent; border-radius: 7px; padding: 5px 9px; font-weight: 800; font-size: 14px; color: #475569; }
+  .sec button.on { background: #fff; color: #C2410C; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .qno { font-size: 15px; font-weight: 800; color: #C2410C; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .qtx { font-weight: 700; font-size: 17.5px; line-height: 1.55; white-space: pre-line; color: #0F172A; margin-bottom: 12px; }
+  .qtx p { margin: 0 0 5px; }
+  mark.neg-hi { background: #FEE2E2; color: #B91C1C; font-weight: 900; padding: 0 5px; border-radius: 5px; border-bottom: 2px solid #DC2626; }
+  .vocal-badge { background: #FEF3C7; border: 1.5px solid #F59E0B; color: #92400E; border-radius: 99px; padding: 3px 10px; font-size: 14px; font-weight: 900; display: inline-flex; align-items: center; gap: 4px; }
+  .vocal-box { background: #FFFBEB; border: 2px solid #F59E0B; border-radius: 11px; padding: 10px 12px; margin-top: 8px; font-size: 16px; line-height: 1.5; font-weight: 800; color: #78350F; }
+  table.mt { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-weight: 600; font-size: 16px; line-height: 1.5; }
+  table.mt td { border: 1px solid #CBD5E1; padding: 6px 8px; vertical-align: top; }
+  table.mt tr.h td { background: #F1F5F9; font-weight: 800; }
+  .op { width: 100%; display: flex; align-items: flex-start; gap: 10px; text-align: left; background: #fff; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 12px; margin-bottom: 9px; font-size: 16.5px; line-height: 1.52; color: #0F172A; font-weight: 600; min-height: 50px; }
+  .op .pl { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #94A3B8; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #475569; }
+  .op.sel { border-color: #0794C7; background: #E0F2FE; } .op.sel .pl { background: #0794C7; border-color: #0794C7; color: #fff; }
+  .op.ok { border-color: #16A34A; background: #DCFCE7; color: #14532D; } .op.ok .pl { background: #16A34A; border-color: #16A34A; color: #fff; }
+  .op.bad { border-color: #DC2626; background: #FEE2E2; color: #991B1B; } .op.bad .pl { background: #DC2626; border-color: #DC2626; color: #fff; }
+  .ft { display: flex; gap: 6px; padding: 8px 10px; background: #fff; border-top: 1px solid #E2E8F0; flex: none; flex-wrap: wrap; }
+  .ft .btn { flex: 1; padding: 10px 6px; font-size: 15px; min-width: 72px; }
+  .btn.mkd { background: #F3E8FF; border-color: #A855F7; color: #6B21A8; }
+  .ov { position: absolute; inset: 0; background: rgba(15,23,42,.52); z-index: 50; display: flex; align-items: flex-end; }
+  .ov.c { align-items: center; justify-content: center; padding: 14px; }
+  .sheet { background: #fff; width: 100%; max-height: 86%; border-radius: 18px 18px 0 0; padding: 13px; display: flex; flex-direction: column; overflow-y: auto; }
+  .mdl { background: #fff; border-radius: 16px; padding: 16px; width: 100%; max-width: 400px; max-height: 88%; overflow-y: auto; }
+  .mdl h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
+  .mdl p { margin: 0 0 6px; font-size: 16px; line-height: 1.52; color: #334155; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .pb { height: 38px; border-radius: 8px; border: 1px solid #CBD5E1; background: #fff; font-weight: 800; font-size: 14px; color: #334155; position: relative; }
+  .pb.a { background: #0794C7; border-color: #0794C7; color: #fff; } .pb.m { box-shadow: inset 0 0 0 3px #A855F7; }
+  .pb.cur { outline: 3px solid #EA580C; outline-offset: 1px; }
+  .pb.ok { background: #16A34A; border-color: #16A34A; color: #fff; } .pb.bad { background: #DC2626; border-color: #DC2626; color: #fff; }
+  .lg { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; color: #475569; margin: 6px 0 10px; }
+  .lg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 3px; border: 1px solid #CBD5E1; }
+  .gh { font-size: 15px; font-weight: 800; color: #475569; margin: 8px 0 6px; }
+  /* result & topic rows */
+  .big { font-size: 34px; font-weight: 800; color: #15803D; line-height: 1.15; } .big.neg { color: #B91C1C; } .big span { font-size: 16px; color: #64748B; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill { background: #F1F5F9; border-radius: 99px; padding: 5px 11px; font-size: 14.5px; font-weight: 800; color: #334155; }
+  .pill.g { background: #DCFCE7; color: #166534; } .pill.r { background: #FEE2E2; color: #991B1B; }
+  .row2 { display: flex; gap: 8px; flex-wrap: wrap; } .row2 > div { flex: 1; min-width: 140px; }
+  .ssc { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 11px; }
+  .ssc b { font-size: 20px; } .ssc small { display: block; font-size: 14px; color: #475569; font-weight: 700; margin-top: 2px; line-height: 1.45; }
+  table.tp { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+  table.tp tr.tp-row { cursor: pointer; }
+  table.tp tr.tp-row:active { background: #FFF7ED; }
+  table.tp td { padding: 9px 4px; border-bottom: 1px solid #EEF2F6; font-weight: 700; vertical-align: middle; }
+  table.tp td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 15px; }
+  .tp-chip { display: inline-flex; align-items: center; gap: 4px; background: #FFF7ED; border: 1px solid #FDBA74; color: #C2410C; border-radius: 8px; padding: 4px 9px; font-size: 14px; font-weight: 800; text-decoration: none; }
+  .weak { color: #B91C1C; } .good { color: #15803D; }
+  .flt { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .flt button { border: 1px solid #CBD5E1; background: #fff; border-radius: 99px; padding: 6px 12px; font-weight: 800; font-size: 14.5px; color: #334155; }
+  .flt button.on { background: #0F172A; border-color: #0F172A; color: #fff; }
+  .rv .tag { font-size: 14px; color: #64748B; font-weight: 700; margin: -4px 0 8px; line-height: 1.45; }
+  .exp { background: #F8FAFC; border-left: 4px solid #0794C7; border-radius: 8px; padding: 10px 11px; font-size: 16px; line-height: 1.58; color: #1E293B; font-weight: 600; white-space: pre-line; margin-top: 8px; }
+  .trk { background: #FFFBEB; border-left: 4px solid #F59E0B; border-radius: 8px; padding: 9px 11px; margin-top: 7px; font-size: 16px; line-height: 1.55; font-weight: 700; color: #78350F; white-space: pre-line; }
+  .zm { display: inline-flex; gap: 4px; align-items: center; }
+  .zm button { border: 1px solid #CBD5E1; background: #fff; border-radius: 7px; padding: 4px 8px; font-weight: 800; font-size: 14px; min-height: 32px; }
+  .toast { position: absolute; left: 12px; right: 12px; bottom: 72px; z-index: 60; background: #1E293B; color: #fff; font-size: 15px; font-weight: 700; padding: 10px 13px; border-radius: 10px; text-align: center; pointer-events: none; }
+
+  /* Night Dark-Sepia Ergonomics (#181512 bg / #FAF0CA text) */
+  body.sepia, .shell.sepia { background: #181512; color: #FAF0CA; }
+  .shell.sepia .hd, .shell.sepia .sb, .shell.sepia .ft, .shell.sepia .sheet, .shell.sepia .mdl { background: #1F1B17; border-color: #3B332A; color: #FAF0CA; }
+  .shell.sepia .card { background: #231E19; border-color: #3B332A; color: #FAF0CA; }
+  .shell.sepia .rule { background: #2B2318; border-color: #6B4F28; color: #FDE68A; }
+  .shell.sepia .drill-hero { background: #1E2631; border-color: #38BDF8; color: #FAF0CA; }
+  .shell.sepia .mk-s, .shell.sepia .hist, .shell.sepia .rv .tag, .shell.sepia .gh, .shell.sepia .lg, .shell.sepia .mdl p { color: #D6CBB5; }
+  .shell.sepia .hb, .shell.sepia .btn, .shell.sepia .zm button, .shell.sepia .pb, .shell.sepia .flt button { background: #2B251E; border-color: #4A4035; color: #FAF0CA; }
+  .shell.sepia .hb.or, .shell.sepia .btn.o { background: #C2410C; border-color: #EA580C; color: #fff; }
+  .shell.sepia .hb.gr, .shell.sepia .btn.g { background: #15803D; border-color: #16A34A; color: #fff; }
+  .shell.sepia .hb.bl, .shell.sepia .btn.p { background: #0369A1; border-color: #0284C7; color: #fff; }
+  .shell.sepia .hb.sep-on { background: #F59E0B; border-color: #FBBF24; color: #181512; }
+  .shell.sepia .flt button.on { background: #FAF0CA; border-color: #FAF0CA; color: #181512; }
+  .shell.sepia .sec { background: #2B251E; }
+  .shell.sepia .sec button { color: #D6CBB5; }
+  .shell.sepia .sec button.on { background: #3B332A; color: #FDBA74; }
+  .shell.sepia .qno { color: #FDBA74; }
+  .shell.sepia .qtx { color: #FAF0CA; }
+  .shell.sepia mark.neg-hi { background: #450A0A; color: #FCA5A5; border-bottom-color: #EF4444; }
+  .shell.sepia table.mt td { border-color: #4A4035; color: #FAF0CA; }
+  .shell.sepia table.mt tr.h td { background: #2B251E; }
+  .shell.sepia .op { background: #231E19; border-color: #4A4035; color: #FAF0CA; }
+  .shell.sepia .op .pl { border-color: #8C7E6A; color: #D6CBB5; }
+  .shell.sepia .op.sel { background: #17324A; border-color: #38BDF8; color: #FAF0CA; }
+  .shell.sepia .op.ok { background: #133320; border-color: #22C55E; color: #DCFCE7; }
+  .shell.sepia .op.bad { background: #3F1616; border-color: #EF4444; color: #FEE2E2; }
+  .shell.sepia .exp { background: #28221C; border-left-color: #38BDF8; color: #FAF0CA; }
+  .shell.sepia .trk, .shell.sepia .vocal-box { background: #2E2516; border-color: #D97706; color: #FDE68A; }
+  .shell.sepia .ssc { background: #28221C; border-color: #3B332A; color: #FAF0CA; }
+  .shell.sepia .ssc small { color: #D6CBB5; }
+  .shell.sepia .pill { background: #2B251E; color: #FAF0CA; }
+  .shell.sepia .pill.g { background: #14532D; color: #DCFCE7; }
+  .shell.sepia .pill.r { background: #450A0A; color: #FECACA; }
+  .shell.sepia .mode-opt { background: #28221C; border-color: #4A4035; color: #FAF0CA; }
+  .shell.sepia .mode-opt.pri { background: #332315; border-color: #EA580C; color: #FED7AA; }
+  .shell.sepia .mode-opt.act { background: #17324A; border-color: #38BDF8; color: #BAE6FD; }
+  .shell.sepia table.tp td { border-bottom-color: #3B332A; }
+  .shell.sepia .weak { color: #FCA5A5; } .shell.sepia .good { color: #86EFAC; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="shell" id="root"></div><div id="toastRoot"></div></div>
+<script src="./data/hindi_mocks.js"></script>
+<script>
+'use strict';
+const MOCKS = Array.isArray(window.HI_MOCKS) ? window.HI_MOCKS : [];
+
+const TOPIC = {
+  h_adi: 'आदिकाल (सिद्ध, नाथ, जैन, रासो)', h_bhakti: 'भक्तिकाल (संत, सूफ़ी, राम, कृष्ण)', h_riti: 'रीतिकाल',
+  h_adhunik: 'आधुनिक काव्य (भारतेन्दु से नयी कविता)', h_itihas: 'साहित्य इतिहास — विविध (लेखक, पत्रिका, पुरस्कार)',
+  h_upanyas: 'उपन्यास व कहानी', h_gadya: 'नाटक, निबंध व अन्य गद्य विधाएँ',
+  h_ras: 'रस व छन्द', h_alankar: 'अलंकार, काव्य-गुण, दोष, शब्द-शक्ति', h_bhasha: 'हिन्दी भाषा, बोलियाँ व देवनागरी',
+  h_sandhi: 'सन्धि, समास, उपसर्ग-प्रत्यय', h_shabd: 'शब्द-भण्डार (पर्याय, विलोम, एक शब्द, युग्म)',
+  h_muhavara: 'मुहावरे व लोकोक्तियाँ', h_vakya: 'वाक्य, वर्तनी, लिंग-वचन-कारक', h_sanskrit: 'संस्कृत (हिन्दी पेपर में)',
+  GK: 'सामान्य ज्ञान (GK)'
+};
+
+const PADHAI_SID = {};
+
+const MODES = {
+  full: {
+    id: 'full',
+    short: '📝 पूरा 120-Q',
+    label: '📝 पूरा 120-सवाल पेपर (Q1–120 · 2 घंटे)',
+    sub: 'असली परीक्षा क्रम: Q1–30 GK + Q31–120 हिन्दी · +3/−1',
+    minutes: 120
+  },
+  san_first: {
+    id: 'san_first',
+    short: '⚡ हिन्दी से शुरू',
+    label: '⚡ हिन्दी से शुरू करें (Q31–120 पहले ➔ फिर Q1–30 GK)',
+    sub: 'सीधा Q31 हिन्दी से खुलता है; बाद में Q1–30 GK · 2 घंटे · +3/−1',
+    minutes: 120
+  },
+  gk_only: {
+    id: 'gk_only',
+    short: '🎯 सिर्फ़ 30-GK',
+    label: '🎯 सिर्फ़ 30-GK स्निपर टेस्ट (Q1–30 · 15 मिनट · +3/−1)',
+    sub: 'केवल 30 GK सवाल · 15 मिनट तेज़ अभ्यास · पूर्णांक 90',
+    minutes: 15
+  },
+  san_only: {
+    id: 'san_only',
+    short: '📖 सिर्फ़ 90-हिन्दी',
+    label: '📖 सिर्फ़ 90-हिन्दी टेस्ट (Q31–120 · +3/−1)',
+    sub: 'केवल 90 हिन्दी सवाल · 90 मिनट · पूर्णांक 270',
+    minutes: 90
+  }
+};
+
+function tpName(q) { return q.s === 'G' ? 'GK' : (TOPIC[q.tp] || q.tp || 'हिन्दी'); }
+function padhaiHref(tp) { return ''; }
+
+function lsGet(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+const uid = (function () { const u = lsGet('tgt_gk_active_user_v1', 'm'); return (u === 'p' || u === 'x') ? u : 'm'; })();
+const uname = uid === 'p' ? 'प्रियंका' : (uid === 'x' ? 'XYZ' : 'मंजू');
+const SKEY = 'tgt_hi_mock_v1_' + uid;
+const store = lsGet(SKEY, null) || { mocks: {} };
+if (!store.mocks) store.mocks = {};
+
+const DKEY = 'tgt_hi_drill_v1_' + uid;
+const drillStore = lsGet(DKEY, null) || { wrong: {}, right: {}, seen: {}, runs: 0 };
+if (!drillStore.wrong) drillStore.wrong = {};
+if (!drillStore.right) drillStore.right = {};
+if (!drillStore.seen) drillStore.seen = {};
+
+function saveDrillStore() { lsSet(DKEY, drillStore); }
+
+function ms(code) { if (!store.mocks[code]) store.mocks[code] = { run: null, attempts: [] }; return store.mocks[code]; }
+function save() {
+  let done = 0, last = '';
+  MOCKS.forEach(m => { const s = store.mocks[m.code]; if (s && s.attempts && s.attempts.length) done++; });
+  let lastAt = 0;
+  Object.keys(store.mocks).forEach(c => {
+    const a = store.mocks[c].attempts || [];
+    const x = a[a.length - 1];
+    if (x && x.at > lastAt) { lastAt = x.at; last = x.score + '/' + x.max; }
+  });
+  store.sum = { done: done, total: MOCKS.length, last: last };
+  lsSet(SKEY, store);
+}
+function mockBy(code) { return MOCKS.find(m => m.code === code); }
+
+/* Age-40 Readable Floor (>=16px) + 120%-friendly Zoom */
+let zoom = (function () {
+  const raw = lsGet('tgt_gk_zoom_pct_v1', null);
+  const def = uid === 'm' ? 115 : 100;
+  const n = raw === null ? def : Number(raw);
+  return (n >= 85 && n <= 150) ? Math.round(n) : def;
+})();
+function zp(px) { return Math.max(16, Math.round(px * zoom / 10) / 10) + 'px'; }
+
+/* Night Dark-Sepia Toggle (Auto-enabled after 20:30 local time unless manually overridden today) */
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function isAfter2030() {
+  const d = new Date();
+  const mins = d.getHours() * 60 + d.getMinutes();
+  return mins >= (20 * 60 + 30) || mins < (5 * 60);
+}
+let sepia = (function () {
+  const pref = lsGet('tgt_sk_sepia_v1', null);
+  return !!(pref && pref.on === true);
+})();
+function applyTheme() {
+  document.body.classList.toggle('sepia', !!sepia);
+  const root = document.getElementById('root');
+  if (root) root.classList.toggle('sepia', !!sepia);
+}
+function toggleSepia(forceVal) {
+  sepia = typeof forceVal === 'boolean' ? forceVal : !sepia;
+  lsSet('tgt_sk_sepia_v1', { on: sepia, day: todayKey() });
+  applyTheme();
+  render();
+}
+
+/* Soft Sine/Triangle WebAudio (240-520 Hz, ZERO harsh waveforms) */
+let soundOn = lsGet('tgt_sk_sound_v1', true) !== false;
+let audioCtx = null;
+function playChime(kind) {
+  if (!soundOn) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const seq = kind === 'ok' ? [[392, 0, 0.08, 'triangle'], [520, 0.07, 0.10, 'sine']]
+      : kind === 'bad' ? [[280, 0, 0.09, 'triangle'], [240, 0.08, 0.10, 'sine']]
+      : [[440, 0, 0.07, 'sine']];
+    seq.forEach(n => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = n[3];
+      osc.frequency.setValueAtTime(n[0], now + n[1]);
+      gain.gain.setValueAtTime(0.05, now + n[1]);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + n[1] + n[2]);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + n[1]);
+      osc.stop(now + n[1] + n[2] + 0.01);
+    });
+  } catch (_) {}
+}
+function speakText(txt) {
+  if (!window.speechSynthesis) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(txt || ''));
+    u.lang = 'hi-IN';
+    u.rate = 0.96;
+    window.speechSynthesis.speak(u);
+  } catch (_) {}
+}
+
+const st = {
+  view: 'list', code: '', palOpen: false, modal: '', rvF: 'wrong', rvAt: -1,
+  drillFrom: 'list', drill: null
+};
+let ticker = null, lastTick = 0, saveCnt = 0, toastTimer = null;
+
+function fmtT(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+function fmtDate(ts) {
+  const d = new Date(ts);
+  const M = ['जन','फर','मार्च','अप्रै','मई','जून','जुला','अग','सित','अक्टू','नव','दिस'];
+  return d.getDate() + ' ' + M[d.getMonth()] + ', ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+
+/* Auto-highlight negative trap words in bold crimson on question stems */
+const NEG_RE = /(^|[^\u0900-\u097F])(नहीं|असत्य|अशुद्ध|गलत|असुमेलित|नास्ति|असमीचीनम्|असंगत)(?=[^\u0900-\u097F]|$)/g;
+function hiNegEsc(raw) {
+  return esc(raw).replace(NEG_RE, '$1<mark class="neg-hi">$2</mark>');
+}
+
+const LBL = /^(\(?[A-Da-dक-ङ]\)?[.)]?|\(?[IVXivx]{1,4}\)?[.)]?|\(?\d\)?[.)]?)$/;
+const LEFT = /^\(?[A-Da-d]\)?[.)]?\s/;
+const RIGHT = /^\(?([ivx]{1,4}|[IVX]{1,4}|\d)\)?[.)]?\s/;
+function fmtStem(text) {
+  const t = String(text || '');
+  if (t.indexOf('|') < 0) return hiNegEsc(t);
+  const tok = t.split('|').map(x => x.trim()).filter(Boolean);
+  const lines = [];
+  for (let i = 0; i < tok.length; i++) {
+    if (LBL.test(tok[i]) && i + 1 < tok.length) { lines.push(tok[i] + ' ' + tok[i + 1]); i++; } else lines.push(tok[i]);
+  }
+  let html = '', rows = [];
+  const flush = () => { if (rows.length) { html += '<table class="mt" style="font-size:' + zp(16) + '">' + rows.join('') + '</table>'; rows = []; } };
+  for (let i = 0; i < lines.length; i++) {
+    const a = lines[i], b = lines[i + 1];
+    if (b && /^सूची\s*(I|।|1)\b/.test(a) && /^सूची\s*(II|।।|2)/.test(b)) { rows.push('<tr class="h"><td>' + esc(a) + '</td><td>' + esc(b) + '</td></tr>'); i++; continue; }
+    if (b && LEFT.test(a) && RIGHT.test(b)) { rows.push('<tr><td>' + esc(a) + '</td><td>' + esc(b) + '</td></tr>'); i++; continue; }
+    flush(); html += '<p>' + hiNegEsc(a) + '</p>';
+  }
+  flush();
+  return html;
+}
+
+/* Mode indices & durations */
+function modeOrder(m, modeId) {
+  const gk = [], san = [];
+  m.qs.forEach((q, idx) => { if (q.s === 'G') gk.push(idx); else san.push(idx); });
+  if (modeId === 'san_first') return san.concat(gk);
+  if (modeId === 'gk_only') return gk;
+  if (modeId === 'san_only') return san;
+  return m.qs.map((_, idx) => idx);
+}
+function modeMaxSec(m, modeId) {
+  if (modeId === 'gk_only') return 15 * 60;
+  if (modeId === 'san_only') return 90 * 60;
+  return (m.minutes || 120) * 60;
+}
+function modeInfo(modeId) { return MODES[modeId] || MODES.full; }
+
+/* ===== नतीजा ===== */
+function score(m, ans, modeId) {
+  const md = modeId || 'full';
+  const order = modeOrder(m, md);
+  const r = { r: 0, w: 0, s: 0, gk: { r: 0, w: 0, s: 0, n: 0 }, san: { r: 0, w: 0, s: 0, n: 0 }, tp: {}, order: order, mode: md };
+  order.forEach(i => {
+    const q = m.qs[i];
+    if (!q) return;
+    const a = ans ? ans[i] : undefined;
+    const sec = q.s === 'G' ? r.gk : r.san;
+    const k = (a === undefined || a === null) ? 's' : (a === q.a ? 'r' : 'w');
+    r[k]++; sec[k]++; sec.n++;
+    if (q.s !== 'G') {
+      const t = q.tp || 'misc';
+      if (!r.tp[t]) r.tp[t] = { r: 0, w: 0, s: 0, n: 0 };
+      r.tp[t][k]++; r.tp[t].n++;
+    }
+  });
+  r.score = r.r * m.plus - r.w * m.minus;
+  r.max = order.length * m.plus;
+  r.gk.score = r.gk.r * m.plus - r.gk.w * m.minus;
+  r.san.score = r.san.r * m.plus - r.san.w * m.minus;
+  return r;
+}
+
+/* ===== टाइमर ===== */
+function stopTick() { if (ticker) { clearInterval(ticker); ticker = null; } }
+function startTick() {
+  stopTick(); lastTick = Date.now();
+  ticker = setInterval(() => {
+    const now = Date.now();
+    if (document.hidden || st.view !== 'exam') { lastTick = now; return; }
+    const m = mockBy(st.code), run = ms(st.code).run;
+    if (!m || !run) { stopTick(); return; }
+    const maxS = modeMaxSec(m, run.mode || 'full');
+    run.used += Math.min(5, Math.max(0, (now - lastTick) / 1000)); lastTick = now;
+    const left = maxS - run.used;
+    const el = document.getElementById('tmr');
+    if (el) { el.textContent = '⏱ ' + fmtT(left); el.className = 'tm' + (left < (maxS <= 900 ? 180 : 600) ? ' low' : ''); }
+    if (++saveCnt % 5 === 0) save();
+    if (left <= 0) submit(true);
+  }, 1000);
+}
+if (document.addEventListener) document.addEventListener('visibilitychange', () => { lastTick = Date.now(); if (document.hidden) save(); });
+if (window.addEventListener) window.addEventListener('pagehide', () => save());
+
+/* ===== मॉक शुरू / मोड बदलना / जमा ===== */
+function startMock(code, chosenMode, freshReset) {
+  const m = mockBy(code);
+  if (!m) return;
+  const s = ms(code);
+  if (freshReset) s.run = null;
+  const md = chosenMode && MODES[chosenMode] ? chosenMode : (s.run && s.run.mode ? s.run.mode : 'full');
+  const order = modeOrder(m, md);
+  if (!s.run) {
+    s.run = { ans: {}, mark: {}, cur: order[0] || 0, used: 0, started: Date.now(), mode: md };
+  } else if (chosenMode && MODES[chosenMode] && s.run.mode !== md) {
+    s.run.mode = md;
+    if (order.indexOf(s.run.cur) < 0 || md === 'san_first') s.run.cur = order[0] || 0;
+    const maxS = modeMaxSec(m, md);
+    if (s.run.used >= maxS) s.run.used = 0;
+  } else if (!s.run.mode) {
+    s.run.mode = 'full';
+  }
+  if (order.indexOf(s.run.cur) < 0) s.run.cur = order[0] || 0;
+  save();
+  st.code = code; st.view = 'exam'; st.palOpen = false; st.modal = '';
+  pushV(); render(); startTick();
+}
+
+function submit(auto) {
+  const m = mockBy(st.code), s = ms(st.code); if (!m || !s.run) return;
+  const md = s.run.mode || 'full';
+  const order = modeOrder(m, md);
+  const maxS = modeMaxSec(m, md);
+  const cleanAns = {}, cleanMark = {};
+  order.forEach(idx => {
+    if (s.run.ans && s.run.ans[idx] !== undefined) cleanAns[idx] = s.run.ans[idx];
+    if (s.run.mark && s.run.mark[idx]) cleanMark[idx] = true;
+  });
+  const r = score(m, cleanAns, md);
+  /* Update cross-mock wrong/seen memory for Weak-Topic Drill prioritization */
+  order.forEach(idx => {
+    const qid = m.code + '#' + idx;
+    const a = cleanAns[idx];
+    if (a !== undefined && a !== null) {
+      drillStore.seen[qid] = 1;
+      if (a === m.qs[idx].a) { drillStore.right[qid] = 1; delete drillStore.wrong[qid]; }
+      else drillStore.wrong[qid] = 1;
+    }
+  });
+  saveDrillStore();
+  s.attempts.push({
+    at: Date.now(), used: Math.round(Math.min(s.run.used, maxS)), ans: cleanAns, mark: cleanMark,
+    mode: md, score: r.score, max: r.max, r: r.r, w: r.w, s: r.s, auto: !!auto
+  });
+  s.run = null; save(); stopTick();
+  try { if (window.tgtSync) window.tgtSync(true, 'mock-jama'); } catch (_) {}
+  st.view = 'result'; st.rvAt = s.attempts.length - 1; st.rvF = r.w > 0 ? 'wrong' : 'all'; st.modal = ''; st.palOpen = false;
+  if (auto) showToast('⏰ समय समाप्त — मॉक अपने-आप जमा हो गया');
+  render();
+}
+
+function showToast(t) {
+  const tr = document.getElementById('toastRoot');
+  if (!tr) return;
+  if (toastTimer) clearTimeout(toastTimer);
+  if (!t) { tr.innerHTML = ''; return; }
+  tr.innerHTML = '<div class="toast">' + esc(t) + '</div>';
+  toastTimer = setTimeout(() => { tr.innerHTML = ''; }, 2700);
+}
+
+/* ===== 1-Tap Cross-Mock 10-Q Weak-Topic Mini-Drill ===== */
+/* सिर्फ़ दिए हुए मॉक के सवाल — पहले गलत/छोड़े। जो मॉक अभी नहीं दिया, उसके सवाल ड्रिल में नहीं आते (Nitesh, 29 Nov 2026) */
+function mockTaken(m) { const s = store.mocks[m.code]; return !!(s && s.attempts && s.attempts.length); }
+function computeTopicStats() {
+  const map = {};
+  MOCKS.forEach(m => {
+    const taken = mockTaken(m);
+    const s = store.mocks[m.code];
+    const lastAt = taken ? s.attempts[s.attempts.length - 1] : null;
+    m.qs.forEach((q, idx) => {
+      const k = q.s === 'G' ? 'GK' : (q.tp || 'misc');
+      if (!map[k]) map[k] = { k: k, name: TOPIC[k] || k, total: 0, takenTotal: 0, r: 0, w: 0, seen: 0 };
+      map[k].total++;
+      if (taken) map[k].takenTotal++;
+      const qid = m.code + '#' + idx;
+      if (drillStore.wrong[qid]) { map[k].w++; map[k].seen++; }
+      else if (drillStore.right[qid]) { map[k].r++; map[k].seen++; }
+      else if (lastAt && lastAt.ans && lastAt.ans[idx] !== undefined) {
+        map[k].seen++;
+        if (lastAt.ans[idx] === q.a) map[k].r++; else map[k].w++;
+      }
+    });
+  });
+  const list = Object.keys(map).map(k => {
+    const o = map[k];
+    o.acc = o.seen > 0 ? (o.r / o.seen) : null;
+    return o;
+  }).filter(o => o.takenTotal > 0); /* सिर्फ़ वही विषय जिनके सवाल दिए हुए मॉक में हैं */
+  const priorityOrder = ['vachya', 'kadambari', 'dhatu', 'raghu', 'samas', 'sandhi', 'karak', 'ashuddhi', 'shikshan', 'shabdroop', 'sarvanaam', 'sahityadarpan'];
+  list.sort((a, b) => {
+    if (a.k === 'GK') return 1;
+    if (b.k === 'GK') return -1;
+    if (a.seen > 0 && b.seen > 0) return (a.acc - b.acc) || (b.w - a.w) || (b.total - a.total);
+    if (a.seen > 0 && a.acc < 0.7) return -1;
+    if (b.seen > 0 && b.acc < 0.7) return 1;
+    const pa = priorityOrder.indexOf(a.k), pb = priorityOrder.indexOf(b.k);
+    if (pa >= 0 && pb >= 0) return pa - pb;
+    if (pa >= 0) return -1;
+    if (pb >= 0) return 1;
+    return b.total - a.total;
+  });
+  return list;
+}
+
+function shuffleArr(arr) {
+  const out = arr.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+  }
+  return out;
+}
+
+function buildDrillDeck(tpKey, count) {
+  const want = count || 10;
+  const stats = computeTopicStats();
+  const weakKeys = stats.filter(x => x.k !== 'GK' && (x.seen > 0 ? x.acc < 0.75 : true)).slice(0, 5).map(x => x.k);
+  const takenExact = [], backExact = [], fallback = [];
+
+  /* Inspect historical mock attempts for wrongs & seen */
+  const histWrong = {}, histSeen = {};
+  MOCKS.forEach(m => {
+    const s = store.mocks[m.code];
+    if (!s || !s.attempts) return;
+    s.attempts.forEach(at => {
+      if (!at.ans) return;
+      Object.keys(at.ans).forEach(iStr => {
+        const idx = Number(iStr);
+        const qid = m.code + '#' + idx;
+        histSeen[qid] = 1;
+        if (m.qs[idx] && at.ans[idx] !== m.qs[idx].a) histWrong[qid] = 1;
+      });
+    });
+  });
+
+  /* सिर्फ़ दिए हुए मॉक के सवाल (Nitesh, 29 Nov) */
+  MOCKS.forEach(m => {
+    if (!mockTaken(m)) return;
+    m.qs.forEach((q, idx) => {
+      const qid = m.code + '#' + idx;
+      const item = { qid: qid, mCode: m.code, mTitle: m.title, idx: idx, q: q };
+      const match = tpKey === '__weak__' ? (q.s !== 'G' && weakKeys.indexOf(q.tp) >= 0)
+        : tpKey === 'GK' ? (q.s === 'G')
+        : (q.s !== 'G' && q.tp === tpKey);
+      if (match) takenExact.push(item);
+      else if (tpKey !== 'GK' && q.s !== 'G') fallback.push(item);
+    });
+  });
+
+  /* Nitesh, 29 Nov 2026: na-diye mock ke sawaal drill me NAHI — warna Mummy ko woh mock dete waqt sawaal pehle se dekhe hue milte. (Claude) */
+
+  const bucketWrong = [], bucketTakenUnseen = [], bucketTakenSeen = [];
+  shuffleArr(takenExact).forEach(it => {
+    if (drillStore.wrong[it.qid] || histWrong[it.qid]) bucketWrong.push(it);
+    else if (!drillStore.seen[it.qid] && !histSeen[it.qid]) bucketTakenUnseen.push(it);
+    else bucketTakenSeen.push(it);
+  });
+
+  const bucketBackWrong = [], bucketBackUnseen = [], bucketBackSeen = [];
+  backExact.forEach(it => {
+    if (drillStore.wrong[it.qid]) bucketBackWrong.push(it);
+    else if (!drillStore.seen[it.qid]) bucketBackUnseen.push(it);
+    else bucketBackSeen.push(it);
+  });
+
+  let picked = bucketWrong.concat(bucketTakenUnseen, bucketBackWrong, bucketBackUnseen, bucketTakenSeen, bucketBackSeen).slice(0, want);
+  if (picked.length < want && fallback.length) {
+    const extra = shuffleArr(fallback).slice(0, want - picked.length);
+    picked = picked.concat(extra);
+  }
+  return picked;
+}
+
+function launchDrill(tpKey, fromView) {
+  const deck = buildDrillDeck(tpKey || '__weak__', 10);
+  if (!deck.length) { showToast('इस विषय के सवाल अभी उपलब्ध नहीं हैं'); return; }
+  const title = tpKey === '__weak__' ? 'कमज़ोर विषय मिक्स' : (TOPIC[tpKey] || tpKey);
+  st.drillFrom = fromView || (st.view === 'result' ? 'result' : (st.view === 'drill_hub' ? 'drill_hub' : 'list'));
+  st.drill = {
+    tp: tpKey,
+    title: title,
+    items: deck,
+    cur: 0,
+    ans: {},
+    done: false
+  };
+  st.modal = ''; st.palOpen = false;
+  st.view = 'drill';
+  pushV();
+  render();
+}
+
+function headerRightCtrls() {
+  return '<button class="hb" data-act="sound" title="ध्वनि">' + (soundOn ? '🔊' : '🔇') + '</button>' +
+    '<button class="hb' + (sepia ? ' sep-on' : '') + '" data-act="sepia">🌙 सेपिया' + (sepia ? ' ✓' : '') + '</button>' +
+    '<span class="zm"><button data-act="z" data-d="-10">अ−</button><button data-act="z" data-d="10">अ+</button></span>';
+}
+
+/* ===== दृश्य: सूची (Mock Home) ===== */
+function renderList() {
+  const stats = computeTopicStats();
+  const topWeak = stats.filter(x => x.k !== 'GK').slice(0, 5);
+  const weakPills = topWeak.map(t => {
+    const badge = t.seen > 0 ? (' · ' + Math.round(t.acc * 100) + '%') : (' · ' + t.takenTotal + ' प्र.');
+    return '<button class="tp-chip" data-act="drill-start" data-tp="' + esc(t.k) + '">⚡ ' + esc(t.name) + badge + '</button>';
+  }).join('');
+
+  const cards = MOCKS.map(m => {
+    const s = store.mocks[m.code] || { run: null, attempts: [] };
+    const at = s.attempts || [], last = at[at.length - 1];
+    let cls = '', line = '120 सवाल · ' + (m.minutes / 60) + ' घंटे · +' + m.plus + '/−' + m.minus, btns = '';
+    if (s.run) {
+      cls = 'run';
+      const md = s.run.mode || 'full';
+      const order = modeOrder(m, md);
+      const maxS = modeMaxSec(m, md);
+      const done = order.filter(idx => s.run.ans && s.run.ans[idx] !== undefined).length;
+      line = '⏸ चल रहा है (' + esc(modeInfo(md).short) + ') · बचा ' + fmtT(maxS - s.run.used) + ' · ' + done + '/' + order.length + ' हल';
+      btns = '<button class="btn p sm" data-act="start" data-c="' + m.code + '">जारी रखें ›</button>' +
+        '<button class="btn sm" data-act="choose-mode" data-c="' + m.code + '">🎛️ मोड बदलें</button>' +
+        '<button class="btn r sm" data-act="drop-run" data-c="' + m.code + '">✕ छोड़ें</button>';
+    } else if (last) {
+      cls = 'done';
+      const mdTag = last.mode && MODES[last.mode] ? (' (' + MODES[last.mode].short + ')') : '';
+      line = 'पिछला: <b>' + last.score + '/' + last.max + '</b>' + esc(mdTag) + ' · ' + fmtDate(last.at) + (at.length > 1 ? ' · ' + at.length + ' बार' : '');
+      btns = '<button class="btn g sm" data-act="res" data-c="' + m.code + '">परिणाम व व्याख्या ›</button>' +
+        '<button class="btn o sm" data-act="choose-mode" data-c="' + m.code + '">🎛️ मोड चुनें / दोबारा</button>' +
+        '<button class="btn sm" data-act="quick-start" data-c="' + m.code + '" data-m="san_first">⚡ हिन्दी से शुरू</button>';
+    } else {
+      btns = '<button class="btn o sm" data-act="quick-start" data-c="' + m.code + '" data-m="san_first">⚡ हिन्दी से शुरू (Q31–120)</button>' +
+        '<button class="btn p sm" data-act="quick-start" data-c="' + m.code + '" data-m="full">📝 पूरा 120-Q</button>' +
+        '<button class="btn sm" data-act="quick-start" data-c="' + m.code + '" data-m="gk_only">🎯 सिर्फ़ 30-GK</button>' +
+        '<button class="btn sm" data-act="quick-start" data-c="' + m.code + '" data-m="san_only">📖 सिर्फ़ 90-हिन्दी</button>' +
+        '<button class="btn sm" data-act="choose-mode" data-c="' + m.code + '">🎛️ मोड चुनें ›</button>';
+    }
+    const hist = at.length > 1 ? '<div class="hist">सभी प्रयास: ' + at.map(x => x.score + '/' + x.max).join(' → ') + '</div>' : '';
+    return '<div class="card"><div class="mk"><div class="mk-n ' + cls + '">' + m.n + '</div><div style="min-width:0;flex:1;"><div class="mk-t">' + esc(m.title) + '</div><div class="mk-s">' + line + '</div></div></div>' + hist + '<div class="mk-b">' + btns + '</div></div>';
+  }).join('');
+
+  return '<div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">📝 हिन्दी मॉक · ' + esc(uname) + '</span>' + headerRightCtrls() + '</div>' +
+    '<div class="body scr">' +
+      '<div class="card drill-hero">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<b style="font-size:' + zp(16.5) + '">🎯 कमज़ोर टॉपिक अभ्यास (दिए हुए मॉक से 10 सवाल)</b>' +
+          '' +
+        '</div>' +
+        '<div style="font-size:' + zp(16) + ';margin-top:4px;line-height:1.5;">बिना 2 घंटे के पेपर के किसी भी विषय के <b>10 चुनिंदा सवाल</b> (+3/−1 तुरंत व्याख्या सहित) हल करें:</div>' +
+        '<div class="mk-b">' +
+          '<button class="btn p sm" data-act="open-drill-hub">🎯 कमज़ोर टॉपिक अभ्यास खोलें ›</button>' +
+          weakPills +
+        '</div>' +
+      '</div>' +
+      '<div class="card rule" style="font-size:' + zp(16) + '"><b>UP TGT हिन्दी पेपर:</b> 120 सवाल (1–30 GK, 31–120 हिन्दी) · 2 घंटे · सही +3, गलत −1, छोड़ा 0।<br>' +
+      '<b>स्मार्ट +3/−1 नियम:</b> पक्का आए → करो · 2 विकल्प कट जाएँ → करो · एक भी न कटे → छोड़ो।<br>' +
+      'हर मॉक में <b>4 मोड</b> हैं — आप <b>⚡ हिन्दी (Q31) से भी शुरू</b> कर सकते हैं!</div>' +
+      (MOCKS.length ? cards : '<div class="card">मॉक का डेटा नहीं मिला। इंटरनेट से एक बार ऐप खोलें।</div>') +
+    '</div>';
+}
+
+/* ===== दृश्य: कमज़ोर टॉपिक अभ्यास हब ===== */
+function renderDrillHub() {
+  const stats = computeTopicStats();
+  const rows = stats.map(t => {
+    const pc = t.seen > 0 ? Math.round(t.acc * 100) : null;
+    const statusTxt = pc !== null ? (pc + '% सही (' + t.r + '/' + t.seen + ')') : (t.takenTotal + ' सवाल उपलब्ध');
+    const cls = pc !== null ? (pc < 60 ? 'weak' : (pc >= 80 ? 'good' : '')) : '';
+    const pHref = padhaiHref(t.k);
+    return '<tr class="tp-row" data-act="drill-start" data-tp="' + esc(t.k) + '">' +
+      '<td class="' + cls + '" style="font-size:' + zp(16) + '">' + esc(t.name) + '<div style="font-size:14px;color:#64748B;font-weight:700;">' + statusTxt + ' · कुल ' + t.takenTotal + '</div></td>' +
+      '<td class="n">' +
+        (pHref ? '<a class="hb" style="margin-right:5px;" href="' + pHref + '" data-stop-row="1">📖 शीट</a>' : '') +
+        '<button class="btn o sm" data-act="drill-start" data-tp="' + esc(t.k) + '">⚡ 10-सवाल</button>' +
+      '</td></tr>';
+  }).join('');
+
+  return '<div class="hd"><button class="hb" data-act="to-list">← वापस</button><span class="hd-ttl">🎯 कमज़ोर टॉपिक अभ्यास</span>' + headerRightCtrls() + '</div>' +
+    '<div class="body scr">' +
+      '<div class="card drill-hero">' +
+        '<div style="font-weight:800;font-size:' + zp(17) + '">🔥 1-टैप क्रॉस-मॉक मिनी-ड्रिल (10 सवाल · +3/−1)</div>' +
+        '<div style="font-size:' + zp(16) + ';margin-top:4px;">सिर्फ़ आपके दिए हुए मॉक से — पहले गलत सवाल सबसे ऊपर। जो मॉक अभी नहीं दिया, उसके सवाल यहाँ नहीं आते (ताकि वह मॉक नया रहे)।</div>' +
+        '<div class="mk-b">' +
+          '<button class="btn o" data-act="drill-start" data-tp="__weak__">⚡ सबसे कमज़ोर मिक्स (10 सवाल) शुरू करें ›</button>' +
+          '' +
+        '</div>' +
+      '</div>' +
+      '<div class="card"><div style="font-weight:800;font-size:' + zp(16.5) + ';margin-bottom:6px;">कोई भी विषय टैप करें (कमज़ोर ऊपर):</div>' +
+        '<table class="tp">' + rows + '</table>' +
+      '</div>' +
+    '</div>';
+}
+
+/* ===== दृश्य: 10-सवाल अभ्यास (Cross-Mock Mini-Drill) ===== */
+function renderDrill() {
+  const d = st.drill;
+  if (!d || !d.items || !d.items.length) { st.view = 'list'; return renderList(); }
+  const total = d.items.length;
+  let rCnt = 0, wCnt = 0, sCnt = 0;
+  d.items.forEach((it, idx) => {
+    const a = d.ans[idx];
+    if (a === 'skip') sCnt++;
+    else if (typeof a === 'number') { if (a === it.q.a) rCnt++; else wCnt++; }
+  });
+  const pts = rCnt * 3 - wCnt * 1;
+  const sheetHref = padhaiHref(d.tp === '__weak__' ? (d.items[d.cur] && d.items[d.cur].q.tp) : d.tp) || '';
+
+  if (d.done) {
+    return '<div class="hd"><button class="hb" data-act="drill-exit">← वापस</button><span class="hd-ttl">🏁 अभ्यास परिणाम · ' + esc(d.title) + '</span>' + headerRightCtrls() + '</div>' +
+      '<div class="body scr">' +
+        '<div class="card">' +
+          '<div style="font-size:15px;font-weight:800;color:#64748B;">10-सवाल क्रॉस-मॉक स्कोर (+3 / −1)</div>' +
+          '<div class="big' + (pts < 0 ? ' neg' : '') + '">' + pts + ' <span>/ ' + (total * 3) + '</span></div>' +
+          '<div class="pills">' +
+            '<span class="pill g">✓ ' + rCnt + ' सही (+' + (rCnt * 3) + ')</span>' +
+            '<span class="pill r">✗ ' + wCnt + ' गलत (−' + wCnt + ')</span>' +
+            '<span class="pill">छोड़े ' + sCnt + '</span>' +
+          '</div>' +
+          '<div class="mk-b" style="margin-top:14px;">' +
+            '<button class="btn o" data-act="drill-start" data-tp="' + esc(d.tp) + '">🔁 अगला 10-सवाल अभ्यास</button>' +
+            '' +
+            '<button class="btn" data-act="drill-exit">← वापस लौटें</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  const cur = Math.max(0, Math.min(d.cur, total - 1));
+  d.cur = cur;
+  const item = d.items[cur], q = item.q, ans = d.ans[cur];
+  const answered = ans !== undefined;
+  /* 20% (1-in-5) Selective Vocal Production Prompt (Icht, Mama, & Algom 2014) */
+  const isVocal = (cur % 5 === 1);
+  const rightText = q.o[q.a] || '';
+  const itemSheetHref = padhaiHref(q.tp) || '';
+
+  const ops = q.o.map((o, i) => {
+    let cls = 'op';
+    if (answered) {
+      if (i === q.a) cls += ' ok';
+      else if (ans === i) cls += ' bad';
+    }
+    const suffix = answered && ans === i ? ' <b>(आपका उत्तर)</b>' : '';
+    return '<button class="' + cls + '" style="font-size:' + zp(16.5) + '"' + (answered ? '' : ' data-act="drill-pick" data-i="' + i + '"') + '>' +
+      '<span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + esc(o) + suffix + '</span></button>';
+  }).join('');
+
+  let explHtml = '';
+  if (answered) {
+    const verdict = ans === 'skip'
+      ? '<span class="pill">⏭ स्मार्ट स्किप · 0 अंक (−1 बचाया)</span>'
+      : (ans === q.a ? '<span class="pill g">✓ बिल्कुल सही! +3 अंक</span>' : '<span class="pill r">✗ गलत · −1 अंक</span>');
+    explHtml = '<div id="quizExplCard" style="margin-top:8px;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+        verdict +
+        '' +
+      '</div>' +
+      '<div class="exp" style="font-size:' + zp(16) + '"><b>सही उत्तर:</b> ' + esc(rightText) + (q.e ? '\n\n<b>व्याख्या:</b> ' + esc(q.e) : '') + '</div>' +
+      (q.t ? '<div class="trk" style="font-size:' + zp(16) + '"><b>🔑 ट्रिक:</b> ' + esc(q.t) + '</div>' : '') +
+      (isVocal ? '<div class="vocal-box" style="font-size:' + zp(16) + '">🎤 बोलकर पक्का करें! एक बार साफ़ आवाज़ में बोलें: <b>"' + esc(rightText) + '"</b> <button class="btn sm" style="margin-left:6px;" data-act="speak" data-txt="' + esc(rightText) + '">🔊 सुनें</button></div>' : '') +
+    '</div>';
+  }
+
+  return '<div class="hd">' +
+      '<button class="hb" data-act="drill-exit">← वापस</button>' +
+      '<span class="hd-ttl">⚡ ' + esc(d.title) + ' (' + (cur + 1) + '/' + total + ')</span>' +
+      '' +
+      headerRightCtrls() +
+    '</div>' +
+    '<div class="sb">' +
+      '<span>स्कोर: <b>' + (pts >= 0 ? '+' + pts : pts) + '</b> (✓' + rCnt + ' · ✗' + wCnt + ')</span>' +
+      '<span>' + esc(item.mTitle) + ' · ' + esc(tpName(q)) + '</span>' +
+    '</div>' +
+    '<div class="body scr" id="dbody">' +
+      '<div class="qno"><span>अभ्यास प्रश्न ' + (cur + 1) + ' / ' + total + '</span>' +
+        (isVocal ? '<span class="vocal-badge">🎤 बोलकर पक्का करें!</span>' : '') +
+      '</div>' +
+      '<div class="qtx" style="font-size:' + zp(17.5) + '">' + fmtStem(q.q) + '</div>' +
+      (q.tag ? '<div class="hist" style="margin:-6px 0 10px;">[' + esc(q.tag) + ']</div>' : '') +
+      ops +
+      explHtml +
+    '</div>' +
+    '<div class="ft">' +
+      '<button class="btn" data-act="drill-step" data-d="-1"' + (cur === 0 ? ' disabled style="opacity:.45"' : '') + '>‹ पिछला</button>' +
+      (!answered ? '<button class="btn" data-act="drill-skip">⏭ छोड़ें (0)</button>' : '') +
+      (cur < total - 1
+        ? '<button class="btn p" data-act="drill-step" data-d="1">अगला सवाल ›</button>'
+        : '<button class="btn g" data-act="drill-finish">🏁 परिणाम देखें ›</button>') +
+    '</div>';
+}
+
+/* ===== दृश्य: पेपर (Exam View) ===== */
+function renderExam() {
+  const m = mockBy(st.code), run = ms(st.code).run;
+  if (!m || !run) { st.view = 'list'; return renderList(); }
+  const md = run.mode || 'full';
+  const order = modeOrder(m, md);
+  const maxS = modeMaxSec(m, md);
+  if (order.indexOf(run.cur) < 0) run.cur = order[0] || 0;
+  const cur = run.cur;
+  const pos = order.indexOf(cur);
+  const q = m.qs[cur], pick = run.ans[cur], marked = !!run.mark[cur];
+  const left = maxS - run.used;
+  const done = order.filter(idx => run.ans[idx] !== undefined && run.ans[idx] !== null).length;
+  const inGK = q.s === 'G';
+  const gkN = m.qs.filter(x => x.s === 'G').length;
+  const totalN = m.qs.length;
+
+  const ops = q.o.map((o, i) => '<button class="op' + (pick === i ? ' sel' : '') + '" style="font-size:' + zp(16.5) + '" data-act="pick" data-i="' + i + '"><span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + esc(o) + '</span></button>').join('');
+
+  let secTabs = '';
+  if (md === 'gk_only') {
+    secTabs = '<div class="sec"><button class="on" data-act="go" data-i="0">🎯 सिर्फ़ GK 1–' + gkN + '</button></div>';
+  } else if (md === 'san_only') {
+    secTabs = '<div class="sec"><button class="on" data-act="go" data-i="' + gkN + '">📖 सिर्फ़ हिन्दी ' + (gkN + 1) + '–' + totalN + '</button></div>';
+  } else if (md === 'san_first') {
+    secTabs = '<div class="sec"><button class="' + (!inGK ? 'on' : '') + '" data-act="go" data-i="' + gkN + '">⚡ हिन्दी ' + (gkN + 1) + '–' + totalN + '</button><button class="' + (inGK ? 'on' : '') + '" data-act="go" data-i="0">GK 1–' + gkN + '</button></div>';
+  } else {
+    secTabs = '<div class="sec"><button class="' + (inGK ? 'on' : '') + '" data-act="go" data-i="0">GK 1–' + gkN + '</button><button class="' + (!inGK ? 'on' : '') + '" data-act="go" data-i="' + gkN + '">हिन्दी ' + (gkN + 1) + '–' + totalN + '</button></div>';
+  }
+
+  let nextBtn = '';
+  if (pos < order.length - 1) {
+    const nxtIdx = order[pos + 1];
+    const wrapToGK = (md === 'san_first' && cur === totalN - 1 && nxtIdx === 0);
+    nextBtn = '<button class="btn p" data-act="step" data-d="1">' + (wrapToGK ? 'अब GK Q1 ›' : 'अगला ›') + '</button>';
+  } else {
+    nextBtn = '<button class="btn g" data-act="ask-submit">जमा करें</button>';
+  }
+
+  let html = '<div class="hd"><button class="hb" data-act="pause">← रोकें</button><span class="hd-ttl">' + esc(m.title) + '</span>' +
+    '<button class="hb" data-act="exam-mode">🎛️ मोड</button>' +
+    '<button class="hb' + (sepia ? ' sep-on' : '') + '" data-act="sepia">🌙</button>' +
+    '<span id="tmr" class="tm' + (left < (maxS <= 900 ? 180 : 600) ? ' low' : '') + '">⏱ ' + fmtT(left) + '</span>' +
+    '<button class="hb gr" data-act="ask-submit">जमा</button></div>' +
+    '<div class="sb">' + secTabs +
+    '<span>' + done + '/' + order.length + ' हल</span><span class="zm"><button data-act="z" data-d="-10">अ−</button><button data-act="z" data-d="10">अ+</button></span></div>' +
+    '<div class="body scr" id="qbody"><div class="qno"><span>प्रश्न ' + (cur + 1) + ' (' + (pos + 1) + '/' + order.length + ')' + (marked ? ' · <span style="color:#9333EA;">⭐ बाद में देखें</span>' : '') + '</span><span>' + esc(tpName(q)) + '</span></div>' +
+      '<div class="qtx" style="font-size:' + zp(17.5) + '">' + fmtStem(q.q) + '</div>' + ops +
+      (pick !== undefined ? '<button class="btn" style="width:100%;" data-act="clear">✕ उत्तर हटाएँ (छोड़ दें)</button>' : '') +
+    '</div>' +
+    '<div class="ft"><button class="btn" data-act="step" data-d="-1"' + (pos <= 0 ? ' disabled style="opacity:.45"' : '') + '>‹ पिछला</button>' +
+      '<button class="btn' + (marked ? ' mkd' : '') + '" data-act="mark">⭐ ' + (marked ? 'हटाएँ' : 'बाद में') + '</button>' +
+      '<button class="btn" data-act="pal">☰ सभी</button>' +
+      nextBtn + '</div>';
+
+  if (st.palOpen) {
+    const cell = (i) => '<button class="pb' + (run.ans[i] !== undefined ? ' a' : '') + (run.mark[i] ? ' m' : '') + (i === cur ? ' cur' : '') + '" data-act="go" data-i="' + i + '">' + (i + 1) + '</button>';
+    const gkList = order.filter(i => m.qs[i].s === 'G').sort((a, b) => a - b);
+    const sanList = order.filter(i => m.qs[i].s !== 'G').sort((a, b) => a - b);
+    const palBlocks = (md === 'san_first')
+      ? ((sanList.length ? '<div class="gh">हिन्दी (' + (gkN + 1) + '–' + totalN + ')</div><div class="grid">' + sanList.map(cell).join('') + '</div>' : '') +
+         (gkList.length ? '<div class="gh">GK (1–' + gkN + ')</div><div class="grid">' + gkList.map(cell).join('') + '</div>' : ''))
+      : ((gkList.length ? '<div class="gh">GK (1–' + gkN + ')</div><div class="grid">' + gkList.map(cell).join('') + '</div>' : '') +
+         (sanList.length ? '<div class="gh">हिन्दी (' + (gkN + 1) + '–' + totalN + ')</div><div class="grid">' + sanList.map(cell).join('') + '</div>' : ''));
+
+    html += '<div class="ov" data-act="pal-close"><div class="sheet" data-stop="1"><div style="display:flex;justify-content:space-between;align-items:center;"><b>सभी प्रश्न (' + esc(modeInfo(md).short) + ')</b><button class="btn sm" data-act="pal-close">बंद ✕</button></div>' +
+      '<div class="lg"><span><i style="background:#0794C7;border-color:#0794C7"></i>हल किया</span><span><i></i>नहीं किया</span><span><i style="box-shadow:inset 0 0 0 3px #A855F7"></i>⭐ बाद में</span></div>' +
+      '<div class="scr" style="flex:1;min-height:0;">' + palBlocks + '</div></div></div>';
+  }
+  if (st.modal === 'submit') {
+    const sk = order.length - done, mk = order.filter(k => run.mark[k]).length;
+    html += '<div class="ov c"><div class="mdl"><h3>पेपर जमा करें?</h3><p>मोड: <b>' + esc(modeInfo(md).label) + '</b></p><p>हल किए: <b>' + done + '</b> · छोड़े: <b>' + sk + '</b>' + (mk ? ' · ⭐ बाद में देखने वाले: <b>' + mk + '</b>' : '') + '</p><p>बचा समय: ' + fmtT(left) + '</p><p style="color:#B91C1C;">जमा करने के बाद उत्तर नहीं बदल सकेंगे।</p>' +
+      '<div class="mk-b"><button class="btn g" data-act="submit">हाँ, जमा करें</button><button class="btn" data-act="modal-close">वापस पेपर पर</button></div></div></div>';
+  } else if (st.modal === 'exam-mode') {
+    html += renderModeModal(st.code, md, true);
+  }
+  return html;
+}
+
+/* ===== दृश्य: परिणाम (Result + 1-Tap Topic Drill Launcher) ===== */
+function renderResult() {
+  const m = mockBy(st.code), s = ms(st.code);
+  const at = s.attempts[st.rvAt >= 0 ? st.rvAt : s.attempts.length - 1];
+  if (!m || !at) { st.view = 'list'; return renderList(); }
+  const md = at.mode || 'full';
+  const r = score(m, at.ans, md);
+  const prev = s.attempts.length > 1 && st.rvAt > 0 ? s.attempts[st.rvAt - 1] : null;
+  const tps = Object.keys(r.tp).map(k => ({ k, ...r.tp[k] })).sort((a, b) => ((a.r / a.n) - (b.r / b.n)) || (b.w - a.w));
+  const tpRows = tps.map(t => {
+    const pc = Math.round(100 * t.r / t.n);
+    const pHref = padhaiHref(t.k);
+    return '<tr class="tp-row" data-act="drill-start" data-tp="' + esc(t.k) + '">' +
+      '<td class="' + (pc < 50 ? 'weak' : (pc >= 80 ? 'good' : '')) + '" style="font-size:' + zp(16) + '">' + esc(TOPIC[t.k] || t.k) + '</td>' +
+      '<td class="n">' + t.r + '/' + t.n + '</td>' +
+      '<td class="n" style="color:#B91C1C">' + (t.w ? t.w + ' ✗' : '') + '</td>' +
+      '<td class="n">' +
+        (pHref ? '<a class="hb" style="padding:4px 7px;font-size:13.5px;margin-right:4px;" href="' + pHref + '" data-stop-row="1">📖</a>' : '') +
+        '<button class="btn o sm" style="padding:4px 8px;font-size:13.5px;min-height:32px;" data-act="drill-start" data-tp="' + esc(t.k) + '">⚡ 10-सवाल</button>' +
+      '</td></tr>';
+  }).join('');
+
+  const weakObjs = tps.filter(t => t.r / t.n < 0.6).slice(0, 4);
+  const items = r.order.map(i => ({ q: m.qs[i], i: i, a: at.ans ? at.ans[i] : undefined })).filter(x => {
+    const k = (x.a === undefined || x.a === null) ? 's' : (x.a === x.q.a ? 'r' : 'w');
+    return st.rvF === 'all' || (st.rvF === 'wrong' && k === 'w') || (st.rvF === 'skip' && k === 's') || (st.rvF === 'right' && k === 'r') || (st.rvF === 'mark' && at.mark && at.mark[x.i]);
+  });
+  const mkCnt = at.mark ? r.order.filter(k => at.mark[k]).length : 0;
+  const rv = items.map(x => {
+    const q = x.q, a = x.a;
+    const ops = q.o.map((o, i) => '<div class="op' + (i === q.a ? ' ok' : (i === a ? ' bad' : '')) + '" style="font-size:' + zp(16) + '"><span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + esc(o) + (i === a ? ' <b>(आपका)</b>' : '') + '</span></div>').join('');
+    const stt = (a === undefined || a === null) ? '<span class="pill">छोड़ा · 0</span>' : (a === q.a ? '<span class="pill g">✓ सही · +' + m.plus + '</span>' : '<span class="pill r">✗ गलत · −' + m.minus + '</span>');
+    const drillTp = q.s === 'G' ? 'GK' : (q.tp || 'misc');
+    return '<div class="card rv"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="qno" style="margin:0;">प्रश्न ' + (x.i + 1) + ' · ' + esc(tpName(q)) + '</span><div style="display:flex;gap:5px;align-items:center;">' + stt + '<button class="hb" style="padding:3px 8px;font-size:13.5px;" data-act="drill-start" data-tp="' + esc(drillTp) + '">⚡ अभ्यास</button></div></div>' +
+      '<div class="qtx" style="font-size:' + zp(17) + '">' + fmtStem(q.q) + '</div>' + (q.tag ? '<div class="tag">[' + esc(q.tag) + ']</div>' : '') + ops +
+      (q.e ? '<div class="exp" style="font-size:' + zp(16) + '"><b>सही उत्तर:</b> ' + esc(q.o[q.a] || '') + '\n<b>व्याख्या:</b> ' + esc(q.e) + '</div>' : '') +
+      (q.t ? '<div class="trk" style="font-size:' + zp(16) + '"><b>ट्रिक:</b> ' + esc(q.t) + '</div>' : '') + '</div>';
+  }).join('');
+
+  const F = [['wrong', '✗ गलत ' + r.w], ['skip', 'छोड़े ' + r.s], ['right', '✓ सही ' + r.r], ['mark', '⭐ ' + mkCnt], ['all', 'सभी ' + r.order.length]];
+  return '<div class="hd"><button class="hb" data-act="to-list">← सूची</button><span class="hd-ttl">परिणाम · ' + esc(m.title) + '</span>' + headerRightCtrls() + '<button class="hb or" data-act="choose-mode" data-c="' + m.code + '">↻ दोबारा</button></div>' +
+    '<div class="body scr" id="rbody">' +
+      '<div class="card"><div style="font-size:14.5px;font-weight:800;color:#64748B;">कुल अंक (+' + m.plus + ' / −' + m.minus + ') · ' + esc(modeInfo(md).short) + (at.auto ? ' · समय समाप्त पर जमा' : '') + '</div>' +
+        '<div class="big' + (r.score < 0 ? ' neg' : '') + '">' + r.score + ' <span>/ ' + r.max + '</span></div>' +
+        '<div class="pills"><span class="pill g">✓ ' + r.r + ' सही</span><span class="pill r">✗ ' + r.w + ' गलत (−' + (r.w * m.minus) + ')</span><span class="pill">छोड़े ' + r.s + '</span><span class="pill">⏱ ' + fmtT(at.used) + '</span></div>' +
+        (prev && prev.max === r.max ? '<div class="hist">पिछली बार: ' + prev.score + ' → अब: ' + r.score + ' (' + (r.score >= prev.score ? '+' : '') + (r.score - prev.score) + ')</div>' : '') +
+        '<div class="hist">' + fmtDate(at.at) + (s.attempts.length > 1 ? ' · प्रयास ' + ((st.rvAt >= 0 ? st.rvAt : s.attempts.length - 1) + 1) + '/' + s.attempts.length : '') + '</div></div>' +
+      '<div class="row2" style="margin-bottom:10px;">' +
+        (r.gk.n ? '<div class="ssc"><b>' + r.gk.score + '</b>/' + (r.gk.n * m.plus) + '<small>GK · ✓' + r.gk.r + ' ✗' + r.gk.w + ' छोड़े ' + r.gk.s + ' · <button class="tp-chip" style="padding:2px 7px;" data-act="drill-start" data-tp="GK">⚡ 10-GK</button></small></div>' : '') +
+        (r.san.n ? '<div class="ssc"><b>' + r.san.score + '</b>/' + (r.san.n * m.plus) + '<small>हिन्दी · ✓' + r.san.r + ' ✗' + r.san.w + ' छोड़े ' + r.san.s + '</small></div>' : '') +
+      '</div>' +
+      (weakObjs.length ? '<div class="card rule"><b>सबसे कमज़ोर (1-टैप में 10-सवाल अभ्यास चलाएँ):</b><div class="mk-b">' +
+        weakObjs.map(t => '<button class="btn o sm" data-act="drill-start" data-tp="' + esc(t.k) + '">⚡ ' + esc(TOPIC[t.k] || t.k) + ' (' + t.r + '/' + t.n + ')</button>').join('') +
+        '</div></div>' : '') +
+      (tps.length ? '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><b style="font-size:' + zp(16.5) + '">हिन्दी — विषय-वार (किसी पंक्ति पर टैप करें)</b></div><table class="tp">' + tpRows + '</table></div>' : '') +
+      '<div style="font-weight:800;font-size:' + zp(16.5) + ';margin:4px 0 8px;">सवाल व व्याख्या</div>' +
+      '<div class="flt">' + F.map(f => '<button class="' + (st.rvF === f[0] ? 'on' : '') + '" data-act="rvf" data-f="' + f[0] + '">' + f[1] + '</button>').join('') + '</div>' +
+      (rv || '<div class="card" style="text-align:center;font-weight:800;color:#166534;">इस सूची में कोई सवाल नहीं।</div>') +
+    '</div>';
+}
+
+function renderModeModal(code, activeMode, inExam) {
+  const m = mockBy(code);
+  if (!m) return '';
+  const hasRun = !!(store.mocks[code] && store.mocks[code].run);
+  const modeBtns = ['san_first', 'full', 'gk_only', 'san_only'].map(k => {
+    const md = MODES[k];
+    const isAct = activeMode === k;
+    const cls = 'mode-opt' + (k === 'san_first' ? ' pri' : '') + (isAct ? ' act' : '');
+    return '<button class="' + cls + '" data-act="' + (inExam ? 'switch-mode' : 'mode-go') + '" data-c="' + code + '" data-m="' + k + '">' +
+      '<span>' + esc(md.label) + (isAct && inExam ? ' ✓' : '') + '</span>' +
+      '<small>' + esc(md.sub) + '</small>' +
+    '</button>';
+  }).join('');
+
+  return '<div class="ov c" data-act="modal-close"><div class="mdl" data-stop="1">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+      '<h3>🎛️ मोड चुनें — ' + esc(m.title) + '</h3>' +
+      '<button class="btn sm" data-act="modal-close">✕ बंद</button>' +
+    '</div>' +
+    '<p>' + (inExam ? 'बीच में भी मोड बदल सकते हैं (आपके निशान सुरक्षित रहेंगे) या बाहर निकल सकते हैं:' : 'अपनी सुविधा से पेपर का मोड चुनें (बीच में कभी भी बदल या बाहर निकल सकते हैं):') + '</p>' +
+    '<div class="mode-grid">' + modeBtns + '</div>' +
+    '<div class="mk-b" style="margin-top:12px;">' +
+      (inExam ? '<button class="btn" data-act="pause">⏸ रोककर सूची पर लौटें</button><button class="btn r" data-act="abandon-exam">✕ बिना जमा बाहर</button>'
+        : (hasRun ? '<button class="btn p" data-act="start" data-c="' + code + '">⏸ पिछला जारी रखें</button>' : '')) +
+      '<button class="btn" data-act="modal-close">वापस</button>' +
+    '</div>' +
+  '</div></div>';
+}
+
+function renderModal() {
+  if (st.modal && st.modal.indexOf('mode:') === 0) {
+    const code = st.modal.slice(5);
+    const curRun = store.mocks[code] && store.mocks[code].run;
+    return renderModeModal(code, curRun ? curRun.mode : '', false);
+  }
+  if (st.modal && st.modal.indexOf('again:') === 0) {
+    const code = st.modal.slice(6);
+    return renderModeModal(code, '', false);
+  }
+  return '';
+}
+
+function render() {
+  applyTheme();
+  const root = document.getElementById('root');
+  let h = '';
+  if (st.view === 'exam') h = renderExam();
+  else if (st.view === 'result') h = renderResult();
+  else if (st.view === 'drill_hub') h = renderDrillHub();
+  else if (st.view === 'drill') h = renderDrill();
+  else h = renderList();
+  if (st.view !== 'exam') h += renderModal();
+  root.innerHTML = h;
+}
+
+/* बैक बटन सुरक्षा */
+function pushV() { try { history.pushState({ sk: st.view }, ''); } catch (_) {} }
+function goList() {
+  st.palOpen = false; st.modal = ''; st.view = 'list'; render();
+}
+if (window.addEventListener) window.addEventListener('popstate', () => {
+  if (st.view === 'exam') { save(); stopTick(); }
+  if (st.view === 'drill' && st.drillFrom === 'result') { st.view = 'result'; st.palOpen = false; st.modal = ''; render(); return; }
+  st.view = 'list'; st.palOpen = false; st.modal = ''; render();
+});
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest && e.target.closest('[data-stop-row]')) return;
+  const el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) return;
+  if (el.classList.contains('ov') && e.target.closest('[data-stop]') && el === e.target.closest('.ov')) return;
+  const act = el.getAttribute('data-act');
+
+  if (act === 'sepia') { toggleSepia(); return; }
+  if (act === 'sound') { soundOn = !soundOn; lsSet('tgt_sk_sound_v1', soundOn); render(); return; }
+  if (act === 'speak') { speakText(el.getAttribute('data-txt')); return; }
+  if (act === 'z') { zoom = Math.max(85, Math.min(150, zoom + Number(el.getAttribute('data-d')))); lsSet('tgt_gk_zoom_pct_v1', zoom); render(); return; }
+
+  if (act === 'choose-mode' || act === 'again') { st.modal = 'mode:' + el.getAttribute('data-c'); render(); return; }
+  if (act === 'quick-start') { return startMock(el.getAttribute('data-c'), el.getAttribute('data-m'), true); }
+  if (act === 'mode-go') { const c = el.getAttribute('data-c'), md = el.getAttribute('data-m'); st.modal = ''; return startMock(c, md, true); }
+  if (act === 'switch-mode') { const c = el.getAttribute('data-c'), md = el.getAttribute('data-m'); st.modal = ''; return startMock(c, md, false); }
+  if (act === 'drop-run') { const c = el.getAttribute('data-c'); ms(c).run = null; save(); showToast('अधूरा प्रयास हटा दिया गया'); render(); return; }
+  if (act === 'abandon-exam') { if (st.code) { ms(st.code).run = null; save(); } stopTick(); st.modal = ''; st.view = 'list'; render(); return; }
+
+  if (act === 'start') return startMock(el.getAttribute('data-c'));
+  if (act === 'res') { st.code = el.getAttribute('data-c'); st.view = 'result'; st.rvAt = ms(st.code).attempts.length - 1; st.rvF = 'wrong'; pushV(); render(); return; }
+  if (act === 'modal-close') { if (el.classList.contains('ov') && e.target.closest('[data-stop]')) return; st.modal = ''; render(); return; }
+  if (act === 'to-list') { goList(); return; }
+  if (act === 'rvf') { st.rvF = el.getAttribute('data-f'); render(); return; }
+
+  /* Weak-Topic Cross-Mock Drill actions */
+  if (act === 'open-drill-hub') { st.view = 'drill_hub'; st.modal = ''; pushV(); render(); return; }
+  if (act === 'drill-start') { launchDrill(el.getAttribute('data-tp') || '__weak__', st.view); return; }
+  if (act === 'drill-exit') {
+    st.view = (st.drillFrom === 'result' && st.code) ? 'result' : (st.drillFrom === 'drill_hub' ? 'drill_hub' : 'list');
+    render();
+    return;
+  }
+  if (act === 'drill-pick' && st.drill) {
+    const i = Number(el.getAttribute('data-i'));
+    const cur = st.drill.cur, it = st.drill.items[cur];
+    if (st.drill.ans[cur] !== undefined || !it) return;
+    st.drill.ans[cur] = i;
+    drillStore.seen[it.qid] = 1;
+    if (i === it.q.a) {
+      drillStore.right[it.qid] = 1; delete drillStore.wrong[it.qid];
+      playChime('ok');
+    } else {
+      drillStore.wrong[it.qid] = 1;
+      playChime('bad');
+    }
+    saveDrillStore();
+    render();
+    return;
+  }
+  if (act === 'drill-skip' && st.drill) {
+    const cur = st.drill.cur;
+    if (st.drill.ans[cur] !== undefined) return;
+    st.drill.ans[cur] = 'skip';
+    playChime('tap');
+    render();
+    return;
+  }
+  if (act === 'drill-step' && st.drill) {
+    const next = Math.max(0, Math.min(st.drill.items.length - 1, st.drill.cur + Number(el.getAttribute('data-d'))));
+    st.drill.cur = next;
+    render();
+    const b = document.getElementById('dbody'); if (b) b.scrollTop = 0;
+    return;
+  }
+  if (act === 'drill-finish' && st.drill) {
+    st.drill.done = true;
+    drillStore.runs = (drillStore.runs || 0) + 1;
+    saveDrillStore();
+    try { if (window.tgtSync) window.tgtSync(false, 'sk-drill'); } catch (_) {}
+    playChime('ok');
+    render();
+    return;
+  }
+
+  /* Exam actions */
+  const m = mockBy(st.code), run = st.code ? ms(st.code).run : null;
+  if (!m || !run) return;
+  const order = modeOrder(m, run.mode || 'full');
+  if (act === 'exam-mode') { st.modal = 'exam-mode'; render(); return; }
+  if (act === 'pick') { const i = Number(el.getAttribute('data-i')); run.ans[run.cur] = i; save(); render(); return; }
+  if (act === 'clear') { delete run.ans[run.cur]; save(); render(); return; }
+  if (act === 'mark') { if (run.mark[run.cur]) delete run.mark[run.cur]; else run.mark[run.cur] = true; save(); render(); return; }
+  if (act === 'step') {
+    const pos = Math.max(0, order.indexOf(run.cur));
+    const npos = Math.max(0, Math.min(order.length - 1, pos + Number(el.getAttribute('data-d'))));
+    run.cur = order[npos];
+    save(); render();
+    const b = document.getElementById('qbody'); if (b) b.scrollTop = 0;
+    return;
+  }
+  if (act === 'go') {
+    const target = Number(el.getAttribute('data-i'));
+    if (order.indexOf(target) >= 0) run.cur = target;
+    st.palOpen = false; save(); render();
+    const b = document.getElementById('qbody'); if (b) b.scrollTop = 0;
+    return;
+  }
+  if (act === 'pal') { st.palOpen = true; render(); return; }
+  if (act === 'pal-close') { if (e.target.closest('[data-stop]') && !e.target.closest('button')) return; st.palOpen = false; render(); return; }
+  if (act === 'ask-submit') { st.modal = 'submit'; render(); return; }
+  if (act === 'submit') return submit(false);
+  if (act === 'pause') {
+    save(); stopTick(); st.modal = ''; st.palOpen = false; st.view = 'list'; render();
+    showToast('⏸ रुका — "जारी रखें" से वहीं से शुरू होगा');
+    return;
+  }
+});
+
+/* बाएँ-दाएँ स्वाइप से अगला/पिछला (Exam व Drill दोनों में) */
+(function () {
+  let x0 = null, y0 = null;
+  document.addEventListener('touchstart', (e) => {
+    if ((st.view !== 'exam' && st.view !== 'drill') || st.palOpen || st.modal) return;
+    const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const t = e.changedTouches[0]; const dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+      const dir = dx < 0 ? 1 : -1;
+      if (st.view === 'drill' && st.drill && !st.drill.done) {
+        const nc = st.drill.cur + dir;
+        if (nc >= 0 && nc < st.drill.items.length) {
+          st.drill.cur = nc; render();
+          const b = document.getElementById('dbody'); if (b) b.scrollTop = 0;
+        }
+        return;
+      }
+      const m = mockBy(st.code), run = st.code ? ms(st.code).run : null; if (!m || !run) return;
+      const order = modeOrder(m, run.mode || 'full');
+      const pos = order.indexOf(run.cur);
+      const npos = pos + dir;
+      if (npos < 0 || npos >= order.length) return;
+      run.cur = order[npos]; save(); render();
+      const b = document.getElementById('qbody'); if (b) b.scrollTop = 0;
+    }
+  }, { passive: true });
+})();
+
+/* URL ?drill=<topic> deep-link support (e.g., from padhai.html) */
+(function () {
+  save();
+  try {
+    const sp = new URLSearchParams(window.location.search || '');
+    const dp = sp.get('drill');
+    if (dp && MOCKS.length) {
+      launchDrill(dp, 'list');
+      if (st.view !== 'drill') render();
+      return;
+    }
+  } catch (_) {}
+  render();
+})();
+
+/* Expose clean programmatic hooks for verification & integration */
+window.HI_MOCK_API = {
+  getState: () => st,
+  startMock: startMock,
+  launchDrill: launchDrill,
+  toggleSepia: toggleSepia,
+  submit: submit
+};
+</script>
+<script src="./sync.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}</script>
+</body>
+</html>
