@@ -2024,7 +2024,64 @@ function skPadhaiBanner() {
     '<span class="cm-res-b" style="background:#16A34A;">खोलें ›</span></a>';
 }
 
-// संस्कृत का अलग डिब्बा (बाईं पट्टी में सबसे नीचे) — Claude, 29 Nov 2026 (नितेश: "nichai ek box or bna de sanskrit ka")
+// हिन्दी का अलग डिब्बा (बाईं पट्टी में सबसे ऊपर, संस्कृत के ऊपर) — Antigravity, 3 Dec 2026
+// जानबूझकर ROADMAP में नहीं जोड़ा, ताकि GK की गिनती (73/76), 1v1 पाठ-चयन और स्निपर पर कोई असर न पड़े।
+const HI_MOCK_TOTAL = 21;
+function hiFmtDate(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return '';
+  const MON = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुला', 'अग', 'सितं', 'अक्टू', 'नवं', 'दिसं'];
+  return d.getDate() + ' ' + (MON[d.getMonth()] || '');
+}
+function hiBoxSub() {
+  const hi = safeLS('tgt_hi_mock_v1_' + app.userId, null);
+  const sm = hi && hi.sum ? hi.sum : null;
+  const mocksMap = (hi && hi.mocks) ? hi.mocks : {};
+  const mDone = sm && sm.done ? sm.done : 0;
+  const mTot = (sm && sm.total) ? Math.max(sm.total, HI_MOCK_TOTAL) : HI_MOCK_TOTAL;
+  const chapters = [
+    { t: 'हिन्दी मॉक टेस्ट — सभी ' + mTot + ' मॉक (UP TGT)', skHref: './hindi_mock.html', skIcon: '📝', skBtn: 'खोलें', skBtnBg: '#4F46E5',
+      p: mDone ? (mDone + '/' + mTot + ' मॉक दिए' + (sm.last ? ' · पिछला ' + sm.last : '')) : '30 GK + 90 हिन्दी · 2 घंटे · +3/−1 · असली पेपर जैसा',
+      skCls: mDone ? 'glow' : 'rdy' }
+  ];
+  for (let i = 1; i <= mTot; i++) {
+    const code = 'HM' + (i < 10 ? '0' + i : '' + i);
+    const ms = mocksMap[code] || {};
+    const at = Array.isArray(ms.attempts) ? ms.attempts : [];
+    const last = at.length ? at[at.length - 1] : null;
+    if (ms.run) {
+      chapters.push({
+        t: 'हिन्दी मॉक ' + i, skHref: './hindi_mock.html', skIcon: '⏸', skBtn: 'जारी रखें', skBtnBg: '#D97706',
+        p: 'चल रहा है · वहीं से जारी रखें', skCls: 'glow'
+      });
+    } else if (last) {
+      const dt = hiFmtDate(last.at);
+      chapters.push({
+        t: 'हिन्दी मॉक ' + i, skHref: './hindi_mock.html', skIcon: '✅', skBtn: 'खोलें', skBtnBg: '#16A34A',
+        p: 'पिछला: ' + last.score + '/' + last.max + (dt ? ' · ' + dt : '') + (at.length > 1 ? ' · ' + at.length + ' बार' : ''),
+        skCls: 'done'
+      });
+    } else {
+      chapters.push({
+        t: 'हिन्दी मॉक ' + i, skHref: './hindi_mock.html', skIcon: '📝', skBtn: 'खोलें', skBtnBg: '#4F46E5',
+        p: '120 सवाल (30 GK + 90 हिन्दी) · 2 घंटे · +3/−1', skCls: 'rdy'
+      });
+    }
+  }
+  return { id: 'hin', icon: '📝', short: 'हिन्दी मॉक', name: 'हिन्दी मॉक (UP TGT)', color: '#4F46E5', soft: '#EEF2FF', chapters: chapters,
+    railCnt: mDone + '/' + mTot,
+    rootSub: 'मॉक ' + mDone + '/' + mTot + ' दिए' + (sm && sm.last ? ' · पिछला ' + sm.last : ' · 30 GK + 90 हिन्दी') };
+}
+function hiRailTabHtml(hi, on) {
+  return '<button type="button" class="cm-tab ' + (on ? 'is-on' : '') + '" data-act="sel-sub" data-v="hin" style="--c:' + hi.color + ';--soft:' + hi.soft + '">' +
+    '<span class="cm-ti">' + hi.icon + '</span>' +
+    '<span class="cm-tn">' + esc(hi.short) + '</span>' +
+    '<span class="cm-tc">' + esc(hi.railCnt) + '</span>' +
+  '</button>';
+}
+
+// संस्कृत का अलग डिब्बा (बाईं पट्टी में ऊपर, हिन्दी मॉक के नीचे) — Claude, 29 Nov 2026 (नितेश: "nichai ek box or bna de sanskrit ka"; 3 Dec को ऊपर लाया)
 // जानबूझकर ROADMAP में नहीं जोड़ा, ताकि GK की गिनती (73/76), 1v1 पाठ-चयन और स्निपर पर कोई असर न पड़े।
 const SK_PADHAI_TOPICS = [
   ['dhatu', '1. धातुरूप — 16 धातु, 5 लकार'],
@@ -2085,9 +2142,12 @@ function renderHomeView() {
   const tot = roadmapTotals(false);
   const visibleSubs = ROADMAP.filter(s => s.chapters.some(c => !isHiddenByActiveFilter(c, c.liveId)));
   const subPool = visibleSubs.length ? visibleSubs : ROADMAP;
+  const showHi = app.userId !== 'm';
+  const hiSub = showHi ? hiBoxSub() : null;
   const skSub = skBoxSub();
+  const isHi = showHi && ud.tabId === 'hin';
   const isSk = ud.tabId === 'skt';
-  const actSub = isSk ? skSub : (subPool.find(s => s.id === ud.tabId) || subPool.find(s => s.id === 'up') || subPool[0]);
+  const actSub = isHi ? hiSub : (isSk ? skSub : (subPool.find(s => s.id === ud.tabId) || subPool.find(s => s.id === 'up') || subPool[0]));
   ud.tabId = actSub.id;
   const allCh = actSub.chapters.filter(c => !isHiddenByActiveFilter(c, c.liveId));
   const hasAnyBank = Object.keys(CHAPTER_BANK).length > 0;
@@ -2126,7 +2186,7 @@ function renderHomeView() {
     '<button type="button" class="vs-btn vs-hist" data-act="open-dhist"><span class="vs-lbl">📜 1v1</span><span class="vs-cnt tnum">' + vc.hist + '</span></button>' +
   '</div>';
 
-  const railHtml = subPool.map(s => {
+  const railHtml = (showHi ? hiRailTabHtml(hiSub, isHi) : '') + skRailTabHtml(skSub, isSk) + subPool.map(s => {
     const subVis = s.chapters.filter(c => !isHiddenByActiveFilter(c, c.liveId));
     const sr = subVis.filter(isChReady).length;
     const on = s.id === actSub.id;
@@ -2135,7 +2195,7 @@ function renderHomeView() {
       '<span class="cm-tn">' + esc(s.short) + '</span>' +
       '<span class="cm-tc">' + sr + '/' + subVis.length + '</span>' +
     '</button>';
-  }).join('') + skRailTabHtml(skSub, isSk);
+  }).join('');
 
   const circ = 2 * Math.PI * 14;
   const off = (circ * (1 - (allCh.length ? rdyN / allCh.length : 0))).toFixed(1);
@@ -2147,7 +2207,7 @@ function renderHomeView() {
           (rdyN > 0 ? '<circle cx="17" cy="17" r="14" fill="none" stroke="' + actSub.color + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + off + '" transform="rotate(-90 17 17)"/>' : '') +
           '<text x="17" y="18" text-anchor="middle" dominant-baseline="central" font-size="14">' + actSub.icon + '</text>' +
         '</svg>' +
-        '<div style="min-width:0;"><div style="font-size:13.5px;font-weight:800;color:#0F172A;">' + esc(actSub.name) + '</div><div style="font-size:11px;font-weight:700;color:' + actSub.color + ';">' + (isSk ? esc(skSub.rootSub) : (rdyN + '/' + allCh.length + ' तैयार')) + '</div></div>' +
+        '<div style="min-width:0;"><div style="font-size:13.5px;font-weight:800;color:#0F172A;">' + esc(actSub.name) + '</div><div style="font-size:11px;font-weight:700;color:' + actSub.color + ';">' + ((isHi || isSk) ? esc(actSub.rootSub) : (rdyN + '/' + allCh.length + ' तैयार')) + '</div></div>' +
       '</div>' +
       '<div style="display:flex;gap:4px;flex:none;">' +
         '<button type="button" data-act="tog-ready" style="border:1px solid ' + actSub.color + ';background:' + (ud.onlyReady ? actSub.color : '#fff') + ';color:' + (ud.onlyReady ? '#fff' : actSub.color) + ';border-radius:6px;padding:3px 7px;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;">' + (ud.onlyReady ? '⚡ तैयार' : 'सभी') + '</button>' +

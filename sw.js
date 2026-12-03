@@ -15,7 +15,8 @@
 /* v39 (29 Nov, Antigravity): टीम मोड बुलेटप्रूफ अपग्रेड — बूमरैंग/इंडेक्स/पोल रेस फ़िक्स + बंडल ऑटो-सिंक + XYZ पूरी तरह अलग + सेपिया फिक्स */
 /* v40 (2 Dec, Claude): हिन्दी मॉक — hindi_mock.html (अपनी cache key) + data/hindi_mocks.js; index में प्रियंका का बटन */
 /* v41 (3 Dec, Claude): हिन्दी मॉक HM17–HM21 जुड़े (कुल 21) + HM05/HM11 के एक-एक विकल्प से OCR कचरा हटा */
-const C='tgtgk-v41';
+/* v42 (3 Dec, Antigravity): बाईं पट्टी में सबसे ऊपर 📝 हिन्दी मॉक डिब्बा (21 मॉक) + उसके नीचे 🕉️ संस्कृत डिब्बा */
+const C='tgtgk-v42';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
