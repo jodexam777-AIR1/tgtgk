@@ -208,7 +208,7 @@ function padhaiHref(tp) { return ''; }
 
 function lsGet(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
-function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\\underline\{([^{}]*)\}/g, '<u>$1</u>'); }
 
 const uid = (function () { const u = lsGet('tgt_gk_active_user_v1', 'm'); return (u === 'p' || u === 'x') ? u : 'm'; })();
 const uname = uid === 'p' ? 'प्रियंका' : (uid === 'x' ? 'XYZ' : 'मंजू');
@@ -769,7 +769,7 @@ function renderDrill() {
     }
     const suffix = answered && ans === i ? ' <b>(आपका उत्तर)</b>' : '';
     return '<button class="' + cls + '" style="font-size:' + zp(16.5) + '"' + (answered ? '' : ' data-act="drill-pick" data-i="' + i + '"') + '>' +
-      '<span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + esc(o) + suffix + '</span></button>';
+      '<span class="pl">' + 'ABCD'[i] + '</span><span style="flex:1;min-width:0;">' + esc(o) + suffix + '</span></button>';
   }).join('');
 
   let explHtml = '';
@@ -833,7 +833,7 @@ function renderExam() {
   const gkN = m.qs.filter(x => x.s === 'G').length;
   const totalN = m.qs.length;
 
-  const ops = q.o.map((o, i) => '<button class="op' + (pick === i ? ' sel' : '') + '" style="font-size:' + zp(16.5) + '" data-act="pick" data-i="' + i + '"><span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + esc(o) + '</span></button>').join('');
+  const ops = q.o.map((o, i) => '<button class="op' + (pick === i ? ' sel' : '') + '" style="font-size:' + zp(16.5) + '" data-act="pick" data-i="' + i + '"><span class="pl">' + 'ABCD'[i] + '</span><span style="flex:1;min-width:0;">' + esc(o) + '</span></button>').join('');
 
   let secTabs = '';
   if (md === 'gk_only') {
@@ -925,7 +925,7 @@ function renderResult() {
   const mkCnt = at.mark ? r.order.filter(k => at.mark[k]).length : 0;
   const rv = items.map(x => {
     const q = x.q, a = x.a;
-    const ops = q.o.map((o, i) => '<div class="op' + (i === q.a ? ' ok' : (i === a ? ' bad' : '')) + '" style="font-size:' + zp(16) + '"><span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + esc(o) + (i === a ? ' <b>(आपका)</b>' : '') + '</span></div>').join('');
+    const ops = q.o.map((o, i) => '<div class="op' + (i === q.a ? ' ok' : (i === a ? ' bad' : '')) + '" style="font-size:' + zp(16) + '"><span class="pl">' + 'ABCD'[i] + '</span><span style="flex:1;min-width:0;">' + esc(o) + (i === a ? ' <b>(आपका)</b>' : '') + '</span></div>').join('');
     const stt = (a === undefined || a === null) ? '<span class="pill">छोड़ा · 0</span>' : (a === q.a ? '<span class="pill g">✓ सही · +' + m.plus + '</span>' : '<span class="pill r">✗ गलत · −' + m.minus + '</span>');
     const drillTp = q.s === 'G' ? 'GK' : (q.tp || 'misc');
     return '<div class="card rv"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="qno" style="margin:0;">प्रश्न ' + (x.i + 1) + ' · ' + esc(tpName(q)) + '</span><div style="display:flex;gap:5px;align-items:center;">' + stt + '<button class="hb" style="padding:3px 8px;font-size:13.5px;" data-act="drill-start" data-tp="' + esc(drillTp) + '">⚡ अभ्यास</button></div></div>' +
