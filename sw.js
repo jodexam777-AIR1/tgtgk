@@ -18,7 +18,8 @@
 /* v42 (3 Dec, Antigravity): बाईं पट्टी में सबसे ऊपर 📝 हिन्दी मॉक डिब्बा (21 मॉक) + उसके नीचे 🕉️ संस्कृत डिब्बा */
 /* v43 (3 Dec, Claude): हिन्दी मॉक की व्याख्या ठीक — नए सवालों में (A)/(B)/(C)/(D) सही अक्षर, 2 GK व्याख्या, ✏️ नोट से अंदर की बातें हटीं (सवाल/जवाब वही) */
 /* v44 (3 Dec, Claude): हिन्दी मॉक 22–37 (16 नए, सिर्फ़ असली PYQ) + रेखांकित अंश दिखे + विकल्प A–D; index में 21 → 37 */
-const C='tgtgk-v45';
+/* v46 (4 Dec, Claude): संस्कृत मॉक 15–30 जोड़े (कुल 30) — data/sanskrit_mocks.js; SM02 Q62 का विषय कारक → साहित्यदर्पण (सवाल/जवाब वही) */
+const C='tgtgk-v46';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
