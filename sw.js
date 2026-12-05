@@ -19,8 +19,9 @@
 /* v43 (3 Dec, Claude): हिन्दी मॉक की व्याख्या ठीक — नए सवालों में (A)/(B)/(C)/(D) सही अक्षर, 2 GK व्याख्या, ✏️ नोट से अंदर की बातें हटीं (सवाल/जवाब वही) */
 /* v44 (3 Dec, Claude): हिन्दी मॉक 22–37 (16 नए, सिर्फ़ असली PYQ) + रेखांकित अंश दिखे + विकल्प A–D; index में 21 → 37 */
 /* v46 (4 Dec, Claude): संस्कृत मॉक 15–30 जोड़े (कुल 30) — data/sanskrit_mocks.js; SM02 Q62 का विषय कारक → साहित्यदर्पण (सवाल/जवाब वही) */
-const C='tgtgk-v46';
-const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+/* v47 (5 Dec, Claude): DSSSB (दिल्ली) TGT संस्कृत मॉक 1–15 — data/dsssb_mocks.js; mock.html में UP मॉक के नीचे (90 सवाल · 60 मिनट · +1/−0.25) */
+const C='tgtgk-v47';
+const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
     caches.open(C).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(res=>{if(res&&res.ok)return c.put(f,res);throw new Error('bad');})))).catch(()=>caches.open(C).then(c=>c.addAll(FILES))).then(()=>self.skipWaiting())
@@ -37,7 +38,7 @@ self.addEventListener('fetch',e=>{
   const isMock=u.pathname.endsWith('/mock.html'), isPadhai=u.pathname.endsWith('/padhai.html'), isHi=u.pathname.endsWith('/hindi_mock.html');
   const own=isMock||isPadhai||isHi;
   const page=!own&&(r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('/index.html'));
-  const isBig=u.pathname.indexOf('chapters_bundle.js')>=0||u.pathname.indexOf('sanskrit_mocks.js')>=0||u.pathname.indexOf('hindi_mocks.js')>=0;
+  const isBig=u.pathname.indexOf('chapters_bundle.js')>=0||u.pathname.indexOf('sanskrit_mocks.js')>=0||u.pathname.indexOf('dsssb_mocks.js')>=0||u.pathname.indexOf('hindi_mocks.js')>=0;
   const key=isMock?'./mock.html':(isHi?'./hindi_mock.html':(isPadhai?'./padhai.html':(page?'./index.html':r)));
   const waitMs=isBig?7000:3500;
   e.respondWith(new Promise(resolve=>{

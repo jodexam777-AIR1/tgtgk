@@ -156,9 +156,11 @@
 <body>
 <div class="wrap"><div class="shell" id="root"></div><div id="toastRoot"></div></div>
 <script src="./data/sanskrit_mocks.js"></script>
+<script src="./data/dsssb_mocks.js"></script>
 <script>
 'use strict';
-const MOCKS = Array.isArray(window.SK_MOCKS) ? window.SK_MOCKS : (Array.isArray(window.SANSKRIT_MOCKS) ? window.SANSKRIT_MOCKS : []);
+const MOCKS = (Array.isArray(window.SK_MOCKS) ? window.SK_MOCKS : (Array.isArray(window.SANSKRIT_MOCKS) ? window.SANSKRIT_MOCKS : []))
+  .concat(Array.isArray(window.DS_MOCKS) ? window.DS_MOCKS : []);   /* DSSSB (दिल्ली) मॉक — data/dsssb_mocks.js, सूची में UP वाले के नीचे (Claude, 5 Dec) */
 if (!window.SANSKRIT_MOCKS && MOCKS.length) window.SANSKRIT_MOCKS = MOCKS;
 if (!window.SK_MOCKS && MOCKS.length) window.SK_MOCKS = MOCKS;
 
@@ -169,7 +171,9 @@ const TOPIC = {
   shivraj: 'शिवराजविजय', kirat: 'किरातार्जुनीय', hitopadesh: 'हितोपदेश', shakuntal: 'अभिज्ञानशाकुन्तल',
   raghu: 'रघुवंश', uttar: 'उत्तररामचरित', sahityadarpan: 'साहित्यदर्पण, छन्द व अलंकार',
   pratyay: 'प्रत्यय', anuvad: 'अनुवाद व संख्या', kavi_granth: 'कवि व ग्रन्थ', varn: 'वर्ण-विचार',
-  arth: 'शब्दार्थ', misc: 'विविध व्याकरण व सूक्ति', GK: 'सामान्य ज्ञान (GK)'
+  arth: 'शब्दार्थ', misc: 'विविध व्याकरण व सूक्ति', GK: 'सामान्य ज्ञान (GK)',
+  avyaya: 'अव्यय', darshan: 'दर्शन', itihas: 'संस्कृत साहित्य का इतिहास', pratima: 'प्रतिमानाटक',
+  puran: 'पुराण', veda: 'वैदिक साहित्य', ved_path: 'वेद-मन्त्र पाठ'
 };
 
 const PADHAI_SID = {
@@ -205,8 +209,16 @@ const MODES = {
     label: '📖 सिर्फ़ 90-संस्कृत टेस्ट (Q31–120 · +3/−1)',
     sub: 'केवल 90 संस्कृत सवाल · 90 मिनट · पूर्णांक 270',
     minutes: 90
+  },
+  dsssb: {
+    id: 'dsssb',
+    short: '📝 पूरा 90-Q (DSSSB)',
+    label: '📝 पूरा 90-सवाल पेपर (DSSSB · 60 मिनट)',
+    sub: 'दिल्ली TGT का संस्कृत भाग · सही +1, गलत −0.25, छोड़ा 0',
+    minutes: 60
   }
 };
+function isDS(m) { return !!m && m.kind === 'dsssb'; }
 
 function tpName(q) { return q.s === 'G' ? 'GK' : (TOPIC[q.tp] || q.tp || 'संस्कृत'); }
 function padhaiHref(tp) {
@@ -436,7 +448,8 @@ function startMock(code, chosenMode, freshReset) {
   if (!m) return;
   const s = ms(code);
   if (freshReset) s.run = null;
-  const md = chosenMode && MODES[chosenMode] ? chosenMode : (s.run && s.run.mode ? s.run.mode : 'full');
+  let md = chosenMode && MODES[chosenMode] ? chosenMode : (s.run && s.run.mode ? s.run.mode : (isDS(m) ? 'dsssb' : 'full'));
+  if (isDS(m) !== (md === 'dsssb')) md = isDS(m) ? 'dsssb' : 'full';
   const order = modeOrder(m, md);
   if (!s.run) {
     s.run = { ans: {}, mark: {}, cur: order[0] || 0, used: 0, started: Date.now(), mode: md };
@@ -646,7 +659,7 @@ function renderList() {
   const cards = MOCKS.map(m => {
     const s = store.mocks[m.code] || { run: null, attempts: [] };
     const at = s.attempts || [], last = at[at.length - 1];
-    let cls = '', line = '120 सवाल · ' + (m.minutes / 60) + ' घंटे · +' + m.plus + '/−' + m.minus, btns = '';
+    let cls = '', line = isDS(m) ? (m.qs.length + ' सवाल · ' + m.minutes + ' मिनट · +' + m.plus + '/−' + m.minus) : ('120 सवाल · ' + (m.minutes / 60) + ' घंटे · +' + m.plus + '/−' + m.minus), btns = '';
     if (s.run) {
       cls = 'run';
       const md = s.run.mode || 'full';
@@ -671,8 +684,17 @@ function renderList() {
         '<button class="btn sm" data-act="quick-start" data-c="' + m.code + '" data-m="san_only">📖 सिर्फ़ 90-संस्कृत</button>' +
         '<button class="btn sm" data-act="choose-mode" data-c="' + m.code + '">🎛️ मोड चुनें ›</button>';
     }
+    if (isDS(m)) {
+      if (s.run) btns = '<button class="btn p sm" data-act="start" data-c="' + m.code + '">जारी रखें ›</button>' +
+        '<button class="btn r sm" data-act="drop-run" data-c="' + m.code + '">✕ छोड़ें</button>';
+      else if (last) btns = '<button class="btn g sm" data-act="res" data-c="' + m.code + '">परिणाम व व्याख्या ›</button>' +
+        '<button class="btn o sm" data-act="quick-start" data-c="' + m.code + '" data-m="dsssb">↻ दोबारा दें</button>';
+      else btns = '<button class="btn p sm" data-act="quick-start" data-c="' + m.code + '" data-m="dsssb">📝 पेपर शुरू करें (90 सवाल · 60 मिनट)</button>';
+    }
+    const dsHead = (isDS(m) && MOCKS.findIndex(isDS) === MOCKS.indexOf(m)) ? ('<div class="card rule" id="ds" style="font-size:' + zp(16) + '"><b>🏛️ DSSSB (दिल्ली) TGT संस्कृत मॉक</b><br>' +
+      'हर मॉक में संस्कृत भाग के 90 सवाल · 60 मिनट · सही +1, गलत −0.25, छोड़ा 0।<br>असली पेपर: 200 सवाल 2 घंटे में (संस्कृत 90, बाकी GK/रीज़निंग/गणित/हिन्दी/अंग्रेज़ी/शिक्षण)।</div>') : '';
     const hist = at.length > 1 ? '<div class="hist">सभी प्रयास: ' + at.map(x => x.score + '/' + x.max).join(' → ') + '</div>' : '';
-    return '<div class="card"><div class="mk"><div class="mk-n ' + cls + '">' + m.n + '</div><div style="min-width:0;flex:1;"><div class="mk-t">' + esc(m.title) + '</div><div class="mk-s">' + line + '</div></div></div>' + hist + '<div class="mk-b">' + btns + '</div></div>';
+    return dsHead + '<div class="card"><div class="mk"><div class="mk-n ' + cls + '">' + m.n + '</div><div style="min-width:0;flex:1;"><div class="mk-t">' + esc(m.title) + '</div><div class="mk-s">' + line + '</div></div></div>' + hist + '<div class="mk-b">' + btns + '</div></div>';
   }).join('');
 
   return '<div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">📝 संस्कृत मॉक · ' + esc(uname) + '</span>' + headerRightCtrls() + '</div>' +
@@ -690,7 +712,8 @@ function renderList() {
       '</div>' +
       '<div class="card rule" style="font-size:' + zp(16) + '"><b>UP TGT संस्कृत पेपर:</b> 120 सवाल (1–30 GK, 31–120 संस्कृत) · 2 घंटे · सही +3, गलत −1, छोड़ा 0।<br>' +
       '<b>स्मार्ट +3/−1 नियम:</b> पक्का आए → करो · 2 विकल्प कट जाएँ → करो · एक भी न कटे → छोड़ो।<br>' +
-      'हर मॉक में <b>4 मोड</b> हैं — आप <b>⚡ संस्कृत (Q31) से भी शुरू</b> कर सकते हैं!</div>' +
+      'हर मॉक में <b>4 मोड</b> हैं — आप <b>⚡ संस्कृत (Q31) से भी शुरू</b> कर सकते हैं!' +
+      (MOCKS.some(isDS) ? '<div class="mk-b"><button class="btn o sm" data-act="jump-ds">🏛️ DSSSB मॉक (' + MOCKS.filter(isDS).length + ') नीचे ↓</button></div>' : '') + '</div>' +
       (MOCKS.length ? cards : '<div class="card">मॉक का डेटा नहीं मिला। इंटरनेट से एक बार ऐप खोलें।</div>') +
     '</div>';
 }
@@ -845,7 +868,9 @@ function renderExam() {
   const ops = q.o.map((o, i) => '<button class="op' + (pick === i ? ' sel' : '') + '" style="font-size:' + zp(16.5) + '" data-act="pick" data-i="' + i + '"><span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + esc(o) + '</span></button>').join('');
 
   let secTabs = '';
-  if (md === 'gk_only') {
+  if (gkN === 0) {
+    secTabs = '<div class="sec"><button class="on" data-act="go" data-i="0">संस्कृत 1–' + totalN + '</button></div>';
+  } else if (md === 'gk_only') {
     secTabs = '<div class="sec"><button class="on" data-act="go" data-i="0">🎯 सिर्फ़ GK 1–' + gkN + '</button></div>';
   } else if (md === 'san_only') {
     secTabs = '<div class="sec"><button class="on" data-act="go" data-i="' + gkN + '">📖 सिर्फ़ संस्कृत ' + (gkN + 1) + '–' + totalN + '</button></div>';
@@ -969,7 +994,7 @@ function renderModeModal(code, activeMode, inExam) {
   const m = mockBy(code);
   if (!m) return '';
   const hasRun = !!(store.mocks[code] && store.mocks[code].run);
-  const modeBtns = ['san_first', 'full', 'gk_only', 'san_only'].map(k => {
+  const modeBtns = (isDS(m) ? ['dsssb'] : ['san_first', 'full', 'gk_only', 'san_only']).map(k => {
     const md = MODES[k];
     const isAct = activeMode === k;
     const cls = 'mode-opt' + (k === 'san_first' ? ' pri' : '') + (isAct ? ' act' : '');
@@ -1054,6 +1079,7 @@ document.addEventListener('click', (e) => {
   if (act === 'res') { st.code = el.getAttribute('data-c'); st.view = 'result'; st.rvAt = ms(st.code).attempts.length - 1; st.rvF = 'wrong'; pushV(); render(); return; }
   if (act === 'modal-close') { if (el.classList.contains('ov') && e.target.closest('[data-stop]')) return; st.modal = ''; render(); return; }
   if (act === 'to-list') { goList(); return; }
+  if (act === 'jump-ds') { const d = document.getElementById('ds'); if (d && d.scrollIntoView) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (act === 'rvf') { st.rvF = el.getAttribute('data-f'); render(); return; }
 
   /* Weak-Topic Cross-Mock Drill actions */
