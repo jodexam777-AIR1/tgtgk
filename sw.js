@@ -25,8 +25,9 @@
 /* v52 (5 Dec, Claude): DSSSB संस्कृत मॉक 20–27 जोड़े (कुल 27) — पुराने 1–19 वैसे ही */
 /* v53 (5 Dec, Claude): DSSSB संस्कृत मॉक 28–29 जोड़े (कुल 29) — पुराने 1–27 वैसे ही */
 /* v54 (6 Dec, Claude): DSSSB संस्कृत मॉक 30–50 जोड़े (कुल 50, सब पूरे) — पुराने 1–29 वैसे ही */
-const C='tgtgk-v54';
-const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+/* v55 (6 Dec, Claude): DSSSB (दिल्ली) TGT हिन्दी मॉक 1–20 — data/dsssb_hindi_mocks.js; hindi_mock.html में UP मॉक के नीचे (90 सवाल · 60 मिनट · +1/−0.25) */
+const C='tgtgk-v55';
+const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
     caches.open(C).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(res=>{if(res&&res.ok)return c.put(f,res);throw new Error('bad');})))).catch(()=>caches.open(C).then(c=>c.addAll(FILES))).then(()=>self.skipWaiting())
