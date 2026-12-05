@@ -21,7 +21,8 @@
 /* v46 (4 Dec, Claude): संस्कृत मॉक 15–30 जोड़े (कुल 30) — data/sanskrit_mocks.js; SM02 Q62 का विषय कारक → साहित्यदर्पण (सवाल/जवाब वही) */
 /* v47 (5 Dec, Claude): DSSSB (दिल्ली) TGT संस्कृत मॉक 1–15 — data/dsssb_mocks.js; mock.html में UP मॉक के नीचे (90 सवाल · 60 मिनट · +1/−0.25) */
 /* v50 (5 Dec, Claude): DSSSB संस्कृत मॉक 16–17 जोड़े (कुल 17) — data/dsssb_mocks.js; पुराने 1–15 वैसे ही */
-const C='tgtgk-v50';
+/* v51 (5 Dec, Claude): DSSSB संस्कृत मॉक 18–19 जोड़े (कुल 19) — पुराने 1–17 वैसे ही */
+const C='tgtgk-v51';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
