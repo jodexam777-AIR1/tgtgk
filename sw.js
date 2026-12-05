@@ -24,7 +24,8 @@
 /* v51 (5 Dec, Claude): DSSSB संस्कृत मॉक 18–19 जोड़े (कुल 19) — पुराने 1–17 वैसे ही */
 /* v52 (5 Dec, Claude): DSSSB संस्कृत मॉक 20–27 जोड़े (कुल 27) — पुराने 1–19 वैसे ही */
 /* v53 (5 Dec, Claude): DSSSB संस्कृत मॉक 28–29 जोड़े (कुल 29) — पुराने 1–27 वैसे ही */
-const C='tgtgk-v53';
+/* v54 (6 Dec, Claude): DSSSB संस्कृत मॉक 30–50 जोड़े (कुल 50, सब पूरे) — पुराने 1–29 वैसे ही */
+const C='tgtgk-v54';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
