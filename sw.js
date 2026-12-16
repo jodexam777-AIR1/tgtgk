@@ -26,7 +26,8 @@
 /* v53 (5 Dec, Claude): DSSSB संस्कृत मॉक 28–29 जोड़े (कुल 29) — पुराने 1–27 वैसे ही */
 /* v54 (6 Dec, Claude): DSSSB संस्कृत मॉक 30–50 जोड़े (कुल 50, सब पूरे) — पुराने 1–29 वैसे ही */
 /* v55 (6 Dec, Claude): DSSSB (दिल्ली) TGT हिन्दी मॉक 1–20 — data/dsssb_hindi_mocks.js; hindi_mock.html में UP मॉक के नीचे (90 सवाल · 60 मिनट · +1/−0.25) */
-const C='tgtgk-v55';
+/* v56 (17 Dec, Claude): UP PGT दिसंबर 2026 के बाद GK — नए पाठ ch76 असली 120 GK, ch77 EdTech+मुकदमे, ch78 ICT-2, ch79 एंजाइम/हार्मोन, ch80 CA टॉप-अप (152); UP 30-GK मॉक PGT ढाँचे पर; CA02#13 व्याख्या ठीक (हांगझोउ = 111) */
+const C='tgtgk-v56';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
