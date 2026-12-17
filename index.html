@@ -880,6 +880,7 @@ const ROADMAP = [
       { t:'करेंट अफेयर्स — अक्टूबर 2026', p:'CA कैप्सूल: अक्टूबर 2026', est:43, exam:'both' },
       { t:'करेंट अफेयर्स — नवंबर 2026', p:'CA कैप्सूल: नवंबर 2026', est:21, exam:'both' },
       { t:'करेंट अफेयर्स टॉप-अप — अगस्त से 15 नवंबर 2026', p:'खेल, नियुक्तियाँ, योजनाएँ, सम्मेलन', est:152, exam:'both', chId:'ch80' },
+      { t:'करेंट अफेयर्स टॉप-अप भाग-2 — नई जाँची खबरें (अगस्त–नवंबर 2026)', p:'शिक्षा मंत्री, UP की खबरें, नियुक्तियाँ, खेल', est:116, exam:'both', chId:'ch81' },
       { t:'संधियाँ + 2026 करंट अफेयर्स', p:'कैप्सूल', est:80, exam:'both', chId:'ch75' },
       { t:'असली 30-GK मॉक टेस्ट (UP)', p:'30 सवाल · +3/−1', est:30, exam:'both', isUpMock:true }
     ]
@@ -1442,7 +1443,7 @@ function getChProg(chId) {
 const UP_EXCLUDED_CH_IDS = new Set([
   'ch19','ch46','ch48','ch49','ch51','ch52','ch54','ch55','ch62','ch63','ch64','ch65','ch68'
 ]); /* 17 Dec: ch47 (चोल — उत्तरमेरूर) और ch53 (राष्ट्रीय आय) हटाए — UP PGT दिसंबर 2026 में पूछे गए */
-const UP_CA_BUDGET_CH_IDS = ['ch80', 'ch74', 'ch75', 'ch72', 'ch71', 'ch73'];
+const UP_CA_BUDGET_CH_IDS = ['ch80', 'ch81', 'ch74', 'ch75', 'ch72', 'ch71', 'ch73'];
 
 function isChExcludedForUpSniper(cObj, cid) {
   if (cObj && cObj.exam === 'delhi') return true;
@@ -1616,7 +1617,7 @@ function buildUp30MockRefs() {
   /* 17 Dec: UP PGT दिसंबर 2026 की चारों पालियों का ढाँचा — CA ~9, ICT 5, EdTech+शिक्षा-कानून 3, स्वास्थ्य 2, राजव्यवस्था 3, इतिहास 3, अर्थ 2, भूगोल/विज्ञान 2, पर्यावरण 1 */
   const liveOf = sid => (ROADMAP.find(s => s.id === sid)?.chapters || []).map(c => c.liveId).filter(id => id && !UP_EXCLUDED_CH_IDS.has(id));
   const buckets = [
-    { ids: ['ch80', 'ch71', 'ch72', 'ch73', 'ch75', 'ch74'], quota: 9 },
+    { ids: ['ch80', 'ch81', 'ch71', 'ch72', 'ch73', 'ch75', 'ch74'], quota: 9 },
     { ids: ['ch69', 'ch78'], quota: 5 },
     { ids: ['ch77', 'ch70'], quota: 3 },
     { ids: ['ch79', 'ch58', 'ch67'], quota: 2 },
