@@ -1526,5 +1526,46 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Zinc_fragment_sublimed_and_1cm3_cube.jpg/960px-Zinc_fragment_sublimed_and_1cm3_cube.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "file": "img/Zinc.jpg",
   "bytes": 143833
+ },
+ "Chauri Chaura incident||Chauri Chaura": {
+  "ok": false,
+  "err": [
+   "Chauri Chaura incident: no image",
+   "Chauri Chaura: no image"
+  ]
+ },
+ "MAC address||Network interface controller": {
+  "ok": true,
+  "used": "Network interface controller",
+  "title": "Network interface controller",
+  "desc": "Hardware component that connects a computer to a network",
+  "page": "https://en.wikipedia.org/wiki/Network_interface_controller",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Network_card.jpg/960px-Network_card.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/MAC_address_Network_interface_controller.jpg",
+  "bytes": 89985
+ },
+ "Magnetic ink character recognition||Cheque": {
+  "ok": true,
+  "used": "Cheque",
+  "title": "Cheque",
+  "desc": "Method of payment",
+  "page": "https://en.wikipedia.org/wiki/Cheque",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Community_Noun_project_39956.svg/960px-Community_Noun_project_39956.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Magnetic_ink_character_recognition_Cheque.png",
+  "bytes": 27273
+ },
+ "Optical mark recognition||Optical answer sheet": {
+  "ok": false,
+  "err": [
+   "Optical mark recognition: no image",
+   "Optical answer sheet: no image"
+  ]
+ },
+ "Vitamin E||Tocopherol": {
+  "ok": false,
+  "err": [
+   "Vitamin E: no image",
+   "Tocopherol: no image"
+  ]
  }
 }
