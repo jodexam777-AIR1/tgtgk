@@ -28,7 +28,8 @@
 /* v55 (6 Dec, Claude): DSSSB (दिल्ली) TGT हिन्दी मॉक 1–20 — data/dsssb_hindi_mocks.js; hindi_mock.html में UP मॉक के नीचे (90 सवाल · 60 मिनट · +1/−0.25) */
 /* v56 (17 Dec, Claude): UP PGT दिसंबर 2026 के बाद GK — नए पाठ ch76 असली 120 GK, ch77 EdTech+मुकदमे, ch78 ICT-2, ch79 एंजाइम/हार्मोन, ch80 CA टॉप-अप (152); UP 30-GK मॉक PGT ढाँचे पर; CA02#13 व्याख्या ठीक (हांगझोउ = 111) */
 /* v57 (17 Dec, Claude): ch81 CA टॉप-अप भाग-2 (116, नई जाँची खबरें: शिक्षा मंत्री जुलाई 2026, UP, नियुक्तियाँ, खेल); ch76 की 3 व्याख्याएँ ठीक (शिक्षा मंत्री, वायुसेना प्रमुख, ट्रेंट) */
-const C='tgtgk-v57';
+/* v58 (18 Dec, Claude): ch82 17 दिसंबर की 26 गलतियाँ, ch83 141 नए जाँचे सवाल; Codex की पकड़ी 5 व्याख्या-गलतियाँ ठीक; लोकसभा अधिकतम 850 (107वाँ संशोधन), रेपो 6% नोट */
+const C='tgtgk-v58';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
