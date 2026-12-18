@@ -126,7 +126,7 @@
     chips.innerHTML = chipsHtml(cur);
     let h = '';
     if (cur === P.days[0].id) {
-      h += '<div class="intro"><b>कोई टेस्ट नहीं, बस पढ़ना है।</b> हर बात में सवाल, उसका उत्तर और छोटी व्याख्या है। ऊपर से रोज़ एक दिन खोलें (लगभग 60 सवाल, 20–25 मिनट)। जो बात याद न रहे, उस पर ☆ दबा दें; वे सब "★ दोबारा" में मिलेंगी (परीक्षा से पहले की दोहराई के लिए)। कुल ' + P.total + ' बातें · ऐप के जाँचे हुए सवालों से।<div style="margin-top:8px;font-weight:800;">📄 PDF (छापने या WhatsApp के लिए): <a href="./pdf/gk_chhoti_kitab_280.pdf" target="_blank" rel="noopener">छोटी किताब (280 सवाल, 40 पेज)</a></div><div style="margin-top:4px;font-size:.9em;">समय बचे तो: <a href="./pdf/gk_badi_kitab_783.pdf" target="_blank" rel="noopener">बड़ी किताब (783 सवाल)</a></div></div>';
+      h += '<div class="intro"><b>कोई टेस्ट नहीं, बस पढ़ना है।</b> हर बात में सवाल, उसका उत्तर और छोटी व्याख्या है। ऊपर से रोज़ एक दिन खोलें (लगभग 60 सवाल, 20–25 मिनट)। जो बात याद न रहे, उस पर ☆ दबा दें; वे सब "★ दोबारा" में मिलेंगी (परीक्षा से पहले की दोहराई के लिए)। कुल ' + P.total + ' बातें · ऐप के जाँचे हुए सवालों से।<div style="margin-top:8px;font-weight:800;">📸 PDF (हर सवाल के साथ फ़ोटो/नक्शा): <a href="./pdf/gk_chitra_kitab_280.pdf" target="_blank" rel="noopener">चित्र वाली किताब (280 सवाल, 50 पेज)</a></div><div style="margin-top:4px;font-size:.9em;">छापने के लिए हल्की, बिना फ़ोटो: <a href="./pdf/gk_chhoti_kitab_280.pdf" target="_blank" rel="noopener">छोटी किताब (40 पेज)</a></div><div style="margin-top:4px;font-size:.9em;">समय बचे तो: <a href="./pdf/gk_badi_kitab_783.pdf" target="_blank" rel="noopener">बड़ी किताब (783 सवाल)</a></div></div>';
     }
     if (cur === 'star') {
       const its = ALL.filter(x => S.star[x.it._k]);
