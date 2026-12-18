@@ -1,0 +1,19 @@
+name: img-fetch
+on:
+  push:
+    branches: [img-fetch]
+    paths: ['imgfetch/titles.json', 'imgfetch/fetch.py']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 imgfetch/fetch.py
+      - run: |
+          git config user.name "img-fetch-bot"
+          git config user.email "img-fetch-bot@users.noreply.github.com"
+          git add imgfetch/out
+          git commit -m "img-fetch: images" || echo nothing
+          git push origin HEAD:img-fetch
