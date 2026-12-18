@@ -30,7 +30,8 @@
 /* v57 (17 Dec, Claude): ch81 CA टॉप-अप भाग-2 (116, नई जाँची खबरें: शिक्षा मंत्री जुलाई 2026, UP, नियुक्तियाँ, खेल); ch76 की 3 व्याख्याएँ ठीक (शिक्षा मंत्री, वायुसेना प्रमुख, ट्रेंट) */
 /* v58 (18 Dec, Claude): ch82 17 दिसंबर की 26 गलतियाँ, ch83 141 नए जाँचे सवाल; Codex की पकड़ी 5 व्याख्या-गलतियाँ ठीक; लोकसभा अधिकतम 850 (107वाँ संशोधन), रेपो 6% नोट */
 /* v59 (18 Dec, Claude): gk_padhai.html — GK सीधी पढ़ाई (बिना MCQ, 783 बातें, 5 दिन का क्रम), अपनी cache key पर */
-const C='tgtgk-v59';
+/* v60 (18 Dec, Claude): GK सीधी पढ़ाई छोटी की — 280 सवाल, 4 दिन (असली PGT + सबसे ज़रूरी); बड़ी 783 वाली सिर्फ़ PDF */
+const C='tgtgk-v60';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./gk_padhai.html','./data/gk_padhai.js','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
