@@ -143,41 +143,61 @@
   "bytes": 32059
  },
  "Avani Lekhara": {
-  "ok": false,
-  "err": [
-   "Avani Lekhara: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Avani Lekhara",
+  "title": "Avani Lekhara",
+  "desc": "Indian para rifle shooter",
+  "page": "https://en.wikipedia.org/wiki/Avani_Lekhara",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Avani_Lekhara_in_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Avani_Lekhara.jpg",
+  "bytes": 64946
  },
  "B. R. Ambedkar": {
-  "ok": false,
-  "err": [
-   "B. R. Ambedkar: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "B. R. Ambedkar",
+  "title": "B. R. Ambedkar",
+  "desc": "Indian jurist, economist, politician and social reformer (1891–1956)",
+  "page": "https://en.wikipedia.org/wiki/B._R._Ambedkar",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Dr._Bhimrao_Ambedkar_%28lighting%29.jpg/960px-Dr._Bhimrao_Ambedkar_%28lighting%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/B_R_Ambedkar.jpg",
+  "bytes": 271756
  },
  "Bahram Vakil||Trent (company)": {
   "ok": false,
   "err": [
-   "Bahram Vakil: HTTP Error 429: Too Many Requests",
-   "Trent (company): HTTP Error 429: Too Many Requests"
+   "Bahram Vakil: missing",
+   "Trent (company): missing"
   ]
  },
  "Bauxite": {
-  "ok": false,
-  "err": [
-   "Bauxite: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Bauxite",
+  "title": "Bauxite",
+  "desc": "Sedimentary rock rich in aluminium",
+  "page": "https://en.wikipedia.org/wiki/Bauxite",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Bauxite_h%C3%A9rault.JPG/960px-Bauxite_h%C3%A9rault.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Bauxite.jpg",
+  "bytes": 163651
  },
  "Bhagat Singh": {
-  "ok": false,
-  "err": [
-   "Bhagat Singh: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Bhagat Singh",
+  "title": "Bhagat Singh",
+  "desc": "Indian revolutionary (1907–1931)",
+  "page": "https://en.wikipedia.org/wiki/Bhagat_Singh",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Lahore_conspiracy_case_poster_9th_Oct_193o_jindal_sunam_12x9_copy_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Bhagat_Singh.jpg",
+  "bytes": 227948
  },
  "Bharat Mandapam": {
-  "ok": false,
-  "err": [
-   "Bharat Mandapam: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Bharat Mandapam",
+  "title": "Bharat Mandapam",
+  "desc": "Venue in New Delhi, India",
+  "page": "https://en.wikipedia.org/wiki/Bharat_Mandapam",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bharat_Mandapam_Pragati_Maidan.jpg/960px-Bharat_Mandapam_Pragati_Maidan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Bharat_Mandapam.jpg",
+  "bytes": 309226
  },
  "Biotin": {
   "ok": true,
@@ -193,13 +213,13 @@
  "Blockchain": {
   "ok": false,
   "err": [
-   "Blockchain: HTTP Error 429: Too Many Requests"
+   "Blockchain: no image"
   ]
  },
  "Bloom's taxonomy": {
   "ok": false,
   "err": [
-   "Bloom's taxonomy: HTTP Error 429: Too Many Requests"
+   "Bloom's taxonomy: no image"
   ]
  },
  "Brihadisvara Temple, Thanjavur": {
@@ -220,10 +240,14 @@
   ]
  },
  "Cabinet Mission": {
-  "ok": false,
-  "err": [
-   "Cabinet Mission: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Cabinet Mission",
+  "title": "1946 Cabinet Mission to India",
+  "desc": "Talks on a British transfer of power to India and Pakistan",
+  "page": "https://en.wikipedia.org/wiki/1946_Cabinet_Mission_to_India",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Cabinet_mission_to_india1946.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Cabinet_Mission.jpg",
+  "bytes": 27962
  },
  "Carbon capture and storage": {
   "ok": true,
@@ -237,10 +261,14 @@
   "bytes": 153651
  },
  "Champaran Satyagraha": {
-  "ok": false,
-  "err": [
-   "Champaran Satyagraha: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Champaran Satyagraha",
+  "title": "Champaran Satyagraha",
+  "desc": "First civil resistance movement led by Mohandas Karamchand Gandhi in India in 1917",
+  "page": "https://en.wikipedia.org/wiki/Champaran_Satyagraha",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/a/af/Dr_Rajendra_Pd._DR.Anugrah_Narayan_Sinha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Champaran_Satyagraha.jpg",
+  "bytes": 137381
  },
  "Chandrayaan-3": {
   "ok": true,
@@ -254,22 +282,30 @@
   "bytes": 29612
  },
  "Charter Act 1813": {
-  "ok": false,
-  "err": [
-   "Charter Act 1813: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Charter Act 1813",
+  "title": "Charter Act 1813",
+  "desc": "Act of the Parliament of the United Kingdom",
+  "page": "https://en.wikipedia.org/wiki/Charter_Act_1813",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Coat_of_Arms_of_the_United_Kingdom_%281801-1816%29.svg/960px-Coat_of_Arms_of_the_United_Kingdom_%281801-1816%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Charter_Act_1813.png",
+  "bytes": 804755
  },
  "Chauri Chaura incident": {
   "ok": false,
   "err": [
-   "Chauri Chaura incident: HTTP Error 429: Too Many Requests"
+   "Chauri Chaura incident: no image"
   ]
  },
  "Chess Olympiad": {
-  "ok": false,
-  "err": [
-   "Chess Olympiad: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Chess Olympiad",
+  "title": "Chess Olympiad",
+  "desc": "Biennial international chess tournament",
+  "page": "https://en.wikipedia.org/wiki/Chess_Olympiad",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Sahovska_olimpiada_Bled_2002_1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Chess_Olympiad.jpg",
+  "bytes": 103212
  },
  "Constitution of India": {
   "ok": true,
@@ -305,28 +341,44 @@
   "bytes": 119885
  },
  "Deepthi Jeevanji": {
-  "ok": false,
-  "err": [
-   "Deepthi Jeevanji: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Deepthi Jeevanji",
+  "title": "Deepthi Jeevanji",
+  "desc": "Indian para athlete",
+  "page": "https://en.wikipedia.org/wiki/Deepthi_Jeevanji",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/0/01/Jeevanji_Deepthi_in_January_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Deepthi_Jeevanji.jpg",
+  "bytes": 53612
  },
  "Denial-of-service attack": {
-  "ok": false,
-  "err": [
-   "Denial-of-service attack: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Denial-of-service attack",
+  "title": "Denial-of-service attack",
+  "desc": "Type of cyber-attack",
+  "page": "https://en.wikipedia.org/wiki/Denial-of-service_attack",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Stachledraht_DDos_Attack.svg/960px-Stachledraht_DDos_Attack.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Denial_of_service_attack.png",
+  "bytes": 237606
  },
  "Dholavira": {
-  "ok": false,
-  "err": [
-   "Dholavira: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Dholavira",
+  "title": "Dholavira",
+  "desc": "Indus Valley Civilisation site in Gujarat, India",
+  "page": "https://en.wikipedia.org/wiki/Dholavira",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/DHOLAVIRA_SITE_%2824%29.jpg/960px-DHOLAVIRA_SITE_%2824%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Dholavira.jpg",
+  "bytes": 224275
  },
  "Dhyan Chand": {
-  "ok": false,
-  "err": [
-   "Dhyan Chand: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Dhyan Chand",
+  "title": "Dhyan Chand",
+  "desc": "Indian field hockey player (1905–1979)",
+  "page": "https://en.wikipedia.org/wiki/Dhyan_Chand",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Dhyan_Chand_closeup.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Dhyan_Chand.jpg",
+  "bytes": 18494
  },
  "DigiLocker": {
   "ok": false,
@@ -337,14 +389,18 @@
  "Domain Name System": {
   "ok": false,
   "err": [
-   "Domain Name System: HTTP Error 429: Too Many Requests"
+   "Domain Name System: no image"
   ]
  },
  "Dudhwa National Park": {
-  "ok": false,
-  "err": [
-   "Dudhwa National Park: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Dudhwa National Park",
+  "title": "Dudhwa National Park",
+  "desc": "National park in Uttar Pradesh, India",
+  "page": "https://en.wikipedia.org/wiki/Dudhwa_National_Park",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Dudhwa_Tiger.jpg/960px-Dudhwa_Tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Dudhwa_National_Park.jpg",
+  "bytes": 155043
  },
  "Edicts of Ashoka": {
   "ok": true,
@@ -358,52 +414,76 @@
   "bytes": 831042
  },
  "Election Commission of India": {
-  "ok": false,
-  "err": [
-   "Election Commission of India: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Election Commission of India",
+  "title": "Election Commission of India",
+  "desc": "Constitutional body in India",
+  "page": "https://en.wikipedia.org/wiki/Election_Commission_of_India",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Election_Commission_of_India_Logo.svg/960px-Election_Commission_of_India_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Election_Commission_of_India.png",
+  "bytes": 95472
  },
  "Erythropoietin": {
-  "ok": false,
-  "err": [
-   "Erythropoietin: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Erythropoietin",
+  "title": "Erythropoietin",
+  "desc": "Protein that stimulates red blood cell production",
+  "page": "https://en.wikipedia.org/wiki/Erythropoietin",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Ideogram_human_chromosome_7.svg/960px-Ideogram_human_chromosome_7.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Erythropoietin.png",
+  "bytes": 84495
  },
  "Eutrophication": {
-  "ok": false,
-  "err": [
-   "Eutrophication: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Eutrophication",
+  "title": "Eutrophication",
+  "desc": "Accumulation of nutrients in water",
+  "page": "https://en.wikipedia.org/wiki/Eutrophication",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/River_algae_Sichuan.jpg/960px-River_algae_Sichuan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Eutrophication.jpg",
+  "bytes": 420497
  },
  "Federation of Indian Chambers of Commerce & Industry": {
   "ok": false,
   "err": [
-   "Federation of Indian Chambers of Commerce & Industry: HTTP Error 429: Too Many Requests"
+   "Federation of Indian Chambers of Commerce & Industry: no image"
   ]
  },
  "Firewall (computing)": {
   "ok": false,
   "err": [
-   "Firewall (computing): HTTP Error 429: Too Many Requests"
+   "Firewall (computing): no image"
   ]
  },
  "Fishkeeping": {
-  "ok": false,
-  "err": [
-   "Fishkeeping: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Fishkeeping",
+  "title": "Fishkeeping",
+  "desc": "Practice of containing fish",
+  "page": "https://en.wikipedia.org/wiki/Fishkeeping",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Aquarium3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Fishkeeping.jpg",
+  "bytes": 233570
  },
  "Flipped classroom": {
-  "ok": false,
-  "err": [
-   "Flipped classroom: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Flipped classroom",
+  "title": "Flipped classroom",
+  "desc": "Instructional strategy and a type of blended learning",
+  "page": "https://en.wikipedia.org/wiki/Flipped_classroom",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Why_I_Flipped_My_High_School.webm/500px-Why_I_Flipped_My_High_School.webm.jpg",
+  "file": "img/Flipped_classroom.jpg",
+  "bytes": 710
  },
  "Folate": {
-  "ok": false,
-  "err": [
-   "Folate: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Folate",
+  "title": "Folate",
+  "desc": "Vitamin",
+  "page": "https://en.wikipedia.org/wiki/Folate",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Folic-acid-from-xtal-3D-bs-17.png/960px-Folic-acid-from-xtal-3D-bs-17.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Folate.png",
+  "bytes": 153196
  },
  "Francis Halzen||IceCube Neutrino Observatory": {
   "ok": true,
@@ -517,47 +597,66 @@
   "bytes": 35393
  },
  "Indian Institute of Technology Delhi": {
-  "ok": false,
-  "err": [
-   "Indian Institute of Technology Delhi: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Indian Institute of Technology Delhi",
+  "title": "IIT Delhi",
+  "desc": "Research institute in Delhi, India",
+  "page": "https://en.wikipedia.org/wiki/IIT_Delhi",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/IIT_Delhi_Main_Building.jpeg/960px-IIT_Delhi_Main_Building.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Indian_Institute_of_Technology_Delhi.jpeg",
+  "bytes": 195341
  },
  "Indian Institute of Technology Madras": {
-  "ok": false,
-  "err": [
-   "Indian Institute of Technology Madras: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Indian Institute of Technology Madras",
+  "title": "IIT Madras",
+  "desc": "Research Institute in Chennai, Tamil Nadu, India",
+  "page": "https://en.wikipedia.org/wiki/IIT_Madras",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Facade_of_IIT_Madras_%28cropped%29.jpg/960px-Facade_of_IIT_Madras_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Indian_Institute_of_Technology_Madras.jpg",
+  "bytes": 365357
  },
  "Indian Rebellion of 1857": {
-  "ok": false,
-  "err": [
-   "Indian Rebellion of 1857: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Indian Rebellion of 1857",
+  "title": "Indian Rebellion of 1857",
+  "desc": "Uprising against British Company rule",
+  "page": "https://en.wikipedia.org/wiki/Indian_Rebellion_of_1857",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Indian_Rebellion_of_1857.jpg/960px-Indian_Rebellion_of_1857.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Indian_Rebellion_of_1857.jpg",
+  "bytes": 331143
  },
  "Indian Regional Navigation Satellite System": {
-  "ok": false,
-  "err": [
-   "Indian Regional Navigation Satellite System: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Indian Regional Navigation Satellite System",
+  "title": "NavIC",
+  "desc": "Indian satellite navigation system",
+  "page": "https://en.wikipedia.org/wiki/NavIC",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Globe_Atlantic.svg/960px-Globe_Atlantic.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Indian_Regional_Navigation_Satellite_System.png",
+  "bytes": 413408
  },
  "Indian Renewable Energy Development Agency": {
   "ok": false,
   "err": [
-   "Indian Renewable Energy Development Agency: HTTP Error 429: Too Many Requests"
+   "Indian Renewable Energy Development Agency: no image"
   ]
  },
  "Intergovernmental Oceanographic Commission": {
   "ok": false,
   "err": [
-   "Intergovernmental Oceanographic Commission: HTTP Error 429: Too Many Requests"
+   "Intergovernmental Oceanographic Commission: no image"
   ]
  },
  "Internet Message Access Protocol||Email": {
-  "ok": false,
-  "err": [
-   "Internet Message Access Protocol: HTTP Error 429: Too Many Requests",
-   "Email: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Email",
+  "title": "Email",
+  "desc": "Mail sent using electronic means",
+  "page": "https://en.wikipedia.org/wiki/Email",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Evolution_36_mail.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Internet_Message_Access_Protocol_Email.png",
+  "bytes": 158625
  },
  "Internet of things": {
   "ok": true,
@@ -571,22 +670,34 @@
   "bytes": 37602
  },
  "Intrinsic factor": {
-  "ok": false,
-  "err": [
-   "Intrinsic factor: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Intrinsic factor",
+  "title": "Intrinsic factor",
+  "desc": "Glycoprotein produced in the stomach which binds to vitamin B12",
+  "page": "https://en.wikipedia.org/wiki/Intrinsic_factor",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Protein_GIF_PDB_2CKT.png/960px-Protein_GIF_PDB_2CKT.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Intrinsic_factor.png",
+  "bytes": 295788
  },
  "Iodine": {
-  "ok": false,
-  "err": [
-   "Iodine: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Iodine",
+  "title": "Iodine",
+  "desc": "Chemical element with atomic number 53 (I)",
+  "page": "https://en.wikipedia.org/wiki/Iodine",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Sample_of_iodine.jpg/960px-Sample_of_iodine.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Iodine.jpg",
+  "bytes": 97431
  },
  "Ishwar Chandra Vidyasagar": {
-  "ok": false,
-  "err": [
-   "Ishwar Chandra Vidyasagar: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Ishwar Chandra Vidyasagar",
+  "title": "Ishwar Chandra Vidyasagar",
+  "desc": "Indian educator and social reformer",
+  "page": "https://en.wikipedia.org/wiki/Ishwar_Chandra_Vidyasagar",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/3/31/Ishwarchandra_Vidyasagar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Ishwar_Chandra_Vidyasagar.jpg",
+  "bytes": 102206
  },
  "Karl Deisseroth": {
   "ok": true,
@@ -600,10 +711,14 @@
   "bytes": 39196
  },
  "Khalilur Rahman (diplomat)": {
-  "ok": false,
-  "err": [
-   "Khalilur Rahman (diplomat): HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Khalilur Rahman (diplomat)",
+  "title": "Khalilur Rahman",
+  "desc": "Foreign Minister of Bangladesh",
+  "page": "https://en.wikipedia.org/wiki/Khalilur_Rahman",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/f/fa/2026-03-04_Dr._Khalilur_Rahman%2C_Foreign_Minister%2C_Dhaka_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Khalilur_Rahman_diplomat.jpg",
+  "bytes": 99461
  },
  "Kidney": {
   "ok": true,
@@ -617,28 +732,44 @@
   "bytes": 89699
  },
  "Lactase": {
-  "ok": false,
-  "err": [
-   "Lactase: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Lactase",
+  "title": "Lactase",
+  "desc": "Milk-sugar digesting enzyme",
+  "page": "https://en.wikipedia.org/wiki/Lactase",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/1jyn.jpg/960px-1jyn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Lactase.jpg",
+  "bytes": 301538
  },
  "Lagrange point": {
-  "ok": false,
-  "err": [
-   "Lagrange point: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Lagrange point",
+  "title": "Lagrange point",
+  "desc": "Equilibrium points near two orbiting bodies",
+  "page": "https://en.wikipedia.org/wiki/Lagrange_point",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Lagrange_points_simple.svg/960px-Lagrange_points_simple.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Lagrange_point.png",
+  "bytes": 252598
  },
  "Lingaraja Temple": {
-  "ok": false,
-  "err": [
-   "Lingaraja Temple: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Lingaraja Temple",
+  "title": "Lingaraja Temple",
+  "desc": "Hindu temple in Odisha, India",
+  "page": "https://en.wikipedia.org/wiki/Lingaraja_Temple",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Lingaraj_Temple_%2C_Bhubaneswar.jpg/960px-Lingaraj_Temple_%2C_Bhubaneswar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Lingaraja_Temple.jpg",
+  "bytes": 303894
  },
  "Lok Sabha": {
-  "ok": false,
-  "err": [
-   "Lok Sabha: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Lok Sabha",
+  "title": "Lok Sabha",
+  "desc": "Lower house of the Parliament of India",
+  "page": "https://en.wikipedia.org/wiki/Lok_Sabha",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/India_18th_Lok_Sabha_Partywise_2026.svg/960px-India_18th_Lok_Sabha_Partywise_2026.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Lok_Sabha.png",
+  "bytes": 250459
  },
  "Lokesh Subramani||Squash (sport)": {
   "ok": true,
@@ -652,21 +783,25 @@
   "bytes": 44210
  },
  "Lothal": {
-  "ok": false,
-  "err": [
-   "Lothal: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Lothal",
+  "title": "Lothal",
+  "desc": "Prominent city of the ancient Indus valley civilization (present-day Gujarat, India)",
+  "page": "https://en.wikipedia.org/wiki/Lothal",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/The_drainage_system_at_Lothal_2.JPG/960px-The_drainage_system_at_Lothal_2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Lothal.jpg",
+  "bytes": 281018
  },
  "MAC address": {
   "ok": false,
   "err": [
-   "MAC address: HTTP Error 429: Too Many Requests"
+   "MAC address: no image"
   ]
  },
  "Magnetic ink character recognition": {
   "ok": false,
   "err": [
-   "Magnetic ink character recognition: HTTP Error 429: Too Many Requests"
+   "Magnetic ink character recognition: no image"
   ]
  },
  "Mahatma Gandhi": {
@@ -692,10 +827,14 @@
   "bytes": 577685
  },
  "Manisha Bhanwala": {
-  "ok": false,
-  "err": [
-   "Manisha Bhanwala: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Manisha Bhanwala",
+  "title": "Manisha Bhanwala",
+  "desc": "Indian freestyle wrestler (born 1997)",
+  "page": "https://en.wikipedia.org/wiki/Manisha_Bhanwala",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/ManishaBhanwala.jpg/960px-ManishaBhanwala.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Manisha_Bhanwala.jpg",
+  "bytes": 146104
  },
  "Massive open online course": {
   "ok": true,
@@ -709,70 +848,102 @@
   "bytes": 54291
  },
  "Memory hierarchy": {
-  "ok": false,
-  "err": [
-   "Memory hierarchy: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Memory hierarchy",
+  "title": "Memory hierarchy",
+  "desc": "Computer memory architecture",
+  "page": "https://en.wikipedia.org/wiki/Memory_hierarchy",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/ComputerMemoryHierarchy.svg/960px-ComputerMemoryHierarchy.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Memory_hierarchy.png",
+  "bytes": 47516
  },
  "Michael Woodford (economist)": {
-  "ok": false,
-  "err": [
-   "Michael Woodford (economist): HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Michael Woodford (economist)",
+  "title": "Michael Woodford",
+  "desc": "American economist (born 1955)",
+  "page": "https://en.wikipedia.org/wiki/Michael_Woodford",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Michael_Woodford%2C_Nobel_Prize_in_Economics_2026_%28cropped%29.jpg/960px-Michael_Woodford%2C_Nobel_Prize_in_Economics_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Michael_Woodford_economist.jpg",
+  "bytes": 234107
  },
  "Money": {
-  "ok": false,
-  "err": [
-   "Money: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Money",
+  "title": "Money",
+  "desc": "Object or record accepted as payment",
+  "page": "https://en.wikipedia.org/wiki/Money",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Euro_coins_and_banknotes_%28cropped%29.jpg/960px-Euro_coins_and_banknotes_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Money.jpg",
+  "bytes": 220407
  },
  "Montreal Protocol": {
-  "ok": false,
-  "err": [
-   "Montreal Protocol: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Montreal Protocol",
+  "title": "Montreal Protocol",
+  "desc": "1987 treaty to protect the ozone layer",
+  "page": "https://en.wikipedia.org/wiki/Montreal_Protocol",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ozone_Hole_2024_Update.webp/960px-Ozone_Hole_2024_Update.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Montreal_Protocol.webp",
+  "bytes": 37612
  },
  "Motilal Nehru": {
-  "ok": false,
-  "err": [
-   "Motilal Nehru: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Motilal Nehru",
+  "title": "Motilal Nehru",
+  "desc": "Indian lawyer and politician (1861–1931)",
+  "page": "https://en.wikipedia.org/wiki/Motilal_Nehru",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/6/67/MotilalNehru3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Motilal_Nehru.jpg",
+  "bytes": 56512
  },
  "NISAR (satellite)": {
-  "ok": false,
-  "err": [
-   "NISAR (satellite): HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "NISAR (satellite)",
+  "title": "NISAR (satellite)",
+  "desc": "NASA/ISRO synthetic radar aperture spacecraft",
+  "page": "https://en.wikipedia.org/wiki/NISAR_(satellite)",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Artist%27s_concept_of_NISAR_over_Earth.jpg/960px-Artist%27s_concept_of_NISAR_over_Earth.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/NISAR_satellite.jpg",
+  "bytes": 155441
  },
  "NITI Aayog": {
   "ok": false,
   "err": [
-   "NITI Aayog: HTTP Error 429: Too Many Requests"
+   "NITI Aayog: no image"
   ]
  },
  "National Assessment and Accreditation Council": {
   "ok": false,
   "err": [
-   "National Assessment and Accreditation Council: HTTP Error 429: Too Many Requests"
+   "National Assessment and Accreditation Council: no image"
   ]
  },
  "National Human Rights Commission of India": {
-  "ok": false,
-  "err": [
-   "National Human Rights Commission of India: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "National Human Rights Commission of India",
+  "title": "National Human Rights Commission of India",
+  "desc": "Indian government agency in charge of protecting human rights",
+  "page": "https://en.wikipedia.org/wiki/National_Human_Rights_Commission_of_India",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Logo_of_the_National_Human_Rights_Commission.svg/960px-Logo_of_the_National_Human_Rights_Commission.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/National_Human_Rights_Commission_of_India.png",
+  "bytes": 143568
  },
  "National Payments Corporation of India": {
   "ok": false,
   "err": [
-   "National Payments Corporation of India: HTTP Error 429: Too Many Requests"
+   "National Payments Corporation of India: no image"
   ]
  },
  "Niacin": {
-  "ok": false,
-  "err": [
-   "Niacin: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Niacin",
+  "title": "Nicotinic acid",
+  "desc": "Vitamer of Vitamin B3",
+  "page": "https://en.wikipedia.org/wiki/Nicotinic_acid",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/7/78/Vitamin_B3_%28Niacine%29_space_filling_model.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Niacin.jpg",
+  "bytes": 60289
  },
  "Oil and Natural Gas Corporation": {
   "ok": true,
@@ -788,32 +959,48 @@
  "Optical mark recognition": {
   "ok": false,
   "err": [
-   "Optical mark recognition: HTTP Error 429: Too Many Requests"
+   "Optical mark recognition: no image"
   ]
  },
  "Panchayati raj in India": {
-  "ok": false,
-  "err": [
-   "Panchayati raj in India: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Panchayati raj in India",
+  "title": "Panchayati raj in India",
+  "desc": "Village self-government system in rural India",
+  "page": "https://en.wikipedia.org/wiki/Panchayati_raj_in_India",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/960px-Emblem_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Panchayati_raj_in_India.png",
+  "bytes": 231616
  },
  "Per- and polyfluoroalkyl substances": {
-  "ok": false,
-  "err": [
-   "Per- and polyfluoroalkyl substances: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Per- and polyfluoroalkyl substances",
+  "title": "PFAS",
+  "desc": "Class of perfluorinated chemical compounds",
+  "page": "https://en.wikipedia.org/wiki/PFAS",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Aluminium_steelpan_met_teflon_van_Van_Nelle%2C_objectnr_90815.JPG/960px-Aluminium_steelpan_met_teflon_van_Van_Nelle%2C_objectnr_90815.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Per_and_polyfluoroalkyl_substances.jpg",
+  "bytes": 74876
  },
  "Phenylalanine hydroxylase": {
-  "ok": false,
-  "err": [
-   "Phenylalanine hydroxylase: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Phenylalanine hydroxylase",
+  "title": "Phenylalanine hydroxylase",
+  "desc": "Mammalian protein found in Homo sapiens",
+  "page": "https://en.wikipedia.org/wiki/Phenylalanine_hydroxylase",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Phenylalanine_hydroxylase.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Phenylalanine_hydroxylase.jpg",
+  "bytes": 180942
  },
  "Phishing": {
-  "ok": false,
-  "err": [
-   "Phishing: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Phishing",
+  "title": "Phishing",
+  "desc": "Form of social engineering",
+  "page": "https://en.wikipedia.org/wiki/Phishing",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Example_bank_phishing_email.svg/960px-Example_bank_phishing_email.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Phishing.png",
+  "bytes": 107240
  },
  "Photosynthesis": {
   "ok": true,
@@ -827,10 +1014,14 @@
   "bytes": 70858
  },
  "Pineal gland": {
-  "ok": false,
-  "err": [
-   "Pineal gland: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Pineal gland",
+  "title": "Pineal gland",
+  "desc": "Endocrine gland in the brain of most vertebrates",
+  "page": "https://en.wikipedia.org/wiki/Pineal_gland",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Pineal_gland.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Pineal_gland.png",
+  "bytes": 331150
  },
  "Pituitary gland": {
   "ok": true,
@@ -844,154 +1035,229 @@
   "bytes": 77363
  },
  "Pradhan Mantri Jan Dhan Yojana": {
-  "ok": false,
-  "err": [
-   "Pradhan Mantri Jan Dhan Yojana: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Pradhan Mantri Jan Dhan Yojana",
+  "title": "Pradhan Mantri Jan Dhan Yojana",
+  "desc": "Financial scheme of the Indian government",
+  "page": "https://en.wikipedia.org/wiki/Pradhan_Mantri_Jan_Dhan_Yojana",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/PM_Modi_launches_the_Pradhan_Mantri_Jan_Dhan_Yojana.jpg/960px-PM_Modi_launches_the_Pradhan_Mantri_Jan_Dhan_Yojana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Pradhan_Mantri_Jan_Dhan_Yojana.jpg",
+  "bytes": 199379
  },
  "Pragyan Ojha": {
-  "ok": false,
-  "err": [
-   "Pragyan Ojha: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Pragyan Ojha",
+  "title": "Pragyan Ojha",
+  "desc": "Former Indian cricketer",
+  "page": "https://en.wikipedia.org/wiki/Pragyan_Ojha",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/PragyanOjha_.jpg/960px-PragyanOjha_.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Pragyan_Ojha.jpg",
+  "bytes": 336445
  },
  "Pralhad Joshi": {
-  "ok": false,
-  "err": [
-   "Pralhad Joshi: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Pralhad Joshi",
+  "title": "Pralhad Joshi",
+  "desc": "Indian politician (born 1962)",
+  "page": "https://en.wikipedia.org/wiki/Pralhad_Joshi",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Pralhad_Joshi_in_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Pralhad_Joshi.jpg",
+  "bytes": 121012
  },
  "Pranav Soorma": {
-  "ok": false,
-  "err": [
-   "Pranav Soorma: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Pranav Soorma",
+  "title": "Pranav Soorma",
+  "desc": "Indian para-athlete (born 1994)",
+  "page": "https://en.wikipedia.org/wiki/Pranav_Soorma",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Pranav_Soorma_in_September_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Pranav_Soorma.jpg",
+  "bytes": 47075
  },
  "Preamble to the Constitution of India": {
   "ok": false,
   "err": [
-   "Preamble to the Constitution of India: HTTP Error 429: Too Many Requests"
+   "Preamble to the Constitution of India: no image"
   ]
  },
  "QR code": {
-  "ok": false,
-  "err": [
-   "QR code: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "QR code",
+  "title": "QR code",
+  "desc": "Type of two-dimensional barcode",
+  "page": "https://en.wikipedia.org/wiki/QR_code",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/QR_code_for_mobile_English_Wikipedia.svg/960px-QR_code_for_mobile_English_Wikipedia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/QR_code.png",
+  "bytes": 6726
  },
  "Qubit": {
-  "ok": false,
-  "err": [
-   "Qubit: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Qubit",
+  "title": "Qubit",
+  "desc": "Basic unit of quantum information",
+  "page": "https://en.wikipedia.org/wiki/Qubit",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Simple_qubits.svg/960px-Simple_qubits.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Qubit.png",
+  "bytes": 40413
  },
  "Rajya Sabha": {
-  "ok": false,
-  "err": [
-   "Rajya Sabha: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Rajya Sabha",
+  "title": "Rajya Sabha",
+  "desc": "Upper house of the Indian Parliament",
+  "page": "https://en.wikipedia.org/wiki/Rajya_Sabha",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/2026OctRSPartywise.svg/960px-2026OctRSPartywise.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Rajya_Sabha.png",
+  "bytes": 182214
  },
  "Ramesh Powar": {
   "ok": false,
   "err": [
-   "Ramesh Powar: HTTP Error 429: Too Many Requests"
+   "Ramesh Powar: no image"
   ]
  },
  "Ramsar Convention": {
-  "ok": false,
-  "err": [
-   "Ramsar Convention: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Ramsar Convention",
+  "title": "Ramsar Convention",
+  "desc": "International treaty for the conservation and sustainable utilization of wetlands",
+  "page": "https://en.wikipedia.org/wiki/Ramsar_Convention",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Ramsar_logo.svg/960px-Ramsar_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Ramsar_Convention.png",
+  "bytes": 71211
  },
  "Rashtrapati Bhavan": {
-  "ok": false,
-  "err": [
-   "Rashtrapati Bhavan: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Rashtrapati Bhavan",
+  "title": "Rashtrapati Bhavan",
+  "desc": "Official residence of the President of India",
+  "page": "https://en.wikipedia.org/wiki/Rashtrapati_Bhavan",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Rashrapati_Bhavan_in_September_2024.jpg/960px-Rashrapati_Bhavan_in_September_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Rashtrapati_Bhavan.jpg",
+  "bytes": 188486
  },
  "Regenerative braking": {
-  "ok": false,
-  "err": [
-   "Regenerative braking: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Regenerative braking",
+  "title": "Regenerative braking",
+  "desc": "Energy recovery mechanism",
+  "page": "https://en.wikipedia.org/wiki/Regenerative_braking",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Skoda_03_T_roof.jpg/960px-Skoda_03_T_roof.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Regenerative_braking.jpg",
+  "bytes": 332897
  },
  "Remote sensing": {
-  "ok": false,
-  "err": [
-   "Remote sensing: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Remote sensing",
+  "title": "Remote sensing",
+  "desc": "Obtaining information through non-contact sensors",
+  "page": "https://en.wikipedia.org/wiki/Remote_sensing",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Death-valley-sar.jpg/960px-Death-valley-sar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Remote_sensing.jpg",
+  "bytes": 782834
  },
  "Reporters Without Borders": {
-  "ok": false,
-  "err": [
-   "Reporters Without Borders: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Reporters Without Borders",
+  "title": "Reporters Without Borders",
+  "desc": "International organisation for freedom of the press",
+  "page": "https://en.wikipedia.org/wiki/Reporters_Without_Borders",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/RSF_2020_logo_min_%28cropped%29.svg/960px-RSF_2020_logo_min_%28cropped%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Reporters_Without_Borders.png",
+  "bytes": 11878
  },
  "Reserve Bank of India": {
-  "ok": false,
-  "err": [
-   "Reserve Bank of India: dl HTTP Error 429: Too many requests (f061ab2)",
-   "Reserve Bank of India: dl HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Reserve Bank of India",
+  "title": "Reserve Bank of India",
+  "desc": "Central bank of India",
+  "page": "https://en.wikipedia.org/wiki/Reserve_Bank_of_India",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Seal_of_the_Reserve_Bank_of_India.svg/960px-Seal_of_the_Reserve_Bank_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Reserve_Bank_of_India.png",
+  "bytes": 358489
  },
  "Root nodule": {
-  "ok": false,
-  "err": [
-   "Root nodule: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Root nodule",
+  "title": "Root nodule",
+  "desc": "Plant part",
+  "page": "https://en.wikipedia.org/wiki/Root_nodule",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Nitrogen_fixation_Fabaceae_en.svg/960px-Nitrogen_fixation_Fabaceae_en.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Root_nodule.png",
+  "bytes": 209227
  },
  "SQL injection": {
-  "ok": false,
-  "err": [
-   "SQL injection: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "SQL injection",
+  "title": "SQL injection",
+  "desc": "Computer hacking technique",
+  "page": "https://en.wikipedia.org/wiki/SQL_injection",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/KD_SQLIA_Classification_2010.png/960px-KD_SQLIA_Classification_2010.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/SQL_injection.png",
+  "bytes": 369284
  },
  "SWAYAM": {
   "ok": false,
   "err": [
-   "SWAYAM: HTTP Error 429: Too Many Requests"
+   "SWAYAM: no image"
   ]
  },
  "Selenium": {
-  "ok": false,
-  "err": [
-   "Selenium: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Selenium",
+  "title": "Selenium",
+  "desc": "Chemical element with atomic number 34 (Se)",
+  "page": "https://en.wikipedia.org/wiki/Selenium",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/4/47/SeBlackRed.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Selenium.jpg",
+  "bytes": 67117
  },
  "Shodhganga": {
   "ok": false,
   "err": [
-   "Shodhganga: HTTP Error 429: Too Many Requests"
+   "Shodhganga: no image"
   ]
  },
  "Singapore Airlines": {
-  "ok": false,
-  "err": [
-   "Singapore Airlines: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Singapore Airlines",
+  "title": "Singapore Airlines",
+  "desc": "National airline of Singapore",
+  "page": "https://en.wikipedia.org/wiki/Singapore_Airlines",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/9V-SHL%40PEK_%2820200403135704%29.jpg/960px-9V-SHL%40PEK_%2820200403135704%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Singapore_Airlines.jpg",
+  "bytes": 47439
  },
  "SpaDeX": {
-  "ok": false,
-  "err": [
-   "SpaDeX: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "SpaDeX",
+  "title": "SpaDeX",
+  "desc": "Indian space docking experiment mission",
+  "page": "https://en.wikipedia.org/wiki/SpaDeX",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/PSLV-C60%2C_SpaDEx_%E2%80%94_Chaser_%28SDX01%29_and_Target_%28SDX02%29_spacecrafts_during_testing.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/SpaDeX.png",
+  "bytes": 531798
  },
  "Spooling": {
-  "ok": false,
-  "err": [
-   "Spooling: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Spooling",
+  "title": "Spooling",
+  "desc": "Form of multitasking in computers",
+  "page": "https://en.wikipedia.org/wiki/Spooling",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Largetape.jpg/960px-Largetape.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Spooling.jpg",
+  "bytes": 237049
  },
  "Sudhakar Dalela": {
   "ok": false,
   "err": [
-   "Sudhakar Dalela: HTTP Error 429: Too Many Requests"
+   "Sudhakar Dalela: missing"
   ]
  },
  "Sumitomo Mitsui Trust Holdings": {
   "ok": false,
   "err": [
-   "Sumitomo Mitsui Trust Holdings: HTTP Error 429: Too many requests (f061ab2)"
+   "Sumitomo Mitsui Trust Holdings: no image"
   ]
  },
  "Supreme Court of India": {
@@ -1006,40 +1272,64 @@
   "bytes": 226561
  },
  "Technological pedagogical content knowledge": {
-  "ok": false,
-  "err": [
-   "Technological pedagogical content knowledge: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Technological pedagogical content knowledge",
+  "title": "Technological pedagogical content knowledge",
+  "desc": "Educational technology knowledge",
+  "page": "https://en.wikipedia.org/wiki/Technological_pedagogical_content_knowledge",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/TPACK-new.png/960px-TPACK-new.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Technological_pedagogical_content_knowledge.png",
+  "bytes": 268449
  },
  "Thaipusam": {
-  "ok": false,
-  "err": [
-   "Thaipusam: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Thaipusam",
+  "title": "Thaipusam",
+  "desc": "Tamil Hindu festival",
+  "page": "https://en.wikipedia.org/wiki/Thaipusam",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Penang_thaipusam_Kavadi_procceession.jpg/960px-Penang_thaipusam_Kavadi_procceession.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Thaipusam.jpg",
+  "bytes": 388401
  },
  "Thomas Robert Malthus": {
-  "ok": false,
-  "err": [
-   "Thomas Robert Malthus: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Thomas Robert Malthus",
+  "title": "Thomas Robert Malthus",
+  "desc": "English Christian priest and political economist (1766–1834)",
+  "page": "https://en.wikipedia.org/wiki/Thomas_Robert_Malthus",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Thomas_Robert_Malthus_Wellcome_L0069037_-crop.jpg/960px-Thomas_Robert_Malthus_Wellcome_L0069037_-crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Thomas_Robert_Malthus.jpg",
+  "bytes": 216211
  },
  "Thyroid": {
-  "ok": false,
-  "err": [
-   "Thyroid: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Thyroid",
+  "title": "Thyroid",
+  "desc": "Endocrine gland in the neck",
+  "page": "https://en.wikipedia.org/wiki/Thyroid",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Anterior_thyroid.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Thyroid.jpg",
+  "bytes": 126533
  },
  "Trojan Horse": {
-  "ok": false,
-  "err": [
-   "Trojan Horse: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Trojan Horse",
+  "title": "Trojan Horse",
+  "desc": "Wooden horse in Greek mythology",
+  "page": "https://en.wikipedia.org/wiki/Trojan_Horse",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Mykonos_vase.jpg/960px-Mykonos_vase.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Trojan_Horse.jpg",
+  "bytes": 244340
  },
  "Tyrosinase": {
-  "ok": false,
-  "err": [
-   "Tyrosinase: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Tyrosinase",
+  "title": "Tyrosinase",
+  "desc": "Copper metalloprotein",
+  "page": "https://en.wikipedia.org/wiki/Tyrosinase",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Ideogram_human_chromosome_11.svg/960px-Ideogram_human_chromosome_11.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Tyrosinase.png",
+  "bytes": 84480
  },
  "UMANG": {
   "ok": true,
@@ -1055,93 +1345,136 @@
  "URL": {
   "ok": false,
   "err": [
-   "URL: HTTP Error 429: Too Many Requests"
+   "URL: no image"
   ]
  },
  "Unified Payments Interface": {
-  "ok": false,
-  "err": [
-   "Unified Payments Interface: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Unified Payments Interface",
+  "title": "Unified Payments Interface",
+  "desc": "Indian instant payment system",
+  "page": "https://en.wikipedia.org/wiki/Unified_Payments_Interface",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/UPI_logo.svg/960px-UPI_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Unified_Payments_Interface.png",
+  "bytes": 43759
  },
  "United Nations Conference on the Human Environment||Stockholm": {
-  "ok": false,
-  "err": [
-   "United Nations Conference on the Human Environment: HTTP Error 429: Too Many Requests",
-   "Stockholm: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Stockholm",
+  "title": "Stockholm",
+  "desc": "Capital and most populous city of Sweden",
+  "page": "https://en.wikipedia.org/wiki/Stockholm",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Munkbroleden_with_Kornhamstorg_at_Gamla_Stan%2C_Stockholm%2C_Sweden_01.jpg/960px-Munkbroleden_with_Kornhamstorg_at_Gamla_Stan%2C_Stockholm%2C_Sweden_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/United_Nations_Conference_on_the_Human_Environment_Stockholm.jpg",
+  "bytes": 235909
  },
  "United Nations Development Programme": {
   "ok": false,
   "err": [
-   "United Nations Development Programme: HTTP Error 429: Too many requests (f061ab2)"
+   "United Nations Development Programme: no image"
   ]
  },
  "Universal Design for Learning": {
   "ok": false,
   "err": [
-   "Universal Design for Learning: HTTP Error 429: Too Many Requests"
+   "Universal Design for Learning: no image"
   ]
  },
  "Uttaramerur": {
-  "ok": false,
-  "err": [
-   "Uttaramerur: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Uttaramerur",
+  "title": "Uthiramerur",
+  "desc": "Panchayat town in Tamil Nadu, India",
+  "page": "https://en.wikipedia.org/wiki/Uthiramerur",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/9/90/Uthiramerur_temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Uttaramerur.jpg",
+  "bytes": 104134
  },
  "Vasopressin": {
-  "ok": false,
-  "err": [
-   "Vasopressin: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Vasopressin",
+  "title": "Vasopressin",
+  "desc": "Mammalian hormone released from the pituitary gland",
+  "page": "https://en.wikipedia.org/wiki/Vasopressin",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Vasopressin_labeled.png/960px-Vasopressin_labeled.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Vasopressin.png",
+  "bytes": 120104
  },
  "Virtual private network": {
-  "ok": false,
-  "err": [
-   "Virtual private network: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Virtual private network",
+  "title": "Virtual private network",
+  "desc": "Extension of a private network across a public one",
+  "page": "https://en.wikipedia.org/wiki/Virtual_private_network",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Virtual_Private_Network_overview.svg/960px-Virtual_Private_Network_overview.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Virtual_private_network.png",
+  "bytes": 88965
  },
  "Viswanathan Anand": {
-  "ok": false,
-  "err": [
-   "Viswanathan Anand: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Viswanathan Anand",
+  "title": "Viswanathan Anand",
+  "desc": "Indian chess grandmaster (born 1969)",
+  "page": "https://en.wikipedia.org/wiki/Viswanathan_Anand",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Viswanathan_Anand_%282016%29_%28cropped%29.jpeg/960px-Viswanathan_Anand_%282016%29_%28cropped%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Viswanathan_Anand.jpeg",
+  "bytes": 275214
  },
  "Vitamin B12": {
-  "ok": false,
-  "err": [
-   "Vitamin B12: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Vitamin B12",
+  "title": "Vitamin B12",
+  "desc": "Class of vitamins",
+  "page": "https://en.wikipedia.org/wiki/Vitamin_B12",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Cobalamin_skeletal.svg/960px-Cobalamin_skeletal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Vitamin_B12.png",
+  "bytes": 67586
  },
  "Vitamin C": {
-  "ok": false,
-  "err": [
-   "Vitamin C: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Vitamin C",
+  "title": "Vitamin C",
+  "desc": "Essential nutrient found in citrus fruits and other foods",
+  "page": "https://en.wikipedia.org/wiki/Vitamin_C",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/L-Ascorbic_acid.svg/960px-L-Ascorbic_acid.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Vitamin_C.png",
+  "bytes": 19686
  },
  "Vitamin E": {
   "ok": false,
   "err": [
-   "Vitamin E: HTTP Error 429: Too Many Requests"
+   "Vitamin E: no image"
   ]
  },
  "Vyommitra": {
-  "ok": false,
-  "err": [
-   "Vyommitra: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Vyommitra",
+  "title": "Vyommitra",
+  "desc": "Indian robot astronaut",
+  "page": "https://en.wikipedia.org/wiki/Vyommitra",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Vyommitra_%28Space_friend%29%2C_ISRO.jpg/960px-Vyommitra_%28Space_friend%29%2C_ISRO.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Vyommitra.jpg",
+  "bytes": 132281
  },
  "Wajid Ali Shah": {
-  "ok": false,
-  "err": [
-   "Wajid Ali Shah: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Wajid Ali Shah",
+  "title": "Wajid Ali Shah",
+  "desc": "Nawab of Awadh from 1847 to 1856",
+  "page": "https://en.wikipedia.org/wiki/Wajid_Ali_Shah",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/3/38/Vajid_Ali_Shah.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "file": "img/Wajid_Ali_Shah.jpg",
+  "bytes": 118084
  },
  "Wind power": {
-  "ok": false,
-  "err": [
-   "Wind power: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "Wind power",
+  "title": "Wind power",
+  "desc": "Electrical power generation from wind",
+  "page": "https://en.wikipedia.org/wiki/Wind_power",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Wind_power_plants_in_Xinjiang%2C_China.jpg/960px-Wind_power_plants_in_Xinjiang%2C_China.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Wind_power.jpg",
+  "bytes": 67386
  },
  "World Economic Forum": {
   "ok": true,
@@ -1155,27 +1488,43 @@
   "bytes": 6387
  },
  "World Intellectual Property Organization": {
-  "ok": false,
-  "err": [
-   "World Intellectual Property Organization: HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "World Intellectual Property Organization",
+  "title": "World Intellectual Property Organization",
+  "desc": "Specialized agency of the United Nations",
+  "page": "https://en.wikipedia.org/wiki/World_Intellectual_Property_Organization",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/World_Intellectual_Property_Organization_Logo.svg/960px-World_Intellectual_Property_Organization_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/World_Intellectual_Property_Organization.png",
+  "bytes": 55665
  },
  "XPoSat": {
-  "ok": false,
-  "err": [
-   "XPoSat: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "XPoSat",
+  "title": "XPoSat",
+  "desc": "Indian space observatory",
+  "page": "https://en.wikipedia.org/wiki/XPoSat",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/PSLV-C58%2C_XPoSat_-_Render_of_XPoSat_satellite_in_deployed_configuration.png/960px-PSLV-C58%2C_XPoSat_-_Render_of_XPoSat_satellite_in_deployed_configuration.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/XPoSat.png",
+  "bytes": 256470
  },
  "XVI Corps (India)": {
-  "ok": false,
-  "err": [
-   "XVI Corps (India): HTTP Error 429: Too Many Requests"
-  ]
+  "ok": true,
+  "used": "XVI Corps (India)",
+  "title": "XVI Corps (India)",
+  "desc": "Military field formation of the Indian Army",
+  "page": "https://en.wikipedia.org/wiki/XVI_Corps_(India)",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/XVI_Corps%2C_Indian_Army.svg/960px-XVI_Corps%2C_Indian_Army.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/XVI_Corps_India.png",
+  "bytes": 57848
  },
  "Zinc": {
-  "ok": false,
-  "err": [
-   "Zinc: HTTP Error 429: Too many requests (f061ab2)"
-  ]
+  "ok": true,
+  "used": "Zinc",
+  "title": "Zinc",
+  "desc": "Chemical element with atomic number 30 (Zn)",
+  "page": "https://en.wikipedia.org/wiki/Zinc",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Zinc_fragment_sublimed_and_1cm3_cube.jpg/960px-Zinc_fragment_sublimed_and_1cm3_cube.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "file": "img/Zinc.jpg",
+  "bytes": 143833
  }
 }
