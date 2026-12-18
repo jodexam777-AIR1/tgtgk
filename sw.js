@@ -29,8 +29,9 @@
 /* v56 (17 Dec, Claude): UP PGT दिसंबर 2026 के बाद GK — नए पाठ ch76 असली 120 GK, ch77 EdTech+मुकदमे, ch78 ICT-2, ch79 एंजाइम/हार्मोन, ch80 CA टॉप-अप (152); UP 30-GK मॉक PGT ढाँचे पर; CA02#13 व्याख्या ठीक (हांगझोउ = 111) */
 /* v57 (17 Dec, Claude): ch81 CA टॉप-अप भाग-2 (116, नई जाँची खबरें: शिक्षा मंत्री जुलाई 2026, UP, नियुक्तियाँ, खेल); ch76 की 3 व्याख्याएँ ठीक (शिक्षा मंत्री, वायुसेना प्रमुख, ट्रेंट) */
 /* v58 (18 Dec, Claude): ch82 17 दिसंबर की 26 गलतियाँ, ch83 141 नए जाँचे सवाल; Codex की पकड़ी 5 व्याख्या-गलतियाँ ठीक; लोकसभा अधिकतम 850 (107वाँ संशोधन), रेपो 6% नोट */
-const C='tgtgk-v58';
-const FILES=['./','./index.html','./mock.html','./padhai.html','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+/* v59 (18 Dec, Claude): gk_padhai.html — GK सीधी पढ़ाई (बिना MCQ, 783 बातें, 5 दिन का क्रम), अपनी cache key पर */
+const C='tgtgk-v59';
+const FILES=['./','./index.html','./mock.html','./padhai.html','./gk_padhai.html','./data/gk_padhai.js','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
     caches.open(C).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(res=>{if(res&&res.ok)return c.put(f,res);throw new Error('bad');})))).catch(()=>caches.open(C).then(c=>c.addAll(FILES))).then(()=>self.skipWaiting())
@@ -41,14 +42,15 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET') return;
   const u=new URL(r.url); if(u.origin!==location.origin) return;
+  if(u.pathname.endsWith('.pdf')) return; /* v59: PDF seedha net se (index ki cache key par na chadhe) */
   if(u.pathname.indexOf('/kitab/')>=0){ /* KITAB_V1: kitab photo — ek baar khuli to hamesha phone me (version badalne par bhi) */
     e.respondWith(caches.open('tgtgk-kitab').then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res&&res.ok)c.put(r,res.clone());return res;}))));
     return; }
-  const isMock=u.pathname.endsWith('/mock.html'), isPadhai=u.pathname.endsWith('/padhai.html'), isHi=u.pathname.endsWith('/hindi_mock.html');
-  const own=isMock||isPadhai||isHi;
+  const isMock=u.pathname.endsWith('/mock.html'), isPadhai=u.pathname.endsWith('/padhai.html'), isHi=u.pathname.endsWith('/hindi_mock.html'), isGkP=u.pathname.endsWith('/gk_padhai.html');
+  const own=isMock||isPadhai||isHi||isGkP;
   const page=!own&&(r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('/index.html'));
   const isBig=u.pathname.indexOf('chapters_bundle.js')>=0||u.pathname.indexOf('sanskrit_mocks.js')>=0||u.pathname.indexOf('dsssb_mocks.js')>=0||u.pathname.indexOf('hindi_mocks.js')>=0;
-  const key=isMock?'./mock.html':(isHi?'./hindi_mock.html':(isPadhai?'./padhai.html':(page?'./index.html':r)));
+  const key=isMock?'./mock.html':(isHi?'./hindi_mock.html':(isPadhai?'./padhai.html':(isGkP?'./gk_padhai.html':(page?'./index.html':r))));
   const waitMs=isBig?7000:3500;
   e.respondWith(new Promise(resolve=>{
     let done=false;

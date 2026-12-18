@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F766E">
+<title>GK सीधी पढ़ाई — TGT</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<!-- GK सीधी पढ़ाई (18 Dec 2026, Claude): बिना MCQ — सवाल + उत्तर + छोटी व्याख्या, 5 दिन का क्रम। डेटा: data/gk_padhai.js -->
+<style>
+  :root { --bg:#E6EEF2; --shell:#F7FAFB; --card:#FFFFFF; --ink:#0F172A; --muted:#475569; --line:#D6E0E6; --ans:#047857; --ansbg:#ECFDF5; --acc:#0F766E; --chip:#F1F5F9; --trick:#FEF9C3; --trickink:#713F12; --tag:#EEF2FF; --tagink:#3730A3; --red:#B91C1C; --redbg:#FEF2F2; }
+  :root[data-theme="dark"] { --bg:#0B1220; --shell:#0F172A; --card:#162033; --ink:#E5EDF5; --muted:#A3B3C5; --line:#26344A; --ans:#6EE7B7; --ansbg:#0E2A22; --acc:#5EEAD4; --chip:#1E293B; --trick:#3A3212; --trickink:#FDE68A; --tag:#1E2550; --tagink:#C7D2FE; --red:#FCA5A5; --redbg:#3A1616; }
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family: Arial, "Noto Sans Devanagari", "Nirmala UI", sans-serif; line-height:1.55; }
+  body { font-size: var(--fs, 17px); }
+  button { font: inherit; cursor: pointer; }
+  .shell { max-width: 560px; margin: 0 auto; min-height: 100dvh; background: var(--shell); }
+  .top { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+  .hd { display:flex; align-items:center; gap:6px; padding:8px 12px; }
+  .hd a.back { text-decoration:none; color:var(--acc); font-weight:800; font-size:15px; padding:6px 8px; border-radius:8px; background:var(--chip); }
+  .hd .ttl { flex:1; font-weight:900; font-size:16px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hb { background:var(--chip); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:5px 9px; font-weight:800; font-size:13px; }
+  .chips { display:flex; gap:6px; overflow-x:auto; padding:2px 12px 10px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; border:1.5px solid var(--line); background:var(--chip); color:var(--ink); border-radius:999px; padding:6px 12px; font-weight:800; font-size:13.5px; }
+  .chip.on { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .chip .c { font-weight:700; opacity:.8; margin-left:4px; }
+  .wrap { padding: 12px 12px 40px; }
+  .intro { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:12px; font-size:.92em; color:var(--muted); }
+  .intro b { color:var(--ink); }
+  .dayhd { margin: 4px 2px 12px; }
+  .dayhd h1 { font-size:1.2em; margin:0 0 2px; }
+  .dayhd .sub { color:var(--muted); font-size:.85em; font-weight:700; }
+  h2.sec { font-size:1em; margin:20px 2px 8px; color:var(--acc); display:flex; justify-content:space-between; gap:8px; border-bottom:2px solid var(--line); padding-bottom:4px; }
+  h2.sec span { color:var(--muted); font-size:.85em; font-weight:700; flex:none; }
+  .it { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 13px 10px; margin-bottom:10px; }
+  .it .meta { display:flex; align-items:center; gap:6px; margin-bottom:4px; }
+  .it .no { font-size:12px; font-weight:800; color:var(--muted); }
+  .it .tg { font-size:11.5px; font-weight:800; background:var(--tag); color:var(--tagink); border-radius:6px; padding:1px 7px; }
+  .it .tg.red { background:var(--redbg); color:var(--red); }
+  .it .st { margin-left:auto; background:none; border:none; font-size:20px; line-height:1; padding:2px 4px; color:var(--muted); }
+  .it .st.on { color:#D97706; }
+  .it .q { white-space:pre-line; font-size:.95em; color:var(--ink); }
+  .it .a { margin-top:7px; background:var(--ansbg); color:var(--ans); font-weight:900; border-radius:9px; padding:6px 10px; font-size:1.04em; }
+  .it .a::before { content:"उत्तर: "; font-weight:800; opacity:.85; }
+  .it .n { white-space:pre-line; margin-top:7px; color:var(--muted); font-size:.86em; }
+  .it .t { margin-top:7px; background:var(--trick); color:var(--trickink); border-radius:9px; padding:5px 10px; font-size:.86em; font-weight:700; }
+  .it .t::before { content:"💡 "; }
+  .done { margin:18px 0 8px; display:flex; flex-direction:column; gap:8px; }
+  .btn { border:none; border-radius:12px; padding:12px 14px; font-weight:900; font-size:1em; }
+  .btn.g { background:#16A34A; color:#fff; }
+  .btn.o { background:var(--chip); color:var(--ink); border:1px solid var(--line); }
+  .ok { text-align:center; color:var(--ans); font-weight:800; font-size:.9em; }
+  .empty { text-align:center; color:var(--muted); padding:30px 10px; }
+  @media print {
+    :root { --bg:#fff; --shell:#fff; --card:#fff; }
+    .top, .done, .intro, .it .st { display:none !important; }
+    .shell { max-width:none; }
+    body { font-size: 12.5px; }
+    .it { break-inside: avoid; border-color:#ccc; padding:6px 9px; margin-bottom:6px; border-radius:6px; }
+    .dayblk { break-before: page; }
+    .dayblk:first-child { break-before: auto; }
+    h2.sec { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <div class="hd">
+      <a class="back" href="./index.html">‹ ऐप</a>
+      <div class="ttl">📖 GK सीधी पढ़ाई</div>
+      <button class="hb" data-act="fs" data-v="-1">अ−</button>
+      <button class="hb" data-act="fs" data-v="1">अ+</button>
+      <button class="hb" data-act="theme">🌙</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="wrap" id="main"></div>
+</div>
+<script src="./data/gk_padhai.js"></script>
+<script>
+(function () {
+  const KEY = 'tgt_gk_sidhi_padhai_v1';
+  const P = window.GK_PADHAI || { days: [] };
+  const printAll = /[?&]print=1/.test(location.search);
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  const S = load(); S.done = S.done || {}; S.star = S.star || {}; S.pos = S.pos || {};
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function hkey(it) { let h = 0; const s = it.q + '|' + it.a; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'k' + (h >>> 0).toString(36); }
+  const ALL = []; P.days.forEach(d => d.sections.forEach(sec => sec.items.forEach(it => { it._k = hkey(it); ALL.push({ d: d, sec: sec, it: it }); })));
+  function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function applyPrefs() {
+    document.documentElement.style.setProperty('--fs', (S.fs || 17) + 'px');
+    if (S.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+  }
+  function starCount() { return Object.keys(S.star).filter(k => S.star[k]).length; }
+  function itemHtml(it, n) {
+    const tags = it.g ? '<span class="tg' + (it.g.indexOf('गलती') >= 0 ? ' red' : '') + '">' + esc(it.g) + '</span>' : '';
+    return '<div class="it"><div class="meta"><span class="no">' + n + '.</span>' + tags +
+      '<button class="st' + (S.star[it._k] ? ' on' : '') + '" data-act="star" data-k="' + it._k + '" aria-label="दोबारा पढ़ने के लिए निशान">' + (S.star[it._k] ? '★' : '☆') + '</button></div>' +
+      '<div class="q">' + esc(it.q) + '</div><div class="a">' + esc(it.a) + '</div>' +
+      (it.n ? '<div class="n">' + esc(it.n) + '</div>' : '') + (it.t ? '<div class="t">' + esc(it.t) + '</div>' : '') + '</div>';
+  }
+  function dayHtml(d) {
+    let n = 0, h = '<div class="dayblk"><div class="dayhd"><h1>' + esc(d.name) + ' — ' + esc(d.title) + '</h1><div class="sub">' + esc(d.sub) + ' · ' + d.n + ' बातें · लगभग ' + Math.max(10, Math.round(d.n * 20 / 60 / 5) * 5) + ' मिनट</div></div>';
+    d.sections.forEach(sec => {
+      h += '<h2 class="sec">' + esc(sec.h) + '<span>' + sec.items.length + '</span></h2>';
+      sec.items.forEach(it => { n++; h += itemHtml(it, n); });
+    });
+    return h + '</div>';
+  }
+  function chipsHtml(cur) {
+    let h = P.days.map(d => '<button class="chip' + (cur === d.id ? ' on' : '') + '" data-act="day" data-v="' + d.id + '">' + ((S.done[d.id] || []).length ? '✓ ' : '') + esc(d.name) + '<span class="c">' + d.n + '</span></button>').join('');
+    const sc = starCount();
+    h += '<button class="chip' + (cur === 'star' ? ' on' : '') + '" data-act="day" data-v="star">★ दोबारा<span class="c">' + sc + '</span></button>';
+    return h;
+  }
+  function render(keepScroll) {
+    applyPrefs();
+    const main = document.getElementById('main'), chips = document.getElementById('chips');
+    if (printAll) { chips.innerHTML = ''; main.innerHTML = P.days.map(dayHtml).join(''); return; }
+    const cur = S.cur || P.days[0].id;
+    chips.innerHTML = chipsHtml(cur);
+    let h = '';
+    if (cur === P.days[0].id) {
+      h += '<div class="intro"><b>कोई टेस्ट नहीं, बस पढ़ना है।</b> हर बात में सवाल, उसका उत्तर और छोटी व्याख्या है। ऊपर से रोज़ एक दिन खोलें। जो बात याद न रहे, उस पर ☆ दबा दें; वे सब "★ दोबारा" में मिलेंगी (परीक्षा से पहले की दोहराई के लिए)। कुल ' + P.total + ' बातें · ऐप के जाँचे हुए सवालों से।<div style="margin-top:8px;font-weight:800;">📄 PDF (छापने या WhatsApp के लिए): <a href="./pdf/gk_sidhi_padhai_poori.pdf" target="_blank" rel="noopener">पूरी किताब (108 पेज)</a></div></div>';
+    }
+    if (cur === 'star') {
+      const its = ALL.filter(x => S.star[x.it._k]);
+      h += '<div class="dayhd"><h1>★ दोबारा पढ़ने वाली बातें</h1><div class="sub">जिन पर आपने ☆ दबाया · ' + its.length + ' बातें</div></div>';
+      h += its.length ? its.map((x, i) => itemHtml(x.it, i + 1)).join('') : '<div class="empty">अभी कोई नहीं। पढ़ते समय जो बात याद न रहे, उस पर ☆ दबाएँ।</div>';
+    } else {
+      const d = P.days.find(x => x.id === cur) || P.days[0];
+      h += dayHtml(d);
+      const idx = P.days.indexOf(d), nx = P.days[idx + 1];
+      const dn = S.done[d.id] || [];
+      h += '<div class="done">' + (dn.length ? '<div class="ok">✓ पढ़ लिया (' + esc(dn[dn.length - 1]) + ')</div>' : '<button class="btn g" data-act="done" data-v="' + d.id + '">✓ यह हिस्सा पढ़ लिया</button>') +
+        (nx ? '<button class="btn o" data-act="day" data-v="' + nx.id + '">अगला: ' + esc(nx.name) + ' ›</button>' : '') + '<a class="btn o" style="text-align:center;text-decoration:none;" href="./pdf/gk_padhai_din' + d.id.slice(1) + '.pdf" target="_blank" rel="noopener">📄 ' + esc(d.name) + ' की PDF</a></div>';
+    }
+    main.innerHTML = h;
+    if (!keepScroll) window.scrollTo(0, S.pos[cur] || 0);
+    const on = chips.querySelector('.chip.on'); if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }
+  let tSave = null;
+  window.addEventListener('scroll', () => { if (printAll) return; clearTimeout(tSave); tSave = setTimeout(() => { S.pos[S.cur || P.days[0].id] = window.scrollY; save(); }, 400); }, { passive: true });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const a = b.getAttribute('data-act'), v = b.getAttribute('data-v');
+    if (a === 'day') { S.pos[S.cur || P.days[0].id] = window.scrollY; S.cur = v; save(); render(false); }
+    else if (a === 'fs') { S.fs = Math.max(14, Math.min(24, (S.fs || 17) + Number(v))); save(); applyPrefs(); }
+    else if (a === 'theme') { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applyPrefs(); }
+    else if (a === 'star') { const k = b.getAttribute('data-k'); if (S.star[k]) delete S.star[k]; else S.star[k] = 1; save(); b.classList.toggle('on', !!S.star[k]); b.textContent = S.star[k] ? '★' : '☆'; const c = document.querySelector('[data-v="star"] .c'); if (c) c.textContent = starCount(); }
+    else if (a === 'done') { (S.done[v] = S.done[v] || []).push(today()); save(); render(true); }
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>
