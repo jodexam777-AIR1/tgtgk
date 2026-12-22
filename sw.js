@@ -37,33 +37,73 @@
 /* v65 (22 Dec, Claude): UP TGT हिन्दी अनुमानित पेपर — data/up_hindi_anuman.js; hindi_mock.html में सबसे ऊपर (मौसी) */
 /* v66 (22 Dec, Claude): हिन्दी अनुमानित पेपर 2 जोड़ा (HP1 वैसा ही) */
 /* v67 (22 Dec, Claude): हिन्दी अनुमानित पेपर 3 जोड़ा (तीनों पूरे; HP1/HP2 वैसे ही) */
-const C='tgtgk-v70';
+/* v71 (22 Dec, Claude): खाली पन्ना ठीक — (1) data/*.js अब पहले फ़ोन के cache से (पहले हर बार नेट का इंतज़ार, धीमे नेट पर 16+ सेकंड सफ़ेद पन्ना)
+   (2) नए वर्ज़न में सिर्फ़ बदली हुई data फ़ाइलें डाउनलोड (DH से मिलान)। ⚠️ data बदले तो C बढ़ाना ज़रूरी है, वरना फ़ोन पुराना data ही दिखाएगा:
+   python3 tools/release.py --bump  (C +1 और DH ताज़ा, दोनों) */
+const C='tgtgk-v71';
+const DH={v:71,h:{"./data/gk_padhai.js":"ce6b01da22e8ecd65bf75ffc","./data/avatars.js":"37214270d15944242a6da15f","./data/chapters_bundle.js":"b9561ef099f1e996688b9297","./data/sanskrit_mocks.js":"0b6669f3651af2601a0d16bc","./data/up_anuman_mocks.js":"f82f465beb0a1d0ab4a7d8c3","./data/dsssb_mocks.js":"d50ace332b43fb81d3982d09","./data/hindi_mocks.js":"8b0205f15bc46a0e50a0351b","./data/dsssb_hindi_mocks.js":"de14bdfe0aab327bc501b3ab","./data/up_hindi_anuman.js":"4fe26bcc55bbf0e1f3df5d7f"}};
 const FILES=['./','./index.html','./mock.html','./padhai.html','./gk_padhai.html','./data/gk_padhai.js','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/up_anuman_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./data/up_hindi_anuman.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
-self.addEventListener('install',e=>{
-  e.waitUntil(
-    caches.open(C).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(res=>{if(res&&res.ok)return c.put(f,res);throw new Error('bad');})))).catch(()=>caches.open(C).then(c=>c.addAll(FILES))).then(()=>self.skipWaiting())
-  );
-});
+const PAGES=['mock.html','padhai.html','hindi_mock.html','gk_padhai.html'];
+const KITAB='tgtgk-kitab';
+async function sha(res){const d=await crypto.subtle.digest('SHA-256',await res.arrayBuffer());return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24);}
+/* ek file net se: hash pata ho to milao; CDN purani copy de de to ek baar pakka-naya maango */
+async function netSe(f,h){
+  let last=null,err=null;
+  const tries=h?[[f,'default'],[f+'?h='+h,'reload'],[f,'reload']]:[[f,'reload'],[f,'reload']];
+  for(const [url,cache] of tries){
+    try{
+      const res=await fetch(new Request(url,{cache}));
+      if(!res||!res.ok) throw new Error('bad '+url);
+      if(!h||await sha(res.clone())===h) return res;
+      last=res;
+    }catch(x){err=x;}
+  }
+  if(last) return last;
+  throw err||new Error('net');
+}
+async function bharo(){
+  const nc=await caches.open(C), H=('tgtgk-v'+DH.v===C&&DH.h)||{};
+  const olds=[]; for(const k of await caches.keys()) if(k!==KITAB) olds.push(await caches.open(k));
+  const kaam=FILES.slice();
+  const worker=async()=>{
+    for(let f=kaam.shift();f;f=kaam.shift()){
+      const h=H[f]; let got=null;
+      if(h) for(const c of olds){ try{ const m=await c.match(f); if(m&&await sha(m.clone())===h){got=m;break;} }catch(_){} }   /* badli nahi → purane cache se */
+      await nc.put(f,got||await netSe(f,h));
+    }
+  };
+  await Promise.all([worker(),worker(),worker()]);
+}
+self.addEventListener('install',e=>{e.waitUntil(bharo().then(()=>self.skipWaiting()));});
 self.addEventListener('message',e=>{if(e&&e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='tgtgk-kitab').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==KITAB).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+/* data/*.js: cache pehle (turant khule), na ho to net */
+async function dataDo(r,u){
+  const key=u.origin+u.pathname, c=await caches.open(C);
+  const cached=async()=>(await c.match(key))||(await caches.match(key));
+  if(!u.search){ const m=await cached(); if(m) return m; }
+  try{
+    const res=await fetch(r);
+    if(res&&res.ok) c.put(key,res.clone()).catch(()=>{});
+    return res;
+  }catch(x){ const m=await cached(); if(m) return m; throw x; }
+}
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET') return;
   const u=new URL(r.url); if(u.origin!==location.origin) return;
   if(u.pathname.endsWith('.pdf')) return; /* v59: PDF seedha net se (index ki cache key par na chadhe) */
   if(u.pathname.indexOf('/kitab/')>=0){ /* KITAB_V1: kitab photo — ek baar khuli to hamesha phone me (version badalne par bhi) */
-    e.respondWith(caches.open('tgtgk-kitab').then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res&&res.ok)c.put(r,res.clone());return res;}))));
+    e.respondWith(caches.open(KITAB).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res&&res.ok)c.put(r,res.clone());return res;}))));
     return; }
-  const isMock=u.pathname.endsWith('/mock.html'), isPadhai=u.pathname.endsWith('/padhai.html'), isHi=u.pathname.endsWith('/hindi_mock.html'), isGkP=u.pathname.endsWith('/gk_padhai.html');
-  const own=isMock||isPadhai||isHi||isGkP;
+  if(/\/data\/[^\/]+\.js$/.test(u.pathname)){ e.respondWith(dataDo(r,u)); return; }
+  const own=PAGES.find(p=>u.pathname.endsWith('/'+p));
   const page=!own&&(r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('/index.html'));
-  const isBig=u.pathname.indexOf('chapters_bundle.js')>=0||u.pathname.indexOf('sanskrit_mocks.js')>=0||u.pathname.indexOf('up_anuman_mocks.js')>=0||u.pathname.indexOf('dsssb_mocks.js')>=0||u.pathname.indexOf('hindi_mocks.js')>=0;
-  const key=isMock?'./mock.html':(isHi?'./hindi_mock.html':(isPadhai?'./padhai.html':(isGkP?'./gk_padhai.html':(page?'./index.html':r))));
-  const waitMs=isBig?7000:3500;
+  const key=own?'./'+own:(page?'./index.html':r);
   e.respondWith(new Promise(resolve=>{
     let done=false;
     const fromCache=()=>caches.match(key).then(m=>m||(page?caches.match('./'):undefined));
-    const t=setTimeout(()=>{fromCache().then(m=>{if(m&&!done){done=true;resolve(m)}})},waitMs);
-    fetch(r,{cache:page?'no-cache':'default'}).then(res=>{clearTimeout(t); if(res&&res.ok){const cp=res.clone(); caches.open(C).then(c=>c.put(key,cp))} if(!done){done=true;resolve(res)}})
+    const t=setTimeout(()=>{fromCache().then(m=>{if(m&&!done){done=true;resolve(m)}})},3500);
+    fetch(r,{cache:(page||own)?'no-cache':'default'}).then(res=>{clearTimeout(t); if(res&&res.ok){const cp=res.clone(); caches.open(C).then(c=>c.put(key,cp))} if(!done){done=true;resolve(res)}})
       .catch(()=>{clearTimeout(t); fromCache().then(m=>{if(!done){done=true;resolve(m||Response.error())}})});
   }));
 });

@@ -151,13 +151,40 @@
   .shell.sepia .mode-opt.act { background: #17324A; border-color: #38BDF8; color: #BAE6FD; }
   .shell.sepia table.tp td { border-bottom-color: #3B332A; }
   .shell.sepia .weak { color: #FCA5A5; } .shell.sepia .good { color: #86EFAC; }
+  /* LOADER_V1 */
+  .ldg { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
+  .ldg-r { width: 46px; height: 46px; border-radius: 50%; border: 5px solid #CBD5E1; border-top-color: #0794C7; animation: ldgs 0.9s linear infinite; }
+  @keyframes ldgs { to { transform: rotate(360deg); } }
+  .ldg-t { font-weight: 800; font-size: 19px; color: #0F172A; } .ldg-s { font-size: 16px; color: #475569; font-weight: 700; line-height: 1.6; }
+  .ldg-b { margin-top: 12px; background: #0794C7; color: #fff; border: none; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 800; font-size: 17px; }
 </style>
 </head>
 <body>
-<div class="wrap"><div class="shell" id="root"></div><div id="toastRoot"></div></div>
-<script src="./data/hindi_mocks.js"></script>
-<script src="./data/dsssb_hindi_mocks.js"></script>
-<script src="./data/up_hindi_anuman.js"></script>
+<div class="wrap"><div class="shell" id="root"><div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">📝 हिन्दी मॉक</span></div><div class="ldg" id="ldg"><div class="ldg-r"></div><div class="ldg-t">हिन्दी मॉक खुल रहे हैं…</div><div class="ldg-s" id="ldgS">पहली बार, या नया अपडेट आने पर, थोड़ा समय लगता है।</div></div></div><div id="toastRoot"></div></div>
+<script>
+/* LOADER_V1 (22 Dec 2026, Claude): डेटा (कई MB) आने तक पन्ना खाली न दिखे; कोई फ़ाइल न खुले तो "दोबारा खोलें" बटन। */
+window.__ldFail = [];
+function ldFail(n) { window.__ldFail.push(n); }
+(function () {
+  var t0 = Date.now();
+  function set(h) { var e = document.getElementById('ldgS'); if (e) e.innerHTML = h; }
+  var iv = setInterval(function () {
+    if (!document.getElementById('ldg')) { clearInterval(iv); return; }
+    var n = Math.round((Date.now() - t0) / 1000);
+    if (n >= 8) set('इंटरनेट धीमा है, सवाल आ रहे हैं… <b>' + n + ' सेकंड</b><br>इसी पन्ने पर रुकें, अपने-आप खुल जाएगा।');
+  }, 1000);
+  window.addEventListener('error', function () {   /* पन्ने का कोड रुक जाए तो भी खाली पन्ना नहीं */
+    setTimeout(function () {
+      if (!document.getElementById('ldg')) return;
+      clearInterval(iv);
+      set('पन्ना पूरा नहीं खुल पाया। इंटरनेट देखकर दोबारा खोलें।<br><button type="button" class="ldg-b" onclick="location.reload()">🔄 दोबारा खोलें</button>');
+    }, 300);
+  });
+})();
+</script>
+<script src="./data/hindi_mocks.js" onerror="ldFail('hindi_mocks')"></script>
+<script src="./data/dsssb_hindi_mocks.js" onerror="ldFail('dsssb_hindi_mocks')"></script>
+<script src="./data/up_hindi_anuman.js" onerror="ldFail('up_hindi_anuman')"></script>
 <script>
 'use strict';
 const MOCKS = (Array.isArray(window.HP_MOCKS) ? window.HP_MOCKS : [])   /* 🔮 UP TGT हिन्दी अनुमानित पेपर — data/up_hindi_anuman.js, सबसे ऊपर (Claude, 22 Dec) */
@@ -255,7 +282,8 @@ function save() {
     const x = a[a.length - 1];
     if (x && x.at > lastAt) { lastAt = x.at; last = x.score + '/' + x.max; }
   });
-  store.sum = { done: done, total: MOCKS.filter(x => !isHP(x)).length, last: last };
+  store.sum = { done: done, total: MOCKS.length, last: last,
+    dh: MOCKS.filter(isDS).length };   /* dh = DSSSB मॉक की गिनती, index.html की बाईं पट्टी के लिए */
   lsSet(SKEY, store);
 }
 function mockBy(code) { return MOCKS.find(m => m.code === code); }
@@ -649,6 +677,10 @@ function headerRightCtrls() {
 }
 
 /* ===== दृश्य: सूची (Mock Home) ===== */
+function ldFailHtml() {   /* कोई डेटा फ़ाइल नेट की वजह से न खुली हो तो साफ़ बताओ (Claude, 22 Dec) */
+  if (!window.__ldFail || !window.__ldFail.length) return '';
+  return '<div class="card rule" style="font-size:' + zp(16) + '"><b>⚠️ इंटरनेट की वजह से कुछ मॉक नहीं खुले।</b> आपका पुराना काम सुरक्षित है।<div class="mk-b"><button class="btn p" onclick="location.reload()">🔄 दोबारा खोलें</button></div></div>';
+}
 function renderList() {
   const stats = computeTopicStats();
   const topWeak = stats.filter(x => x.k !== 'GK').slice(0, 5);
@@ -657,7 +689,7 @@ function renderList() {
     return '<button class="tp-chip" data-act="drill-start" data-tp="' + esc(t.k) + '">⚡ ' + esc(t.name) + badge + '</button>';
   }).join('');
 
-  const cards = MOCKS.map(m => {
+  const cardArr = MOCKS.map(m => {
     const s = store.mocks[m.code] || { run: null, attempts: [] };
     const at = s.attempts || [], last = at[at.length - 1];
     const fx = fixedMode(m), ds = !!fx;
@@ -692,11 +724,13 @@ function renderList() {
     const hist = at.length > 1 ? '<div class="hist">सभी प्रयास: ' + at.map(x => x.score + '/' + x.max).join(' → ') + '</div>' : '';
     const hpHead = (isHP(m) && MOCKS.findIndex(isHP) === MOCKS.indexOf(m)) ? '<div class="card rule" style="font-size:' + zp(16) + '"><b>🔮 UP TGT हिन्दी — अनुमानित पेपर (23–24 Dec से पहले):</b> हर पेपर में 90 हिन्दी सवाल · 90 मिनट · सही +3, गलत −1, छोड़ा 0। 2026 के असली पेपर जैसे विषय-अनुपात में। पेपर के बाद \'परिणाम व व्याख्या\' में हर सवाल की व्याख्या।</div>' : '';
     const dsHead = hpHead + ((ds && m.code === 'DH01') ? '<div class="card rule" style="font-size:' + zp(16) + '"><b>DSSSB (दिल्ली) TGT हिन्दी मॉक:</b> हर मॉक में 90 हिन्दी सवाल · 60 मिनट · सही +1, गलत −0.25, छोड़ा 0।</div>' : '');
-    return dsHead + '<div class="card"><div class="mk"><div class="mk-n ' + cls + '">' + m.n + '</div><div style="min-width:0;flex:1;"><div class="mk-t">' + esc(m.title) + '</div><div class="mk-s">' + line + '</div></div></div>' + hist + '<div class="mk-b">' + btns + '</div></div>';
-  }).join('');
+    return dsHead + '<div class="card" id="mk-' + m.code + '"><div class="mk"><div class="mk-n ' + cls + '">' + m.n + '</div><div style="min-width:0;flex:1;"><div class="mk-t">' + esc(m.title) + '</div><div class="mk-s">' + line + '</div></div></div>' + hist + '<div class="mk-b">' + btns + '</div></div>';
+  });
+  const cards = cardArr.filter((_, i) => !isHP(MOCKS[i])).join('');
+  const hpCards = cardArr.filter((_, i) => isHP(MOCKS[i])).join('');   /* अनुमानित पेपर सबसे ऊपर (mock.html जैसा) */
 
   return '<div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">📝 हिन्दी मॉक · ' + esc(uname) + '</span>' + headerRightCtrls() + '</div>' +
-    '<div class="body scr">' +
+    '<div class="body scr" id="lbody">' + ldFailHtml() + hpCards +
       '<div class="card drill-hero">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
           '<b style="font-size:' + zp(16.5) + '">🎯 कमज़ोर टॉपिक अभ्यास (दिए हुए मॉक से 10 सवाल)</b>' +
@@ -1029,9 +1063,17 @@ function renderModal() {
   return '';
 }
 
+let _keepK = '', _listTop = 0;
 function render() {
   applyTheme();
   const root = document.getElementById('root');
+  /* उसी सवाल/सूची पर दोबारा बने तो जहाँ पढ़ रहे थे वहीं रहे (पहले विकल्प दबाते ही ऊपर कूद जाता था) — Claude, 22 Dec */
+  const _r = st.code && store.mocks[st.code] ? store.mocks[st.code].run : null;
+  const _k = st.view === 'exam' ? ('e' + st.code + (_r ? _r.cur : '')) : (st.view === 'drill' ? ('d' + (st.drill ? st.drill.cur + '/' + st.drill.tp + (st.drill.done ? 'x' : '') : '')) : (st.view === 'result' ? 'r' + st.code + st.rvAt + st.rvF : st.view));
+  const _old = root.querySelector('.body.scr');
+  if (_old && _keepK === 'list') _listTop = _old.scrollTop;
+  const _top = _k === _keepK ? (_old ? _old.scrollTop : 0) : (_k === 'list' ? _listTop : 0);
+  _keepK = _k;
   let h = '';
   if (st.view === 'exam') h = renderExam();
   else if (st.view === 'result') h = renderResult();
@@ -1040,16 +1082,18 @@ function render() {
   else h = renderList();
   if (st.view !== 'exam') h += renderModal();
   root.innerHTML = h;
+  if (_top) { const b = root.querySelector('.body.scr'); if (b) b.scrollTop = _top; }
 }
 
 /* बैक बटन सुरक्षा */
-function pushV() { try { history.pushState({ sk: st.view }, ''); } catch (_) {} }
+function pushV() { try { if (history.state && history.state.sk) history.replaceState({ sk: st.view }, ''); else history.pushState({ sk: st.view }, ''); } catch (_) {} }   /* एक ही एंट्री — पहले हर मॉक के बाद बैक कई बार दबाना पड़ता था (22 Dec) */
+function popV() { try { if (history.state && history.state.sk) history.back(); } catch (_) {} }   /* बटन से सूची पर लौटे तो बैक की एंट्री भी हटे */
 function goList() {
-  st.palOpen = false; st.modal = ''; st.view = 'list'; render();
+  st.palOpen = false; st.modal = ''; st.view = 'list'; render(); popV();
 }
 if (window.addEventListener) window.addEventListener('popstate', () => {
   if (st.view === 'exam') { save(); stopTick(); }
-  if (st.view === 'drill' && st.drillFrom === 'result') { st.view = 'result'; st.palOpen = false; st.modal = ''; render(); return; }
+  if (st.view === 'drill' && st.drillFrom === 'result') { st.view = 'result'; st.palOpen = false; st.modal = ''; pushV(); render(); return; }
   st.view = 'list'; st.palOpen = false; st.modal = ''; render();
 });
 
@@ -1070,7 +1114,7 @@ document.addEventListener('click', (e) => {
   if (act === 'mode-go') { const c = el.getAttribute('data-c'), md = el.getAttribute('data-m'); st.modal = ''; return startMock(c, md, true); }
   if (act === 'switch-mode') { const c = el.getAttribute('data-c'), md = el.getAttribute('data-m'); st.modal = ''; return startMock(c, md, false); }
   if (act === 'drop-run') { const c = el.getAttribute('data-c'); ms(c).run = null; save(); showToast('अधूरा प्रयास हटा दिया गया'); render(); return; }
-  if (act === 'abandon-exam') { if (st.code) { ms(st.code).run = null; save(); } stopTick(); st.modal = ''; st.view = 'list'; render(); return; }
+  if (act === 'abandon-exam') { if (st.code) { ms(st.code).run = null; save(); } stopTick(); st.modal = ''; st.view = 'list'; render(); popV(); return; }
 
   if (act === 'start') return startMock(el.getAttribute('data-c'));
   if (act === 'res') { st.code = el.getAttribute('data-c'); st.view = 'result'; st.rvAt = ms(st.code).attempts.length - 1; st.rvF = 'wrong'; pushV(); render(); return; }
@@ -1084,6 +1128,7 @@ document.addEventListener('click', (e) => {
   if (act === 'drill-exit') {
     st.view = (st.drillFrom === 'result' && st.code) ? 'result' : (st.drillFrom === 'drill_hub' ? 'drill_hub' : 'list');
     render();
+    if (st.view === 'list') popV();
     return;
   }
   if (act === 'drill-pick' && st.drill) {
@@ -1156,7 +1201,7 @@ document.addEventListener('click', (e) => {
   if (act === 'ask-submit') { st.modal = 'submit'; render(); return; }
   if (act === 'submit') return submit(false);
   if (act === 'pause') {
-    save(); stopTick(); st.modal = ''; st.palOpen = false; st.view = 'list'; render();
+    save(); stopTick(); st.modal = ''; st.palOpen = false; st.view = 'list'; render(); popV();
     showToast('⏸ रुका — "जारी रखें" से वहीं से शुरू होगा');
     return;
   }
@@ -1206,6 +1251,10 @@ document.addEventListener('click', (e) => {
     }
   } catch (_) {}
   render();
+  try {   /* ?m=HM12 : ऐप की बाईं पट्टी से सीधे उसी मॉक के डिब्बे पर (Claude, 22 Dec) */
+    const el = document.getElementById('mk-' + (new URLSearchParams(window.location.search || '').get('m') || '-'));
+    if (el) { el.scrollIntoView({ block: 'center' }); el.style.boxShadow = '0 0 0 3px #0794C7'; }
+  } catch (_) {}
 })();
 
 /* Expose clean programmatic hooks for verification & integration */
@@ -1218,6 +1267,16 @@ window.HI_MOCK_API = {
 };
 </script>
 <script src="./sync.js"></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}</script>
+<script>
+if ('serviceWorker' in navigator) {
+  /* नया अपडेट फ़ोन में पूरा आ जाए तो सूची अपने-आप ताज़ा (पेपर/परिणाम/अभ्यास के बीच में कभी नहीं) — Claude, 22 Dec 2026 */
+  const _hadSw = !!navigator.serviceWorker.controller; let _swDone = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!_hadSw || _swDone) return;
+    if (st.view === 'list' && !st.modal) { _swDone = true; location.reload(); }
+  });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
+</script>
 </body>
 </html>

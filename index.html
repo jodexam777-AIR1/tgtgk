@@ -346,6 +346,12 @@
   .toast { position: absolute; left: 12px; right: 12px; bottom: 54px; z-index: 1005; background: #1E293B; color: #fff; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 9px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.28); pointer-events: none; }
   .shell-inner { width: 100%; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden; }
   .no-anim, .no-anim .cm-draw { animation: none !important; stroke-dashoffset: 0 !important; }
+  /* LOADER_V1 */
+  .ldg { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
+  .ldg-r { width: 46px; height: 46px; border-radius: 50%; border: 5px solid #CBD5E1; border-top-color: #0794C7; animation: ldgs 0.9s linear infinite; }
+  @keyframes ldgs { to { transform: rotate(360deg); } }
+  .ldg-t { font-weight: 800; font-size: 19px; color: #0F172A; } .ldg-s { font-size: 16px; color: #475569; font-weight: 700; line-height: 1.6; }
+  .ldg-b { margin-top: 12px; background: #0794C7; color: #fff; border: none; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 800; font-size: 17px; }
 </style>
 <style>
   /* TEAM_MODE_V1 — 🤝 साथ-साथ (टीम मोड) · Claude, 28 Nov 2026 */
@@ -764,14 +770,35 @@
 <body>
 <div class="app-wrap">
   <div class="app-shell">
-    <div class="shell-inner" id="appRoot"></div>
+    <div class="shell-inner" id="appRoot"><div class="hd"><div class="hd-l"><span style="font-size:18px;">📘</span><span class="hd-ttl">TGT GK अभ्यास</span></div></div><div class="ldg" id="ldg"><div class="ldg-r"></div><div class="ldg-t">ऐप खुल रहा है…</div><div class="ldg-s" id="ldgS">पहली बार, या नया अपडेट आने पर, थोड़ा समय लगता है।</div></div></div>
     <div id="toastRoot"></div>
   </div>
 </div>
 <input type="file" id="jsonImportInput" accept=".json,application/json" multiple style="display:none;">
 
-<script src="./data/avatars.js"></script>
-<script src="./data/chapters_bundle.js"></script>
+<script>
+/* LOADER_V1 (22 Dec 2026, Claude): डेटा (कई MB) आने तक पन्ना खाली न दिखे; कोई फ़ाइल न खुले तो "दोबारा खोलें" बटन। */
+window.__ldFail = [];
+function ldFail(n) { window.__ldFail.push(n); }
+(function () {
+  var t0 = Date.now();
+  function set(h) { var e = document.getElementById('ldgS'); if (e) e.innerHTML = h; }
+  var iv = setInterval(function () {
+    if (!document.getElementById('ldg')) { clearInterval(iv); return; }
+    var n = Math.round((Date.now() - t0) / 1000);
+    if (n >= 8) set('इंटरनेट धीमा है, सवाल आ रहे हैं… <b>' + n + ' सेकंड</b><br>इसी पन्ने पर रुकें, अपने-आप खुल जाएगा।');
+  }, 1000);
+  window.addEventListener('error', function () {   /* पन्ने का कोड रुक जाए तो भी खाली पन्ना नहीं */
+    setTimeout(function () {
+      if (!document.getElementById('ldg')) return;
+      clearInterval(iv);
+      set('पन्ना पूरा नहीं खुल पाया। इंटरनेट देखकर दोबारा खोलें।<br><button type="button" class="ldg-b" onclick="location.reload()">🔄 दोबारा खोलें</button>');
+    }, 300);
+  });
+})();
+</script>
+<script src="./data/avatars.js" onerror="ldFail('avatars')"></script>
+<script src="./data/chapters_bundle.js" onerror="ldFail('chapters_bundle')"></script>
 <script>
 'use strict';
 
@@ -2039,6 +2066,8 @@ function skPadhaiBanner() {
 
 // हिन्दी का अलग डिब्बा (बाईं पट्टी में सबसे ऊपर, संस्कृत के ऊपर) — Antigravity, 3 Dec 2026
 // जानबूझकर ROADMAP में नहीं जोड़ा, ताकि GK की गिनती (73/76), 1v1 पाठ-चयन और स्निपर पर कोई असर न पड़े।
+const HP_MOCK_TOTAL = 3;    // अनुमानित पेपर
+const DH_MOCK_TOTAL = 26;   // DSSSB हिन्दी (कम से कम; हिन्दी मॉक पन्ना एक बार खुलते ही असली गिनती आ जाती है)
 const HI_MOCK_TOTAL = 37;   // 3 Dec (Claude): HM22–HM37 jude (sirf asli PYQ)
 function hiFmtDate(ts) {
   if (!ts) return '';
@@ -2052,39 +2081,33 @@ function hiBoxSub() {
   const sm = hi && hi.sum ? hi.sum : null;
   const mocksMap = (hi && hi.mocks) ? hi.mocks : {};
   const mDone = sm && sm.done ? sm.done : 0;
-  const mTot = (sm && sm.total) ? Math.max(sm.total, HI_MOCK_TOTAL) : HI_MOCK_TOTAL;
+  /* 22 Dec (Claude): पहले DSSSB वाले भी "हिन्दी मॉक 38–62" बनकर दिखते थे (जो हैं ही नहीं) — अब UP 1–37 और DSSSB अलग-अलग, और हर बटन सीधे उसी मॉक पर */
+  const dhN = Math.max(DH_MOCK_TOTAL, (sm && sm.dh) || 0);
+  const mTot = HP_MOCK_TOTAL + HI_MOCK_TOTAL + dhN;
   const chapters = [
-    { t: '🔮 UP TGT हिन्दी अनुमानित पेपर (सबसे ऊपर)', skHref: './hindi_mock.html', skIcon: '🔮', skBtn: 'खोलें', skBtnBg: '#7C3AED',
+    { t: '🔮 UP TGT हिन्दी अनुमानित पेपर (सबसे ऊपर)', skHref: './hindi_mock.html?m=HP1', skIcon: '🔮', skBtn: 'खोलें', skBtnBg: '#7C3AED',
       p: '90 हिन्दी सवाल · 90 मिनट · +3/−1 · 23–24 Dec से पहले', skCls: 'glow' },
-    { t: 'हिन्दी मॉक टेस्ट — सभी ' + mTot + ' मॉक (UP TGT)', skHref: './hindi_mock.html', skIcon: '📝', skBtn: 'खोलें', skBtnBg: '#4F46E5',
-      p: mDone ? (mDone + '/' + mTot + ' मॉक दिए' + (sm.last ? ' · पिछला ' + sm.last : '')) : '30 GK + 90 हिन्दी · 2 घंटे · +3/−1 · असली पेपर जैसा',
+    { t: 'हिन्दी मॉक टेस्ट — सभी ' + mTot + ' मॉक', skHref: './hindi_mock.html', skIcon: '📝', skBtn: 'खोलें', skBtnBg: '#4F46E5',
+      p: mDone ? (mDone + '/' + mTot + ' मॉक दिए' + (sm.last ? ' · पिछला ' + sm.last : '')) : (HP_MOCK_TOTAL + ' अनुमानित · ' + HI_MOCK_TOTAL + ' UP TGT · ' + dhN + ' DSSSB'),
       skCls: mDone ? 'glow' : 'rdy' }
   ];
-  for (let i = 1; i <= mTot; i++) {
-    const code = 'HM' + (i < 10 ? '0' + i : '' + i);
+  const addMock = (code, title, info) => {
     const ms = mocksMap[code] || {};
     const at = Array.isArray(ms.attempts) ? ms.attempts : [];
     const last = at.length ? at[at.length - 1] : null;
+    const row = { t: title, skHref: './hindi_mock.html?m=' + code, skIcon: '📝', skBtn: 'खोलें', skBtnBg: '#4F46E5', p: info, skCls: 'rdy' };
     if (ms.run) {
-      chapters.push({
-        t: 'हिन्दी मॉक ' + i, skHref: './hindi_mock.html', skIcon: '⏸', skBtn: 'जारी रखें', skBtnBg: '#D97706',
-        p: 'चल रहा है · वहीं से जारी रखें', skCls: 'glow'
-      });
+      row.skIcon = '⏸'; row.skBtn = 'जारी रखें'; row.skBtnBg = '#D97706'; row.p = 'चल रहा है · वहीं से जारी रखें'; row.skCls = 'glow';
     } else if (last) {
       const dt = hiFmtDate(last.at);
-      chapters.push({
-        t: 'हिन्दी मॉक ' + i, skHref: './hindi_mock.html', skIcon: '✅', skBtn: 'खोलें', skBtnBg: '#16A34A',
-        p: 'पिछला: ' + last.score + '/' + last.max + (dt ? ' · ' + dt : '') + (at.length > 1 ? ' · ' + at.length + ' बार' : ''),
-        skCls: 'done'
-      });
-    } else {
-      chapters.push({
-        t: 'हिन्दी मॉक ' + i, skHref: './hindi_mock.html', skIcon: '📝', skBtn: 'खोलें', skBtnBg: '#4F46E5',
-        p: '120 सवाल (30 GK + 90 हिन्दी) · 2 घंटे · +3/−1', skCls: 'rdy'
-      });
+      row.skIcon = '✅'; row.skBtnBg = '#16A34A'; row.skCls = 'done';
+      row.p = 'पिछला: ' + last.score + '/' + last.max + (dt ? ' · ' + dt : '') + (at.length > 1 ? ' · ' + at.length + ' बार' : '');
     }
-  }
-  return { id: 'hin', icon: '📝', short: 'हिन्दी मॉक', name: 'हिन्दी मॉक (UP TGT)', color: '#4F46E5', soft: '#EEF2FF', chapters: chapters,
+    chapters.push(row);
+  };
+  for (let i = 1; i <= HI_MOCK_TOTAL; i++) addMock('HM' + (i < 10 ? '0' + i : '' + i), 'हिन्दी मॉक ' + i, '120 सवाल (30 GK + 90 हिन्दी) · 2 घंटे · +3/−1');
+  for (let i = 1; i <= dhN; i++) addMock('DH' + (i < 10 ? '0' + i : '' + i), 'DSSSB हिन्दी मॉक ' + i, '90 सवाल · 60 मिनट · +1/−0.25');
+  return { id: 'hin', icon: '📝', short: 'हिन्दी मॉक', name: 'हिन्दी मॉक (UP TGT + DSSSB)', color: '#4F46E5', soft: '#EEF2FF', chapters: chapters,
     railCnt: mDone + '/' + mTot,
     rootSub: 'मॉक ' + mDone + '/' + mTot + ' दिए' + (sm && sm.last ? ' · पिछला ' + sm.last : ' · 30 GK + 90 हिन्दी') };
 }
@@ -10110,7 +10133,7 @@ if ('serviceWorker' in navigator) {
           if (nw.state === 'installed' && navigator.serviceWorker.controller) askActivate(nw);
         });
       });
-      try { reg.update(); } catch (_) {}
+      try { reg.update().catch(() => {}); } catch (_) {}
     }).catch(() => {});
   });
 }

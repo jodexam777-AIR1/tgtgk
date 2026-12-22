@@ -151,13 +151,40 @@
   .shell.sepia .mode-opt.act { background: #17324A; border-color: #38BDF8; color: #BAE6FD; }
   .shell.sepia table.tp td { border-bottom-color: #3B332A; }
   .shell.sepia .weak { color: #FCA5A5; } .shell.sepia .good { color: #86EFAC; }
+  /* LOADER_V1 */
+  .ldg { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
+  .ldg-r { width: 46px; height: 46px; border-radius: 50%; border: 5px solid #CBD5E1; border-top-color: #0794C7; animation: ldgs 0.9s linear infinite; }
+  @keyframes ldgs { to { transform: rotate(360deg); } }
+  .ldg-t { font-weight: 800; font-size: 19px; color: #0F172A; } .ldg-s { font-size: 16px; color: #475569; font-weight: 700; line-height: 1.6; }
+  .ldg-b { margin-top: 12px; background: #0794C7; color: #fff; border: none; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 800; font-size: 17px; }
 </style>
 </head>
 <body>
-<div class="wrap"><div class="shell" id="root"></div><div id="toastRoot"></div></div>
-<script src="./data/up_anuman_mocks.js"></script>
-<script src="./data/sanskrit_mocks.js"></script>
-<script src="./data/dsssb_mocks.js"></script>
+<div class="wrap"><div class="shell" id="root"><div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">📝 संस्कृत मॉक</span></div><div class="ldg" id="ldg"><div class="ldg-r"></div><div class="ldg-t">संस्कृत मॉक खुल रहे हैं…</div><div class="ldg-s" id="ldgS">पहली बार, या नया अपडेट आने पर, थोड़ा समय लगता है।</div></div></div><div id="toastRoot"></div></div>
+<script>
+/* LOADER_V1 (22 Dec 2026, Claude): डेटा (कई MB) आने तक पन्ना खाली न दिखे; कोई फ़ाइल न खुले तो "दोबारा खोलें" बटन। */
+window.__ldFail = [];
+function ldFail(n) { window.__ldFail.push(n); }
+(function () {
+  var t0 = Date.now();
+  function set(h) { var e = document.getElementById('ldgS'); if (e) e.innerHTML = h; }
+  var iv = setInterval(function () {
+    if (!document.getElementById('ldg')) { clearInterval(iv); return; }
+    var n = Math.round((Date.now() - t0) / 1000);
+    if (n >= 8) set('इंटरनेट धीमा है, सवाल आ रहे हैं… <b>' + n + ' सेकंड</b><br>इसी पन्ने पर रुकें, अपने-आप खुल जाएगा।');
+  }, 1000);
+  window.addEventListener('error', function () {   /* पन्ने का कोड रुक जाए तो भी खाली पन्ना नहीं */
+    setTimeout(function () {
+      if (!document.getElementById('ldg')) return;
+      clearInterval(iv);
+      set('पन्ना पूरा नहीं खुल पाया। इंटरनेट देखकर दोबारा खोलें।<br><button type="button" class="ldg-b" onclick="location.reload()">🔄 दोबारा खोलें</button>');
+    }, 300);
+  });
+})();
+</script>
+<script src="./data/up_anuman_mocks.js" onerror="ldFail('up_anuman_mocks')"></script>
+<script src="./data/sanskrit_mocks.js" onerror="ldFail('sanskrit_mocks')"></script>
+<script src="./data/dsssb_mocks.js" onerror="ldFail('dsssb_mocks')"></script>
 <script>
 'use strict';
 const MOCKS = (Array.isArray(window.UP_PRED_MOCKS) ? window.UP_PRED_MOCKS : []).concat(Array.isArray(window.SK_MOCKS) ? window.SK_MOCKS : (Array.isArray(window.SANSKRIT_MOCKS) ? window.SANSKRIT_MOCKS : []))
@@ -660,6 +687,10 @@ function headerRightCtrls() {
 }
 
 /* ===== दृश्य: सूची (Mock Home) ===== */
+function ldFailHtml() {   /* कोई डेटा फ़ाइल नेट की वजह से न खुली हो तो साफ़ बताओ (Claude, 22 Dec) */
+  if (!window.__ldFail || !window.__ldFail.length) return '';
+  return '<div class="card rule" style="font-size:' + zp(16) + '"><b>⚠️ इंटरनेट की वजह से कुछ मॉक नहीं खुले।</b> आपका पुराना काम सुरक्षित है।<div class="mk-b"><button class="btn p" onclick="location.reload()">🔄 दोबारा खोलें</button></div></div>';
+}
 function renderList() {
   const stats = computeTopicStats();
   const topWeak = stats.filter(x => x.k !== 'GK').slice(0, 5);
@@ -716,13 +747,13 @@ function renderList() {
     const dsHead = (isDS(m) && MOCKS.findIndex(isDS) === MOCKS.indexOf(m)) ? ('<div class="card rule" id="ds" style="font-size:' + zp(16) + '"><b>🏛️ DSSSB (दिल्ली) TGT संस्कृत मॉक</b><br>' +
       'हर मॉक में संस्कृत भाग के 90 सवाल · 60 मिनट · सही +1, गलत −0.25, छोड़ा 0।<br>असली पेपर: 200 सवाल 2 घंटे में (संस्कृत 90, बाकी GK/रीज़निंग/गणित/हिन्दी/अंग्रेज़ी/शिक्षण)।</div>') : '';
     const hist = at.length > 1 ? '<div class="hist">सभी प्रयास: ' + at.map(x => x.score + '/' + x.max).join(' → ') + '</div>' : '';
-    return upHead + dsHead + '<div class="card"><div class="mk"><div class="mk-n ' + cls + '">' + m.n + '</div><div style="min-width:0;flex:1;"><div class="mk-t">' + esc(m.title) + '</div><div class="mk-s">' + line + '</div></div></div>' + hist + '<div class="mk-b">' + btns + '</div></div>';
+    return upHead + dsHead + '<div class="card" id="mk-' + m.code + '"><div class="mk"><div class="mk-n ' + cls + '">' + m.n + '</div><div style="min-width:0;flex:1;"><div class="mk-t">' + esc(m.title) + '</div><div class="mk-s">' + line + '</div></div></div>' + hist + '<div class="mk-b">' + btns + '</div></div>';
   });
   const cards = cardArr.filter((_, i) => !isUP(MOCKS[i])).join('');
   const upCards = cardArr.filter((_, i) => isUP(MOCKS[i])).join('');   /* अनुमानित पेपर सबसे ऊपर (21 Dec) */
 
   return '<div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">📝 संस्कृत मॉक · ' + esc(uname) + '</span>' + headerRightCtrls() + '</div>' +
-    '<div class="body scr">' + upCards +
+    '<div class="body scr" id="lbody">' + ldFailHtml() + upCards +
       '<div class="card drill-hero">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
           '<b style="font-size:' + zp(16.5) + '">🎯 कमज़ोर टॉपिक अभ्यास (दिए हुए मॉक से 10 सवाल)</b>' +
@@ -1056,9 +1087,17 @@ function renderModal() {
   return '';
 }
 
+let _keepK = '', _listTop = 0;
 function render() {
   applyTheme();
   const root = document.getElementById('root');
+  /* उसी सवाल/सूची पर दोबारा बने तो जहाँ पढ़ रहे थे वहीं रहे (पहले विकल्प दबाते ही ऊपर कूद जाता था) — Claude, 22 Dec */
+  const _r = st.code && store.mocks[st.code] ? store.mocks[st.code].run : null;
+  const _k = st.view === 'exam' ? ('e' + st.code + (_r ? _r.cur : '')) : (st.view === 'drill' ? ('d' + (st.drill ? st.drill.cur + '/' + st.drill.tp + (st.drill.done ? 'x' : '') : '')) : (st.view === 'result' ? 'r' + st.code + st.rvAt + st.rvF : st.view));
+  const _old = root.querySelector('.body.scr');
+  if (_old && _keepK === 'list') _listTop = _old.scrollTop;
+  const _top = _k === _keepK ? (_old ? _old.scrollTop : 0) : (_k === 'list' ? _listTop : 0);
+  _keepK = _k;
   let h = '';
   if (st.view === 'exam') h = renderExam();
   else if (st.view === 'result') h = renderResult();
@@ -1067,16 +1106,18 @@ function render() {
   else h = renderList();
   if (st.view !== 'exam') h += renderModal();
   root.innerHTML = h;
+  if (_top) { const b = root.querySelector('.body.scr'); if (b) b.scrollTop = _top; }
 }
 
 /* बैक बटन सुरक्षा */
-function pushV() { try { history.pushState({ sk: st.view }, ''); } catch (_) {} }
+function pushV() { try { if (history.state && history.state.sk) history.replaceState({ sk: st.view }, ''); else history.pushState({ sk: st.view }, ''); } catch (_) {} }   /* एक ही एंट्री — पहले हर मॉक के बाद बैक कई बार दबाना पड़ता था (22 Dec) */
+function popV() { try { if (history.state && history.state.sk) history.back(); } catch (_) {} }   /* बटन से सूची पर लौटे तो बैक की एंट्री भी हटे */
 function goList() {
-  st.palOpen = false; st.modal = ''; st.view = 'list'; render();
+  st.palOpen = false; st.modal = ''; st.view = 'list'; render(); popV();
 }
 if (window.addEventListener) window.addEventListener('popstate', () => {
   if (st.view === 'exam') { save(); stopTick(); }
-  if (st.view === 'drill' && st.drillFrom === 'result') { st.view = 'result'; st.palOpen = false; st.modal = ''; render(); return; }
+  if (st.view === 'drill' && st.drillFrom === 'result') { st.view = 'result'; st.palOpen = false; st.modal = ''; pushV(); render(); return; }
   st.view = 'list'; st.palOpen = false; st.modal = ''; render();
 });
 
@@ -1097,7 +1138,7 @@ document.addEventListener('click', (e) => {
   if (act === 'mode-go') { const c = el.getAttribute('data-c'), md = el.getAttribute('data-m'); st.modal = ''; return startMock(c, md, true); }
   if (act === 'switch-mode') { const c = el.getAttribute('data-c'), md = el.getAttribute('data-m'); st.modal = ''; return startMock(c, md, false); }
   if (act === 'drop-run') { const c = el.getAttribute('data-c'); ms(c).run = null; save(); showToast('अधूरा प्रयास हटा दिया गया'); render(); return; }
-  if (act === 'abandon-exam') { if (st.code) { ms(st.code).run = null; save(); } stopTick(); st.modal = ''; st.view = 'list'; render(); return; }
+  if (act === 'abandon-exam') { if (st.code) { ms(st.code).run = null; save(); } stopTick(); st.modal = ''; st.view = 'list'; render(); popV(); return; }
 
   if (act === 'start') return startMock(el.getAttribute('data-c'));
   if (act === 'res') { st.code = el.getAttribute('data-c'); st.view = 'result'; st.rvAt = ms(st.code).attempts.length - 1; st.rvF = 'wrong'; pushV(); render(); return; }
@@ -1112,6 +1153,7 @@ document.addEventListener('click', (e) => {
   if (act === 'drill-exit') {
     st.view = (st.drillFrom === 'result' && st.code) ? 'result' : (st.drillFrom === 'drill_hub' ? 'drill_hub' : 'list');
     render();
+    if (st.view === 'list') popV();
     return;
   }
   if (act === 'drill-pick' && st.drill) {
@@ -1184,7 +1226,7 @@ document.addEventListener('click', (e) => {
   if (act === 'ask-submit') { st.modal = 'submit'; render(); return; }
   if (act === 'submit') return submit(false);
   if (act === 'pause') {
-    save(); stopTick(); st.modal = ''; st.palOpen = false; st.view = 'list'; render();
+    save(); stopTick(); st.modal = ''; st.palOpen = false; st.view = 'list'; render(); popV();
     showToast('⏸ रुका — "जारी रखें" से वहीं से शुरू होगा');
     return;
   }
@@ -1234,6 +1276,10 @@ document.addEventListener('click', (e) => {
     }
   } catch (_) {}
   render();
+  try {   /* ?m=HM12 : ऐप की बाईं पट्टी से सीधे उसी मॉक के डिब्बे पर (Claude, 22 Dec) */
+    const el = document.getElementById('mk-' + (new URLSearchParams(window.location.search || '').get('m') || '-'));
+    if (el) { el.scrollIntoView({ block: 'center' }); el.style.boxShadow = '0 0 0 3px #0794C7'; }
+  } catch (_) {}
 })();
 
 /* Expose clean programmatic hooks for verification & integration */
@@ -1246,6 +1292,16 @@ window.SK_MOCK_API = {
 };
 </script>
 <script src="./sync.js"></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}</script>
+<script>
+if ('serviceWorker' in navigator) {
+  /* नया अपडेट फ़ोन में पूरा आ जाए तो सूची अपने-आप ताज़ा (पेपर/परिणाम/अभ्यास के बीच में कभी नहीं) — Claude, 22 Dec 2026 */
+  const _hadSw = !!navigator.serviceWorker.controller; let _swDone = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!_hadSw || _swDone) return;
+    if (st.view === 'list' && !st.modal) { _swDone = true; location.reload(); }
+  });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
+</script>
 </body>
 </html>
