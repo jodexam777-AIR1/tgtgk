@@ -2021,7 +2021,7 @@ function skMockBanner() {
   const sm = sk && sk.sum ? sk.sum : null;
   const sub = (sm && sm.done) ? (sm.done + '/' + sm.total + ' मॉक दिए' + (sm.last ? ' · पिछला ' + sm.last : '')) : '120 सवाल · 2 घंटे · +3/−1 · असली पेपर जैसा';
   return '<a class="cm-res" href="./mock.html" style="background:#FFF7ED;border-bottom-color:#FED7AA;text-decoration:none;color:inherit;">' +
-    '<div style="min-width:0;"><div style="font-size:12.5px;font-weight:800;color:#0F172A;">📝 संस्कृत मॉक टेस्ट (UP TGT)</div>' +
+    '<div style="min-width:0;"><div style="font-size:12.5px;font-weight:800;color:#0F172A;">📝 संस्कृत मॉक टेस्ट (UP TGT) · 🔮 3 अनुमानित पेपर नए</div>' +
     '<div style="font-size:11px;color:#C2410C;font-weight:700;">' + esc(sub) + '</div></div>' +
     '<span class="cm-res-b" style="background:#EA580C;">खोलें ›</span></a>';
 }
@@ -2120,7 +2120,7 @@ function skBoxSub() {
   const pdone = (pd && pd.done) ? pd.done : {};
   const pN = SK_PADHAI_TOPICS.filter(t => (pdone[t[0]] || []).length).length;
   const chapters = [
-    { t: 'संस्कृत मॉक टेस्ट (UP TGT)', skHref: './mock.html', skIcon: '📝', skBtn: 'खोलें', skBtnBg: '#EA580C',
+    { t: 'संस्कृत मॉक टेस्ट (UP TGT) · 🔮 3 अनुमानित पेपर नए', skHref: './mock.html', skIcon: '📝', skBtn: 'खोलें', skBtnBg: '#EA580C',
       p: mDone ? (mDone + (mTot ? '/' + mTot : '') + ' मॉक दिए' + (sm.last ? ' · पिछला ' + sm.last : '')) : '120 सवाल · 2 घंटे · +3/−1 · असली पेपर जैसा',
       skCls: mDone ? 'glow' : 'rdy' },
     { t: 'संस्कृत पढ़ाई — सभी 8 विषय (रोज़ एक)', skHref: './padhai.html', skIcon: '📖', skBtn: 'खोलें', skBtnBg: '#16A34A',

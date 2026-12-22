@@ -31,8 +31,9 @@
 /* v58 (18 Dec, Claude): ch82 17 दिसंबर की 26 गलतियाँ, ch83 141 नए जाँचे सवाल; Codex की पकड़ी 5 व्याख्या-गलतियाँ ठीक; लोकसभा अधिकतम 850 (107वाँ संशोधन), रेपो 6% नोट */
 /* v59 (18 Dec, Claude): gk_padhai.html — GK सीधी पढ़ाई (बिना MCQ, 783 बातें, 5 दिन का क्रम), अपनी cache key पर */
 /* v60 (18 Dec, Claude): GK सीधी पढ़ाई छोटी की — 280 सवाल, 4 दिन (असली PGT + सबसे ज़रूरी); बड़ी 783 वाली सिर्फ़ PDF */
-const C='tgtgk-v61';
-const FILES=['./','./index.html','./mock.html','./padhai.html','./gk_padhai.html','./data/gk_padhai.js','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+/* v62 (21 Dec, Claude): UP TGT संस्कृत अनुमानित पेपर 1–3 (90-90 सवाल, 90 मिनट, +3/−1) — data/up_anuman_mocks.js; mock.html में सबसे ऊपर */
+const C='tgtgk-v62';
+const FILES=['./','./index.html','./mock.html','./padhai.html','./gk_padhai.html','./data/gk_padhai.js','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/up_anuman_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
     caches.open(C).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(res=>{if(res&&res.ok)return c.put(f,res);throw new Error('bad');})))).catch(()=>caches.open(C).then(c=>c.addAll(FILES))).then(()=>self.skipWaiting())
@@ -50,7 +51,7 @@ self.addEventListener('fetch',e=>{
   const isMock=u.pathname.endsWith('/mock.html'), isPadhai=u.pathname.endsWith('/padhai.html'), isHi=u.pathname.endsWith('/hindi_mock.html'), isGkP=u.pathname.endsWith('/gk_padhai.html');
   const own=isMock||isPadhai||isHi||isGkP;
   const page=!own&&(r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('/index.html'));
-  const isBig=u.pathname.indexOf('chapters_bundle.js')>=0||u.pathname.indexOf('sanskrit_mocks.js')>=0||u.pathname.indexOf('dsssb_mocks.js')>=0||u.pathname.indexOf('hindi_mocks.js')>=0;
+  const isBig=u.pathname.indexOf('chapters_bundle.js')>=0||u.pathname.indexOf('sanskrit_mocks.js')>=0||u.pathname.indexOf('up_anuman_mocks.js')>=0||u.pathname.indexOf('dsssb_mocks.js')>=0||u.pathname.indexOf('hindi_mocks.js')>=0;
   const key=isMock?'./mock.html':(isHi?'./hindi_mock.html':(isPadhai?'./padhai.html':(isGkP?'./gk_padhai.html':(page?'./index.html':r))));
   const waitMs=isBig?7000:3500;
   e.respondWith(new Promise(resolve=>{
