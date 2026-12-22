@@ -35,7 +35,8 @@
 /* v64 (22 Dec, Claude): अनुमानित पेपर 3 जोड़ा (तीनों पेपर पूरे) */
 /* v62 (21 Dec, Claude): UP TGT संस्कृत अनुमानित पेपर 1–3 (90-90 सवाल, 90 मिनट, +3/−1) — data/up_anuman_mocks.js; mock.html में सबसे ऊपर */
 /* v65 (22 Dec, Claude): UP TGT हिन्दी अनुमानित पेपर — data/up_hindi_anuman.js; hindi_mock.html में सबसे ऊपर (मौसी) */
-const C='tgtgk-v65';
+/* v66 (22 Dec, Claude): हिन्दी अनुमानित पेपर 2 जोड़ा (HP1 वैसा ही) */
+const C='tgtgk-v66';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./gk_padhai.html','./data/gk_padhai.js','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/up_anuman_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./data/up_hindi_anuman.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
