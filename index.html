@@ -2010,7 +2010,7 @@ function hiMockBanner() {
   const sm = hi && hi.sum ? hi.sum : null;
   const sub = (sm && sm.done) ? (sm.done + '/' + sm.total + ' मॉक दिए' + (sm.last ? ' · पिछला ' + sm.last : '')) : '30 GK + 90 हिन्दी · 2 घंटे · +3/−1 · असली पेपर जैसा';
   return '<a class="cm-res" href="./hindi_mock.html" style="background:#EEF2FF;border-bottom-color:#C7D2FE;text-decoration:none;color:inherit;">' +
-    '<div style="min-width:0;"><div style="font-size:12.5px;font-weight:800;color:#0F172A;">📝 हिन्दी मॉक टेस्ट (UP TGT)</div>' +
+    '<div style="min-width:0;"><div style="font-size:12.5px;font-weight:800;color:#0F172A;">📝 हिन्दी मॉक टेस्ट (UP TGT) · 🔮 अनुमानित पेपर नए</div>' +
     '<div style="font-size:11px;color:#4338CA;font-weight:700;">' + esc(sub) + '</div></div>' +
     '<span class="cm-res-b" style="background:#4F46E5;">खोलें ›</span></a>';
 }
@@ -2054,6 +2054,8 @@ function hiBoxSub() {
   const mDone = sm && sm.done ? sm.done : 0;
   const mTot = (sm && sm.total) ? Math.max(sm.total, HI_MOCK_TOTAL) : HI_MOCK_TOTAL;
   const chapters = [
+    { t: '🔮 UP TGT हिन्दी अनुमानित पेपर (सबसे ऊपर)', skHref: './hindi_mock.html', skIcon: '🔮', skBtn: 'खोलें', skBtnBg: '#7C3AED',
+      p: '90 हिन्दी सवाल · 90 मिनट · +3/−1 · 23–24 Dec से पहले', skCls: 'glow' },
     { t: 'हिन्दी मॉक टेस्ट — सभी ' + mTot + ' मॉक (UP TGT)', skHref: './hindi_mock.html', skIcon: '📝', skBtn: 'खोलें', skBtnBg: '#4F46E5',
       p: mDone ? (mDone + '/' + mTot + ' मॉक दिए' + (sm.last ? ' · पिछला ' + sm.last : '')) : '30 GK + 90 हिन्दी · 2 घंटे · +3/−1 · असली पेपर जैसा',
       skCls: mDone ? 'glow' : 'rdy' }

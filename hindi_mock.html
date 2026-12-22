@@ -157,11 +157,15 @@
 <div class="wrap"><div class="shell" id="root"></div><div id="toastRoot"></div></div>
 <script src="./data/hindi_mocks.js"></script>
 <script src="./data/dsssb_hindi_mocks.js"></script>
+<script src="./data/up_hindi_anuman.js"></script>
 <script>
 'use strict';
-const MOCKS = (Array.isArray(window.HI_MOCKS) ? window.HI_MOCKS : [])
+const MOCKS = (Array.isArray(window.HP_MOCKS) ? window.HP_MOCKS : [])   /* 🔮 UP TGT हिन्दी अनुमानित पेपर — data/up_hindi_anuman.js, सबसे ऊपर (Claude, 22 Dec) */
+  .concat(Array.isArray(window.HI_MOCKS) ? window.HI_MOCKS : [])
   .concat(Array.isArray(window.DH_MOCKS) ? window.DH_MOCKS : []);   /* DSSSB (दिल्ली) हिन्दी मॉक — data/dsssb_hindi_mocks.js, UP वाले के नीचे (Claude, 6 Dec) */
 function isDS(m) { return !!m && m.kind === 'dsssb'; }
+function isHP(m) { return !!m && m.kind === 'hipred'; }
+function fixedMode(m) { return isDS(m) ? 'dsssb' : (isHP(m) ? 'hipred' : ''); }
 
 const TOPIC = {
   h_adi: 'आदिकाल (सिद्ध, नाथ, जैन, रासो)', h_bhakti: 'भक्तिकाल (संत, सूफ़ी, राम, कृष्ण)', h_riti: 'रीतिकाल',
@@ -210,6 +214,13 @@ const MODES = {
     label: '📝 DSSSB हिन्दी पेपर (90 सवाल · 60 मिनट)',
     sub: 'दिल्ली TGT हिन्दी (विषय भाग) · सही +1, गलत −0.25',
     minutes: 60
+  },
+  hipred: {
+    id: 'hipred',
+    short: '🔮 अनुमानित 90-Q',
+    label: '🔮 अनुमानित हिन्दी पेपर (90 सवाल · 90 मिनट)',
+    sub: 'UP TGT हिन्दी (विषय भाग) · सही +3, गलत −1',
+    minutes: 90
   }
 };
 
@@ -244,7 +255,7 @@ function save() {
     const x = a[a.length - 1];
     if (x && x.at > lastAt) { lastAt = x.at; last = x.score + '/' + x.max; }
   });
-  store.sum = { done: done, total: MOCKS.length, last: last };
+  store.sum = { done: done, total: MOCKS.filter(x => !isHP(x)).length, last: last };
   lsSet(SKEY, store);
 }
 function mockBy(code) { return MOCKS.find(m => m.code === code); }
@@ -437,8 +448,9 @@ function startMock(code, chosenMode, freshReset) {
   if (!m) return;
   const s = ms(code);
   if (freshReset) s.run = null;
-  let md = chosenMode && MODES[chosenMode] ? chosenMode : (s.run && s.run.mode ? s.run.mode : (isDS(m) ? 'dsssb' : 'full'));
-  if (isDS(m) !== (md === 'dsssb')) md = isDS(m) ? 'dsssb' : 'full';
+  const fx = fixedMode(m);
+  let md = chosenMode && MODES[chosenMode] ? chosenMode : (s.run && s.run.mode ? s.run.mode : (fx || 'full'));
+  if (fx) md = fx; else if (md === 'dsssb' || md === 'hipred') md = 'full';
   const order = modeOrder(m, md);
   if (!s.run) {
     s.run = { ans: {}, mark: {}, cur: order[0] || 0, used: 0, started: Date.now(), mode: md };
@@ -648,7 +660,7 @@ function renderList() {
   const cards = MOCKS.map(m => {
     const s = store.mocks[m.code] || { run: null, attempts: [] };
     const at = s.attempts || [], last = at[at.length - 1];
-    const ds = isDS(m);
+    const fx = fixedMode(m), ds = !!fx;
     let cls = '', line = ds ? (m.qs.length + ' सवाल · ' + m.minutes + ' मिनट · +' + m.plus + '/−' + m.minus) : ('120 सवाल · ' + (m.minutes / 60) + ' घंटे · +' + m.plus + '/−' + m.minus), btns = '';
     if (s.run) {
       cls = 'run';
@@ -665,11 +677,11 @@ function renderList() {
       const mdTag = last.mode && MODES[last.mode] ? (' (' + MODES[last.mode].short + ')') : '';
       line = 'पिछला: <b>' + last.score + '/' + last.max + '</b>' + esc(mdTag) + ' · ' + fmtDate(last.at) + (at.length > 1 ? ' · ' + at.length + ' बार' : '');
       btns = '<button class="btn g sm" data-act="res" data-c="' + m.code + '">परिणाम व व्याख्या ›</button>' +
-        (ds ? '<button class="btn o sm" data-act="quick-start" data-c="' + m.code + '" data-m="dsssb">↻ दोबारा दें</button>'
+        (ds ? '<button class="btn o sm" data-act="quick-start" data-c="' + m.code + '" data-m="' + fx + '">↻ दोबारा दें</button>'
           : '<button class="btn o sm" data-act="choose-mode" data-c="' + m.code + '">🎛️ मोड चुनें / दोबारा</button>' +
             '<button class="btn sm" data-act="quick-start" data-c="' + m.code + '" data-m="san_first">⚡ हिन्दी से शुरू</button>');
     } else if (ds) {
-      btns = '<button class="btn p sm" data-act="quick-start" data-c="' + m.code + '" data-m="dsssb">📝 पेपर शुरू करें (' + m.qs.length + ' सवाल · ' + m.minutes + ' मिनट)</button>';
+      btns = '<button class="btn p sm" data-act="quick-start" data-c="' + m.code + '" data-m="' + fx + '">📝 पेपर शुरू करें (' + m.qs.length + ' सवाल · ' + m.minutes + ' मिनट)</button>';
     } else {
       btns = '<button class="btn o sm" data-act="quick-start" data-c="' + m.code + '" data-m="san_first">⚡ हिन्दी से शुरू (Q31–120)</button>' +
         '<button class="btn p sm" data-act="quick-start" data-c="' + m.code + '" data-m="full">📝 पूरा 120-Q</button>' +
@@ -678,7 +690,8 @@ function renderList() {
         '<button class="btn sm" data-act="choose-mode" data-c="' + m.code + '">🎛️ मोड चुनें ›</button>';
     }
     const hist = at.length > 1 ? '<div class="hist">सभी प्रयास: ' + at.map(x => x.score + '/' + x.max).join(' → ') + '</div>' : '';
-    const dsHead = (ds && m.code === 'DH01') ? '<div class="card rule" style="font-size:' + zp(16) + '"><b>DSSSB (दिल्ली) TGT हिन्दी मॉक:</b> हर मॉक में 90 हिन्दी सवाल · 60 मिनट · सही +1, गलत −0.25, छोड़ा 0।</div>' : '';
+    const hpHead = (isHP(m) && MOCKS.findIndex(isHP) === MOCKS.indexOf(m)) ? '<div class="card rule" style="font-size:' + zp(16) + '"><b>🔮 UP TGT हिन्दी — अनुमानित पेपर (23–24 Dec से पहले):</b> हर पेपर में 90 हिन्दी सवाल · 90 मिनट · सही +3, गलत −1, छोड़ा 0। 2026 के असली पेपर जैसे विषय-अनुपात में। पेपर के बाद \'परिणाम व व्याख्या\' में हर सवाल की व्याख्या।</div>' : '';
+    const dsHead = hpHead + ((ds && m.code === 'DH01') ? '<div class="card rule" style="font-size:' + zp(16) + '"><b>DSSSB (दिल्ली) TGT हिन्दी मॉक:</b> हर मॉक में 90 हिन्दी सवाल · 60 मिनट · सही +1, गलत −0.25, छोड़ा 0।</div>' : '');
     return dsHead + '<div class="card"><div class="mk"><div class="mk-n ' + cls + '">' + m.n + '</div><div style="min-width:0;flex:1;"><div class="mk-t">' + esc(m.title) + '</div><div class="mk-s">' + line + '</div></div></div>' + hist + '<div class="mk-b">' + btns + '</div></div>';
   }).join('');
 
@@ -858,7 +871,7 @@ function renderExam() {
     secTabs = '<div class="sec"><button class="on" data-act="go" data-i="' + gkN + '">📖 सिर्फ़ हिन्दी ' + (gkN + 1) + '–' + totalN + '</button></div>';
   } else if (md === 'san_first') {
     secTabs = '<div class="sec"><button class="' + (!inGK ? 'on' : '') + '" data-act="go" data-i="' + gkN + '">⚡ हिन्दी ' + (gkN + 1) + '–' + totalN + '</button><button class="' + (inGK ? 'on' : '') + '" data-act="go" data-i="0">GK 1–' + gkN + '</button></div>';
-  } else if (md === 'dsssb') {
+  } else if (md === 'dsssb' || md === 'hipred') {
     secTabs = '<div class="sec"><button class="on" data-act="go" data-i="0">📝 हिन्दी 1–' + totalN + '</button></div>';
   } else {
     secTabs = '<div class="sec"><button class="' + (inGK ? 'on' : '') + '" data-act="go" data-i="0">GK 1–' + gkN + '</button><button class="' + (!inGK ? 'on' : '') + '" data-act="go" data-i="' + gkN + '">हिन्दी ' + (gkN + 1) + '–' + totalN + '</button></div>';
@@ -978,7 +991,7 @@ function renderModeModal(code, activeMode, inExam) {
   const m = mockBy(code);
   if (!m) return '';
   const hasRun = !!(store.mocks[code] && store.mocks[code].run);
-  const modeBtns = (isDS(m) ? ['dsssb'] : ['san_first', 'full', 'gk_only', 'san_only']).map(k => {
+  const modeBtns = (fixedMode(m) ? [fixedMode(m)] : ['san_first', 'full', 'gk_only', 'san_only']).map(k => {
     const md = MODES[k];
     const isAct = activeMode === k;
     const cls = 'mode-opt' + (k === 'san_first' ? ' pri' : '') + (isAct ? ' act' : '');
