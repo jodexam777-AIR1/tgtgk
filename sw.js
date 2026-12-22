@@ -37,7 +37,7 @@
 /* v65 (22 Dec, Claude): UP TGT हिन्दी अनुमानित पेपर — data/up_hindi_anuman.js; hindi_mock.html में सबसे ऊपर (मौसी) */
 /* v66 (22 Dec, Claude): हिन्दी अनुमानित पेपर 2 जोड़ा (HP1 वैसा ही) */
 /* v67 (22 Dec, Claude): हिन्दी अनुमानित पेपर 3 जोड़ा (तीनों पूरे; HP1/HP2 वैसे ही) */
-const C='tgtgk-v69';
+const C='tgtgk-v70';
 const FILES=['./','./index.html','./mock.html','./padhai.html','./gk_padhai.html','./data/gk_padhai.js','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/up_anuman_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./data/up_hindi_anuman.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(
