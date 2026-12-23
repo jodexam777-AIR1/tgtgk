@@ -40,8 +40,8 @@
 /* v71 (22 Dec, Claude): खाली पन्ना ठीक — (1) data/*.js अब पहले फ़ोन के cache से (पहले हर बार नेट का इंतज़ार, धीमे नेट पर 16+ सेकंड सफ़ेद पन्ना)
    (2) नए वर्ज़न में सिर्फ़ बदली हुई data फ़ाइलें डाउनलोड (DH से मिलान)। ⚠️ data बदले तो C बढ़ाना ज़रूरी है, वरना फ़ोन पुराना data ही दिखाएगा:
    python3 tools/release.py --bump  (C +1 और DH ताज़ा, दोनों) */
-const C='tgtgk-v85';
-const DH={v:85,h:{"./data/gk_padhai.js":"ce6b01da22e8ecd65bf75ffc","./data/avatars.js":"37214270d15944242a6da15f","./data/chapters_bundle.js":"b9561ef099f1e996688b9297","./data/sanskrit_mocks.js":"0b6669f3651af2601a0d16bc","./data/up_anuman_mocks.js":"f82f465beb0a1d0ab4a7d8c3","./data/dsssb_mocks.js":"d50ace332b43fb81d3982d09","./data/hindi_mocks.js":"8b0205f15bc46a0e50a0351b","./data/dsssb_hindi_mocks.js":"4d156ec00f878622fbaf1e54","./data/up_hindi_anuman.js":"4fe26bcc55bbf0e1f3df5d7f"}};
+const C='tgtgk-v86';
+const DH={v:86,h:{"./data/gk_padhai.js":"ce6b01da22e8ecd65bf75ffc","./data/avatars.js":"37214270d15944242a6da15f","./data/chapters_bundle.js":"b9561ef099f1e996688b9297","./data/sanskrit_mocks.js":"0b6669f3651af2601a0d16bc","./data/up_anuman_mocks.js":"f82f465beb0a1d0ab4a7d8c3","./data/dsssb_mocks.js":"d50ace332b43fb81d3982d09","./data/hindi_mocks.js":"8b0205f15bc46a0e50a0351b","./data/dsssb_hindi_mocks.js":"4d156ec00f878622fbaf1e54","./data/up_hindi_anuman.js":"4fe26bcc55bbf0e1f3df5d7f"}};
 const FILES=['./','./index.html','./mock.html','./padhai.html','./gk_padhai.html','./data/gk_padhai.js','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/up_anuman_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./data/up_hindi_anuman.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 const PAGES=['mock.html','padhai.html','hindi_mock.html','gk_padhai.html'];
 const KITAB='tgtgk-kitab';

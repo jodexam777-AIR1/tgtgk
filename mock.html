@@ -336,6 +336,10 @@ function toggleSepia(forceVal) {
 /* Soft Sine/Triangle WebAudio (240-520 Hz, ZERO harsh waveforms) */
 let soundOn = lsGet('tgt_sk_sound_v1', true) !== false;
 let audioCtx = null;
+/* तुरंत उत्तर (23 Dec, Mummy): विकल्प दबाते ही सही/गलत + व्याख्या, उत्तर फिर बदलता नहीं। 👁 बटन से बंद/चालू। */
+let instantAns = (function () { const v = lsGet('tgt_sk_instant_v1', null); return v && typeof v.on === 'boolean' ? v.on : true; })();
+function toggleInstant() { instantAns = !instantAns; lsSet('tgt_sk_instant_v1', { on: instantAns }); render(); }
+
 function playChime(kind) {
   if (!soundOn) return;
   try {
@@ -920,7 +924,20 @@ function renderExam() {
   const gkN = m.qs.filter(x => x.s === 'G').length;
   const totalN = m.qs.length;
 
-  const ops = q.o.map((o, i) => '<button class="op' + (pick === i ? ' sel' : '') + '" style="font-size:' + zp(16.5) + '" data-act="pick" data-i="' + i + '"><span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + esc(o) + '</span></button>').join('');
+  const shown = instantAns && pick !== undefined && pick !== null;
+  const ops = q.o.map((o, i) => {
+    let cls = 'op';
+    if (shown) { if (i === q.a) cls += ' ok'; else if (pick === i) cls += ' bad'; }
+    else if (pick === i) cls += ' sel';
+    const suf = shown && pick === i ? ' <b>(आपका उत्तर)</b>' : '';
+    return '<button class="' + cls + '" style="font-size:' + zp(16.5) + '"' + (shown ? '' : ' data-act="pick" data-i="' + i + '"') + '><span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + esc(o) + suf + '</span></button>';
+  }).join('');
+  let instHtml = '';
+  if (shown) {
+    const okP = pick === q.a;
+    instHtml = '<div style="margin-top:4px;">' + (okP ? '<span class="pill g">✓ सही! +' + (m.plus || 3) + '</span>' : '<span class="pill r">✗ गलत · −' + (m.minus === undefined ? 1 : m.minus) + '</span>') +
+      '<div class="exp" style="font-size:' + zp(16) + '"><b>सही उत्तर:</b> ' + esc(q.o[q.a] || '') + (q.e ? '\n\n<b>व्याख्या:</b> ' + esc(q.e) : '') + '</div></div>';
+  }
 
   let secTabs = '';
   if (gkN === 0) {
@@ -946,14 +963,15 @@ function renderExam() {
 
   let html = '<div class="hd"><button class="hb" data-act="pause">← रोकें</button><span class="hd-ttl">' + esc(m.title) + '</span>' +
     '<button class="hb" data-act="exam-mode">🎛️ मोड</button>' +
+    '<button class="hb' + (instantAns ? ' sep-on' : '') + '" data-act="instant">👁 उत्तर ' + (instantAns ? 'तुरंत ✓' : 'अंत में') + '</button>' +
     '<button class="hb' + (sepia ? ' sep-on' : '') + '" data-act="sepia">🌙</button>' +
     '<span id="tmr" class="tm' + (left < (maxS <= 900 ? 180 : 600) ? ' low' : '') + '">⏱ ' + fmtT(left) + '</span>' +
     '<button class="hb gr" data-act="ask-submit">जमा</button></div>' +
     '<div class="sb">' + secTabs +
     '<span>' + done + '/' + order.length + ' हल</span><span class="zm"><button data-act="z" data-d="-10">अ−</button><button data-act="z" data-d="10">अ+</button></span></div>' +
     '<div class="body scr" id="qbody"><div class="qno"><span>प्रश्न ' + (cur + 1) + ' (' + (pos + 1) + '/' + order.length + ')' + (marked ? ' · <span style="color:#9333EA;">⭐ बाद में देखें</span>' : '') + '</span><span>' + esc(tpName(q)) + '</span></div>' +
-      '<div class="qtx" style="font-size:' + zp(17.5) + '">' + fmtStem(q.q) + '</div>' + ops +
-      (pick !== undefined ? '<button class="btn" style="width:100%;" data-act="clear">✕ उत्तर हटाएँ (छोड़ दें)</button>' : '') +
+      '<div class="qtx" style="font-size:' + zp(17.5) + '">' + fmtStem(q.q) + '</div>' + ops + instHtml +
+      (pick !== undefined && !shown ? '<button class="btn" style="width:100%;" data-act="clear">✕ उत्तर हटाएँ (छोड़ दें)</button>' : '') +
     '</div>' +
     '<div class="ft"><button class="btn" data-act="step" data-d="-1"' + (pos <= 0 ? ' disabled style="opacity:.45"' : '') + '>‹ पिछला</button>' +
       '<button class="btn' + (marked ? ' mkd' : '') + '" data-act="mark">⭐ ' + (marked ? 'हटाएँ' : 'बाद में') + '</button>' +
@@ -961,7 +979,7 @@ function renderExam() {
       nextBtn + '</div>';
 
   if (st.palOpen) {
-    const cell = (i) => '<button class="pb' + (run.ans[i] !== undefined ? ' a' : '') + (run.mark[i] ? ' m' : '') + (i === cur ? ' cur' : '') + '" data-act="go" data-i="' + i + '">' + (i + 1) + '</button>';
+    const cell = (i) => '<button class="pb' + (run.ans[i] !== undefined ? (instantAns && run.ans[i] !== null ? (run.ans[i] === m.qs[i].a ? ' ok' : ' bad') : ' a') : '') + (run.mark[i] ? ' m' : '') + (i === cur ? ' cur' : '') + '" data-act="go" data-i="' + i + '">' + (i + 1) + '</button>';
     const gkList = order.filter(i => m.qs[i].s === 'G').sort((a, b) => a - b);
     const sanList = order.filter(i => m.qs[i].s !== 'G').sort((a, b) => a - b);
     const palBlocks = (md === 'san_first')
@@ -971,7 +989,7 @@ function renderExam() {
          (sanList.length ? '<div class="gh">संस्कृत (' + (gkN + 1) + '–' + totalN + ')</div><div class="grid">' + sanList.map(cell).join('') + '</div>' : ''));
 
     html += '<div class="ov" data-act="pal-close"><div class="sheet" data-stop="1"><div style="display:flex;justify-content:space-between;align-items:center;"><b>सभी प्रश्न (' + esc(modeInfo(md).short) + ')</b><button class="btn sm" data-act="pal-close">बंद ✕</button></div>' +
-      '<div class="lg"><span><i style="background:#0794C7;border-color:#0794C7"></i>हल किया</span><span><i></i>नहीं किया</span><span><i style="box-shadow:inset 0 0 0 3px #A855F7"></i>⭐ बाद में</span></div>' +
+      '<div class="lg">' + (instantAns ? '<span><i style="background:#16A34A;border-color:#16A34A"></i>सही</span><span><i style="background:#DC2626;border-color:#DC2626"></i>गलत</span>' : '<span><i style="background:#0794C7;border-color:#0794C7"></i>हल किया</span>') + '<span><i></i>नहीं किया</span><span><i style="box-shadow:inset 0 0 0 3px #A855F7"></i>⭐ बाद में</span></div>' +
       '<div class="scr" style="flex:1;min-height:0;">' + palBlocks + '</div></div></div>';
   }
   if (st.modal === 'submit') {
@@ -1129,6 +1147,7 @@ document.addEventListener('click', (e) => {
   const act = el.getAttribute('data-act');
 
   if (act === 'sepia') { toggleSepia(); return; }
+  if (act === 'instant') { toggleInstant(); return; }
   if (act === 'sound') { soundOn = !soundOn; lsSet('tgt_sk_sound_v1', soundOn); render(); return; }
   if (act === 'speak') { speakText(el.getAttribute('data-txt')); return; }
   if (act === 'z') { zoom = Math.max(85, Math.min(150, zoom + Number(el.getAttribute('data-d')))); lsSet('tgt_gk_zoom_pct_v1', zoom); render(); return; }
@@ -1203,7 +1222,12 @@ document.addEventListener('click', (e) => {
   if (!m || !run) return;
   const order = modeOrder(m, run.mode || 'full');
   if (act === 'exam-mode') { st.modal = 'exam-mode'; render(); return; }
-  if (act === 'pick') { const i = Number(el.getAttribute('data-i')); run.ans[run.cur] = i; save(); render(); return; }
+  if (act === 'pick') {
+    if (instantAns && run.ans[run.cur] !== undefined && run.ans[run.cur] !== null) return;
+    const i = Number(el.getAttribute('data-i')); run.ans[run.cur] = i; save();
+    if (instantAns) { try { playChime(i === m.qs[run.cur].a ? 'ok' : 'bad'); } catch (_) {} }
+    render(); return;
+  }
   if (act === 'clear') { delete run.ans[run.cur]; save(); render(); return; }
   if (act === 'mark') { if (run.mark[run.cur]) delete run.mark[run.cur]; else run.mark[run.cur] = true; save(); render(); return; }
   if (act === 'step') {
