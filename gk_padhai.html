@@ -44,6 +44,8 @@
   .it .q { white-space:pre-line; font-size:.95em; color:var(--ink); }
   .it .a { margin-top:7px; background:var(--ansbg); color:var(--ans); font-weight:900; border-radius:9px; padding:6px 10px; font-size:1.04em; }
   .it .a::before { content:"उत्तर: "; font-weight:800; opacity:.85; }
+  .it .a.rows { white-space:pre-line; font-weight:700; font-size:.95em; line-height:1.6; }
+  .it .a.rows::before { content:none; }
   .it .n { white-space:pre-line; margin-top:7px; color:var(--muted); font-size:.86em; }
   .it .t { margin-top:7px; background:var(--trick); color:var(--trickink); border-radius:9px; padding:5px 10px; font-size:.86em; font-weight:700; }
   .it .t::before { content:"💡 "; }
@@ -89,6 +91,7 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   const S = load(); S.done = S.done || {}; S.star = S.star || {}; S.pos = S.pos || {};
   if (!S.seen23) { S.seen23 = 1; S.cur = 'd5'; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }   /* 23 Dec: नया दिन एक बार अपने-आप खुले */
+  if (!S.seen24) { S.seen24 = 1; S.cur = 'd6'; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }   /* 24 Dec की किताब: एक बार अपने-आप खुले */
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function hkey(it) { let h = 0; const s = it.q + '|' + it.a; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'k' + (h >>> 0).toString(36); }
   const ALL = []; P.days.forEach(d => d.sections.forEach(sec => sec.items.forEach(it => { it._k = hkey(it); ALL.push({ d: d, sec: sec, it: it }); })));
@@ -102,7 +105,7 @@
     const tags = it.g ? '<span class="tg' + (it.g.indexOf('गलती') >= 0 ? ' red' : '') + '">' + esc(it.g) + '</span>' : '';
     return '<div class="it"><div class="meta"><span class="no">' + n + '.</span>' + tags +
       '<button class="st' + (S.star[it._k] ? ' on' : '') + '" data-act="star" data-k="' + it._k + '" aria-label="दोबारा पढ़ने के लिए निशान">' + (S.star[it._k] ? '★' : '☆') + '</button></div>' +
-      '<div class="q">' + esc(it.q) + '</div><div class="a">' + esc(it.a) + '</div>' +
+      '<div class="q">' + esc(it.q) + '</div><div class="a' + (it.r ? ' rows' : '') + '">' + esc(it.a) + '</div>' +
       (it.n ? '<div class="n">' + esc(it.n) + '</div>' : '') + (it.t ? '<div class="t">' + esc(it.t) + '</div>' : '') + '</div>';
   }
   function dayHtml(d) {
@@ -126,8 +129,13 @@
     const cur = S.cur || P.days[0].id;
     chips.innerHTML = chipsHtml(cur);
     let h = '';
-    if (cur === P.days[0].id) {
+    if (cur === 'd6') {
+      h += '<div class="intro" style="border-color:#DC2626;"><b>📕 कल (24 दिसंबर) की किताब:</b> पूरा GK एक जगह। सबसे ऊपर "सुबह के 15 मिनट" (परीक्षा की सुबह यही देखें), फिर भाग 1: 72 पक्के कार्ड (⭐ कल पक्का वाले पहले पढ़ें), भाग 2: नया करेंट अफेयर्स (🔥 वाले सबसे ज़रूरी), भाग 3: आज के 30 असली सवाल। <a href="./pdf/gk_kal_ki_kitab_24dec.pdf" target="_blank" rel="noopener">PDF किताब</a></div>';
+    }
+    if (cur === 'd5') {
       h += '<div class="intro" style="border-color:#DC2626;"><b>🆕 23 दिसंबर:</b> आज (पाली-1) के असली पेपर के 30 GK सवाल सही उत्तर के साथ। आज के पेपर में नवंबर के आख़िर तक का करेंट अफेयर्स पूछा गया, इसलिए 15 नवंबर–15 दिसंबर का नया CA (60 बातें) भी इसी हिस्से में है। कल के पेपर से पहले यही हिस्सा पढ़ें। <a href="./pdf/gk_23dec_paper_naya_ca.pdf" target="_blank" rel="noopener">PDF (9 पेज)</a></div>';
+    }
+    if (cur === P.days[0].id) {
       h += '<div class="intro"><b>कोई टेस्ट नहीं, बस पढ़ना है।</b> हर बात में सवाल, उसका उत्तर और छोटी व्याख्या है। ऊपर से रोज़ एक दिन खोलें (लगभग 60 सवाल, 20–25 मिनट)। जो बात याद न रहे, उस पर ☆ दबा दें; वे सब "★ दोबारा" में मिलेंगी (परीक्षा से पहले की दोहराई के लिए)। कुल ' + P.total + ' बातें · ऐप के जाँचे हुए सवालों से।<div style="margin-top:8px;font-weight:800;">📸 PDF (हर सवाल के साथ फ़ोटो/नक्शा): <a href="./pdf/gk_chitra_kitab_280.pdf" target="_blank" rel="noopener">चित्र वाली किताब (280 सवाल, 50 पेज)</a></div><div style="margin-top:4px;font-size:.9em;">छापने के लिए हल्की, बिना फ़ोटो: <a href="./pdf/gk_chhoti_kitab_280.pdf" target="_blank" rel="noopener">छोटी किताब (40 पेज)</a></div><div style="margin-top:4px;font-size:.9em;">समय बचे तो: <a href="./pdf/gk_badi_kitab_783.pdf" target="_blank" rel="noopener">बड़ी किताब (783 सवाल)</a></div></div>';
     }
     if (cur === 'star') {
