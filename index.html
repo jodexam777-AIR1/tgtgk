@@ -896,6 +896,7 @@ const ROADMAP = [
   },
   { id:'up', icon:'⚡', short:'UP व मॉक', name:'UP, ICT व मॉक', color:'#C62828', soft:'#FDECEA',
     chapters:[
+      { t:'📱 GK फ़ोन वाली किताब — आज रात 90 मिनट (24 दिसंबर के लिए)', p:'बड़े अक्षर · सिर्फ़ सबसे ज़रूरी · PDF', exam:'both', skHref:'./pdf/gk_phone_90min_24dec.pdf', skIcon:'📱', skBtn:'खोलें', skBtnBg:'#B91C1C', skCls:'glow' },
       { t:'GK सीधी पढ़ाई — 📕 कल की किताब (पूरा GK एक जगह)', p:'सवाल + उत्तर + छोटी व्याख्या · बिना MCQ', exam:'both', skHref:'./gk_padhai.html', skIcon:'📖', skBtn:'पढ़ें', skBtnBg:'#0F766E', skCls:'glow' },
       { t:'UP PGT दिसंबर 2026 — असली GK (4 पालियाँ, 120 सवाल)', p:'असली पेपर: 15–16 दिसंबर 2026', est:120, exam:'both', chId:'ch76' },
       { t:'17 दिसंबर के मॉक की गलतियाँ — दोबारा (26 सवाल)', p:'SM10 + SM11 के GK में जो गलत हुए', est:26, exam:'both', chId:'ch82' },
@@ -2168,7 +2169,7 @@ function skRailTabHtml(sk, on) {
   '</button>';
 }
 function skLeafHtml(ch) {
-  return '<a class="cm-lbtn" href="' + ch.skHref + '" style="text-decoration:none;color:inherit;">' +
+  return '<a class="cm-lbtn" href="' + ch.skHref + '"' + (/\.pdf$/.test(ch.skHref) ? ' target="_blank" rel="noopener"' : '') + ' style="text-decoration:none;color:inherit;">' +
     '<div style="min-width:0;"><div style="font-size:13px;font-weight:800;color:#0F172A;">' + ch.skIcon + ' ' + esc(ch.t) + '</div>' +
     '<div style="font-size:11px;color:#546E7A;font-weight:700;">' + esc(ch.p) + '</div></div>' +
     '<span style="background:' + ch.skBtnBg + ';color:#fff;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:800;flex:none;">' + esc(ch.skBtn) + ' ›</span>' +
