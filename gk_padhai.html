@@ -88,6 +88,7 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   const S = load(); S.done = S.done || {}; S.star = S.star || {}; S.pos = S.pos || {};
+  if (!S.seen23) { S.seen23 = 1; S.cur = 'd5'; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }   /* 23 Dec: नया दिन एक बार अपने-आप खुले */
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function hkey(it) { let h = 0; const s = it.q + '|' + it.a; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'k' + (h >>> 0).toString(36); }
   const ALL = []; P.days.forEach(d => d.sections.forEach(sec => sec.items.forEach(it => { it._k = hkey(it); ALL.push({ d: d, sec: sec, it: it }); })));
@@ -126,6 +127,7 @@
     chips.innerHTML = chipsHtml(cur);
     let h = '';
     if (cur === P.days[0].id) {
+      h += '<div class="intro" style="border-color:#DC2626;"><b>🆕 23 दिसंबर:</b> आज (पाली-1) के असली पेपर के 30 GK सवाल सही उत्तर के साथ। आज के पेपर में नवंबर के आख़िर तक का करेंट अफेयर्स पूछा गया, इसलिए नया CA भी इसी हिस्से में जुड़ रहा है।</div>';
       h += '<div class="intro"><b>कोई टेस्ट नहीं, बस पढ़ना है।</b> हर बात में सवाल, उसका उत्तर और छोटी व्याख्या है। ऊपर से रोज़ एक दिन खोलें (लगभग 60 सवाल, 20–25 मिनट)। जो बात याद न रहे, उस पर ☆ दबा दें; वे सब "★ दोबारा" में मिलेंगी (परीक्षा से पहले की दोहराई के लिए)। कुल ' + P.total + ' बातें · ऐप के जाँचे हुए सवालों से।<div style="margin-top:8px;font-weight:800;">📸 PDF (हर सवाल के साथ फ़ोटो/नक्शा): <a href="./pdf/gk_chitra_kitab_280.pdf" target="_blank" rel="noopener">चित्र वाली किताब (280 सवाल, 50 पेज)</a></div><div style="margin-top:4px;font-size:.9em;">छापने के लिए हल्की, बिना फ़ोटो: <a href="./pdf/gk_chhoti_kitab_280.pdf" target="_blank" rel="noopener">छोटी किताब (40 पेज)</a></div><div style="margin-top:4px;font-size:.9em;">समय बचे तो: <a href="./pdf/gk_badi_kitab_783.pdf" target="_blank" rel="noopener">बड़ी किताब (783 सवाल)</a></div></div>';
     }
     if (cur === 'star') {
