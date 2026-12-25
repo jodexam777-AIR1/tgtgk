@@ -31,6 +31,11 @@
   .body { flex: 1; min-height: 0; padding: 11px; }
   .card { background: #fff; border: 1px solid #E3E8EE; border-radius: 14px; padding: 12px 13px; margin-bottom: 10px; box-shadow: 0 1px 5px rgba(15,23,42,.04); }
   .rule { background: #FFF7ED; border-color: #FED7AA; font-size: 16px; line-height: 1.55; color: #7C2D12; }
+  .mt-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 7px 10px 0; background: #FFFFFF; border-bottom: 1.5px solid #DCE5EC; flex: none; }
+  .mt-tab { position: relative; border: 1.5px solid transparent; border-bottom: none; background: #F1F5F9; color: #334155; border-radius: 10px 10px 0 0; padding: 8px 6px 10px; font-weight: 800; font-size: 14px; text-align: center; line-height: 1.3; }
+  .mt-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; border-bottom: 3px solid currentColor; border-radius: 3px 3px 0 0; }
+  .mt-tab.ds[aria-selected="true"] { background: #EEF2FF; color: #4338CA; border-color: #C7D2FE; }
+  .mt-tab.up[aria-selected="true"] { background: #F0FDFA; color: #0F766E; border-color: #99F6E4; }
   .drill-hero { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); border: 1.5px solid #93C5FD; }
   .mk { display: flex; align-items: center; gap: 10px; }
   .mk-n { width: 44px; height: 44px; border-radius: 12px; background: #FFEDD5; color: #C2410C; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; flex: none; }
@@ -118,6 +123,10 @@
   .shell.sepia .hd, .shell.sepia .sb, .shell.sepia .ft, .shell.sepia .sheet, .shell.sepia .mdl { background: #1F1B17; border-color: #3B332A; color: #FAF0CA; }
   .shell.sepia .card { background: #231E19; border-color: #3B332A; color: #FAF0CA; }
   .shell.sepia .rule { background: #2B2318; border-color: #6B4F28; color: #FDE68A; }
+  .shell.sepia .mt-bar { background: #1F1B17; border-color: #3B332A; }
+  .shell.sepia .mt-tab { background: #2B251E; color: #D6CBB5; border-color: transparent; }
+  .shell.sepia .mt-tab.ds[aria-selected="true"] { background: #1F203A; color: #A5B4FC; border-color: #4338CA; }
+  .shell.sepia .mt-tab.up[aria-selected="true"] { background: #142B28; color: #5EEAD4; border-color: #0F766E; }
   .shell.sepia .drill-hero { background: #1E2631; border-color: #38BDF8; color: #FAF0CA; }
   .shell.sepia .mk-s, .shell.sepia .hist, .shell.sepia .rv .tag, .shell.sepia .gh, .shell.sepia .lg, .shell.sepia .mdl p { color: #D6CBB5; }
   .shell.sepia .hb, .shell.sepia .btn, .shell.sepia .zm button, .shell.sepia .pb, .shell.sepia .flt button { background: #2B251E; border-color: #4A4035; color: #FAF0CA; }
@@ -363,7 +372,7 @@ function speakText(txt) {
 }
 
 const st = {
-  view: 'list', code: '', palOpen: false, modal: '', rvF: 'wrong', rvAt: -1,
+  view: 'list', listTab: 'dsssb', code: '', palOpen: false, modal: '', rvF: 'wrong', rvAt: -1,
   drillFrom: 'list', drill: null
 };
 let ticker = null, lastTick = 0, saveCnt = 0, toastTimer = null;
@@ -726,27 +735,41 @@ function renderList() {
     const dsHead = hpHead + ((ds && m.code === 'DH01') ? '<div class="card rule" style="font-size:' + zp(16) + '"><b>DSSSB (दिल्ली) TGT हिन्दी मॉक:</b> हर मॉक में 90 हिन्दी सवाल · 60 मिनट · सही +1, गलत −0.25, छोड़ा 0।</div>' : '');
     return dsHead + '<div class="card" id="mk-' + m.code + '"><div class="mk"><div class="mk-n ' + cls + '">' + m.n + '</div><div style="min-width:0;flex:1;"><div class="mk-t">' + esc(m.title) + '</div><div class="mk-s">' + line + '</div></div></div>' + hist + '<div class="mk-b">' + btns + '</div></div>';
   });
-  const cards = cardArr.filter((_, i) => !isHP(MOCKS[i])).join('');
-  const hpCards = cardArr.filter((_, i) => isHP(MOCKS[i])).join('');   /* अनुमानित पेपर सबसे ऊपर (mock.html जैसा) */
+  const dsCount = MOCKS.filter(isDS).length;
+  const upCount = MOCKS.length - dsCount;
+  const isDsTab = st.listTab !== 'up';
+  const dsCards = cardArr.filter((_, i) => isDS(MOCKS[i])).join('');
+  const hpCards = cardArr.filter((_, i) => isHP(MOCKS[i])).join('');
+  const upRegularCards = cardArr.filter((_, i) => !isHP(MOCKS[i]) && !isDS(MOCKS[i])).join('');
+  const backHref = isDsTab ? './index.html?sec=ds_hi' : './index.html?sec=up';
 
-  return '<div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">📝 हिन्दी मॉक · ' + esc(uname) + '</span>' + headerRightCtrls() + '</div>' +
-    '<div class="body scr" id="lbody">' + ldFailHtml() + hpCards +
-      '<div class="card drill-hero">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-          '<b style="font-size:' + zp(16.5) + '">🎯 कमज़ोर टॉपिक अभ्यास (दिए हुए मॉक से 10 सवाल)</b>' +
-          '' +
-        '</div>' +
-        '<div style="font-size:' + zp(16) + ';margin-top:4px;line-height:1.5;">बिना 2 घंटे के पेपर के किसी भी विषय के <b>10 चुनिंदा सवाल</b> (+3/−1 तुरंत व्याख्या सहित) हल करें:</div>' +
-        '<div class="mk-b">' +
-          '<button class="btn p sm" data-act="open-drill-hub">🎯 कमज़ोर टॉपिक अभ्यास खोलें ›</button>' +
-          weakPills +
-        '</div>' +
-      '</div>' +
-      '<div class="card rule" style="font-size:' + zp(16) + '"><b>UP TGT हिन्दी पेपर:</b> 120 सवाल (1–30 GK, 31–120 हिन्दी) · 2 घंटे · सही +3, गलत −1, छोड़ा 0।<br>' +
-      '<b>स्मार्ट +3/−1 नियम:</b> पक्का आए → करो · 2 विकल्प कट जाएँ → करो · एक भी न कटे → छोड़ो।<br>' +
-      'हर मॉक में <b>4 मोड</b> हैं — आप <b>⚡ हिन्दी (Q31) से भी शुरू</b> कर सकते हैं!</div>' +
-      (MOCKS.length ? cards : '<div class="card">मॉक का डेटा नहीं मिला। इंटरनेट से एक बार ऐप खोलें।</div>') +
-    '</div>';
+  const tabsHtml = '<div class="mt-bar" role="tablist" aria-label="मॉक वर्ग">' +
+    '<button type="button" role="tab" aria-selected="' + (isDsTab ? 'true' : 'false') + '" class="mt-tab ds" data-act="list-tab" data-v="dsssb">🏛️ DSSSB मॉक (' + dsCount + ')</button>' +
+    '<button type="button" role="tab" aria-selected="' + (!isDsTab ? 'true' : 'false') + '" class="mt-tab up" data-act="list-tab" data-v="up">📦 UP का माल (' + upCount + ')</button>' +
+  '</div>';
+
+  const drillHeroHtml = '<div class="card drill-hero">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+      '<b style="font-size:' + zp(16.5) + '">🎯 कमज़ोर टॉपिक अभ्यास (दिए हुए मॉक से 10 सवाल)</b>' +
+    '</div>' +
+    '<div style="font-size:' + zp(16) + ';margin-top:4px;line-height:1.5;">बिना लंबे पेपर के किसी भी विषय के <b>10 चुनिंदा सवाल</b> (तुरंत व्याख्या सहित) हल करें:</div>' +
+    '<div class="mk-b">' +
+      '<button class="btn p sm" data-act="open-drill-hub">🎯 कमज़ोर टॉपिक अभ्यास खोलें ›</button>' +
+      weakPills +
+    '</div>' +
+  '</div>';
+
+  const upRuleHtml = '<div class="card rule" style="font-size:' + zp(16) + '"><b>UP TGT हिन्दी पेपर:</b> 120 सवाल (1–30 GK, 31–120 हिन्दी) · 2 घंटे · सही +3, गलत −1, छोड़ा 0।<br>' +
+    '<b>स्मार्ट +3/−1 नियम:</b> पक्का आए → करो · 2 विकल्प कट जाएँ → करो · एक भी न कटे → छोड़ो।<br>' +
+    'हर मॉक में <b>4 मोड</b> हैं — आप <b>⚡ हिन्दी (Q31) से भी शुरू</b> कर सकते हैं!</div>';
+
+  const bodyContent = isDsTab
+    ? (ldFailHtml() + drillHeroHtml + (dsCards || '<div class="card">DSSSB हिन्दी मॉक का डेटा नहीं मिला। इंटरनेट से एक बार ऐप खोलें।</div>'))
+    : (ldFailHtml() + hpCards + upRuleHtml + (upRegularCards || '<div class="card">UP मॉक का डेटा नहीं मिला।</div>'));
+
+  return '<div class="hd"><a class="hb" href="' + backHref + '">← ऐप</a><span class="hd-ttl">' + (isDsTab ? '🏛️ DSSSB हिन्दी · ' : '📦 UP हिन्दी · ') + esc(uname) + '</span>' + headerRightCtrls() + '</div>' +
+    tabsHtml +
+    '<div class="body scr" id="lbody">' + bodyContent + '</div>';
 }
 
 /* ===== दृश्य: कमज़ोर टॉपिक अभ्यास हब ===== */
@@ -1069,10 +1092,10 @@ function render() {
   const root = document.getElementById('root');
   /* उसी सवाल/सूची पर दोबारा बने तो जहाँ पढ़ रहे थे वहीं रहे (पहले विकल्प दबाते ही ऊपर कूद जाता था) — Claude, 22 Dec */
   const _r = st.code && store.mocks[st.code] ? store.mocks[st.code].run : null;
-  const _k = st.view === 'exam' ? ('e' + st.code + (_r ? _r.cur : '')) : (st.view === 'drill' ? ('d' + (st.drill ? st.drill.cur + '/' + st.drill.tp + (st.drill.done ? 'x' : '') : '')) : (st.view === 'result' ? 'r' + st.code + st.rvAt + st.rvF : st.view));
+  const _k = st.view === 'exam' ? ('e' + st.code + (_r ? _r.cur : '')) : (st.view === 'drill' ? ('d' + (st.drill ? st.drill.cur + '/' + st.drill.tp + (st.drill.done ? 'x' : '') : '')) : (st.view === 'result' ? 'r' + st.code + st.rvAt + st.rvF : (st.view === 'list' ? 'list:' + st.listTab : st.view)));
   const _old = root.querySelector('.body.scr');
-  if (_old && _keepK === 'list') _listTop = _old.scrollTop;
-  const _top = _k === _keepK ? (_old ? _old.scrollTop : 0) : (_k === 'list' ? _listTop : 0);
+  if (_old && _keepK.indexOf('list:') === 0) _listTop = _old.scrollTop;
+  const _top = _k === _keepK ? (_old ? _old.scrollTop : 0) : (_k.indexOf('list:') === 0 && _keepK.indexOf('list:') !== 0 ? _listTop : 0);
   _keepK = _k;
   let h = '';
   if (st.view === 'exam') h = renderExam();
@@ -1120,6 +1143,11 @@ document.addEventListener('click', (e) => {
   if (act === 'res') { st.code = el.getAttribute('data-c'); st.view = 'result'; st.rvAt = ms(st.code).attempts.length - 1; st.rvF = 'wrong'; pushV(); render(); return; }
   if (act === 'modal-close') { if (el.classList.contains('ov') && e.target.closest('[data-stop]')) return; st.modal = ''; render(); return; }
   if (act === 'to-list') { goList(); return; }
+  if (act === 'list-tab') {
+    const v = el.getAttribute('data-v');
+    if (v === 'dsssb' || v === 'up') { st.listTab = v; _listTop = 0; render(); }
+    return;
+  }
   if (act === 'rvf') { st.rvF = el.getAttribute('data-f'); render(); return; }
 
   /* Weak-Topic Cross-Mock Drill actions */
@@ -1243,7 +1271,20 @@ document.addEventListener('click', (e) => {
   save();
   try {
     const sp = new URLSearchParams(window.location.search || '');
+    const tabParam = sp.get('tab');
+    const mParam = sp.get('m') || '';
+    if (tabParam === 'up') st.listTab = 'up';
+    else if (mParam) {
+      const targetM = mockBy(mParam);
+      if (targetM) st.listTab = isDS(targetM) ? 'dsssb' : 'up';
+      else if (/^(HM|HP)/i.test(mParam)) st.listTab = 'up';
+    }
     const dp = sp.get('drill');
+    if (dp === 'hub' && MOCKS.length) {
+      st.view = 'drill_hub';
+      render();
+      return;
+    }
     if (dp && MOCKS.length) {
       launchDrill(dp, 'list');
       if (st.view !== 'drill') render();
@@ -1251,7 +1292,7 @@ document.addEventListener('click', (e) => {
     }
   } catch (_) {}
   render();
-  try {   /* ?m=HM12 : ऐप की बाईं पट्टी से सीधे उसी मॉक के डिब्बे पर (Claude, 22 Dec) */
+  try {   /* ?m=DH05 / ?m=HM12 : ऐप की सूची से सीधे उसी मॉक के डिब्बे पर */
     const el = document.getElementById('mk-' + (new URLSearchParams(window.location.search || '').get('m') || '-'));
     if (el) { el.scrollIntoView({ block: 'center' }); el.style.boxShadow = '0 0 0 3px #0794C7'; }
   } catch (_) {}
