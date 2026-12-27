@@ -80,6 +80,7 @@
 <body>
 <div class="wrap"><div class="shell" id="root"><div class="hd"><a class="hb" href="./index.html?sec=gd">← ऐप</a><span class="hd-ttl">🔬 Group D विज्ञान</span></div><div class="ldg" id="ldg">सवाल आ रहे हैं…</div></div></div>
 <script src="./data/gd_science.js" onerror="window.__gdFail=1"></script>
+<script src="./voice_notes.js"></script>
 <script>
 'use strict';
 const D = window.GD_SCI || { decks: [] };
@@ -93,7 +94,12 @@ const st = lsGet(SKEY, null) || {};
 if (!st.d) st.d = {};          /* deckId -> { a: {idx: chosen}, cur?: idx, keys?: [...] } */
 if (!st.w) st.w = {};          /* q.k -> 1 (abhi galat) */
 const BANNER = 'गलत पर कटौती नहीं · कोई गोला खाली मत छोड़ो · 1–4 में से सबसे सही भरो';
-const byKey = {}; D.decks.forEach(dk => dk.qs.forEach(q => { if (!byKey[q.k]) byKey[q.k] = q; }));
+const byKey = {};
+const canonDeckByKey = {};
+D.decks.forEach(dk => dk.qs.forEach(q => {
+  if (!byKey[q.k]) byKey[q.k] = q;
+  if (!canonDeckByKey[q.k]) canonDeckByKey[q.k] = dk.id;
+}));
 
 function save() {
   let ans = 0, ok = 0, tot = 0;
@@ -186,6 +192,7 @@ function rowHtml(dk, numTxt) {
 
 function renderHome(notice) {
   cur = null;
+  if (window.TGT_VN) window.TGT_VN.unmount();
   const last = getValidLast();
   if (!last && st.last) st.last = null;
   save();
@@ -207,7 +214,14 @@ function renderHome(notice) {
     '<div class="bar" style="margin-top:8px;"><i style="width:' + pct + '%"></i></div>' +
     '<div class="hero-s">पाठ: ' + (sm.ans || 0) + '/' + (sm.tot || 0) + ' किए · सही ' + (sm.ok || 0) + '</div></div>';
   h += '<div class="card ban">' + BANNER + '</div>';
-  h += '<div class="sec">🎯 जल्दी दोहराने के लिए</div>' + rowHtml(star, '⭐') + (wr.qs.length ? rowHtml(wr, '✗') : '');
+  const vnIdx = window.TGT_VN ? window.TGT_VN.getCounts(uid) : { totalQ: 0, totalNotes: 0 };
+  const vnSub = vnIdx.totalQ > 0 ? (vnIdx.totalQ + ' सवाल · कुल ' + vnIdx.totalNotes + ' रिकॉर्डिंग्स · स्वाइप करके सुनें') : 'किसी भी सवाल पर बोलकर सहेजें — सब यहाँ मिलेंगे';
+  const vnRow = '<button type="button" class="row" id="vnHubBtn" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);border:2px solid #8B5CF6;">' +
+    '<span class="num" style="background:#7C3AED;">🎙️</span>' +
+    '<span style="min-width:0;"><div class="rt" style="color:#4C1D95;">रिकॉर्डिंग्स (<span data-vn-badge="all">' + (vnIdx.totalQ || 0) + '</span>)</div>' +
+    '<div class="rs" data-vn-sub="1" style="color:#5B21B6;">' + esc(vnSub) + '</div></span>' +
+    '<span class="go" style="background:#7C3AED;">सुनें ›</span></button>';
+  h += '<div class="sec">🎯 जल्दी दोहराने के लिए</div>' + rowHtml(star, '⭐') + (wr.qs.length ? rowHtml(wr, '✗') : '') + vnRow;
   h += '<div class="sec">📘 पाठ (पहले ऊपर वाले, सबसे ज़्यादा पूछे जाते हैं)</div>' + paath.map((d, i) => rowHtml(d, i + 1)).join('');
   h += '<div class="sec">📜 2023 के असली प्रश्न</div>' + asli.map(d => rowHtml(d, '23')).join('');
   h += '<div class="sec" id="sec-mocks">📝 अभ्यास मॉक (15-15 सवाल)</div>' + mocks.map((d, i) => rowHtml(d, 'M' + (i + 1))).join('');
@@ -215,6 +229,8 @@ function renderHome(notice) {
   root.innerHTML = h;
   const rb = document.getElementById('resBtn');
   if (rb && last) rb.addEventListener('click', () => openDeck(last.id, last.i));
+  const vnb = document.getElementById('vnHubBtn');
+  if (vnb) vnb.addEventListener('click', () => { if (window.TGT_VN) window.TGT_VN.openHub({ sec: 'all' }); });
   root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDeck(b.getAttribute('data-open'))));
 }
 
@@ -284,6 +300,7 @@ function renderQ(animDir, preserveScroll) {
     const ok = ch === q.a;
     h += '<div class="ex ' + (ok ? 'ok' : 'bad') + '"><div class="verdict">' + (ok ? '✅ सही!' : '❌ गलत · सही उत्तर: ' + (q.a + 1) + ') ' + esc(q.o[q.a])) + '</div>' + esc(q.e) + '</div>';
   }
+  h += '<div id="vnSlot"></div>';
   h += '</div><div style="height:14px"></div></div>' +
     '<div class="nav-box"><div class="sw-hint">👈👉 स्वाइप से अगला/पिछला</div><div class="nav">' +
     '<button type="button" class="nb" id="pv"' + (i === 0 ? ' disabled' : '') + '>← पिछला</button>' +
@@ -291,6 +308,24 @@ function renderQ(animDir, preserveScroll) {
   root.innerHTML = h;
   const qb = document.getElementById('qb');
   if (qb) qb.scrollTop = preserveScroll ? prevTop : 0;
+  if (window.TGT_VN) {
+    const cDk = (dk.kind === 'v' && canonDeckByKey[q.k]) ? canonDeckByKey[q.k] : dk.id;
+    window.TGT_VN.mount('vnSlot', {
+      qKey: 'gd:' + q.k,
+      sec: 'gd',
+      srcTitle: 'Group D · ' + dk.title,
+      qNum: 'प्रश्न ' + (i + 1) + '/' + T,
+      topic: dk.kaksha || 'Group D विज्ञान',
+      q: q.q,
+      o: q.o,
+      a: q.a,
+      e: q.e,
+      t: '',
+      href: './gd_science.html?open=' + encodeURIComponent(cDk),
+      timedMock: false,
+      optLabels: ['1', '2', '3', '4']
+    });
+  }
   document.getElementById('bk').addEventListener('click', () => renderHome());
   document.getElementById('pv').addEventListener('click', () => stepQ(-1));
   document.getElementById('nx').addEventListener('click', () => stepQ(1));
@@ -309,6 +344,7 @@ function pick(j) {
 
 function renderEnd() {
   cur.mode = 'end';
+  if (window.TGT_VN) window.TGT_VN.unmount();
   const dk = cur.dk, ds = dkSt(dk.id), s = deckStat(dk), T = dk.qs.length;
   const wrongIdx = dk.qs.map((q, i) => i).filter(i => { const c = ds.a[i]; return c != null && c !== dk.qs[i].a; });
   const left = T - s.n;
@@ -366,10 +402,10 @@ function renderEnd() {
 (function bindSwipeOnce() {
   const sw = { on: false, x: 0, y: 0, t: 0, lockedV: false };
   root.addEventListener('touchstart', (e) => {
-    if (!cur || cur.mode !== 'q') { sw.on = false; return; }
+    if (!cur || cur.mode !== 'q' || (window.TGT_VN && window.TGT_VN.isHubOpen())) { sw.on = false; return; }
     if (!e.touches || e.touches.length !== 1) { sw.on = false; return; }
     const tgt = e.target;
-    if (!tgt || !tgt.closest || !tgt.closest('#qb')) { sw.on = false; return; }
+    if (!tgt || !tgt.closest || !tgt.closest('#qb') || tgt.closest('.vn-wrap, input, #vnOverlay')) { sw.on = false; return; }
     const t = e.touches[0];
     sw.on = true; sw.x = t.clientX; sw.y = t.clientY; sw.t = Date.now(); sw.lockedV = false;
   }, { passive: true });

@@ -950,6 +950,7 @@ function ldFail(n) { window.__ldFail.push(n); }
 </script>
 <script src="./data/avatars.js" onerror="ldFail('avatars')"></script>
 <script src="./data/chapters_bundle.js" onerror="ldFail('chapters_bundle')"></script>
+<script src="./voice_notes.js"></script>
 <script>
 'use strict';
 
@@ -2407,6 +2408,7 @@ function renderGdHomeTab() {
         '<a class="gd-qpill" href="./gd_science.html?open=wrong">✗ मेरी गलतियाँ (' + wrongCnt + ')</a>' +
         '<a class="gd-qpill" href="./gd_science.html?open=gr23">📜 2023 असली (61)</a>' +
         '<a class="gd-qpill" href="./gd_science.html?open=next_mock">📝 4 मॉक</a>' +
+        '<button type="button" class="gd-qpill vn-hub-pill" data-act="open-vn-hub" style="grid-column:1 / -1;"><span>🎙️ रिकॉर्डिंग्स (<b data-vn-badge="all">' + (window.TGT_VN ? (window.TGT_VN.getCounts(app.userId).totalQ || 0) : 0) + '</b>)</span></button>' +
       '</div>' +
     '</div>' +
   '</div></div>';
@@ -2480,6 +2482,7 @@ function renderDsssbHomeTab(kind) {
         '<a class="ds-abtn ' + (isHi ? 'pri-hi' : 'pri-sk') + '" href="' + pageHref + '">📝 सभी मॉक खोलें ›</a>' +
         '<a class="ds-abtn sec" href="' + pageHref + '?drill=hub">🎯 कमज़ोर टॉपिक</a>' +
       '</div>' +
+      '<button type="button" class="ds-abtn sec vn-hub-pill" data-act="open-vn-hub"><span>🎙️ रिकॉर्डिंग्स (<b data-vn-badge="all">' + (window.TGT_VN ? (window.TGT_VN.getCounts(app.userId).totalQ || 0) : 0) + '</b>) — खोलें और स्वाइप से सुनें ›</span></button>' +
     '</div>' +
     '<div class="ds-flts">' +
       '<button type="button" class="ds-flt ' + (flt === 'all' ? (isHi ? 'on-hi' : 'on-sk') : '') + '" data-act="set-ds-flt" data-v="all">सभी (' + total + ')</button>' +
@@ -2496,10 +2499,14 @@ function renderHomeView() {
   const myName = userDisplayName(app.userId);
   const topTabsHtml = renderHomeTopTabsHtml(sec);
 
+  const vnTotal = window.TGT_VN ? (window.TGT_VN.getCounts(app.userId).totalQ || 0) : 0;
+  const vnHdrBtn = '<button type="button" class="vn-hdr-btn" data-act="open-vn-hub" aria-label="रिकॉर्डिंग्स">🎙️<span class="vn-bcnt" data-vn-badge="all" data-vn-hide-zero="1"' + (vnTotal > 0 ? '' : ' style="display:none"') + '>' + (vnTotal > 0 ? vnTotal : '') + '</span></button>';
+
   if (sec === 'ds_sk' || sec === 'ds_hi' || sec === 'gd') {
     return '<div class="hd">' +
         '<div class="hd-l"><img src="./icon-192.png" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.28);"><span class="hd-ttl">ज्ञान ज्योति</span></div>' +
         '<div class="hd-r">' +
+          vnHdrBtn +
           sepiaHdrBtnHtml() +
           '<button type="button" class="usr-pill" data-act="open-welcome">' + avImg(app.userId, 'av-xs') + ' ' + myName + ' ▾</button>' +
         '</div>' +
@@ -2661,6 +2668,7 @@ function renderHomeView() {
   return '<div class="hd">' +
       '<div class="hd-l"><img src="./icon-192.png" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.28);"><span class="hd-ttl">ज्ञान ज्योति</span></div>' +
       '<div class="hd-r">' +
+        vnHdrBtn +
         khelHdrToggleBtnHtml() +
         sepiaHdrBtnHtml() +
         '<button type="button" class="hd-btn" data-act="trigger-import" title="नया पाठ जोड़ें">📥</button>' +
@@ -2949,6 +2957,7 @@ function renderQuizView() {
     matchHtml +
     optsHtml +
     nicheExplHtml +
+    '<div id="vnSlot"></div>' +
     '<div class="swipe-hint">👈 दाएँ–बाएँ स्वाइप से पिछला / अगला सवाल</div>';
 
   // P1 Clean Dot Sheet Palette (includes 'नहीं आता' filter)
@@ -9201,6 +9210,31 @@ function render() {
   root.innerHTML = html + popupHtml + v33Modals;
   renderToastDom();
   paintPadavSpyCanvas();
+  if (window.TGT_VN) {
+    if (app.view === 'quiz') {
+      const itVn = getQuizItem(app.quiz.cur);
+      if (itVn && itVn.ch && itVn.q) {
+        const qv = itVn.q, chv = itVn.ch;
+        window.TGT_VN.mount('vnSlot', {
+          qKey: 'up:' + itVn.chId + ':' + qv.id,
+          sec: 'up',
+          srcTitle: chv.title || 'UP GK',
+          qNum: 'प्रश्न ' + (app.quiz.cur + 1) + '/' + getQuizLength(),
+          topic: extractPageLabel(qv, chv),
+          q: qv.q || '',
+          o: Array.isArray(qv.opts) ? qv.opts : [],
+          a: typeof qv.ans === 'number' ? qv.ans : -1,
+          e: qv.exp || '',
+          t: qv.trick || '',
+          href: './index.html?sec=up',
+          timedMock: false,
+          optLabels: ['1', '2', '3', '4']
+        });
+      } else { window.TGT_VN.unmount(); }
+    } else {
+      window.TGT_VN.unmount();
+    }
+  }
 
   const newBody = root.querySelector ? root.querySelector('.body-scr') : null;
   const newHome = root.querySelector ? root.querySelector('.cm-scroll') : null;
@@ -9357,6 +9391,7 @@ function handleAction(el, ev) {
   if (!act) return;
   syncBackHistoryGuard(true);
   if (act === 'kb-open') { try { openKitab(JSON.parse(el.getAttribute('data-kp'))); } catch (_) {} return; }
+  if (act === 'open-vn-hub') { if (window.TGT_VN) window.TGT_VN.openHub({ sec: el.getAttribute('data-sec') || 'all' }); return; }
 
   if (act === 'choose-user') {
     const nextU = normUserId(el.getAttribute('data-u'));
@@ -9366,6 +9401,7 @@ function handleAction(el, ev) {
     app.homeSec = loadSavedHomeSec(app.userId);
     app.dsFilter = 'all';
     saveLS('tgt_gk_active_user_v1', app.userId);
+    if (window.TGT_VN) window.TGT_VN.syncIndex(app.userId);
     app.userData = loadUserData(app.userId);
     app.zoomPct = loadGlobalZoom(app.userId);
     app.userData.zoomPct = app.zoomPct;
@@ -10371,7 +10407,7 @@ function bindQuizSwipe() {
   if (!root || !root.addEventListener) return;
   let sx = 0, sy = 0, st = 0, tracking = false;
   const canSwipeNow = () => {
-    if (hasIncomingChallenge() || app.sleepLock || app.twinActive || app.modeSheet || app.modeSwOpen) return false;
+    if (hasIncomingChallenge() || app.sleepLock || app.twinActive || app.modeSheet || app.modeSwOpen || (window.TGT_VN && window.TGT_VN.isHubOpen())) return false;
     if (app.view === 'quiz' && !app.quiz.palOpen) return true;
     if (app.view === 'duel_sol') return true;
     if (app.view === 'duel' && app.duel.stage === 'live' && !isTeamMode() && !isArcadeLiveMode() && !app.duel.palOpen && !app.duel.leaveOpen && !app.duel.finishConfirmOpen) return true;
@@ -10380,7 +10416,7 @@ function bindQuizSwipe() {
   root.addEventListener('touchstart', (e) => {
     if (!canSwipeNow()) { tracking = false; return; }
     const tgt = e.target;
-    if (tgt && tgt.closest && tgt.closest('.q-strip, .sv-tabs-bar, .zoom-bar, .sheet-bg, .modal-bg, .mtab, .battle')) { tracking = false; return; }
+    if (tgt && tgt.closest && tgt.closest('.q-strip, .sv-tabs-bar, .zoom-bar, .sheet-bg, .modal-bg, .mtab, .battle, .vn-wrap, input, #vnOverlay')) { tracking = false; return; }
     const touches = e.touches || e.changedTouches;
     if (touches && touches.length !== 1) { tracking = false; return; }
     const t = touches ? touches[0] : null;
@@ -10406,6 +10442,7 @@ function bindQuizSwipe() {
 if (typeof window !== 'undefined' && window.addEventListener) {
   window.addEventListener('popstate', () => {
     app._backArmed = false;
+    if (window.__vnClose && window.__vnClose()) { syncBackHistoryGuard(); return; }
     if (window.__kbClose) { window.__kbClose(); syncBackHistoryGuard(); return; }
     if (handleBackNavigation()) {
       syncBackHistoryGuard();

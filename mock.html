@@ -194,6 +194,7 @@ function ldFail(n) { window.__ldFail.push(n); }
 <script src="./data/up_anuman_mocks.js" onerror="ldFail('up_anuman_mocks')"></script>
 <script src="./data/sanskrit_mocks.js" onerror="ldFail('sanskrit_mocks')"></script>
 <script src="./data/dsssb_mocks.js" onerror="ldFail('dsssb_mocks')"></script>
+<script src="./voice_notes.js"></script>
 <script>
 'use strict';
 const MOCKS = (Array.isArray(window.UP_PRED_MOCKS) ? window.UP_PRED_MOCKS : []).concat(Array.isArray(window.SK_MOCKS) ? window.SK_MOCKS : (Array.isArray(window.SANSKRIT_MOCKS) ? window.SANSKRIT_MOCKS : []))
@@ -482,6 +483,12 @@ function startTick() {
     const m = mockBy(st.code), run = ms(st.code).run;
     if (!m || !run) { stopTick(); return; }
     const maxS = modeMaxSec(m, run.mode || 'full');
+    if (window.TGT_VN && window.TGT_VN.isRecording()) {
+      lastTick = now;
+      const elp = document.getElementById('tmr');
+      if (elp) elp.textContent = '⏸ ' + fmtT(maxS - run.used);
+      return;
+    }
     run.used += Math.min(5, Math.max(0, (now - lastTick) / 1000)); lastTick = now;
     const left = maxS - run.used;
     const el = document.getElementById('tmr');
@@ -791,9 +798,15 @@ function renderList() {
     '<b>स्मार्ट +3/−1 नियम:</b> पक्का आए → करो · 2 विकल्प कट जाएँ → करो · एक भी न कटे → छोड़ो।<br>' +
     'हर मॉक में <b>4 मोड</b> हैं — आप <b>⚡ संस्कृत (Q31) से भी शुरू</b> कर सकते हैं!</div>';
 
+  const vnCnt = window.TGT_VN ? (window.TGT_VN.getCounts(uid).totalQ || 0) : 0;
+  const vnBarHtml = '<button type="button" class="vn-hub-bar" data-act="open-vn-hub">' +
+    '<span style="min-width:0;"><div class="vn-hbt" style="font-size:' + zp(16.5) + '">🎙️ रिकॉर्डिंग्स (<span data-vn-badge="all">' + vnCnt + '</span>)</div>' +
+    '<div class="vn-hbs" data-vn-sub="1">' + (vnCnt ? (vnCnt + ' रिकॉर्डेड सवाल · खोलकर स्वाइप से सुनें') : 'किसी भी सवाल पर बोलकर सहेजें — सब यहाँ मिलेंगे') + '</div></span>' +
+    '<span class="vn-hbgo">सुनें ›</span></button>';
+
   const bodyContent = isDsTab
-    ? (ldFailHtml() + drillHeroHtml + (dsCards || '<div class="card">DSSSB मॉक का डेटा नहीं मिला। इंटरनेट से एक बार ऐप खोलें।</div>'))
-    : (ldFailHtml() + upPredCards + upRuleHtml + (upRegularCards || '<div class="card">UP मॉक का डेटा नहीं मिला।</div>'));
+    ? (ldFailHtml() + vnBarHtml + drillHeroHtml + (dsCards || '<div class="card">DSSSB मॉक का डेटा नहीं मिला। इंटरनेट से एक बार ऐप खोलें।</div>'))
+    : (ldFailHtml() + vnBarHtml + upPredCards + upRuleHtml + (upRegularCards || '<div class="card">UP मॉक का डेटा नहीं मिला।</div>'));
 
   return '<div class="hd"><a class="hb" href="' + backHref + '">← ऐप</a><span class="hd-ttl">' + (isDsTab ? '🏛️ DSSSB संस्कृत · ' : '📦 UP संस्कृत · ') + esc(uname) + '</span>' + headerRightCtrls() + '</div>' +
     tabsHtml +
@@ -920,6 +933,7 @@ function renderDrill() {
       (q.tag ? '<div class="hist" style="margin:-6px 0 10px;">[' + esc(q.tag) + ']</div>' : '') +
       ops +
       explHtml +
+      '<div id="vnSlot"></div>' +
     '</div>' +
     '<div class="ft">' +
       '<button class="btn" data-act="drill-step" data-d="-1"' + (cur === 0 ? ' disabled style="opacity:.45"' : '') + '>‹ पिछला</button>' +
@@ -995,6 +1009,7 @@ function renderExam() {
     '<div class="body scr" id="qbody"><div class="qno"><span>प्रश्न ' + (cur + 1) + ' (' + (pos + 1) + '/' + order.length + ')' + (marked ? ' · <span style="color:#9333EA;">⭐ बाद में देखें</span>' : '') + '</span><span>' + esc(tpName(q)) + '</span></div>' +
       '<div class="qtx" style="font-size:' + zp(17.5) + '">' + fmtStem(q.q) + '</div>' + ops + instHtml +
       (pick !== undefined && !shown ? '<button class="btn" style="width:100%;" data-act="clear">✕ उत्तर हटाएँ (छोड़ दें)</button>' : '') +
+      '<div id="vnSlot"></div>' +
     '</div>' +
     '<div class="ft"><button class="btn" data-act="step" data-d="-1"' + (pos <= 0 ? ' disabled style="opacity:.45"' : '') + '>‹ पिछला</button>' +
       '<button class="btn' + (marked ? ' mkd' : '') + '" data-act="mark">⭐ ' + (marked ? 'हटाएँ' : 'बाद में') + '</button>' +
@@ -1002,7 +1017,7 @@ function renderExam() {
       nextBtn + '</div>';
 
   if (st.palOpen) {
-    const cell = (i) => '<button class="pb' + (run.ans[i] !== undefined ? (instantAns && run.ans[i] !== null ? (run.ans[i] === m.qs[i].a ? ' ok' : ' bad') : ' a') : '') + (run.mark[i] ? ' m' : '') + (i === cur ? ' cur' : '') + '" data-act="go" data-i="' + i + '">' + (i + 1) + '</button>';
+    const cell = (i) => '<button class="pb' + (run.ans[i] !== undefined ? (instantAns && run.ans[i] !== null ? (run.ans[i] === m.qs[i].a ? ' ok' : ' bad') : ' a') : '') + (run.mark[i] ? ' m' : '') + (window.TGT_VN && window.TGT_VN.countFor('sk:' + m.code + ':' + i, uid) > 0 ? ' has-vn' : '') + (i === cur ? ' cur' : '') + '" data-act="go" data-i="' + i + '">' + (i + 1) + '</button>';
     const gkList = order.filter(i => m.qs[i].s === 'G').sort((a, b) => a - b);
     const sanList = order.filter(i => m.qs[i].s !== 'G').sort((a, b) => a - b);
     const palBlocks = (md === 'san_first')
@@ -1048,23 +1063,27 @@ function renderResult() {
   }).join('');
 
   const weakObjs = tps.filter(t => t.r / t.n < 0.6).slice(0, 4);
+  const vnHas = (idx) => !!(window.TGT_VN && window.TGT_VN.countFor('sk:' + m.code + ':' + idx, uid) > 0);
   const items = r.order.map(i => ({ q: m.qs[i], i: i, a: at.ans ? at.ans[i] : undefined })).filter(x => {
     const k = (x.a === undefined || x.a === null) ? 's' : (x.a === x.q.a ? 'r' : 'w');
-    return st.rvF === 'all' || (st.rvF === 'wrong' && k === 'w') || (st.rvF === 'skip' && k === 's') || (st.rvF === 'right' && k === 'r') || (st.rvF === 'mark' && at.mark && at.mark[x.i]);
+    return st.rvF === 'all' || (st.rvF === 'wrong' && k === 'w') || (st.rvF === 'skip' && k === 's') || (st.rvF === 'right' && k === 'r') || (st.rvF === 'mark' && at.mark && at.mark[x.i]) || (st.rvF === 'vn' && vnHas(x.i));
   });
   const mkCnt = at.mark ? r.order.filter(k => at.mark[k]).length : 0;
+  const vnResCnt = r.order.filter(k => vnHas(k)).length;
   const rv = items.map(x => {
     const q = x.q, a = x.a;
     const ops = q.o.map((o, i) => '<div class="op' + (i === q.a ? ' ok' : (i === a ? ' bad' : '')) + '" style="font-size:' + zp(16) + '"><span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + esc(o) + (i === a ? ' <b>(आपका)</b>' : '') + '</span></div>').join('');
     const stt = (a === undefined || a === null) ? '<span class="pill">छोड़ा · 0</span>' : (a === q.a ? '<span class="pill g">✓ सही · +' + m.plus + '</span>' : '<span class="pill r">✗ गलत · −' + m.minus + '</span>');
     const drillTp = q.s === 'G' ? 'GK' : (q.tp || 'misc');
+    const qVnN = window.TGT_VN ? window.TGT_VN.countFor('sk:' + m.code + ':' + x.i, uid) : 0;
+    const vnBtn = '<button type="button" class="vn-res-trig" data-act="vn-res" data-c="' + esc(m.code) + '" data-i="' + x.i + '">' + (qVnN > 0 ? ('🎙️ आवाज़ नोट (' + qVnN + ') सुनें / जोड़ें') : '🎙️ आवाज़ नोट बोलें') + '</button>';
     return '<div class="card rv"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="qno" style="margin:0;">प्रश्न ' + (x.i + 1) + ' · ' + esc(tpName(q)) + '</span><div style="display:flex;gap:5px;align-items:center;">' + stt + '<button class="hb" style="padding:3px 8px;font-size:13.5px;" data-act="drill-start" data-tp="' + esc(drillTp) + '">⚡ अभ्यास</button></div></div>' +
       '<div class="qtx" style="font-size:' + zp(17) + '">' + fmtStem(q.q) + '</div>' + (q.tag ? '<div class="tag">[' + esc(q.tag) + ']</div>' : '') + ops +
       (q.e ? '<div class="exp" style="font-size:' + zp(16) + '"><b>सही उत्तर:</b> ' + esc(q.o[q.a] || '') + '\n<b>व्याख्या:</b> ' + esc(q.e) + '</div>' : '') +
-      (q.t ? '<div class="trk" style="font-size:' + zp(16) + '"><b>ट्रिक:</b> ' + esc(q.t) + '</div>' : '') + '</div>';
+      (q.t ? '<div class="trk" style="font-size:' + zp(16) + '"><b>ट्रिक:</b> ' + esc(q.t) + '</div>' : '') + vnBtn + '</div>';
   }).join('');
 
-  const F = [['wrong', '✗ गलत ' + r.w], ['skip', 'छोड़े ' + r.s], ['right', '✓ सही ' + r.r], ['mark', '⭐ ' + mkCnt], ['all', 'सभी ' + r.order.length]];
+  const F = [['wrong', '✗ गलत ' + r.w], ['skip', 'छोड़े ' + r.s], ['right', '✓ सही ' + r.r], ['mark', '⭐ ' + mkCnt], ['vn', '🎙️ ' + vnResCnt], ['all', 'सभी ' + r.order.length]];
   return '<div class="hd"><button class="hb" data-act="to-list">← सूची</button><span class="hd-ttl">परिणाम · ' + esc(m.title) + '</span>' + headerRightCtrls() + '<button class="hb or" data-act="choose-mode" data-c="' + m.code + '">↻ दोबारा</button></div>' +
     '<div class="body scr" id="rbody">' +
       '<div class="card"><div style="font-size:14.5px;font-weight:800;color:#64748B;">कुल अंक (+' + m.plus + ' / −' + m.minus + ') · ' + esc(modeInfo(md).short) + (at.auto ? ' · समय समाप्त पर जमा' : '') + '</div>' +
@@ -1148,6 +1167,48 @@ function render() {
   if (st.view !== 'exam') h += renderModal();
   root.innerHTML = h;
   if (_top) { const b = root.querySelector('.body.scr'); if (b) b.scrollTop = _top; }
+  mountActiveVn();
+}
+
+function buildMockVnCtx(m, qIdx, timedMock) {
+  if (!m || !m.qs || !m.qs[qIdx]) return null;
+  const q = m.qs[qIdx];
+  return {
+    qKey: 'sk:' + m.code + ':' + qIdx,
+    sec: 'sk',
+    srcTitle: m.title,
+    qNum: 'प्रश्न ' + (qIdx + 1) + '/' + m.qs.length,
+    topic: tpName(q),
+    q: q.q,
+    o: q.o,
+    a: q.a,
+    e: q.e || '',
+    t: q.t || '',
+    href: './mock.html?m=' + encodeURIComponent(m.code),
+    timedMock: !!timedMock,
+    optLabels: ['1', '2', '3', '4']
+  };
+}
+
+function mountActiveVn() {
+  if (!window.TGT_VN) return;
+  if (st.view === 'exam') {
+    const m = mockBy(st.code), run = st.code ? ms(st.code).run : null;
+    if (m && run) {
+      const ctx = buildMockVnCtx(m, run.cur, true);
+      if (ctx) { window.TGT_VN.mount('vnSlot', ctx); return; }
+    }
+  } else if (st.view === 'drill' && st.drill && !st.drill.done) {
+    const it = st.drill.items && st.drill.items[st.drill.cur];
+    if (it && it.qid) {
+      const parts = String(it.qid).split('#');
+      const dm = mockBy(parts[0]);
+      const qi = Number(parts[1]);
+      const ctx = dm ? buildMockVnCtx(dm, qi, false) : null;
+      if (ctx) { window.TGT_VN.mount('vnSlot', ctx); return; }
+    }
+  }
+  window.TGT_VN.unmount();
 }
 
 /* बैक बटन सुरक्षा */
@@ -1157,6 +1218,7 @@ function goList() {
   st.palOpen = false; st.modal = ''; st.view = 'list'; render(); popV();
 }
 if (window.addEventListener) window.addEventListener('popstate', () => {
+  if (window.__vnClose && window.__vnClose()) return;
   if (st.view === 'exam') { save(); stopTick(); }
   if (st.view === 'drill' && st.drillFrom === 'result') { st.view = 'result'; st.palOpen = false; st.modal = ''; pushV(); render(); return; }
   st.view = 'list'; st.palOpen = false; st.modal = ''; render();
@@ -1170,6 +1232,13 @@ document.addEventListener('click', (e) => {
   const act = el.getAttribute('data-act');
 
   if (act === 'sepia') { toggleSepia(); return; }
+  if (act === 'open-vn-hub') { if (window.TGT_VN) window.TGT_VN.openHub({ sec: 'all' }); return; }
+  if (act === 'vn-res') {
+    const m0 = mockBy(el.getAttribute('data-c')), qi0 = Number(el.getAttribute('data-i'));
+    const ctx0 = buildMockVnCtx(m0, qi0, false);
+    if (window.TGT_VN && ctx0) window.TGT_VN.mountResultCard(el, ctx0);
+    return;
+  }
   if (act === 'instant') { toggleInstant(); return; }
   if (act === 'sound') { soundOn = !soundOn; lsSet('tgt_sk_sound_v1', soundOn); render(); return; }
   if (act === 'speak') { speakText(el.getAttribute('data-txt')); return; }
@@ -1288,7 +1357,8 @@ document.addEventListener('click', (e) => {
 (function () {
   let x0 = null, y0 = null;
   document.addEventListener('touchstart', (e) => {
-    if ((st.view !== 'exam' && st.view !== 'drill') || st.palOpen || st.modal) return;
+    if ((st.view !== 'exam' && st.view !== 'drill') || st.palOpen || st.modal || (window.TGT_VN && window.TGT_VN.isHubOpen())) return;
+    if (e.target && e.target.closest && e.target.closest('.vn-wrap, input, #vnOverlay')) return;
     const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY;
   }, { passive: true });
   document.addEventListener('touchend', (e) => {
