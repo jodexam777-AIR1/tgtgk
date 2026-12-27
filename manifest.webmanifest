@@ -1,13 +1,13 @@
 {
-  "name": "TGT GK अभ्यास",
-  "short_name": "TGT GK",
-  "description": "मंजू · प्रियंका — TGT GK अभ्यास",
+  "name": "ज्ञान ज्योति — DSSSB अभ्यास",
+  "short_name": "ज्ञान ज्योति",
+  "description": "मंजू · प्रियंका — ज्ञान ज्योति (DSSSB संस्कृत व हिन्दी अभ्यास)",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0794C7",
+  "background_color": "#0C1028",
   "theme_color": "#0794C7",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},

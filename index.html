@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0794C7">
-<title>TGT GK अभ्यास (मंजू · प्रियंका)</title>
+<title>ज्ञान ज्योति — DSSSB अभ्यास (मंजू · प्रियंका)</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TGT GK">
+<meta name="apple-mobile-web-app-title" content="ज्ञान ज्योति">
 <style>
   *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -885,7 +885,7 @@
 <body>
 <div class="app-wrap">
   <div class="app-shell">
-    <div class="shell-inner" id="appRoot"><div class="hd"><div class="hd-l"><span style="font-size:18px;">📘</span><span class="hd-ttl">TGT GK अभ्यास</span></div></div><div class="ldg" id="ldg"><div class="ldg-r"></div><div class="ldg-t">ऐप खुल रहा है…</div><div class="ldg-s" id="ldgS">पहली बार, या नया अपडेट आने पर, थोड़ा समय लगता है।</div></div></div>
+    <div class="shell-inner" id="appRoot"><div class="hd"><div class="hd-l"><img src="./icon-192.png" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;"><span class="hd-ttl">ज्ञान ज्योति</span></div></div><div class="ldg" id="ldg"><div class="ldg-r"></div><div class="ldg-t">ऐप खुल रहा है…</div><div class="ldg-s" id="ldgS">पहली बार, या नया अपडेट आने पर, थोड़ा समय लगता है।</div></div></div>
     <div id="toastRoot"></div>
   </div>
 </div>
@@ -2125,7 +2125,7 @@ function renderWelcomeView() {
       '<span style="background:#0794C7;color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:99px;">शुरू ›</span>' +
     '</button>';
   };
-  return '<div class="hd"><div class="hd-l"><span style="font-size:18px;">📘</span><span class="hd-ttl">TGT GK अभ्यास</span></div><span class="usr-pill">' + Object.values(CHAPTER_BANK).reduce((a,c)=>a+c.total_questions,0) + ' सवाल</span></div>' +
+  return '<div class="hd"><div class="hd-l"><img src="./icon-192.png" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.28);"><span class="hd-ttl">ज्ञान ज्योति</span></div><span class="usr-pill">DSSSB अभ्यास</span></div>' +
     '<div class="body-scr scr" style="padding:18px 14px;background:linear-gradient(180deg,#E3F3FA 0%,#F5F8FA 48%);display:flex;flex-direction:column;gap:14px;">' +
       '<div style="text-align:center;padding-top:8px;">' +
         '<div style="font-size:18px;font-weight:800;color:#0F172A;">नमस्ते! आज कौन पढ़ रहा है?</div>' +
@@ -2401,10 +2401,8 @@ function renderHomeView() {
   const topTabsHtml = renderHomeTopTabsHtml(sec);
 
   if (sec === 'ds_sk' || sec === 'ds_hi') {
-    const hdrTitle = sec === 'ds_hi' ? 'DSSSB हिन्दी मॉक' : 'DSSSB संस्कृत मॉक';
-    const hdrIcon = sec === 'ds_hi' ? '📝' : '🕉️';
     return '<div class="hd">' +
-        '<div class="hd-l"><span style="font-size:17px;">' + hdrIcon + '</span><span class="hd-ttl">' + hdrTitle + '</span></div>' +
+        '<div class="hd-l"><img src="./icon-192.png" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.28);"><span class="hd-ttl">ज्ञान ज्योति</span></div>' +
         '<div class="hd-r">' +
           sepiaHdrBtnHtml() +
           '<button type="button" class="usr-pill" data-act="open-welcome">' + avImg(app.userId, 'av-xs') + ' ' + myName + ' ▾</button>' +
@@ -2565,7 +2563,7 @@ function renderHomeView() {
   const noAnimCls = app._homeAnimSub === actSub.id ? ' no-anim' : '';
   app._homeAnimSub = actSub.id;
   return '<div class="hd">' +
-      '<div class="hd-l"><span style="font-size:17px;">📖</span><span class="hd-ttl">TGT GK अभ्यास</span></div>' +
+      '<div class="hd-l"><img src="./icon-192.png" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.28);"><span class="hd-ttl">ज्ञान ज्योति</span></div>' +
       '<div class="hd-r">' +
         khelHdrToggleBtnHtml() +
         sepiaHdrBtnHtml() +
@@ -10169,14 +10167,14 @@ function handleAction(el, ev) {
   if (act === 'd-wa-room' || act === 'd-wa-invite') {
     const link = el.getAttribute('data-link') || 'https://jodexam777-air1.github.io/tgtgk/';
     const scTitle = formatDuelScopeTitle(app.duel.scope);
-    openWaUrl('⚔️ TGT GK 1v1 Challenge!\nपाठ: ' + scTitle + ' (' + duelEffCount() + ' सवाल)\nRoom Code: ' + app.duel.code + '\nसीधे जुड़ने के लिए यह लिंक खोलें:\n' + link);
+    openWaUrl('⚔️ ज्ञान ज्योति 1v1 Challenge!\nपाठ: ' + scTitle + ' (' + duelEffCount() + ' सवाल)\nRoom Code: ' + app.duel.code + '\nसीधे जुड़ने के लिए यह लिंक खोलें:\n' + link);
     return;
   }
   if (act === 'd-wa-share') {
     const mid = el.getAttribute('data-mid') || currentDuelMatchId();
     const rec = getDuelRecordById(mid);
     if (rec && rec.me) {
-      openWaUrl('🏆 TGT GK 1v1 परिणाम (' + rec.title + '): ' + rec.me.name + ' ' + rec.me.pts + ' अंक (' + rec.me.ok + '/' + rec.total + ')' + (rec.op ? ' vs ' + rec.op.name + ' ' + (rec.op.pts || 0) + ' अंक' : '') + '!');
+      openWaUrl('🏆 ज्ञान ज्योति 1v1 परिणाम (' + rec.title + '): ' + rec.me.name + ' ' + rec.me.pts + ' अंक (' + rec.me.ok + '/' + rec.total + ')' + (rec.op ? ' vs ' + rec.op.name + ' ' + (rec.op.pts || 0) + ' अंक' : '') + '!');
     }
     return;
   }
