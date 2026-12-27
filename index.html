@@ -506,23 +506,25 @@
   }
   .snp-chip.pri { background: #C2410C; color: #FFFFFF; border-color: #9A3412; }
 
-  /* V110 — 4-Tab Home Switcher (संस्कृत · हिन्दी · Group D · UP का माल) */
+  /* V112 — 5-Tab 2-Line Home Switcher (संस्कृत · हिन्दी · NCERT · Group D · UP माल) */
   .hm-tabbar {
-    background: #FFFFFF; border-bottom: 1.5px solid #DCE5EC; padding: 6px 6px 0; flex: none;
+    background: #FFFFFF; border-bottom: 1.5px solid #DCE5EC; padding: 6px 5px 0; flex: none;
   }
   .hm-tabs {
     display: flex; gap: 3px;
   }
   .hm-tab {
-    position: relative; flex: 1 1 auto; min-width: 0;
+    position: relative; flex: 1 1 0; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     border: 1.5px solid transparent; border-bottom: none;
     background: #F1F5F9; color: #334155; border-radius: 10px 10px 0 0;
-    padding: 8px 3px 10px; font: inherit; font-size: 12px; font-weight: 800;
-    cursor: pointer; text-align: center; line-height: 1.25; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis;
+    padding: 6px 2px 8px; font: inherit; font-weight: 800;
+    cursor: pointer; text-align: center; line-height: 1.15; white-space: nowrap;
   }
-  @media (max-width: 375px) {
-    .hm-tab { font-size: 11.2px; padding: 8px 2px 10px; }
+  .hm-tab .ti { font-size: 15px; line-height: 1.05; }
+  .hm-tab .tl { font-size: 11px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  @media (max-width: 360px) {
+    .hm-tab .tl { font-size: 10.3px; }
   }
   .hm-tab:focus-visible { outline: 2px solid #0F172A; outline-offset: -2px; }
   .hm-tab[aria-selected="true"]::after {
@@ -534,6 +536,9 @@
   }
   .hm-tab.t-hi[aria-selected="true"] {
     background: #EEF2FF; color: #4338CA; border-color: #C7D2FE;
+  }
+  .hm-tab.t-nc[aria-selected="true"] {
+    background: #EFF6FF; color: #1D4ED8; border-color: #93C5FD;
   }
   .hm-tab.t-gd[aria-selected="true"] {
     background: #F0FDFA; color: #0F766E; border-color: #99F6E4;
@@ -553,9 +558,26 @@
   .ds-hero.hi {
     border-color: #C7D2FE; background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
   }
+  .ds-hero.nc {
+    border-color: #93C5FD; background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+  }
   .ds-hero.gd {
     border-color: #5EEAD4; background: linear-gradient(135deg, #F0FDFA, #CCFBF1);
   }
+  .ds-num.nc { background: #DBEAFE; color: #1D4ED8; }
+  .ds-go.nc { background: #142C66; }
+  .nc-card {
+    background: #FFFFFF; border: 1.5px solid #93C5FD; border-radius: 14px;
+    padding: 11px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 2px 8px rgba(15,23,42,.05);
+  }
+  .nc-qpill {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    background: #EFF6FF; border: 1.5px solid #93C5FD; color: #1E3A8A;
+    border-radius: 10px; padding: 8px 6px; font-size: 12.5px; font-weight: 800;
+    text-decoration: none; text-align: center; line-height: 1.25;
+  }
+  .nc-qpill:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
   .ds-num.gd { background: #CCFBF1; color: #0F766E; }
   .ds-go.gd { background: #0F766E; }
   .gd-card {
@@ -897,11 +919,16 @@
   .app-shell.sepia-night .hm-tab { background: #2A221A; color: #D6C59A; border-color: transparent; }
   .app-shell.sepia-night .hm-tab.t-sk[aria-selected="true"] { background: #362313; color: #FDBA74; border-color: #9A3412; }
   .app-shell.sepia-night .hm-tab.t-hi[aria-selected="true"] { background: #1F203A; color: #A5B4FC; border-color: #4338CA; }
+  .app-shell.sepia-night .hm-tab.t-nc[aria-selected="true"] { background: #16223D; color: #93C5FD; border-color: #2563EB; }
   .app-shell.sepia-night .hm-tab.t-gd[aria-selected="true"] { background: #142B28; color: #5EEAD4; border-color: #0F766E; }
   .app-shell.sepia-night .hm-tab.t-up[aria-selected="true"] { background: #162533; color: #7DD3FC; border-color: #0369A1; }
   .app-shell.sepia-night .ds-hero { background: #2B2218; border-color: #7C4D24; }
   .app-shell.sepia-night .ds-hero.hi { background: #202033; border-color: #4F46E5; }
+  .app-shell.sepia-night .ds-hero.nc { background: #15213B; border-color: #2563EB; }
   .app-shell.sepia-night .ds-hero.gd { background: #142A27; border-color: #0F766E; }
+  .app-shell.sepia-night .nc-card { background: #221D17; border-color: #2563EB; }
+  .app-shell.sepia-night .nc-qpill { background: #18233A; border-color: #2563EB; color: #DBEAFE; }
+  .app-shell.sepia-night .ds-num.nc { background: #182848; color: #93C5FD; }
   .app-shell.sepia-night .gd-card { background: #221D17; border-color: #0F766E; }
   .app-shell.sepia-night .gd-qpill { background: #182927; border-color: #115E59; color: #CCFBF1; }
   .app-shell.sepia-night .ds-num.gd { background: #14332F; color: #5EEAD4; }
@@ -2332,7 +2359,7 @@ function skLeafHtml(ch) {
 }
 
 function isValidHomeSec(v) {
-  return v === 'ds_sk' || v === 'ds_hi' || v === 'gd' || v === 'up';
+  return v === 'ds_sk' || v === 'ds_hi' || v === 'ncert' || v === 'gd' || v === 'up';
 }
 function defaultHomeSec(uid) {
   return uid === 'p' ? 'ds_hi' : 'ds_sk';
@@ -2351,16 +2378,75 @@ function getHomeSec() {
 }
 function renderHomeTopTabsHtml(sec) {
   const tabs = [
-    { id: 'ds_sk', cls: 't-sk', lbl: '🕉️ संस्कृत' },
-    { id: 'ds_hi', cls: 't-hi', lbl: '📝 हिन्दी' },
-    { id: 'gd', cls: 't-gd', lbl: '🔬 Group D' },
-    { id: 'up', cls: 't-up', lbl: '📦 UP का माल' }
+    { id: 'ds_sk', cls: 't-sk', ico: '🕉️', lbl: 'संस्कृत' },
+    { id: 'ds_hi', cls: 't-hi', ico: '📝', lbl: 'हिन्दी' },
+    { id: 'ncert', cls: 't-nc', ico: '📖', lbl: 'NCERT' },
+    { id: 'gd', cls: 't-gd', ico: '🔬', lbl: 'Group D' },
+    { id: 'up', cls: 't-up', ico: '📦', lbl: 'UP माल' }
   ];
   return '<div class="hm-tabbar"><div class="hm-tabs" role="tablist" aria-label="मुख्य सेक्शन">' +
     tabs.map(t => {
       const on = sec === t.id;
-      return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="hm-tab ' + t.cls + '" data-act="set-home-sec" data-v="' + t.id + '">' + t.lbl + '</button>';
+      return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="hm-tab ' + t.cls + '" data-act="set-home-sec" data-v="' + t.id + '"><span class="ti" aria-hidden="true">' + t.ico + '</span><span class="tl">' + t.lbl + '</span></button>';
     }).join('') +
+  '</div></div>';
+}
+function renderNcertHomeTab() {
+  const nc = safeLS('tgt_ncert_v1_' + app.userId, null);
+  const sm = (nc && nc.sum) ? nc.sum : {};
+  const ch1 = (nc && nc.ch && nc.ch.geo_c6_ch1) ? nc.ch.geo_c6_ch1 : null;
+  const totAns = sm.totAns || 0;
+  const totOk = sm.totOk || 0;
+  const totQ = sm.totQ || 55;
+  const bmCnt = sm.totBm || (ch1 && ch1.bm ? Object.keys(ch1.bm).length : 0);
+  const wrCnt = sm.totWr || (ch1 && ch1.wr ? Object.keys(ch1.wr).length : 0);
+  const hlCnt = sm.totHl || 0;
+  const pinId = ch1 && (ch1.pinQ || ch1.lastQ);
+  const pinLbl = pinId ? (pinId.indexOf('_p') >= 0 ? ('PYQ ' + parseInt(pinId.slice(-2), 10)) : ('प्र. ' + parseInt(pinId.slice(-2), 10))) : '';
+  const resBanHtml = pinId
+    ? '<a class="ds-run-ban" href="./ncert_book.html?resume=1">' +
+        '<div style="min-width:0;"><div style="font-size:14px;font-weight:900;">' + (ch1.pinQ ? '📌 पिन किया हुआ: ' : '⏸️ पिछली बार यहाँ थे: ') + 'सौरमंडल में पृथ्वी (' + esc(pinLbl) + ')</div>' +
+        '<div style="font-size:12px;font-weight:700;">जहाँ छोड़ा था वहीं से तुरंत खुलेगा</div></div>' +
+        '<span class="ds-go run">जारी रखें ›</span>' +
+      '</a>'
+    : '';
+  const vnCnt = window.TGT_VN ? (window.TGT_VN.getCounts(app.userId).totalQ || 0) : 0;
+  return '<div class="body-scr scr"><div class="ds-wrap">' +
+    '<div class="ds-hero nc">' +
+      '<div>' +
+        '<div class="ds-ht">📖 HSSC TGT Social Studies · NCERT किताबें</div>' +
+        '<div class="ds-hs">100% ऑफ़लाइन · हाइलाइटर, बुकमार्क, पिन, निजी नोट, आवाज़ नोट व हिंदी चित्र</div>' +
+      '</div>' +
+      '<div class="ds-stat-row">' +
+        '<span class="ds-pill">✅ टेस्ट: ' + totAns + '/' + totQ + ' (सही ' + totOk + ')</span>' +
+        '<span class="ds-pill">⭐ बुकमार्क: ' + bmCnt + '</span>' +
+        '<span class="ds-pill">🖍️ हाइलाइट: ' + hlCnt + '</span>' +
+      '</div>' +
+      resBanHtml +
+    '</div>' +
+    '<div class="nc-card">' +
+      '<a class="gd-main" href="./ncert_book.html?ch=geo_c6_ch1&mode=read">' +
+        '<div class="ds-num nc">🌍</div>' +
+        '<div class="ds-meta">' +
+          '<div class="ds-ct">भूगोल · कक्षा 6 · अ. 1: सौरमंडल में पृथ्वी</div>' +
+          '<div class="ds-cs">55 सवाल (HTET + PYQ) · 3 इंटरैक्टिव हिंदी चित्र · GK डिब्बा · 1-पन्ना दोहराओ</div>' +
+        '</div>' +
+        '<span class="ds-go nc">पढ़ें ›</span>' +
+      '</a>' +
+      '<div class="gd-qgrid">' +
+        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&mode=read">📖 पढ़ाई मोड</a>' +
+        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&mode=test">🎯 टेस्ट अभ्यास</a>' +
+        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=bm">⭐ बुकमार्क (' + bmCnt + ')</a>' +
+        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=hl">🖍️ हाइलाइट्स (' + hlCnt + ')</a>' +
+        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=wr">✗ गलत / दोबारा (' + wrCnt + ')</a>' +
+        '<a class="nc-qpill" href="./ncert_book.html">📚 सभी किताबें</a>' +
+        '<button type="button" class="gd-qpill vn-hub-pill" data-act="open-vn-hub" style="grid-column:1 / -1;"><span>🎙️ रिकॉर्डिंग्स (<b data-vn-badge="all">' + vnCnt + '</b>)</span></button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="ds-card" style="opacity:.82;border-style:dashed;">' +
+      '<div class="ds-num nc">🗓️</div>' +
+      '<div class="ds-meta"><div class="ds-ct">अगले अध्याय क्रम से जुड़ेंगे</div><div class="ds-cs">भूगोल (कक्षा 6–10) → इतिहास (NCERT + हरियाणा बोर्ड) → राजनीति → अर्थशास्त्र</div></div>' +
+    '</div>' +
   '</div></div>';
 }
 function renderGdHomeTab() {
@@ -2502,7 +2588,7 @@ function renderHomeView() {
   const vnTotal = window.TGT_VN ? (window.TGT_VN.getCounts(app.userId).totalQ || 0) : 0;
   const vnHdrBtn = '<button type="button" class="vn-hdr-btn" data-act="open-vn-hub" aria-label="रिकॉर्डिंग्स">🎙️<span class="vn-bcnt" data-vn-badge="all" data-vn-hide-zero="1"' + (vnTotal > 0 ? '' : ' style="display:none"') + '>' + (vnTotal > 0 ? vnTotal : '') + '</span></button>';
 
-  if (sec === 'ds_sk' || sec === 'ds_hi' || sec === 'gd') {
+  if (sec === 'ds_sk' || sec === 'ds_hi' || sec === 'ncert' || sec === 'gd') {
     return '<div class="hd">' +
         '<div class="hd-l"><img src="./icon-192.png" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.28);"><span class="hd-ttl">ज्ञान ज्योति</span></div>' +
         '<div class="hd-r">' +
@@ -2513,7 +2599,7 @@ function renderHomeView() {
       '</div>' +
       renderResumeBannerHtml(false) +
       topTabsHtml +
-      (sec === 'gd' ? renderGdHomeTab() : renderDsssbHomeTab(sec === 'ds_hi' ? 'hi' : 'sk'));
+      (sec === 'ncert' ? renderNcertHomeTab() : (sec === 'gd' ? renderGdHomeTab() : renderDsssbHomeTab(sec === 'ds_hi' ? 'hi' : 'sk')));
   }
 
   const tot = roadmapTotals(false);
@@ -10464,7 +10550,7 @@ if (urlRoomMatch) {
 }
 
 const savedUid = safeLS('tgt_gk_active_user_v1', '');
-const urlSecMatch = (typeof location !== 'undefined' && location.search) ? location.search.match(/[?&]sec=(ds_sk|ds_hi|gd|up)\b/) : null;
+const urlSecMatch = (typeof location !== 'undefined' && location.search) ? location.search.match(/[?&]sec=(ds_sk|ds_hi|ncert|gd|up)\b/) : null;
 if (urlSecMatch) {
   try {
     if (typeof window !== 'undefined' && window.history && typeof window.history.replaceState === 'function') {
@@ -10488,7 +10574,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('keydown', function (ev) {
     const t = ev.target && ev.target.closest ? ev.target.closest('.hm-tab[role="tab"]') : null;
     if (!t || (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft')) return;
-    const order = ['ds_sk', 'ds_hi', 'gd', 'up'];
+    const order = ['ds_sk', 'ds_hi', 'ncert', 'gd', 'up'];
     const cur = order.indexOf(t.getAttribute('data-v'));
     if (cur < 0) return;
     ev.preventDefault();

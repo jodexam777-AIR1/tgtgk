@@ -11,6 +11,7 @@
   const SEC_META = {
     sk: { lbl: 'संस्कृत', ico: '🕉️', bg: '#FFF7ED', bd: '#FED7AA', fg: '#C2410C' },
     hi: { lbl: 'हिन्दी', ico: '📝', bg: '#EEF2FF', bd: '#C7D2FE', fg: '#4338CA' },
+    nc: { lbl: 'NCERT किताब', ico: '📖', bg: '#EFF6FF', bd: '#BFDBFE', fg: '#1E40AF' },
     gd: { lbl: 'Group D', ico: '🔬', bg: '#F0FDFA', bd: '#99F6E4', fg: '#0F766E' },
     up: { lbl: 'UP GK', ico: '📦', bg: '#F0F9FF', bd: '#BAE6FD', fg: '#0369A1' }
   };
@@ -1074,7 +1075,7 @@
     }
 
     /* List View */
-    const secCnt = { all: allGroups.length, sk: 0, hi: 0, gd: 0, up: 0 };
+    const secCnt = { all: allGroups.length, sk: 0, hi: 0, nc: 0, gd: 0, up: 0 };
     allGroups.forEach(g => {
       const sc = g.meta.sec || 'up';
       secCnt[sc] = (secCnt[sc] || 0) + 1;
@@ -1083,6 +1084,7 @@
       ['all', 'सभी (' + secCnt.all + ')'],
       ['sk', '🕉️ संस्कृत (' + secCnt.sk + ')'],
       ['hi', '📝 हिन्दी (' + secCnt.hi + ')'],
+      ['nc', '📖 NCERT (' + secCnt.nc + ')'],
       ['gd', '🔬 Group D (' + secCnt.gd + ')'],
       ['up', '📦 UP GK (' + secCnt.up + ')']
     ].filter(c => c[0] === 'all' || secCnt[c[0]] > 0 || HUB.filter === c[0]);
