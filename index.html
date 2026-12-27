@@ -2148,6 +2148,18 @@ function khelModeHomeBanner() {
     '<span class="cm-res-b" style="background:#D97706;">खेल चुनें ›</span></button>';
 }
 
+// Group D विज्ञान (gd_science.html) का बटन — Claude, 27 Dec 2026 (मौसी/प्रियंका का HSSC CET Group D; मंजू की प्रोफ़ाइल में नहीं दिखता)
+function gdSciBanner() {
+  if (app.userId === 'm') return '';
+  const g = safeLS('tgt_gd_sci_v1_' + app.userId, null);
+  const sm = g && g.sum ? g.sum : null;
+  const sub = (sm && sm.ans) ? (sm.ans + '/' + sm.tot + ' सवाल किए · सही ' + sm.ok + (sm.wrong ? ' · गलत बाकी ' + sm.wrong : '')) : '20 पाठ · 2023 के असली प्रश्न · 4 मॉक · उत्तर तुरंत';
+  return '<a class="cm-res" href="./gd_science.html" style="background:#F0FDFA;border-bottom-color:#99F6E4;text-decoration:none;color:inherit;">' +
+    '<div style="min-width:0;"><div style="font-size:12.5px;font-weight:800;color:#0F172A;">🔬 Group D विज्ञान (HSSC CET · फ़रवरी 2027)</div>' +
+    '<div style="font-size:11px;color:#0F766E;font-weight:700;">' + esc(sub) + '</div></div>' +
+    '<span class="cm-res-b" style="background:#0F766E;">खोलें ›</span></a>';
+}
+
 // हिन्दी मॉक (hindi_mock.html) का बटन — Claude, 2 Dec 2026 (मौसी/प्रियंका का UP TGT हिन्दी; मंजू की प्रोफ़ाइल में नहीं दिखता)
 function hiMockBanner() {
   if (app.userId === 'm') return '';
@@ -2385,6 +2397,7 @@ function renderDsssbHomeTab(kind) {
         '<a class="ds-abtn sec" href="' + pageHref + '?drill=hub">🎯 कमज़ोर टॉपिक</a>' +
       '</div>' +
     '</div>' +
+    (isHi ? '<div style="margin:0 0 10px;">' + gdSciBanner() + '</div>' : '') +
     '<div class="ds-flts">' +
       '<button type="button" class="ds-flt ' + (flt === 'all' ? (isHi ? 'on-hi' : 'on-sk') : '') + '" data-act="set-ds-flt" data-v="all">सभी (' + total + ')</button>' +
       '<button type="button" class="ds-flt ' + (flt === 'rem' ? (isHi ? 'on-hi' : 'on-sk') : '') + '" data-act="set-ds-flt" data-v="rem">बाकी (' + remCnt + ')</button>' +
@@ -2577,6 +2590,7 @@ function renderHomeView() {
     resHtml +
     vaultStripHtml +
     khelModeHomeBanner() +
+    gdSciBanner() +
     hiMockBanner() +
     skMockBanner() +
     skPadhaiBanner() +

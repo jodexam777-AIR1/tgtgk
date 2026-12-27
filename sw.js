@@ -43,10 +43,11 @@
 /* v106 (25 Dec, Antigravity): नया DSSSB-फर्स्ट 3-टैब लेआउट (🕉️ संस्कृत मॉक · 📝 हिन्दी मॉक · 📦 UP का माल) — मंजू=संस्कृत डिफ़ॉल्ट, प्रियंका=हिन्दी डिफ़ॉल्ट; mock.html व hindi_mock.html में भी DSSSB सबसे ऊपर, सारा UP का माल अलग टैब में सुरक्षित */
 /* v107 (27 Dec, Antigravity): मौसी के हिन्दी मॉक (hindi_mock.html) में भी मम्मी जैसा तुरंत-उत्तर मोड (विकल्प दबाते ही सही/गलत + व्याख्या + ट्रिक + पैलेट हरा/लाल; 👁 बटन से चालू/बंद) */
 /* v108 (27 Dec, Antigravity): नया नाम व पहचान — "ज्ञान ज्योति" (manifest, शीर्षक, हेडर) + नया गोल्डन किताब-वीणा-दीया-पंख-मोरपंख लोगो (192/512/maskable-512) */
-const C='tgtgk-v108';
-const DH={v:108,h:{"./data/gk_padhai.js":"7c05cee2648e87feb4178c3b","./data/avatars.js":"37214270d15944242a6da15f","./data/chapters_bundle.js":"b9561ef099f1e996688b9297","./data/sanskrit_mocks.js":"0b6669f3651af2601a0d16bc","./data/up_anuman_mocks.js":"f82f465beb0a1d0ab4a7d8c3","./data/dsssb_mocks.js":"d50ace332b43fb81d3982d09","./data/hindi_mocks.js":"8b0205f15bc46a0e50a0351b","./data/dsssb_hindi_mocks.js":"d1f4d6a8df010814286a2032","./data/up_hindi_anuman.js":"4fe26bcc55bbf0e1f3df5d7f"}};
+/* v109 (27 Dec, Claude): 🔬 Group D विज्ञान — gd_science.html + data/gd_science.js (मौसी/प्रियंका, HSSC CET Group D: 20 पाठ, 2023 के असली 61, 4 मॉक, उत्तर तुरंत); अपनी cache key (PAGES), FILES में नहीं — पहली बार खोलने पर ही डाउनलोड */
+const C='tgtgk-v109';
+const DH={v:109,h:{"./data/gk_padhai.js":"7c05cee2648e87feb4178c3b","./data/avatars.js":"37214270d15944242a6da15f","./data/chapters_bundle.js":"b9561ef099f1e996688b9297","./data/sanskrit_mocks.js":"0b6669f3651af2601a0d16bc","./data/up_anuman_mocks.js":"f82f465beb0a1d0ab4a7d8c3","./data/dsssb_mocks.js":"d50ace332b43fb81d3982d09","./data/hindi_mocks.js":"8b0205f15bc46a0e50a0351b","./data/dsssb_hindi_mocks.js":"d1f4d6a8df010814286a2032","./data/up_hindi_anuman.js":"4fe26bcc55bbf0e1f3df5d7f"}};
 const FILES=['./','./index.html','./mock.html','./padhai.html','./gk_padhai.html','./data/gk_padhai.js','./manifest.webmanifest','./data/avatars.js','./data/chapters_bundle.js','./data/sanskrit_mocks.js','./data/up_anuman_mocks.js','./data/dsssb_mocks.js','./hindi_mock.html','./data/hindi_mocks.js','./data/dsssb_hindi_mocks.js','./data/up_hindi_anuman.js','./sync.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
-const PAGES=['mock.html','padhai.html','hindi_mock.html','gk_padhai.html'];
+const PAGES=['mock.html','padhai.html','hindi_mock.html','gk_padhai.html','gd_science.html'];
 const KITAB='tgtgk-kitab';
 async function sha(res){const d=await crypto.subtle.digest('SHA-256',await res.arrayBuffer());return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24);}
 /* ek file net se: hash pata ho to milao; CDN purani copy de de to ek baar pakka-naya maango */

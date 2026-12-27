@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0F766E">
+<title>Group D विज्ञान — ज्ञान ज्योति</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<!-- Group D विज्ञान (HSSC CET Group D, प्रियंका) — Claude, 27 Dec 2026. Data: data/gd_science.js (haryana_group_d/bank/to_app.py). Progress index par: deck me sawaalon ka kram kabhi mat badlo. -->
+<style>
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100dvh; background: #DCE5EE; color: #0F172A;
+    font-family: Arial, "Noto Sans Devanagari", "Nirmala UI", sans-serif; overflow: hidden; font-size: 17px; line-height: 1.55; }
+  .wrap { position: fixed; inset: 0; display: flex; justify-content: center; }
+  .shell { width: 100%; height: 100%; background: #F5F8FA; display: flex; flex-direction: column; overflow: hidden; }
+  @media (min-width: 900px) { .wrap { padding: 10px 0; } .shell { max-width: 450px; border-radius: 26px; border: 5px solid #263238; } }
+  .scr { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  button { font: inherit; cursor: pointer; }
+  .hd { display: flex; align-items: center; gap: 6px; padding: 9px 10px; background: #fff; border-bottom: 1px solid #E2E8F0; flex: none; }
+  .hd-ttl { font-weight: 800; font-size: 17px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hb { background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 9px; padding: 6px 10px; font-weight: 800; font-size: 15px; color: #334155; text-decoration: none; white-space: nowrap; }
+  .body { flex: 1; min-height: 0; padding: 11px; }
+  .card { background: #fff; border: 1px solid #E3E8EE; border-radius: 14px; padding: 12px 13px; margin-bottom: 10px; }
+  .ban { background: #FEF3C7; border: 1.5px solid #F59E0B; color: #78350F; font-weight: 800; font-size: 16px; text-align: center; }
+  .hero { background: linear-gradient(135deg, #F0FDFA, #CCFBF1); border: 1.5px solid #5EEAD4; }
+  .hero-t { font-size: 19px; font-weight: 900; color: #134E4A; }
+  .hero-s { font-size: 15px; font-weight: 700; color: #0F766E; }
+  .sec { font-size: 16px; font-weight: 900; color: #334155; margin: 14px 2px 7px; }
+  .row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: #fff; border: 1px solid #E3E8EE; border-radius: 13px; padding: 10px 11px; margin-bottom: 8px; color: inherit; }
+  .row.done { background: #F0FDF4; border-color: #BBF7D0; }
+  .row.part { background: #FFFBEB; border-color: #FDE68A; }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #0F766E; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .row.done .num { background: #16A34A; } .row.part .num { background: #D97706; }
+  .rt { font-weight: 800; font-size: 16px; } .rs { font-size: 13.5px; color: #475569; font-weight: 700; }
+  .go { flex: none; margin-left: auto; background: #0F766E; color: #fff; border-radius: 9px; padding: 6px 10px; font-weight: 800; font-size: 14px; }
+  .bar { height: 7px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin: 2px 0 10px; }
+  .bar > i { display: block; height: 100%; background: #14B8A6; }
+  .qn { font-size: 14px; font-weight: 800; color: #0F766E; display: flex; justify-content: space-between; gap: 8px; }
+  .qt { font-size: 18.5px; font-weight: 700; white-space: pre-wrap; margin: 6px 0 4px; }
+  .src { font-size: 13px; color: #64748B; font-weight: 700; }
+  .star { color: #B45309; }
+  .op { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: #fff; border: 2px solid #CBD5E1; border-radius: 12px; padding: 11px 12px; margin-bottom: 9px; font-size: 17.5px; font-weight: 700; color: #0F172A; }
+  .op b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #E2E8F0; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .op.ok { background: #DCFCE7; border-color: #16A34A; } .op.ok b { background: #16A34A; color: #fff; }
+  .op.bad { background: #FEE2E2; border-color: #DC2626; } .op.bad b { background: #DC2626; color: #fff; }
+  .op:disabled { opacity: 1; cursor: default; }
+  .ex { white-space: pre-wrap; font-size: 16.5px; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 11px 12px; }
+  .ex.ok { border-color: #86EFAC; background: #F0FDF4; } .ex.bad { border-color: #FCA5A5; background: #FEF2F2; }
+  .verdict { font-weight: 900; font-size: 17px; margin-bottom: 4px; }
+  .nav { display: flex; gap: 8px; padding: 9px 11px; background: #fff; border-top: 1px solid #E2E8F0; flex: none; }
+  .nb { flex: 1; border: none; border-radius: 11px; padding: 12px 8px; font-weight: 900; font-size: 17px; background: #E2E8F0; color: #0F172A; }
+  .nb.pri { background: #0F766E; color: #fff; }
+  .nb:disabled { opacity: .45; }
+  .big { font-size: 34px; font-weight: 900; text-align: center; color: #0F766E; }
+  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 13px; font-weight: 900; font-size: 17px; margin-top: 9px; background: #0F766E; color: #fff; }
+  .btn.sec2 { background: #E2E8F0; color: #0F172A; }
+  .btn.red { background: #DC2626; }
+  .ldg { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #475569; padding: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="shell" id="root"><div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">🔬 Group D विज्ञान</span></div><div class="ldg" id="ldg">सवाल आ रहे हैं…</div></div></div>
+<script src="./data/gd_science.js" onerror="window.__gdFail=1"></script>
+<script>
+'use strict';
+const D = window.GD_SCI || { decks: [] };
+const root = document.getElementById('root');
+function lsGet(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+const uid = (function () { const u = lsGet('tgt_gk_active_user_v1', 'm'); return (u === 'p' || u === 'x') ? u : 'm'; })();
+const SKEY = 'tgt_gd_sci_v1_' + uid;
+const st = lsGet(SKEY, null) || {};
+if (!st.d) st.d = {};          /* deckId -> { a: {idx: chosen} } */
+if (!st.w) st.w = {};          /* q.k -> 1 (abhi galat) */
+const BANNER = 'गलत पर कटौती नहीं · कोई गोला खाली मत छोड़ो · 1–4 में से सबसे सही भरो';
+const byKey = {}; D.decks.forEach(dk => dk.qs.forEach(q => { if (!byKey[q.k]) byKey[q.k] = q; }));
+
+function save() {
+  let ans = 0, ok = 0, tot = 0;
+  D.decks.forEach(dk => { if (dk.kind !== 'paath') return; tot += dk.qs.length;
+    const a = (st.d[dk.id] || {}).a || {}; Object.keys(a).forEach(i => { ans++; if (dk.qs[i] && a[i] === dk.qs[i].a) ok++; }); });
+  st.sum = { ans: ans, ok: ok, tot: tot, wrong: Object.keys(st.w).length, at: Date.now() };
+  lsSet(SKEY, st);
+}
+function dkSt(id) { if (!st.d[id]) st.d[id] = { a: {} }; return st.d[id]; }
+
+/* virtual decks: ⭐ zaroori, ✗ meri galtiyan */
+function virtualDeck(id) {
+  if (id === 'star') { const qs = []; const seen = {};
+    D.decks.forEach(dk => { if (dk.kind === 'paath') dk.qs.forEach(q => { if (q.s >= 3 && !seen[q.k]) { seen[q.k] = 1; qs.push(q); } }); });
+    return { id: 'star', kind: 'v', title: '⭐ सबसे ज़रूरी (बार-बार पूछे जाने वाले)', qs: qs }; }
+  if (id === 'wrong') { const qs = Object.keys(st.w).map(k => byKey[k]).filter(Boolean);
+    return { id: 'wrong', kind: 'v', title: '✗ मेरी गलतियाँ (सही होते ही हट जाएँगी)', qs: qs, fresh: true }; }
+  return null;
+}
+function getDeck(id) { return D.decks.find(d => d.id === id) || virtualDeck(id); }
+
+let cur = null;   /* { dk, i, fresh: {} } */
+
+function deckStat(dk) {
+  const a = (st.d[dk.id] || {}).a || {}; let n = 0, ok = 0;
+  Object.keys(a).forEach(i => { if (dk.qs[i]) { n++; if (a[i] === dk.qs[i].a) ok++; } });
+  return { n: n, ok: ok };
+}
+function rowHtml(dk, numTxt) {
+  const s = deckStat(dk), T = dk.qs.length;
+  const cls = dk.fresh ? '' : s.n >= T && T ? 'done' : (s.n ? 'part' : '');
+  const sub = dk.fresh ? (T + ' सवाल · हर बार नए सिरे से') : s.n ? (s.n + '/' + T + ' किए · सही ' + s.ok) : (T + ' सवाल' + (dk.kaksha ? ' · ' + dk.kaksha : ''));
+  return '<button type="button" class="row ' + cls + '" data-open="' + dk.id + '"><span class="num">' + numTxt + '</span>' +
+    '<span style="min-width:0;"><div class="rt">' + esc(dk.title) + '</div><div class="rs">' + esc(sub) + '</div></span>' +
+    '<span class="go">' + (s.n >= T && T ? 'दोहराएँ' : (s.n ? 'जारी ›' : 'शुरू ›')) + '</span></button>';
+}
+function renderHome() {
+  cur = null; save();
+  const sm = st.sum || {};
+  const paath = D.decks.filter(d => d.kind === 'paath'), asli = D.decks.filter(d => d.kind === 'asli'), mocks = D.decks.filter(d => d.kind === 'mock');
+  const star = virtualDeck('star'), wr = virtualDeck('wrong');
+  const pct = sm.tot ? Math.round(100 * sm.ans / sm.tot) : 0;
+  let h = '<div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">🔬 Group D विज्ञान</span></div><div class="body scr">';
+  if (window.__gdFail || !D.decks.length) h += '<div class="card ban">सवाल नहीं खुल पाए। इंटरनेट देखकर पन्ना दोबारा खोलें।<button class="btn" onclick="location.reload()">🔄 दोबारा खोलें</button></div>';
+  h += '<div class="card hero"><div class="hero-t">HSSC CET Group D · विज्ञान (15 नंबर)</div>' +
+    '<div class="hero-s">NCERT 6–8 + 10वीं के आसान तथ्य · हर सवाल के साथ व्याख्या और पास के तथ्य</div>' +
+    '<div class="bar" style="margin-top:8px;"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="hero-s">पाठ: ' + (sm.ans || 0) + '/' + (sm.tot || 0) + ' किए · सही ' + (sm.ok || 0) + '</div></div>';
+  h += '<div class="card ban">' + BANNER + '</div>';
+  h += '<div class="sec">🎯 जल्दी दोहराने के लिए</div>' + rowHtml(star, '⭐') + (wr.qs.length ? rowHtml(wr, '✗') : '');
+  h += '<div class="sec">📘 पाठ (पहले ऊपर वाले, सबसे ज़्यादा पूछे जाते हैं)</div>' + paath.map((d, i) => rowHtml(d, i + 1)).join('');
+  h += '<div class="sec">📜 2023 के असली प्रश्न</div>' + asli.map(d => rowHtml(d, '23')).join('');
+  h += '<div class="sec">📝 अभ्यास मॉक (15-15 सवाल)</div>' + mocks.map((d, i) => rowHtml(d, 'M' + (i + 1))).join('');
+  h += '<div style="height:20px"></div></div>';
+  root.innerHTML = h;
+  root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDeck(b.getAttribute('data-open'))));
+}
+function openDeck(id) {
+  const dk = getDeck(id); if (!dk || !dk.qs.length) return;
+  const a = dkSt(dk.id).a;
+  let i = 0;
+  if (dk.fresh) { st.d[dk.id] = { a: {} }; } else { while (i < dk.qs.length && a[i] != null) i++; if (i >= dk.qs.length) i = -1; }
+  cur = { dk: dk, i: i };
+  i === -1 ? renderEnd() : renderQ();
+}
+function renderQ() {
+  const dk = cur.dk, i = cur.i, q = dk.qs[i], a = dkSt(dk.id).a, ch = a[i];
+  const T = dk.qs.length, s = deckStat(dk);
+  let h = '<div class="hd"><button class="hb" id="bk">← सूची</button><span class="hd-ttl">' + esc(dk.title) + '</span></div>' +
+    '<div class="body scr" id="qb">' + (dk.kind === 'mock' ? '<div class="card ban" style="font-size:14.5px;">' + BANNER + '</div>' : '') +
+    '<div class="bar"><i style="width:' + Math.round(100 * s.n / T) + '%"></i></div>' +
+    '<div class="card"><div class="qn"><span>प्रश्न ' + (i + 1) + '/' + T + (q.s >= 3 ? ' <span class="star">⭐ ज़रूरी</span>' : '') + '</span><span>सही ' + s.ok + '/' + s.n + '</span></div>' +
+    '<div class="qt">' + esc(q.q) + '</div>' + (q.src && q.src.indexOf('HSSC') >= 0 ? '<div class="src">📜 ' + esc(q.src) + '</div>' : '') + '</div>';
+  q.o.forEach((o, j) => {
+    let c = ''; if (ch != null) { if (j === q.a) c = 'ok'; else if (j === ch) c = 'bad'; }
+    h += '<button type="button" class="op ' + c + '" data-j="' + j + '"' + (ch != null ? ' disabled' : '') + '><b>' + (j + 1) + '</b><span>' + esc(o) + '</span></button>';
+  });
+  if (ch != null) {
+    const ok = ch === q.a;
+    h += '<div class="ex ' + (ok ? 'ok' : 'bad') + '"><div class="verdict">' + (ok ? '✅ सही!' : '❌ गलत · सही उत्तर: ' + (q.a + 1) + ') ' + esc(q.o[q.a])) + '</div>' + esc(q.e) + '</div>';
+  }
+  h += '<div style="height:14px"></div></div><div class="nav"><button class="nb" id="pv"' + (i === 0 ? ' disabled' : '') + '>← पिछला</button>' +
+    '<button class="nb pri" id="nx">' + (i === T - 1 ? 'परिणाम ›' : (ch != null ? 'अगला →' : 'छोड़ें →')) + '</button></div>';
+  root.innerHTML = h;
+  document.getElementById('bk').addEventListener('click', renderHome);
+  document.getElementById('pv').addEventListener('click', () => { if (cur.i > 0) { cur.i--; renderQ(); } });
+  document.getElementById('nx').addEventListener('click', () => { if (cur.i < T - 1) { cur.i++; renderQ(); } else renderEnd(); });
+  root.querySelectorAll('.op').forEach(b => b.addEventListener('click', () => pick(+b.getAttribute('data-j'))));
+}
+function pick(j) {
+  const dk = cur.dk, i = cur.i, q = dk.qs[i], a = dkSt(dk.id).a;
+  if (a[i] != null) return;
+  a[i] = j;
+  if (j === q.a) delete st.w[q.k]; else st.w[q.k] = 1;
+  save(); renderQ();
+  const ex = root.querySelector('.ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function renderEnd() {
+  const dk = cur.dk, s = deckStat(dk), T = dk.qs.length;
+  const wrongIdx = dk.qs.map((q, i) => i).filter(i => { const c = dkSt(dk.id).a[i]; return c != null && c !== dk.qs[i].a; });
+  const left = T - s.n;
+  let h = '<div class="hd"><button class="hb" id="bk">← सूची</button><span class="hd-ttl">' + esc(dk.title) + '</span></div><div class="body scr">' +
+    '<div class="card"><div class="big">' + s.ok + ' / ' + T + '</div><div style="text-align:center;font-weight:800;color:#475569;">सही · गलत ' + wrongIdx.length + (left ? ' · छोड़े ' + left : '') + '</div></div>';
+  if (left) h += '<button class="btn" id="lf">छोड़े हुए ' + left + ' सवाल करें</button>';
+  if (wrongIdx.length) h += '<button class="btn red" id="wr">गलत वाले ' + wrongIdx.length + ' दोबारा करें</button>';
+  h += '<button class="btn sec2" id="rs">पूरा फिर से शुरू करें</button><button class="btn sec2" id="hm">सूची पर जाएँ</button></div>';
+  root.innerHTML = h;
+  document.getElementById('bk').addEventListener('click', renderHome);
+  document.getElementById('hm').addEventListener('click', renderHome);
+  document.getElementById('rs').addEventListener('click', () => { st.d[dk.id] = { a: {} }; save(); cur.i = 0; renderQ(); });
+  const lf = document.getElementById('lf'); if (lf) lf.addEventListener('click', () => { const a = dkSt(dk.id).a; let i = 0; while (a[i] != null) i++; cur.i = i; renderQ(); });
+  const wr = document.getElementById('wr'); if (wr) wr.addEventListener('click', () => { const a = dkSt(dk.id).a; wrongIdx.forEach(i => delete a[i]); save(); cur.i = wrongIdx[0]; renderQ(); });
+}
+renderHome();
+</script>
+</body>
+</html>
