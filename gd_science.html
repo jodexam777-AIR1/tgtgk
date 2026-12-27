@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<!-- Group D विज्ञान (HSSC CET Group D, प्रियंका) — Claude, 27 Dec 2026. Data: data/gd_science.js (haryana_group_d/bank/to_app.py). Progress index par: deck me sawaalon ka kram kabhi mat badlo. -->
+<!-- Group D विज्ञान (HSSC CET Group D, प्रियंका) — Claude, 27 Dec 2026; v110 Swipe + Bulletproof Resume (Antigravity). Data: data/gd_science.js. Progress index par: deck me sawaalon ka kram kabhi mat badlo. -->
 <style>
   *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; width: 100%; height: 100dvh; background: #DCE5EE; color: #0F172A;
@@ -18,12 +18,21 @@
   @media (min-width: 900px) { .wrap { padding: 10px 0; } .shell { max-width: 450px; border-radius: 26px; border: 5px solid #263238; } }
   .scr { overflow-y: auto; -webkit-overflow-scrolling: touch; }
   button { font: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; }
+  button:active:not(:disabled) { transform: scale(.985); }
   .hd { display: flex; align-items: center; gap: 6px; padding: 9px 10px; background: #fff; border-bottom: 1px solid #E2E8F0; flex: none; }
   .hd-ttl { font-weight: 800; font-size: 17px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hb { background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 9px; padding: 6px 10px; font-weight: 800; font-size: 15px; color: #334155; text-decoration: none; white-space: nowrap; }
   .body { flex: 1; min-height: 0; padding: 11px; }
+  #qb { touch-action: pan-y; }
   .card { background: #fff; border: 1px solid #E3E8EE; border-radius: 14px; padding: 12px 13px; margin-bottom: 10px; }
   .ban { background: #FEF3C7; border: 1.5px solid #F59E0B; color: #78350F; font-weight: 800; font-size: 16px; text-align: center; }
+  .note-ok { background: #ECFDF5; border: 1.5px solid #34D399; color: #065F46; font-weight: 800; font-size: 15px; text-align: center; }
+  .res-ban { display: flex; align-items: center; justify-content: space-between; gap: 9px; width: 100%; text-align: left;
+    background: #FEF3C7; border: 1.5px solid #F59E0B; border-radius: 13px; padding: 11px 12px; margin-bottom: 10px; color: #78350F; }
+  .res-t { font-size: 15px; font-weight: 900; line-height: 1.35; }
+  .res-s { font-size: 13px; font-weight: 700; color: #92400E; margin-top: 2px; }
+  .res-go { flex: none; background: #D97706; color: #fff; border-radius: 9px; padding: 7px 10px; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
   .hero { background: linear-gradient(135deg, #F0FDFA, #CCFBF1); border: 1.5px solid #5EEAD4; }
   .hero-t { font-size: 19px; font-weight: 900; color: #134E4A; }
   .hero-s { font-size: 15px; font-weight: 700; color: #0F766E; }
@@ -49,7 +58,9 @@
   .ex { white-space: pre-wrap; font-size: 16.5px; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 11px 12px; }
   .ex.ok { border-color: #86EFAC; background: #F0FDF4; } .ex.bad { border-color: #FCA5A5; background: #FEF2F2; }
   .verdict { font-weight: 900; font-size: 17px; margin-bottom: 4px; }
-  .nav { display: flex; gap: 8px; padding: 9px 11px; background: #fff; border-top: 1px solid #E2E8F0; flex: none; }
+  .nav-box { background: #fff; border-top: 1px solid #E2E8F0; flex: none; }
+  .sw-hint { text-align: center; font-size: 12px; font-weight: 700; color: #64748B; padding: 4px 10px 0; user-select: none; }
+  .nav { display: flex; gap: 8px; padding: 7px 11px 9px; }
   .nb { flex: 1; border: none; border-radius: 11px; padding: 12px 8px; font-weight: 900; font-size: 17px; background: #E2E8F0; color: #0F172A; }
   .nb.pri { background: #0F766E; color: #fff; }
   .nb:disabled { opacity: .45; }
@@ -58,10 +69,16 @@
   .btn.sec2 { background: #E2E8F0; color: #0F172A; }
   .btn.red { background: #DC2626; }
   .ldg { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #475569; padding: 24px; text-align: center; }
+  @keyframes gdSlideL { from { opacity: .65; transform: translateX(26px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes gdSlideR { from { opacity: .65; transform: translateX(-26px); } to { opacity: 1; transform: translateX(0); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .q-in-next { animation: gdSlideL 170ms ease-out both; }
+    .q-in-prev { animation: gdSlideR 170ms ease-out both; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap"><div class="shell" id="root"><div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">🔬 Group D विज्ञान</span></div><div class="ldg" id="ldg">सवाल आ रहे हैं…</div></div></div>
+<div class="wrap"><div class="shell" id="root"><div class="hd"><a class="hb" href="./index.html?sec=gd">← ऐप</a><span class="hd-ttl">🔬 Group D विज्ञान</span></div><div class="ldg" id="ldg">सवाल आ रहे हैं…</div></div></div>
 <script src="./data/gd_science.js" onerror="window.__gdFail=1"></script>
 <script>
 'use strict';
@@ -73,7 +90,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').repla
 const uid = (function () { const u = lsGet('tgt_gk_active_user_v1', 'm'); return (u === 'p' || u === 'x') ? u : 'm'; })();
 const SKEY = 'tgt_gd_sci_v1_' + uid;
 const st = lsGet(SKEY, null) || {};
-if (!st.d) st.d = {};          /* deckId -> { a: {idx: chosen} } */
+if (!st.d) st.d = {};          /* deckId -> { a: {idx: chosen}, cur?: idx, keys?: [...] } */
 if (!st.w) st.w = {};          /* q.k -> 1 (abhi galat) */
 const BANNER = 'गलत पर कटौती नहीं · कोई गोला खाली मत छोड़ो · 1–4 में से सबसे सही भरो';
 const byKey = {}; D.decks.forEach(dk => dk.qs.forEach(q => { if (!byKey[q.k]) byKey[q.k] = q; }));
@@ -85,7 +102,31 @@ function save() {
   st.sum = { ans: ans, ok: ok, tot: tot, wrong: Object.keys(st.w).length, at: Date.now() };
   lsSet(SKEY, st);
 }
-function dkSt(id) { if (!st.d[id]) st.d[id] = { a: {} }; return st.d[id]; }
+function dkSt(id) { if (!st.d[id]) st.d[id] = { a: {} }; if (!st.d[id].a) st.d[id].a = {}; return st.d[id]; }
+
+function deckStat(dk) {
+  const a = (st.d[dk.id] || {}).a || {}; let n = 0, ok = 0;
+  Object.keys(a).forEach(i => { if (dk.qs[i]) { n++; if (a[i] === dk.qs[i].a) ok++; } });
+  return { n: n, ok: ok };
+}
+
+/* resumable mid-session wrong deck (same remaining list, not wiped mid-session) */
+function resumableWrongDeck() {
+  if (!st.last || st.last.id !== 'wrong') return null;
+  const dw = st.d.wrong;
+  if (!dw || !Array.isArray(dw.keys) || !dw.keys.length) return null;
+  const qs = dw.keys.map(k => byKey[k]).filter(Boolean);
+  if (qs.length !== dw.keys.length || !qs.length) return null;
+  const keySet = {}; dw.keys.forEach(k => { keySet[k] = 1; });
+  const wKeys = Object.keys(st.w);
+  if (!wKeys.length) return null;
+  /* if external new wrong questions were added outside this session, start fresh instead */
+  if (wKeys.some(k => !keySet[k])) return null;
+  const dk = { id: 'wrong', kind: 'v', title: '✗ मेरी गलतियाँ (सही होते ही हट जाएँगी)', qs: qs, fresh: true, _resumed: true };
+  const s = deckStat(dk);
+  if (s.n >= qs.length) return null;
+  return dk;
+}
 
 /* virtual decks: ⭐ zaroori, ✗ meri galtiyan */
 function virtualDeck(id) {
@@ -98,29 +139,69 @@ function virtualDeck(id) {
 }
 function getDeck(id) { return D.decks.find(d => d.id === id) || virtualDeck(id); }
 
-let cur = null;   /* { dk, i, fresh: {} } */
+let cur = null;   /* { dk, i, mode: 'q'|'end' } */
 
-function deckStat(dk) {
-  const a = (st.d[dk.id] || {}).a || {}; let n = 0, ok = 0;
-  Object.keys(a).forEach(i => { if (dk.qs[i]) { n++; if (a[i] === dk.qs[i].a) ok++; } });
-  return { n: n, ok: ok };
+function syncCurState() {
+  if (!cur || !cur.dk || cur.mode !== 'q') return;
+  const dk = cur.dk, T = dk.qs.length;
+  if (!T) return;
+  const idx = Math.max(0, Math.min(cur.i, T - 1));
+  cur.i = idx;
+  const ds = dkSt(dk.id);
+  if (dk.id === 'wrong' && (!Array.isArray(ds.keys) || !ds.keys.length)) ds.keys = dk.qs.map(q => q.k);
+  const s = deckStat(dk);
+  if (s.n > 0 || idx > 0) {
+    ds.cur = idx;
+    st.last = { id: dk.id, title: dk.title, i: idx, tot: T, n: s.n, ok: s.ok, at: Date.now() };
+  } else {
+    delete ds.cur;
+    if (st.last && st.last.id === dk.id) st.last = null;
+  }
 }
+
+function getValidLast() {
+  const l = st.last;
+  if (!l || !l.id) return null;
+  const dk = (l.id === 'wrong') ? resumableWrongDeck() : getDeck(l.id);
+  if (!dk || !dk.qs.length) return null;
+  const s = deckStat(dk);
+  if (s.n >= dk.qs.length) return null;
+  const dsCur = dkSt(dk.id).cur;
+  const rawIdx = (typeof dsCur === 'number' && dsCur >= 0 && dsCur < dk.qs.length) ? dsCur : l.i;
+  const i = (typeof rawIdx === 'number' && rawIdx >= 0 && rawIdx < dk.qs.length) ? rawIdx : 0;
+  return { id: dk.id, title: dk.title, i: i, tot: dk.qs.length, n: s.n, ok: s.ok };
+}
+
 function rowHtml(dk, numTxt) {
   const s = deckStat(dk), T = dk.qs.length;
-  const cls = dk.fresh ? '' : s.n >= T && T ? 'done' : (s.n ? 'part' : '');
-  const sub = dk.fresh ? (T + ' सवाल · हर बार नए सिरे से') : s.n ? (s.n + '/' + T + ' किए · सही ' + s.ok) : (T + ' सवाल' + (dk.kaksha ? ' · ' + dk.kaksha : ''));
+  const isResumableWrong = !!(dk.id === 'wrong' && dk._resumed);
+  const isFresh = dk.fresh && !isResumableWrong;
+  const cls = isFresh ? '' : s.n >= T && T ? 'done' : (s.n ? 'part' : '');
+  const sub = isFresh ? (T + ' सवाल · हर बार नए सिरे से') : s.n ? (s.n + '/' + T + ' किए · सही ' + s.ok) : (T + ' सवाल' + (dk.kaksha ? ' · ' + dk.kaksha : ''));
+  const cta = isFresh ? 'शुरू ›' : (s.n >= T && T ? 'दोहराएँ' : (s.n ? 'जारी ›' : 'शुरू ›'));
   return '<button type="button" class="row ' + cls + '" data-open="' + dk.id + '"><span class="num">' + numTxt + '</span>' +
     '<span style="min-width:0;"><div class="rt">' + esc(dk.title) + '</div><div class="rs">' + esc(sub) + '</div></span>' +
-    '<span class="go">' + (s.n >= T && T ? 'दोहराएँ' : (s.n ? 'जारी ›' : 'शुरू ›')) + '</span></button>';
+    '<span class="go">' + cta + '</span></button>';
 }
-function renderHome() {
-  cur = null; save();
+
+function renderHome(notice) {
+  cur = null;
+  const last = getValidLast();
+  if (!last && st.last) st.last = null;
+  save();
   const sm = st.sum || {};
   const paath = D.decks.filter(d => d.kind === 'paath'), asli = D.decks.filter(d => d.kind === 'asli'), mocks = D.decks.filter(d => d.kind === 'mock');
-  const star = virtualDeck('star'), wr = virtualDeck('wrong');
+  const star = virtualDeck('star'), wr = resumableWrongDeck() || virtualDeck('wrong');
   const pct = sm.tot ? Math.round(100 * sm.ans / sm.tot) : 0;
-  let h = '<div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">🔬 Group D विज्ञान</span></div><div class="body scr">';
+  let h = '<div class="hd"><a class="hb" href="./index.html?sec=gd">← ऐप</a><span class="hd-ttl">🔬 Group D विज्ञान</span></div><div class="body scr">';
   if (window.__gdFail || !D.decks.length) h += '<div class="card ban">सवाल नहीं खुल पाए। इंटरनेट देखकर पन्ना दोबारा खोलें।<button class="btn" onclick="location.reload()">🔄 दोबारा खोलें</button></div>';
+  if (notice) h += '<div class="card note-ok">' + esc(notice) + '</div>';
+  if (last) {
+    h += '<button type="button" class="res-ban" id="resBtn"><span style="min-width:0;flex:1;">' +
+      '<div class="res-t">⏸️ चल रहा है: ' + esc(last.title) + ' (प्रश्न ' + (last.i + 1) + '/' + last.tot + ')</div>' +
+      '<div class="res-s">जहाँ छोड़ा था वहीं से जारी रखें</div></span>' +
+      '<span class="res-go">जारी रखें ›</span></button>';
+  }
   h += '<div class="card hero"><div class="hero-t">HSSC CET Group D · विज्ञान (15 नंबर)</div>' +
     '<div class="hero-s">NCERT 6–8 + 10वीं के आसान तथ्य · हर सवाल के साथ व्याख्या और पास के तथ्य</div>' +
     '<div class="bar" style="margin-top:8px;"><i style="width:' + pct + '%"></i></div>' +
@@ -129,25 +210,70 @@ function renderHome() {
   h += '<div class="sec">🎯 जल्दी दोहराने के लिए</div>' + rowHtml(star, '⭐') + (wr.qs.length ? rowHtml(wr, '✗') : '');
   h += '<div class="sec">📘 पाठ (पहले ऊपर वाले, सबसे ज़्यादा पूछे जाते हैं)</div>' + paath.map((d, i) => rowHtml(d, i + 1)).join('');
   h += '<div class="sec">📜 2023 के असली प्रश्न</div>' + asli.map(d => rowHtml(d, '23')).join('');
-  h += '<div class="sec">📝 अभ्यास मॉक (15-15 सवाल)</div>' + mocks.map((d, i) => rowHtml(d, 'M' + (i + 1))).join('');
+  h += '<div class="sec" id="sec-mocks">📝 अभ्यास मॉक (15-15 सवाल)</div>' + mocks.map((d, i) => rowHtml(d, 'M' + (i + 1))).join('');
   h += '<div style="height:20px"></div></div>';
   root.innerHTML = h;
+  const rb = document.getElementById('resBtn');
+  if (rb && last) rb.addEventListener('click', () => openDeck(last.id, last.i));
   root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDeck(b.getAttribute('data-open'))));
 }
-function openDeck(id) {
-  const dk = getDeck(id); if (!dk || !dk.qs.length) return;
-  const a = dkSt(dk.id).a;
+
+function openDeck(id, exactIdx) {
+  const dk = (id === 'wrong' && resumableWrongDeck()) || getDeck(id);
+  if (!dk || !dk.qs.length) {
+    if (id === 'wrong') renderHome('✅ अभी कोई गलत सवाल बाकी नहीं है — नीचे से कोई पाठ या मॉक चुनें!');
+    return;
+  }
+  const T = dk.qs.length;
+  if (dk.id === 'wrong' && !dk._resumed) {
+    st.d.wrong = { a: {}, cur: 0, keys: dk.qs.map(q => q.k) };
+    cur = { dk: dk, i: 0, mode: 'q' };
+    renderQ();
+    return;
+  }
+  const ds = dkSt(dk.id), a = ds.a, s = deckStat(dk);
+  if (s.n >= T) {
+    cur = { dk: dk, i: -1, mode: 'end' };
+    renderEnd();
+    return;
+  }
   let i = 0;
-  if (dk.fresh) { st.d[dk.id] = { a: {} }; } else { while (i < dk.qs.length && a[i] != null) i++; if (i >= dk.qs.length) i = -1; }
-  cur = { dk: dk, i: i };
-  i === -1 ? renderEnd() : renderQ();
+  if (typeof exactIdx === 'number' && exactIdx >= 0 && exactIdx < T) {
+    i = exactIdx;
+  } else if (typeof ds.cur === 'number' && ds.cur >= 0 && ds.cur < T) {
+    i = ds.cur;
+  } else {
+    while (i < T && a[i] != null) i++;
+    if (i >= T) i = 0;
+  }
+  cur = { dk: dk, i: i, mode: 'q' };
+  renderQ();
 }
-function renderQ() {
+
+function stepQ(dir) {
+  if (!cur || cur.mode !== 'q') return;
+  const T = cur.dk.qs.length;
+  if (dir > 0) {
+    if (cur.i < T - 1) { cur.i++; renderQ('next'); }
+    else renderEnd();
+  } else if (dir < 0) {
+    if (cur.i > 0) { cur.i--; renderQ('prev'); }
+  }
+}
+
+function renderQ(animDir, preserveScroll) {
+  cur.mode = 'q';
+  syncCurState();
+  save();
+  const oldQb = preserveScroll ? document.getElementById('qb') : null;
+  const prevTop = oldQb ? oldQb.scrollTop : 0;
   const dk = cur.dk, i = cur.i, q = dk.qs[i], a = dkSt(dk.id).a, ch = a[i];
   const T = dk.qs.length, s = deckStat(dk);
-  let h = '<div class="hd"><button class="hb" id="bk">← सूची</button><span class="hd-ttl">' + esc(dk.title) + '</span></div>' +
+  const stageCls = animDir === 'next' ? 'q-in-next' : (animDir === 'prev' ? 'q-in-prev' : '');
+  let h = '<div class="hd"><button type="button" class="hb" id="bk">← सूची</button><span class="hd-ttl">' + esc(dk.title) + '</span></div>' +
     '<div class="body scr" id="qb">' + (dk.kind === 'mock' ? '<div class="card ban" style="font-size:14.5px;">' + BANNER + '</div>' : '') +
     '<div class="bar"><i style="width:' + Math.round(100 * s.n / T) + '%"></i></div>' +
+    '<div class="' + stageCls + '">' +
     '<div class="card"><div class="qn"><span>प्रश्न ' + (i + 1) + '/' + T + (q.s >= 3 ? ' <span class="star">⭐ ज़रूरी</span>' : '') + '</span><span>सही ' + s.ok + '/' + s.n + '</span></div>' +
     '<div class="qt">' + esc(q.q) + '</div>' + (q.src && q.src.indexOf('HSSC') >= 0 ? '<div class="src">📜 ' + esc(q.src) + '</div>' : '') + '</div>';
   q.o.forEach((o, j) => {
@@ -158,39 +284,168 @@ function renderQ() {
     const ok = ch === q.a;
     h += '<div class="ex ' + (ok ? 'ok' : 'bad') + '"><div class="verdict">' + (ok ? '✅ सही!' : '❌ गलत · सही उत्तर: ' + (q.a + 1) + ') ' + esc(q.o[q.a])) + '</div>' + esc(q.e) + '</div>';
   }
-  h += '<div style="height:14px"></div></div><div class="nav"><button class="nb" id="pv"' + (i === 0 ? ' disabled' : '') + '>← पिछला</button>' +
-    '<button class="nb pri" id="nx">' + (i === T - 1 ? 'परिणाम ›' : (ch != null ? 'अगला →' : 'छोड़ें →')) + '</button></div>';
+  h += '</div><div style="height:14px"></div></div>' +
+    '<div class="nav-box"><div class="sw-hint">👈👉 स्वाइप से अगला/पिछला</div><div class="nav">' +
+    '<button type="button" class="nb" id="pv"' + (i === 0 ? ' disabled' : '') + '>← पिछला</button>' +
+    '<button type="button" class="nb pri" id="nx">' + (i === T - 1 ? 'परिणाम ›' : (ch != null ? 'अगला →' : 'छोड़ें →')) + '</button></div></div>';
   root.innerHTML = h;
-  document.getElementById('bk').addEventListener('click', renderHome);
-  document.getElementById('pv').addEventListener('click', () => { if (cur.i > 0) { cur.i--; renderQ(); } });
-  document.getElementById('nx').addEventListener('click', () => { if (cur.i < T - 1) { cur.i++; renderQ(); } else renderEnd(); });
+  const qb = document.getElementById('qb');
+  if (qb) qb.scrollTop = preserveScroll ? prevTop : 0;
+  document.getElementById('bk').addEventListener('click', () => renderHome());
+  document.getElementById('pv').addEventListener('click', () => stepQ(-1));
+  document.getElementById('nx').addEventListener('click', () => stepQ(1));
   root.querySelectorAll('.op').forEach(b => b.addEventListener('click', () => pick(+b.getAttribute('data-j'))));
 }
+
 function pick(j) {
+  if (!cur || cur.mode !== 'q') return;
   const dk = cur.dk, i = cur.i, q = dk.qs[i], a = dkSt(dk.id).a;
   if (a[i] != null) return;
   a[i] = j;
   if (j === q.a) delete st.w[q.k]; else st.w[q.k] = 1;
-  save(); renderQ();
+  renderQ('', true);
   const ex = root.querySelector('.ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+
 function renderEnd() {
-  const dk = cur.dk, s = deckStat(dk), T = dk.qs.length;
-  const wrongIdx = dk.qs.map((q, i) => i).filter(i => { const c = dkSt(dk.id).a[i]; return c != null && c !== dk.qs[i].a; });
+  cur.mode = 'end';
+  const dk = cur.dk, ds = dkSt(dk.id), s = deckStat(dk), T = dk.qs.length;
+  const wrongIdx = dk.qs.map((q, i) => i).filter(i => { const c = ds.a[i]; return c != null && c !== dk.qs[i].a; });
   const left = T - s.n;
-  let h = '<div class="hd"><button class="hb" id="bk">← सूची</button><span class="hd-ttl">' + esc(dk.title) + '</span></div><div class="body scr">' +
+  if (left === 0) {
+    if (st.last && st.last.id === dk.id) st.last = null;
+    delete ds.cur;
+    if (dk.id === 'wrong') delete st.d.wrong;
+  } else {
+    let firstLeft = 0; while (firstLeft < T && ds.a[firstLeft] != null) firstLeft++;
+    if (firstLeft >= T) firstLeft = 0;
+    ds.cur = firstLeft;
+    st.last = { id: dk.id, title: dk.title, i: firstLeft, tot: T, n: s.n, ok: s.ok, at: Date.now() };
+  }
+  save();
+  if (typeof window.tgtSync === 'function') window.tgtSync(true, 'gd_end');
+  let h = '<div class="hd"><button type="button" class="hb" id="bk">← सूची</button><span class="hd-ttl">' + esc(dk.title) + '</span></div><div class="body scr">' +
     '<div class="card"><div class="big">' + s.ok + ' / ' + T + '</div><div style="text-align:center;font-weight:800;color:#475569;">सही · गलत ' + wrongIdx.length + (left ? ' · छोड़े ' + left : '') + '</div></div>';
-  if (left) h += '<button class="btn" id="lf">छोड़े हुए ' + left + ' सवाल करें</button>';
-  if (wrongIdx.length) h += '<button class="btn red" id="wr">गलत वाले ' + wrongIdx.length + ' दोबारा करें</button>';
-  h += '<button class="btn sec2" id="rs">पूरा फिर से शुरू करें</button><button class="btn sec2" id="hm">सूची पर जाएँ</button></div>';
+  if (left) h += '<button type="button" class="btn" id="lf">छोड़े हुए ' + left + ' सवाल करें</button>';
+  if (wrongIdx.length) h += '<button type="button" class="btn red" id="wr">गलत वाले ' + wrongIdx.length + ' दोबारा करें</button>';
+  h += '<button type="button" class="btn sec2" id="rs">पूरा फिर से शुरू करें</button><button type="button" class="btn sec2" id="hm">सूची पर जाएँ</button></div>';
   root.innerHTML = h;
-  document.getElementById('bk').addEventListener('click', renderHome);
-  document.getElementById('hm').addEventListener('click', renderHome);
-  document.getElementById('rs').addEventListener('click', () => { st.d[dk.id] = { a: {} }; save(); cur.i = 0; renderQ(); });
-  const lf = document.getElementById('lf'); if (lf) lf.addEventListener('click', () => { const a = dkSt(dk.id).a; let i = 0; while (a[i] != null) i++; cur.i = i; renderQ(); });
-  const wr = document.getElementById('wr'); if (wr) wr.addEventListener('click', () => { const a = dkSt(dk.id).a; wrongIdx.forEach(i => delete a[i]); save(); cur.i = wrongIdx[0]; renderQ(); });
+  document.getElementById('bk').addEventListener('click', () => renderHome());
+  document.getElementById('hm').addEventListener('click', () => renderHome());
+  document.getElementById('rs').addEventListener('click', () => {
+    if (dk.id === 'wrong') {
+      const nw = virtualDeck('wrong');
+      if (!nw.qs.length) { renderHome('🎉 शाबाश! अभी कोई गलत सवाल बाकी नहीं है।'); return; }
+      st.d.wrong = { a: {}, cur: 0, keys: nw.qs.map(q => q.k) };
+      cur = { dk: nw, i: 0, mode: 'q' };
+      renderQ();
+      return;
+    }
+    st.d[dk.id] = { a: {}, cur: 0 };
+    cur = { dk: dk, i: 0, mode: 'q' };
+    renderQ();
+  });
+  const lf = document.getElementById('lf'); if (lf) lf.addEventListener('click', () => { const a = dkSt(dk.id).a; let i = 0; while (i < T && a[i] != null) i++; cur.i = i < T ? i : 0; renderQ(); });
+  const wr = document.getElementById('wr'); if (wr) wr.addEventListener('click', () => {
+    if (dk.id === 'wrong') {
+      const nw = virtualDeck('wrong');
+      if (!nw.qs.length) { renderHome('🎉 शाबाश! अभी कोई गलत सवाल बाकी नहीं है।'); return; }
+      st.d.wrong = { a: {}, cur: 0, keys: nw.qs.map(q => q.k) };
+      cur = { dk: nw, i: 0, mode: 'q' };
+      renderQ();
+      return;
+    }
+    const a = dkSt(dk.id).a;
+    wrongIdx.forEach(i => delete a[i]);
+    cur.i = wrongIdx[0];
+    renderQ();
+  });
 }
-renderHome();
+
+/* Bind horizontal touch swipe ONCE on persistent #root (strict vertical scroll protection) */
+(function bindSwipeOnce() {
+  const sw = { on: false, x: 0, y: 0, t: 0, lockedV: false };
+  root.addEventListener('touchstart', (e) => {
+    if (!cur || cur.mode !== 'q') { sw.on = false; return; }
+    if (!e.touches || e.touches.length !== 1) { sw.on = false; return; }
+    const tgt = e.target;
+    if (!tgt || !tgt.closest || !tgt.closest('#qb')) { sw.on = false; return; }
+    const t = e.touches[0];
+    sw.on = true; sw.x = t.clientX; sw.y = t.clientY; sw.t = Date.now(); sw.lockedV = false;
+  }, { passive: true });
+  root.addEventListener('touchmove', (e) => {
+    if (!sw.on) return;
+    if (!e.touches || e.touches.length > 1) { sw.on = false; return; }
+    const t = e.touches[0];
+    const dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+    if (Math.abs(dy) > 18 && Math.abs(dy) > Math.abs(dx) * 1.1) sw.lockedV = true;
+  }, { passive: true });
+  root.addEventListener('touchcancel', () => { sw.on = false; }, { passive: true });
+  root.addEventListener('touchend', (e) => {
+    if (!sw.on) return;
+    sw.on = false;
+    if (sw.lockedV || !cur || cur.mode !== 'q') return;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - sw.x, dy = t.clientY - sw.y, dt = Date.now() - sw.t;
+    if (dt < 700 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx <= -55) stepQ(1);
+      else if (dx >= 55) stepQ(-1);
+    }
+  }, { passive: true });
+})();
+
+function flushProgress() {
+  if (cur && cur.mode === 'q') { syncCurState(); save(); }
+}
+window.addEventListener('pagehide', flushProgress);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushProgress(); });
+
+/* Initial boot: handle ?resume=1 and ?open=<deckId> cleanly */
+(function initBoot() {
+  let resumeParam = '', openParam = '';
+  try {
+    const sp = new URLSearchParams(location.search || '');
+    resumeParam = sp.get('resume') || '';
+    openParam = sp.get('open') || '';
+    if ((resumeParam || openParam) && window.history && typeof window.history.replaceState === 'function') {
+      window.history.replaceState(null, '', location.pathname);
+    }
+  } catch (_) {}
+  if (resumeParam === '1') {
+    const last = getValidLast();
+    if (last) { openDeck(last.id, last.i); return; }
+  }
+  if (openParam) {
+    if (openParam === 'next_mock') {
+      const mocks = D.decks.filter(d => d.kind === 'mock');
+      const nxt = mocks.find(d => deckStat(d).n < d.qs.length);
+      if (nxt) { openDeck(nxt.id); return; }
+      renderHome();
+      const ms = document.getElementById('sec-mocks');
+      if (ms && ms.scrollIntoView) ms.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (openParam === 'wrong' && !resumableWrongDeck() && !Object.keys(st.w).length) {
+      renderHome('✅ अभी कोई गलत सवाल बाकी नहीं है — पहले किसी पाठ या मॉक का अभ्यास करें!');
+      return;
+    }
+    const targetDk = (openParam === 'wrong' && resumableWrongDeck()) || getDeck(openParam);
+    if (targetDk && targetDk.qs.length) { openDeck(openParam); return; }
+  }
+  renderHome();
+})();
+</script>
+<script src="./sync.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  const _hadSw = !!navigator.serviceWorker.controller; let _swDone = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!_hadSw || _swDone) return;
+    if (!cur) { _swDone = true; location.reload(); }
+  });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
 </script>
 </body>
 </html>
