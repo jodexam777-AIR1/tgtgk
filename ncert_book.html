@@ -8,16 +8,16 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v116, 28 Dec 2026, Antigravity)
-     100% ऑफ़लाइन (data/ncert_ss_books.js) · PDF-ट्विन साफ़ पढ़ाई मोड + टेस्ट मोड · 1-टैप ✓ ज़रूरी टिक ·
-     ऑटो-रिज़्यूम (सटीक स्क्रॉल + सवाल याद) · उत्तर छुपाएँ अभ्यास · आवाज़ नोट (voice_notes.js) · हिंदी SVG चित्र -->
+<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v117, 28 Dec 2026, Antigravity)
+     100% ऑफ़लाइन (data/ncert_ss_books.js) · पिक्सेल-एग्ज़ैक्ट PDF-ट्विन पढ़ाई मोड (1 पतली पट्टी, 0 कार्ड फुटर,
+     2 सवाल/स्क्रीन घनत्व) + दाएँ कोने 1-टैप ✓ ज़रूरी टिक + साइलेंट ऑटो-रिज़्यूम + टेस्ट मोड -->
 <style>
   *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100dvh;
     background: #DCE5EE; color: #0F172A;
     font-family: Arial, "Noto Sans Devanagari", "Nirmala UI", sans-serif;
-    overflow: hidden; font-size: 17px; line-height: 1.56;
+    overflow: hidden; font-size: 14px; line-height: 1.48;
   }
   .wrap { position: fixed; inset: 0; display: flex; justify-content: center; }
   .shell {
@@ -28,9 +28,9 @@
     .wrap { padding: 10px 0; }
     .shell { max-width: 460px; border-radius: 26px; border: 5px solid #263238; box-shadow: 0 18px 42px rgba(15,23,42,.24); }
   }
-  .shell.fs-sm { font-size: 15px; }
-  .shell.fs-md { font-size: 17px; }
-  .shell.fs-lg { font-size: 19.5px; }
+  .shell.fs-sm { font-size: 13px; }
+  .shell.fs-md { font-size: 14px; }
+  .shell.fs-lg { font-size: 16.5px; }
 
   /* Reading Themes: Crisp White Light (PDF default), Sepia Paper, Dark Night */
   .shell.th-sepia { background: #F7F0DF; color: #2B2118; }
@@ -45,99 +45,81 @@
   .th-dark button:focus-visible, .th-dark a:focus-visible { outline-color: #93C5FD; }
   button:active:not(:disabled) { transform: scale(.982); }
 
-  /* Compact Single-Row Top Header */
+  /* Single Slim Top Bar (<= 44px total height, 0 extra toolbars!) */
   .hd {
-    display: flex; align-items: center; gap: 5px; padding: 8px 8px;
-    background: #142C66; color: #FFFFFF; flex: none; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 5px;
+    padding: 5px 7px; min-height: 42px;
+    background: #0D1F44; color: #FFFFFF; flex: none; z-index: 10;
   }
   .th-sepia .hd { background: #4A3520; }
   .th-dark .hd { background: #0C1326; border-bottom: 1px solid #27324A; }
   .hd-ttl {
-    font-weight: 900; font-size: 14.5px; flex: 1; min-width: 0;
+    font-weight: 900; font-size: 14px; flex: 1; min-width: 0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  .hd-r { display: flex; align-items: center; gap: 5px; flex: none; }
   .hb {
-    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.32);
-    border-radius: 9px; padding: 5px 8px; min-height: 36px;
-    font-weight: 800; font-size: 13px; color: #FFFFFF; text-decoration: none;
+    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+    border-radius: 8px; padding: 4px 7px; min-height: 32px;
+    font-weight: 800; font-size: 12px; color: #FFFFFF; text-decoration: none;
     white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; flex: none;
   }
+  .hb.ico { padding: 4px 8px; min-width: 34px; justify-content: center; }
+  .hb.on { background: #16A34A; border-color: #86EFAC; color: #FFFFFF; }
 
-  /* Thin Reading Progress Hairline */
-  .rprog { height: 3.5px; background: rgba(20,44,102,.14); flex: none; position: relative; }
+  /* Compact Mode Switch inside Single Header */
+  .mseg {
+    display: flex; background: rgba(255,255,255,.14); border-radius: 9px; padding: 2px; gap: 2px; flex: none;
+  }
+  .mbtn {
+    border: none; background: transparent; color: #E2E8F0; border-radius: 7px;
+    padding: 4px 8px; font-size: 12px; font-weight: 900; min-height: 28px; white-space: nowrap;
+  }
+  .mbtn.on { background: #FFFFFF; color: #0D1F44; box-shadow: 0 1px 3px rgba(0,0,0,.22); }
+  .th-sepia .mbtn.on { background: #FFFDF7; color: #4A3520; }
+  .th-dark .mbtn.on { background: #2563EB; color: #FFFFFF; }
+
+  /* Ultra-Thin 3px Reading Progress Hairline */
+  .rprog { height: 3px; background: rgba(13,31,68,.12); flex: none; position: relative; }
   .th-dark .rprog { background: #1E293B; }
   .rprog > i { display: block; height: 100%; background: linear-gradient(90deg, #F59E0B, #16A34A); width: 0%; transition: width .2s ease; }
 
-  /* Compact Study Control Strip */
-  .tbar {
-    display: flex; align-items: center; gap: 6px; padding: 6px 8px;
-    background: #FFFFFF; border-bottom: 1px solid #DCE4F0; flex: none;
-  }
-  .th-sepia .tbar { background: #EFE4CA; border-color: #D8C7A0; }
-  .th-dark .tbar { background: #1B202C; border-color: #2C3448; }
-  .mseg {
-    display: flex; background: #E9EEF7; border-radius: 10px; padding: 2px; gap: 2px; flex: none;
-  }
-  .th-sepia .mseg { background: #DFD1B0; }
-  .th-dark .mseg { background: #0F131D; }
-  .mbtn {
-    border: none; background: transparent; color: #334155; border-radius: 8px;
-    padding: 5px 10px; font-size: 13.5px; font-weight: 900; min-height: 36px; white-space: nowrap;
-  }
-  .th-dark .mbtn { color: #CBD5E1; }
-  .mbtn.on { background: #142C66; color: #FFFFFF; box-shadow: 0 1px 4px rgba(15,23,42,.2); }
-  .th-sepia .mbtn.on { background: #5C3D1E; color: #FFFDF7; }
-  .th-dark .mbtn.on { background: #2563EB; color: #FFFFFF; }
-  .tpill {
-    border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #1E293B;
-    border-radius: 9px; padding: 5px 10px; font-size: 13px; font-weight: 800;
-    min-height: 36px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
-  }
-  .th-sepia .tpill { background: #FAF3E2; border-color: #CEBA90; color: #3B2B1A; }
-  .th-dark .tpill { background: #232A3A; border-color: #39445E; color: #E2E8F0; }
-  .tpill.hide-on { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; }
-  .th-dark .tpill.hide-on { background: #172540; border-color: #60A5FA; color: #DBEAFE; }
-  .tbar-r { display: flex; align-items: center; gap: 5px; margin-left: auto; min-width: 0; }
-
-  /* Re-Hide Strip (Shows ONLY when Hide-Answers ON and >= 1 answer opened) */
+  /* Slim Bar ONLY when Hide-Answers self-test mode is explicitly enabled */
   .rehide-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 6px 10px; background: #EFF6FF; border-bottom: 1.5px solid #93C5FD; flex: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 5px 10px; background: #EFF6FF; border-bottom: 1px solid #93C5FD; flex: none;
   }
   .th-sepia .rehide-bar { background: #F4E7C8; border-color: #C79A52; }
   .th-dark .rehide-bar { background: #15223B; border-color: #2563EB; }
-  .rehide-txt { font-size: 12.5px; font-weight: 800; color: #1E3A8A; }
+  .rehide-txt { font-size: 12px; font-weight: 800; color: #1E3A8A; }
   .th-sepia .rehide-txt { color: #5C3D1E; }
   .th-dark .rehide-txt { color: #BFDBFE; }
+  .rehide-acts { display: flex; align-items: center; gap: 5px; flex: none; }
   .rehide-btn {
-    border: none; background: #1D4ED8; color: #FFFFFF; border-radius: 9px;
-    padding: 5px 11px; min-height: 34px; font-size: 12.5px; font-weight: 900;
-    white-space: nowrap; flex: none;
+    border: none; background: #1D4ED8; color: #FFFFFF; border-radius: 8px;
+    padding: 4px 9px; min-height: 30px; font-size: 11.5px; font-weight: 900; white-space: nowrap;
   }
-  .th-sepia .rehide-btn { background: #78350F; color: #FFFBEB; }
-  .th-dark .rehide-btn { background: #2563EB; color: #FFFFFF; }
+  .rehide-btn.sec { background: #FFFFFF; color: #1E3A8A; border: 1px solid #93C5FD; }
+  .th-dark .rehide-btn.sec { background: #1E293B; color: #DBEAFE; border-color: #3B82F6; }
 
-  /* Scrollable Main Body — Crisp Editorial White Canvas */
-  .body { flex: 1; min-height: 0; padding: 11px 12px 28px; }
+  /* Scrollable Main Body — Crisp Editorial White Canvas (PDF Scale) */
+  .body { flex: 1; min-height: 0; padding: 8px 11px 22px; }
   #testBody { touch-action: pan-y; }
 
-  /* Search + Horizontal Snap Filter Chips */
-  .srch-wrap {
-    display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+  /* Active Filter Banner (only when viewing Ticked or Difficult subset) */
+  .flt-ban {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #ECFDF5; border: 1px solid #86EFAC; color: #065F46;
+    border-radius: 10px; padding: 6px 10px; margin-bottom: 9px; font-size: 12.5px; font-weight: 800;
   }
-  .srch-inp {
-    flex: 1; min-width: 0; border: 1.5px solid #CBD5E1; border-radius: 11px;
-    padding: 8px 11px; font: inherit; font-size: 14.5px; font-weight: 700;
-    background: #FFFFFF; color: #0F172A;
+  .th-dark .flt-ban { background: #0E2F23; border-color: #10B981; color: #A7F3D0; }
+  .flt-clr {
+    border: 1px solid #16A34A; background: #FFFFFF; color: #15803D;
+    border-radius: 7px; padding: 3px 9px; min-height: 28px; font-size: 12px; font-weight: 900; white-space: nowrap;
   }
-  .th-sepia .srch-inp { background: #FDF9EE; border-color: #CBB78C; color: #2B2118; }
-  .th-dark .srch-inp { background: #1E2432; border-color: #364158; color: #F1F5F9; }
-  .srch-clr {
-    border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #475569;
-    border-radius: 10px; padding: 7px 10px; font-size: 13px; font-weight: 800; min-height: 38px;
-  }
-  .th-dark .srch-clr { background: #232A3A; border-color: #39445E; color: #CBD5E1; }
+  .th-dark .flt-clr { background: #133522; color: #DCFCE7; border-color: #22C55E; }
 
+  /* Shelf Subject Chips */
   .chips {
     display: flex; gap: 6px; overflow-x: auto; padding: 2px 1px 10px;
     scroll-snap-type: x proximity; scrollbar-width: none;
@@ -153,47 +135,46 @@
   .chip.on { background: #0D1F44; border-color: #0D1F44; color: #FFFFFF; }
   .th-sepia .chip.on { background: #5C3D1E; border-color: #5C3D1E; color: #FFFDF7; }
   .th-dark .chip.on { background: #2563EB; border-color: #60A5FA; color: #FFFFFF; }
-  .chip.gold.on { background: #B45309; border-color: #F59E0B; color: #FFFFFF; }
 
   /* Royal Navy Cover Card (PDF Page 1 Exact Twin) */
   .cov {
-    background: linear-gradient(155deg, #0B1E47, #1A3A7A); color: #FFFFFF;
-    border-radius: 18px; padding: 18px 16px 16px; margin-bottom: 16px;
+    background: linear-gradient(155deg, #0D1E4C, #1A3A7A); color: #FFFFFF;
+    border-radius: 16px; padding: 18px 15px; margin-bottom: 12px;
   }
   .th-sepia .cov { background: linear-gradient(155deg, #4A3219, #694927); }
-  .cov-k { font-size: 12.5px; font-weight: 800; color: #FCD34D; letter-spacing: .15px; }
-  .cov-t { font-size: 25px; font-weight: 900; margin: 4px 0 5px; line-height: 1.22; color: #FFFFFF; }
-  .cov-s { font-size: 13px; font-weight: 700; color: #F1F5F9; line-height: 1.48; }
+  .cov-k { font-size: 12px; font-weight: 800; color: #FCD34D; letter-spacing: .15px; }
+  .cov-t { font-size: 24px; font-weight: 900; margin: 4px 0 5px; line-height: 1.22; color: #FFFFFF; }
+  .cov-s { font-size: 13px; font-weight: 700; color: #F1F5F9; line-height: 1.46; }
   .cov-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 13px 0; }
   .cov-st {
-    background: rgba(255,255,255,.11); border-radius: 12px; padding: 10px 9px;
+    background: rgba(255,255,255,.11); border-radius: 11px; padding: 9px 9px;
   }
-  .cov-st b { display: block; font-size: 21px; font-weight: 900; color: #FCD34D; line-height: 1.15; }
+  .cov-st b { display: block; font-size: 22px; font-weight: 900; color: #FCD34D; line-height: 1.15; }
   .cov-st span { display: block; font-size: 11px; font-weight: 700; color: #E2E8F0; margin-top: 3px; line-height: 1.32; }
   .rev-box {
-    background: rgba(255,255,255,.11); border-radius: 12px; padding: 10px 11px;
+    background: rgba(255,255,255,.11); border-radius: 11px; padding: 9px 11px;
   }
-  .rev-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-  .rev-lbl { font-size: 12px; font-weight: 800; color: #F8FAFC; margin-right: 2px; }
+  .rev-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .rev-lbl { font-size: 11.8px; font-weight: 800; color: #F8FAFC; margin-right: 2px; }
   .rev-ck {
     border: none; background: transparent; color: #FFFFFF;
-    padding: 3px 4px; font-size: 12px; font-weight: 800; min-height: 30px;
-    display: inline-flex; align-items: center; gap: 4px; border-radius: 7px;
+    padding: 2px 4px; font-size: 11.8px; font-weight: 800; min-height: 28px;
+    display: inline-flex; align-items: center; gap: 4px; border-radius: 6px;
   }
   .rev-sq {
-    width: 17px; height: 17px; border-radius: 4px; border: 1.6px solid rgba(255,255,255,.78);
+    width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid rgba(255,255,255,.78);
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 900; line-height: 1;
+    font-size: 10.5px; font-weight: 900; line-height: 1;
   }
   .rev-ck.on .rev-sq { background: #16A34A; border-color: #86EFAC; color: #FFFFFF; }
   .rev-help {
-    margin-top: 8px; font-size: 12px; font-weight: 700; color: #E2E8F0; line-height: 1.48;
+    margin-top: 7px; font-size: 11.8px; font-weight: 700; color: #E2E8F0; line-height: 1.46;
   }
   .cov-foot {
-    margin-top: 11px; font-size: 11.5px; color: #E2E8F0; font-weight: 700; line-height: 1.5;
+    margin-top: 10px; font-size: 11.2px; color: #E2E8F0; font-weight: 700; line-height: 1.48;
   }
 
-  /* Resume Banner */
+  /* Resume Banner (Shelf view) */
   .res-ban {
     display: flex; align-items: center; justify-content: space-between; gap: 9px;
     width: 100%; text-align: left; background: #FEF3C7; border: 1.5px solid #F59E0B;
@@ -202,31 +183,29 @@
   .th-dark .res-ban { background: #332711; border-color: #D97706; color: #FEF3C7; }
   .res-go { flex: none; background: #D97706; color: #FFFFFF; border-radius: 9px; padding: 7px 10px; font-weight: 900; font-size: 13px; white-space: nowrap; }
 
-  /* Section Ribbons (PDF Pages 2 & 33 Exact Twin) */
+  /* Section Ribbons (PDF Page 2 & 33 Pixel-Exact — 1 Single Line at 360px!) */
   .part-hdr {
-    background: #0D1F44; color: #FCD34D; border-radius: 11px;
-    padding: 11px 14px; font-size: 15.5px; font-weight: 900; margin: 16px 0 11px; line-height: 1.35;
+    background: #0D1F44; color: #FCD34D; border-radius: 10px;
+    padding: 9px 12px; font-size: 13.5px; font-weight: 900; line-height: 1.3; margin: 10px 0 8px;
   }
   .part-hdr.p2 { background: #7C2D12; color: #FFFFFF; }
   .sec-hdr {
-    background: #FFFDF0; border-left: 5px solid #F59E0B; color: #1E3A8A;
-    border-radius: 8px; padding: 9px 12px; font-size: 15px; font-weight: 900; margin: 14px 0 11px;
+    background: #FFFDF0; border-left: 4px solid #F59E0B; color: #1E3A8A;
+    border-radius: 6px; padding: 5px 10px; font-size: 13px; font-weight: 900; line-height: 1.3; margin: 8px 0 8px;
   }
   .th-sepia .sec-hdr { background: #EFE4CA; border-left-color: #B45309; color: #4A3219; }
   .th-dark .sec-hdr { background: #1D2436; border-left-color: #F59E0B; color: #FDE68A; }
 
-  /* Question Card (PDF Pages 2–35 Exact Editorial Twin) */
+  /* Question Card (PDF Page 2 Exact Scale — 2 Full Qs per 360x800 Screen!) */
   .qcard {
-    background: #FFFFFF; border: 1.5px dashed #CBD5E1; border-radius: 16px;
-    padding: 14px 14px 11px; margin-bottom: 14px; position: relative;
-    box-shadow: none; transition: border-color .2s ease;
+    background: #FFFFFF; border: 1.25px dashed #CBD5E1; border-radius: 13px;
+    padding: 9px 11px; margin-bottom: 10px; position: relative;
+    box-shadow: none; transition: border-color .15s ease;
   }
   .th-sepia .qcard { background: #FDF9EE; border-color: #D1BE94; }
   .th-dark .qcard { background: #1B202C; border-color: #334155; }
   .qcard.is-bm { border-color: #86EFAC; }
   .th-dark .qcard.is-bm { border-color: #22C55E; }
-  .qcard.is-pin { border: 2px solid #059669; }
-  .th-dark .qcard.is-pin { border-color: #10B981; }
   @media (prefers-reduced-motion: no-preference) {
     .qcard.pulse { animation: ncPulse 1.1s ease-out 2; }
     .q-in-next { animation: ncSlideL 170ms ease-out both; }
@@ -236,45 +215,41 @@
   @keyframes ncSlideL { from { opacity: .65; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
   @keyframes ncSlideR { from { opacity: .65; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
 
-  .pin-ribbon {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: #ECFDF5; border: 1px solid #34D399; color: #065F46;
-    font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 99px; margin-bottom: 8px;
-  }
-  .th-dark .pin-ribbon { background: #0E2F23; border-color: #10B981; color: #A7F3D0; }
-
-  .qtop { display: flex; align-items: flex-start; gap: 8px; }
+  .qtop { display: flex; align-items: flex-start; gap: 4px; }
   .qnum {
-    display: inline-block; background: #F59E0B; color: #111827;
-    font-size: 12.5px; font-weight: 900; padding: 2px 8px; border-radius: 6px;
-    margin-right: 7px; vertical-align: 1px; line-height: 1.35;
+    display: inline-block; vertical-align: 1px; margin-right: 6px;
+    background: #F59E0B; color: #111827; font-size: .785em; font-weight: 900;
+    padding: 1.5px 7px; border-radius: 5px; line-height: 1.3;
   }
   .qnum.p2 { background: #8B3A0E; color: #FFFFFF; }
-  .qtxt { font-weight: 800; font-size: 1.02em; line-height: 1.48; flex: 1; min-width: 0; white-space: pre-wrap; color: #0F172A; }
+  .qtxt {
+    font-size: 1em; font-weight: 800; line-height: 1.38; flex: 1; min-width: 0;
+    white-space: pre-wrap; color: #0F172A;
+  }
   .th-sepia .qtxt { color: #2B2118; }
   .th-dark .qtxt { color: #F8FAFC; }
 
-  /* Top-Right 1-Tap IMP Tick Box (38x38 tap hit-area, crisp 26x26 PDF square) */
-  .qtick {
-    flex: none; width: 38px; height: 38px; margin: -5px -5px 0 0; padding: 0;
+  /* Top-Right 1-Tap IMP Tick Box (Exact 21x21 PDF square inside 36x36 invisible tap zone) */
+  .qchk {
+    flex: none; width: 36px; height: 36px; margin: -7px -6px -7px 4px; padding: 0;
     border: none; background: transparent;
     display: inline-flex; align-items: center; justify-content: center;
   }
-  .qtick-box {
-    width: 26px; height: 26px; border-radius: 7px;
-    border: 1.8px solid #94A3B8; background: #FFFFFF; color: transparent;
-    font-weight: 900; font-size: 16px; line-height: 1;
+  .qchk-box {
+    width: 21px; height: 21px; border-radius: 5px;
+    border: 1.6px solid #94A3B8; background: #FFFFFF; color: transparent;
+    font-size: 13px; font-weight: 900; line-height: 1;
     display: inline-flex; align-items: center; justify-content: center;
     transition: background .15s ease, border-color .15s ease;
   }
-  .th-sepia .qtick-box { background: #FAF3E2; border-color: #A89368; }
-  .th-dark .qtick-box { background: #232A3A; border-color: #64748B; }
-  .qtick.on .qtick-box { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
-  .th-dark .qtick.on .qtick-box { background: #22C55E; border-color: #22C55E; color: #052E16; }
+  .th-sepia .qchk-box { background: #FAF3E2; border-color: #A89368; }
+  .th-dark .qchk-box { background: #232A3A; border-color: #64748B; }
+  .qchk.on .qchk-box { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .th-dark .qchk.on .qchk-box { background: #22C55E; border-color: #22C55E; color: #052E16; }
 
-  /* Exam & Topic Badges */
-  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 9px; }
-  .tg { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; line-height: 1.4; }
+  /* Exam & Topic Badges (PDF Page 2 Exact Scale) */
+  .tags { display: flex; gap: 5px; flex-wrap: wrap; margin: 5px 0 5px; }
+  .tg { font-size: .75em; font-weight: 800; padding: 1.5px 7px; border-radius: 4px; line-height: 1.35; }
   .tg.tp { background: #E8EEF5; color: #334155; }
   .th-sepia .tg.tp { background: #E6D8B8; color: #4A3219; }
   .th-dark .tg.tp { background: #2D364A; color: #CBD5E1; }
@@ -282,29 +257,33 @@
   .tg.pyq { background: #7C1D1D; color: #FFFFFF; }
   .tg.out { background: #047857; color: #FFFFFF; }
 
-  /* Options Grid — PDF Box-Less Default (.opts.plain) + Interactive Cards (HideAns/Test) */
-  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 6px 0 10px; }
+  /* Options Grid — Box-Less PDF Default (.opts.plain) + Interactive Cards (HideAns/Test) */
+  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 5px 0 8px; }
   .opts.one { grid-template-columns: 1fr; }
-  .opts.plain { gap: 6px 10px; margin: 4px 0 10px; }
+  .opts.plain { gap: 4px 10px; margin: 3px 0 6px; }
   .op {
-    display: flex; align-items: flex-start; gap: 7px; width: 100%; text-align: left;
-    background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 10px;
-    padding: 8px 9px; font-size: .95em; font-weight: 700; color: inherit; line-height: 1.42;
+    display: flex; align-items: flex-start; gap: 6px; width: 100%; text-align: left;
+    background: #F8FAFC; border: 1.4px solid #CBD5E1; border-radius: 9px;
+    padding: 7px 8px; font-size: .964em; font-weight: 600; color: inherit; line-height: 1.38;
   }
   .th-sepia .op { background: #F7EFE0; border-color: #D2C098; }
   .th-dark .op { background: #232A3A; border-color: #39445E; color: #F1F5F9; }
   .op b {
-    flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #334155;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
+    flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.3px solid #334155;
+    display: inline-flex; align-items: center; justify-content: center; font-size: .76em; font-weight: 800;
     margin-top: 1px;
   }
   .th-dark .op b { border-color: #94A3B8; }
   .opts.plain .op {
-    background: transparent; border: none; border-radius: 6px; padding: 3px 2px;
-    gap: 8px; cursor: default; font-weight: 600;
+    background: transparent; border: none; border-radius: 0; padding: 1.5px 0;
+    gap: 6px; font-weight: 400; color: #1E293B; line-height: 1.35;
   }
-  .opts.plain .op:active { transform: none; }
-  .opts.plain .op b { background: transparent; color: #0F172A; }
+  .th-sepia .opts.plain .op { color: #2B2118; }
+  .th-dark .opts.plain .op { color: #E2E8F0; }
+  .opts.plain .op b {
+    width: 19px; height: 19px; font-size: .76em; font-weight: 700;
+    border: 1.25px solid #334155; background: transparent; color: #1E293B;
+  }
   .th-sepia .opts.plain .op b { color: #2B2118; border-color: #5C4934; }
   .th-dark .opts.plain .op b { color: #F1F5F9; border-color: #94A3B8; }
   .op.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
@@ -318,73 +297,51 @@
 
   /* Iconic PDF Butter-Yellow Answer Pill */
   .ans-bar {
-    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
-    background: #FFF9DB; border: 1.5px solid #EAB308; border-radius: 20px;
-    padding: 7px 12px; margin: 10px 0 10px; color: #111827; font-weight: 900; font-size: .96em;
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    background: #FFF9DB; border: 1.3px solid #EAB308; border-radius: 16px;
+    padding: 4px 10px; margin: 4px 0 6px; color: #111827; font-weight: 800; font-size: .964em; line-height: 1.35;
   }
   .th-dark .ans-bar { background: #2D250E; border-color: #CA8A04; color: #FEF08A; }
   .ans-bar.ans-ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
   .ans-bar.ans-bad { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
   .th-dark .ans-bar.ans-ok { background: #133522; border-color: #22C55E; color: #DCFCE7; }
   .th-dark .ans-bar.ans-bad { background: #3E1818; border-color: #EF4444; color: #FEE2E2; }
-  .ans-lbl { background: #111827; color: #FEF08A; border-radius: 99px; padding: 2px 10px; font-size: 12px; font-weight: 900; flex: none; }
+  .ans-lbl {
+    background: #111827; color: #FEF08A; border-radius: 999px;
+    padding: 1.5px 8px; font-size: .78em; font-weight: 900; flex: none;
+  }
   .th-dark .ans-lbl { background: #F59E0B; color: #111827; }
-  .ans-bar.ans-ok .ans-lbl { background: #FFFFFF; color: #15803D; border: 1.5px solid #16A34A; }
-  .ans-bar.ans-bad .ans-lbl { background: #FFFFFF; color: #B91C1C; border: 1.5px solid #DC2626; }
+  .ans-bar.ans-ok .ans-lbl { background: #FFFFFF; color: #15803D; border: 1.3px solid #16A34A; }
+  .ans-bar.ans-bad .ans-lbl { background: #FFFFFF; color: #B91C1C; border: 1.3px solid #DC2626; }
   .th-dark .ans-bar.ans-ok .ans-lbl { background: #0B2216; color: #86EFAC; border: 1px solid #22C55E; }
   .th-dark .ans-bar.ans-bad .ans-lbl { background: #260E0E; color: #FCA5A5; border: 1px solid #EF4444; }
   .ans-peek {
     width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
-    background: #EFF6FF; border: 1.5px dashed #3B82F6; color: #1E40AF; min-height: 42px;
-    border-radius: 12px; padding: 9px 12px; margin-bottom: 9px; font-weight: 900; font-size: 14px;
+    background: #EFF6FF; border: 1.4px dashed #3B82F6; color: #1E40AF; min-height: 38px;
+    border-radius: 10px; padding: 7px 10px; margin-bottom: 4px; font-weight: 900; font-size: .92em;
   }
   .th-dark .ans-peek { background: #172540; border-color: #60A5FA; color: #BFDBFE; }
 
-  /* Borderless Soft Explanation Card (PDF Exact Twin) */
+  /* Borderless Soft Explanation Card (PDF Page 2 Exact Twin) */
   .exp {
-    background: #F8FAFC; border: none; border-radius: 10px;
-    padding: 11px 12px; font-size: .93em; line-height: 1.58;
-    display: flex; flex-direction: column; gap: 6px;
+    background: #F8FAFC; border: none; border-radius: 8px;
+    padding: 7px 10px; font-size: .905em; line-height: 1.48; font-weight: 400; color: #1E293B;
+    display: flex; flex-direction: column; gap: 4px;
   }
-  .th-sepia .exp { background: #EFE6CE; }
-  .th-dark .exp { background: #141925; }
-  .e-stmt { font-weight: 800; }
-  .e-ncert { color: #0F172A; }
-  .th-sepia .e-ncert { color: #2B2118; }
-  .th-dark .e-ncert { color: #E2E8F0; }
-  .e-ncert b { color: #1D4ED8; }
+  .th-sepia .exp { background: #EFE6CE; color: #2B2118; }
+  .th-dark .exp { background: #141925; color: #E2E8F0; }
+  .e-stmt { font-weight: 600; }
+  .e-ncert b { color: #1D4ED8; font-weight: 700; }
   .th-dark .e-ncert b { color: #93C5FD; }
-  .e-near b { color: #B91C1C; }
+  .e-near b { color: #991B1B; font-weight: 700; }
   .th-dark .e-near b { color: #FCA5A5; }
-  .e-out { color: #047857; font-weight: 700; }
-  .th-dark .e-out { color: #6EE7B7; }
-
-  /* CSS Custom Highlight API for Live Search (Modern Web Guidance) */
-  ::highlight(ncert-search) { background-color: #F97316; color: #FFFFFF; text-decoration: underline; }
-  mark.srch-fb { background: #F97316; color: #FFFFFF; border-radius: 3px; padding: 0 2px; }
-
-  /* Whisper-Quiet Minimal Card Footer in Read Mode */
-  .qacts-min {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    margin-top: 9px; padding-top: 7px; border-top: 1px solid #F1F5F9;
-  }
-  .th-sepia .qacts-min { border-color: #E7D9B8; }
-  .th-dark .qacts-min { border-color: #252D3F; }
-  .qg {
-    border: 1px solid transparent; background: transparent; color: #64748B;
-    border-radius: 99px; padding: 4px 10px; min-height: 34px;
-    font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-  }
-  .th-sepia .qg { color: #6E583D; }
-  .th-dark .qg { color: #94A3B8; }
-  .qg.pin-on { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
-  .qg.vn-has { background: #F5F3FF; border-color: #C4B5FD; color: #5B21B6; }
-  .th-dark .qg.pin-on { background: #0E2F23; border-color: #10B981; color: #A7F3D0; }
-  .th-dark .qg.vn-has { background: #261D3D; border-color: #A78BFA; color: #DDD6FE; }
+  .e-out { color: #065F46; font-weight: 400; }
+  .e-out b { color: #047857; font-weight: 700; }
+  .th-dark .e-out, .th-dark .e-out b { color: #6EE7B7; }
 
   /* Test Mode Clean 1-Row Action Bar */
   .qacts {
-    display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 9px;
+    display: flex; align-items: center; gap: 6px; margin-top: 9px; padding-top: 8px;
     border-top: 1px solid #E2E8F0; flex-wrap: wrap;
   }
   .th-sepia .qacts { border-color: #DFCFA8; }
@@ -398,64 +355,39 @@
   .th-sepia .qa { background: #F5EBD4; border-color: #CEBA90; color: #3B2B1A; }
   .th-dark .qa { background: #232A3A; border-color: #39445E; color: #CBD5E1; }
   .qa.bm-on { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
-  .qa.pin-on { background: #ECFDF5; border-color: #10B981; color: #065F46; }
   .th-dark .qa.bm-on { background: #133522; border-color: #22C55E; color: #DCFCE7; }
-  .th-dark .qa.pin-on { background: #0E2F23; border-color: #10B981; color: #A7F3D0; }
 
   /* Borderless Editorial Hindi SVG Diagrams (PDF Pages 8, 14, 29 Exact Twin) */
   .fig-card {
     background: transparent; border: none; border-radius: 0;
-    padding: 0; margin: 14px 0 16px; box-shadow: none;
+    padding: 0; margin: 10px 0 12px; box-shadow: none;
   }
-  .fig-svg { width: 100%; height: auto; display: block; border-radius: 14px; }
-  .fig-foot {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    flex-wrap: wrap; margin-top: 8px;
-  }
-  .fig-cap { font-size: 13px; font-weight: 800; color: #334155; text-align: center; line-height: 1.42; }
+  .fig-svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+  .fig-svg.zoomable { cursor: pointer; }
+  .fig-cap { font-size: 12.2px; font-weight: 800; color: #334155; text-align: center; margin-top: 6px; line-height: 1.38; }
   .th-sepia .fig-cap { color: #4A3219; }
   .th-dark .fig-cap { color: #CBD5E1; }
-  .fig-zm {
-    border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155;
-    border-radius: 99px; padding: 3px 10px; min-height: 28px; font-size: 11.5px; font-weight: 800;
-    white-space: nowrap; flex: none;
-  }
-  .th-sepia .fig-zm { background: #EFE4CA; border-color: #CEBA90; color: #4A3219; }
-  .th-dark .fig-zm { background: #232A3A; border-color: #475569; color: #CBD5E1; }
-
-  /* Interactive Planet Explorer Strip inside Solar System Figure */
-  .pl-pills { display: flex; gap: 5px; overflow-x: auto; padding: 8px 1px 2px; scroll-snap-type: x proximity; scrollbar-width: none; }
-  .pl-pills::-webkit-scrollbar { display: none; }
-  .pl-btn {
-    flex: none; scroll-snap-align: start; border: 1.5px solid #334155;
-    background: #0F172A; color: #F8FAFC; border-radius: 99px;
-    padding: 4px 10px; font-size: 12px; font-weight: 800; min-height: 31px;
-    display: inline-flex; align-items: center; gap: 5px;
-  }
-  .pl-btn i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
-  .pl-btn.on { background: #F59E0B; border-color: #FEF08A; color: #1C1917; }
-  .pl-btn.on i { box-shadow: 0 0 0 1.5px #1C1917; }
   .pl-info {
-    margin-top: 8px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 12px;
-    padding: 9px 11px; font-size: 13.5px; line-height: 1.48; color: #0F172A;
+    margin-top: 7px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px;
+    padding: 8px 10px; font-size: 12.8px; line-height: 1.44; color: #0F172A;
   }
   .th-sepia .pl-info { background: #EFE4CA; border-color: #CEBA90; color: #2B2118; }
   .th-dark .pl-info { background: #16233B; border-color: #3B82F6; color: #E2E8F0; }
-  .pl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 10px; margin: 5px 0; font-size: 12.5px; }
+  .pl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 10px; margin: 4px 0; font-size: 12px; }
 
-  /* Editorial Fact Tables (PDF Pages 19 & 24 — Crisp White Cells) */
+  /* Editorial Fact Tables (PDF Pages 19 & 24 — Pure White Cells) */
   .ftab-card {
-    background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 12px;
-    overflow: hidden; margin: 14px 0 16px; box-shadow: none;
+    background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 11px;
+    overflow: hidden; margin: 11px 0 12px; box-shadow: none;
   }
   .th-sepia .ftab-card { background: #FDF9EE; border-color: #CEBA90; }
   .th-dark .ftab-card { background: #1B202C; border-color: #334155; }
-  .ftab-hd { padding: 10px 13px; font-weight: 900; font-size: 15px; color: #FFFFFF; background: #1D4ED8; }
+  .ftab-hd { padding: 8px 11px; font-weight: 900; font-size: 13.5px; color: #FFFFFF; background: #1D4ED8; }
   .ftab-hd.slate { background: #334155; }
   .twrap { overflow-x: auto; max-width: 100%; }
-  table.ntab { width: 100%; border-collapse: collapse; font-size: .9em; }
+  table.ntab { width: 100%; border-collapse: collapse; font-size: 12.8px; }
   table.ntab th, table.ntab td {
-    padding: 8px 10px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: top; line-height: 1.42;
+    padding: 6.5px 9px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: top; line-height: 1.38;
   }
   .th-sepia table.ntab th, .th-sepia table.ntab td { border-color: #DFCFA8; }
   .th-dark table.ntab th, .th-dark table.ntab td { border-color: #2C354B; }
@@ -465,12 +397,12 @@
   .th-dark table.ntab tbody th { background: #1B202C; color: #F1F5F9; }
 
   /* GK Dabba (PDF Page 36 Exact Twin — Rounded Forest Header + Mint #ECFDF5 Left Col) */
-  .gk-sec { margin: 16px 0 18px; }
+  .gk-sec { margin: 12px 0 14px; }
   .gk-ban {
-    background: #065F46; color: #FFFFFF; border-radius: 12px;
-    padding: 11px 14px; font-size: 16px; font-weight: 900; line-height: 1.38; margin-bottom: 10px;
+    background: #065F46; color: #FFFFFF; border-radius: 11px;
+    padding: 9px 12px; font-size: 14.5px; font-weight: 900; line-height: 1.35; margin-bottom: 8px;
   }
-  table.ntab.gk-tab th, table.ntab.gk-tab td { border-bottom: 1.5px solid #A7F3D0; padding: 9px 10px; }
+  table.ntab.gk-tab th, table.ntab.gk-tab td { border-bottom: 1.3px solid #A7F3D0; padding: 7px 9px; font-size: 12.8px; }
   table.ntab.gk-tab tbody th { background: #ECFDF5; color: #0F172A; width: 41%; }
   table.ntab.gk-tab tbody td { background: #FFFFFF; }
   .th-sepia table.ntab.gk-tab tbody th { background: #E7EEDB; color: #2B2118; }
@@ -480,15 +412,22 @@
   .th-dark table.ntab.gk-tab tbody td { background: #14171F; color: #E2E8F0; }
   .th-dark table.ntab.gk-tab th, .th-dark table.ntab.gk-tab td { border-bottom-color: #1E4D3B; }
 
-  /* 1-Page Revision Table & Summary (PDF Pages 38 & 39 Exact Twin) */
-  .sum-sec { margin: 16px 0 16px; }
+  /* 1-Page Revision Table & Summary (PDF Pages 38 & 39 Crisp Compact Twin) */
+  .sum-sec { margin: 12px 0 14px; }
   .sum-ban {
-    background: #142C66; color: #FFFFFF; border-radius: 12px;
-    padding: 11px 14px; font-size: 16px; font-weight: 900; margin-bottom: 10px;
+    background: #142C66; color: #FFFFFF; border-radius: 11px;
+    padding: 9px 12px; font-size: 14.5px; font-weight: 900; margin-bottom: 8px;
   }
-  table.ntab.planet-tab thead th { background: #142C66; color: #FFFFFF; font-weight: 800; border-bottom: none; padding: 9px 8px; }
-  table.ntab.planet-tab th, table.ntab.planet-tab td { border-bottom: 1px solid #CBD5E1; padding: 8px 8px; font-size: .88em; }
-  table.ntab.planet-tab tbody th { width: auto; position: sticky; left: 0; z-index: 1; background: #FFFFFF; }
+  table.ntab.planet-tab { font-size: 11.8px; }
+  table.ntab.planet-tab thead th {
+    background: #142C66; color: #FFFFFF; font-weight: 800; border-bottom: none;
+    padding: 7px 6px; line-height: 1.28; font-size: 11.2px;
+  }
+  table.ntab.planet-tab th, table.ntab.planet-tab td {
+    border-bottom: 1px solid #CBD5E1; padding: 6px 6px; line-height: 1.32;
+  }
+  table.ntab.planet-tab tbody th { width: auto; white-space: nowrap; background: #FFFFFF; }
+  table.ntab.planet-tab tbody td:nth-child(2) { white-space: nowrap; }
   table.ntab.planet-tab tbody tr.outer-pl th,
   table.ntab.planet-tab tbody tr.outer-pl td { background: #FFFFFF; }
   table.ntab.planet-tab tbody tr.inner-pl th,
@@ -502,18 +441,18 @@
   .th-dark table.ntab.planet-tab tbody tr.inner-pl th,
   .th-dark table.ntab.planet-tab tbody tr.inner-pl td { background: #232015; }
   .th-dark table.ntab.planet-tab th, .th-dark table.ntab.planet-tab td { border-bottom-color: #2C354B; }
-  .sum-fn { padding: 10px 2px 10px; font-size: 12.5px; color: #475569; line-height: 1.5; }
+  .sum-fn { padding: 8px 2px 8px; font-size: 11.5px; color: #475569; line-height: 1.44; }
   .th-sepia .sum-fn { color: #5C4934; }
   .th-dark .sum-fn { color: #CBD5E1; }
-  .sum-pts { display: flex; flex-direction: column; gap: 7px; font-size: .95em; line-height: 1.55; margin-bottom: 14px; }
+  .sum-pts { display: flex; flex-direction: column; gap: 5px; font-size: 13px; line-height: 1.48; margin-bottom: 12px; }
   .sum-pt { padding: 1px 2px; }
   .next-box {
-    background: #FFFFFF; border: 1.5px solid #1E3A8A; border-radius: 13px;
-    padding: 12px 14px; margin-bottom: 14px; font-size: .93em;
+    background: #FFFFFF; border: 1.4px solid #1E3A8A; border-radius: 11px;
+    padding: 10px 12px; margin-bottom: 12px; font-size: 12.8px; line-height: 1.45;
   }
   .th-sepia .next-box { background: #FDF9EE; border-color: #78350F; }
   .th-dark .next-box { background: #151C2C; border-color: #3B82F6; }
-  .next-ttl { font-weight: 900; margin-bottom: 6px; color: #0F172A; }
+  .next-ttl { font-weight: 900; margin-bottom: 5px; color: #0F172A; }
   .th-sepia .next-ttl { color: #4A3219; }
   .th-dark .next-ttl { color: #93C5FD; }
   .t-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 6px; }
@@ -687,20 +626,18 @@ if (!st.pref) st.pref = { fs: 'md', th: 'light', hideAns: false };
 })();
 
 const OPT_L = ['क', 'ख', 'ग', 'घ'];
-const VALID_FILTERS = { all: 1, pyq: 1, htet: 1, bm: 1, wr: 1, sum: 1 };
+const VALID_FILTERS = { all: 1, bm: 1, wr: 1 };
 const ui = {
   view: 'shelf',       /* 'shelf' | 'chapter' */
   subFlt: 'geo',
   chId: null,
   mode: 'read',        /* 'read' | 'test' */
-  filter: 'all',       /* 'all'|'pyq'|'htet'|'bm'|'wr'|'sum' */
-  search: '',
+  filter: 'all',       /* 'all'|'bm'|'wr' */
   peeked: {},          /* qId -> { j: chosenIdx } | { peek: true } when hideAns is ON */
-  activePlanet: 'earth',
+  activePlanet: null,  /* planet id when user taps directly on Solar System SVG */
   testPool: 'all',     /* 'all'|'pyq'|'bm'|'wr' */
   testIds: null,       /* snapshotted session IDs so answering right never evicts mid-session */
-  testEnd: false,
-  openVnQid: null
+  testEnd: false
 };
 
 let scrollObs = null;
@@ -708,7 +645,7 @@ let scrollSaveTm = null;
 let toastTm = null;
 
 function flushReadScroll() {
-  if (ui.view !== 'chapter' || ui.mode !== 'read' || ui.filter !== 'all' || ui.search) return;
+  if (ui.view !== 'chapter' || ui.mode !== 'read' || ui.filter !== 'all') return;
   const ch = getChapter(ui.chId);
   const chBody = document.getElementById('chBody');
   if (!ch || !chBody) return;
@@ -866,33 +803,24 @@ function svgUniverse() {
 function figBlockHtml(ch, figKey, inModal) {
   if (figKey === 'saptarshi') {
     return '<div class="fig-card" id="' + (inModal ? '' : 'fig-saptarshi') + '">' +
-      svgSaptarshi() +
-      '<div class="fig-foot"><span class="fig-cap">चित्र: सप्तर्षि के दो संकेतक तारों (पीले) की सीध में ऊपर बढ़ो → ध्रुव तारा → उत्तर दिशा (NCERT पृ. 2)</span>' +
-      (!inModal ? '<button type="button" class="fig-zm" data-zoom-fig="saptarshi">🔍 बड़ा देखें</button>' : '') +
-      '</div></div>';
+      '<div' + (!inModal ? ' data-zoom-fig="saptarshi" style="cursor:pointer;" title="बड़ा देखने के लिए टैप करें"' : '') + '>' + svgSaptarshi() + '</div>' +
+      '<div class="fig-cap">चित्र: सप्तर्षि के दो संकेतक तारों (पीले) की सीध में ऊपर बढ़ो → ध्रुव तारा → उत्तर दिशा (NCERT पृ. 2)</div></div>';
   }
   if (figKey === 'solar_system') {
-    const pl = (ch.planets || []).find(x => x.id === ui.activePlanet) || (ch.planets && ch.planets[2]);
+    const pl = ui.activePlanet ? (ch.planets || []).find(x => x.id === ui.activePlanet) : null;
     return '<div class="fig-card" id="' + (inModal ? '' : 'fig-solar_system') + '">' +
       svgSolarSystem(ch, ui.activePlanet) +
-      '<div class="fig-foot"><span class="fig-cap">चित्र: सूर्य से दूरी के क्रम में आठ ग्रह (दूरियाँ NCERT चित्र 1.2 से)</span>' +
-      (!inModal ? '<button type="button" class="fig-zm" data-zoom-fig="solar_system">🔍 बड़ा देखें</button>' : '') +
-      '</div>' +
-      '<div class="pl-pills">' + (ch.planets || []).map(p =>
-        '<button type="button" class="pl-btn' + (p.id === ui.activePlanet ? ' on' : '') + '" data-pl="' + p.id + '"><i style="background:' + p.color + '"></i>' + esc(p.name) + '</button>'
-      ).join('') + '</div>' +
+      '<div class="fig-cap">चित्र: सूर्य से दूरी के क्रम में आठ ग्रह (दूरियाँ NCERT चित्र 1.2 से)</div>' +
       (pl ? '<div class="pl-info">' +
-        '<div style="font-weight:900;font-size:14.5px;">🪐 ' + esc(pl.name) + ' <span style="font-size:12px;font-weight:800;opacity:.8;">(' + esc(pl.grp) + ')</span></div>' +
+        '<div style="font-weight:900;font-size:13.5px;">🪐 ' + esc(pl.name) + ' <span style="font-size:11.5px;font-weight:800;opacity:.8;">(' + esc(pl.grp) + ')</span></div>' +
         '<div class="pl-grid"><div><b>सूर्य से दूरी:</b> ' + esc(pl.dist) + ' मि. किमी</div><div><b>परिक्रमा:</b> ' + esc(pl.rev) + '</div><div><b>घूर्णन:</b> ' + esc(pl.rot) + '</div><div><b>चंद्रमा:</b> ' + esc(pl.moons) + '</div></div>' +
         '<div><b>⭐ परीक्षा तथ्य:</b> ' + esc(pl.tip) + '</div></div>' : '') +
       '</div>';
   }
   if (figKey === 'universe') {
     return '<div class="fig-card" id="' + (inModal ? '' : 'fig-universe') + '">' +
-      svgUniverse() +
-      '<div class="fig-foot"><span class="fig-cap">चित्र: पृथ्वी → सौरमंडल → आकाशगंगा → ब्रह्मांड (NCERT पृ. 7 पर आधारित)</span>' +
-      (!inModal ? '<button type="button" class="fig-zm" data-zoom-fig="universe">🔍 बड़ा देखें</button>' : '') +
-      '</div></div>';
+      '<div' + (!inModal ? ' data-zoom-fig="universe" style="cursor:pointer;" title="बड़ा देखने के लिए टैप करें"' : '') + '>' + svgUniverse() + '</div>' +
+      '<div class="fig-cap">चित्र: पृथ्वी → सौरमंडल → आकाशगंगा → ब्रह्मांड (NCERT पृ. 7 पर आधारित)</div></div>';
   }
   return '';
 }
@@ -905,71 +833,18 @@ function factTableHtml(tblKey, tbl) {
     '</tbody></table></div></div>';
 }
 
-/* ===== Live Search Highlight using CSS Custom Highlight API + Fallback ===== */
-function applySearchHighlight(container, term) {
-  try { if (window.CSS && CSS.highlights) CSS.highlights.delete('ncert-search'); } catch (_) {}
-  if (!container) return;
-  /* Remove previous fallback marks if any */
-  container.querySelectorAll('mark.srch-fb').forEach(m => { m.replaceWith(document.createTextNode(m.textContent)); });
-  const q = (term || '').trim().toLowerCase();
-  if (!q) return;
-  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (n.parentElement && n.parentElement.closest('svg, script, style, button.qtick, button.qa, button.qg')) continue;
-    if (n.textContent && n.textContent.toLowerCase().indexOf(q) >= 0) nodes.push(n);
-  }
-  if (window.CSS && CSS.highlights && typeof Highlight === 'function') {
-    const ranges = [];
-    nodes.forEach(tn => {
-      const low = tn.textContent.toLowerCase();
-      let p = low.indexOf(q);
-      while (p >= 0) {
-        const r = new Range();
-        r.setStart(tn, p); r.setEnd(tn, p + q.length);
-        ranges.push(r);
-        p = low.indexOf(q, p + q.length);
-      }
-    });
-    if (ranges.length) CSS.highlights.set('ncert-search', new Highlight(...ranges));
-  } else {
-    nodes.forEach(tn => {
-      const txt = tn.textContent, low = txt.toLowerCase();
-      const frag = document.createDocumentFragment();
-      let last = 0, p = low.indexOf(q);
-      while (p >= 0) {
-        frag.append(txt.slice(last, p));
-        const mk = document.createElement('mark');
-        mk.className = 'srch-fb'; mk.textContent = txt.slice(p, p + q.length);
-        frag.append(mk);
-        last = p + q.length; p = low.indexOf(q, last);
-      }
-      frag.append(txt.slice(last));
-      tn.replaceWith(frag);
-    });
-  }
-}
-
 /* ===== Filtered Questions ===== */
-function filterQs(ch, flt, srch) {
+function filterQs(ch, flt) {
   const c = chSt(ch.id);
-  const qStr = (srch || '').trim().toLowerCase();
   return ch.qs.filter(q => {
-    if (flt === 'htet' && !q.htet) return false;
-    if (flt === 'pyq' && !((q.tags && q.tags.length) || q.part === 2)) return false;
     if (flt === 'bm' && !c.bm[q.id]) return false;
     if (flt === 'wr' && !c.wr[q.id]) return false;
-    if (qStr) {
-      const hay = [q.num, qBadgeNum(q), q.topic, q.q, ...(q.o || []), q.ncert || '', q.near || '', q.outside || '', ...(q.tags || [])].join(' ').toLowerCase();
-      if (hay.indexOf(qStr) < 0) return false;
-    }
     return true;
   });
 }
 
 /* ===== Bookshelf View ===== */
 function renderShelf() {
-  try { if (window.CSS && CSS.highlights) CSS.highlights.delete('ncert-search'); } catch (_) {}
   if (scrollObs) { scrollObs.disconnect(); scrollObs = null; }
   if (window.TGT_VN) window.TGT_VN.unmount();
   ui.view = 'shelf'; ui.chId = null; ui.testIds = null;
@@ -984,7 +859,7 @@ function renderShelf() {
   let h = '<div class="hd">' +
       '<a class="hb" href="./index.html?sec=ncert">← होम</a>' +
       '<span class="hd-ttl">📖 NCERT किताबें</span>' +
-      '<button type="button" class="hb" id="btnSet" aria-label="अक्षर और रंग सेटिंग्स">अ+ रंग</button>' +
+      '<button type="button" class="hb ico" id="btnSet" aria-label="अक्षर और रंग सेटिंग्स">अ+</button>' +
     '</div><div class="body scr">';
 
   if (window.__ncFail || !B.chapters.length) {
@@ -1094,27 +969,24 @@ function openChapter(chId, mode, opts) {
   renderChapter(false, opts);
 }
 
-/* ===== Question Card HTML (Book / Read Mode — Exact PDF Editorial Twin) ===== */
+/* ===== Question Card HTML (Book / Read Mode — Pixel-Exact PDF Page 2 Twin, 0 Footer!) ===== */
 function readCardHtml(ch, q, c) {
   const isBm = !!c.bm[q.id];
-  const isPin = c.pinQ === q.id;
-  const vnCnt = window.TGT_VN ? window.TGT_VN.countFor('nc:' + q.id, uid) : 0;
   const hideMode = !!st.pref.hideAns;
   const pk = hideMode ? ui.peeked[q.id] : null;
   const ansHidden = hideMode && !pk;
   const pickedJ = (pk && typeof pk.j === 'number') ? pk.j : null;
   const longOpts = q.o.some(x => x.length > 26);
 
-  let h = '<article class="qcard' + (isPin ? ' is-pin' : '') + (isBm ? ' is-bm' : '') + '" id="card-' + q.id + '" data-qid="' + q.id + '">';
-  if (isPin) h += '<div class="pin-ribbon">📌 यहीं से खुलेगा</div>';
+  let h = '<article class="qcard' + (isBm ? ' is-bm' : '') + '" id="card-' + q.id + '" data-qid="' + q.id + '">';
   h += '<div class="qtop">' +
     '<div class="qtxt"><span class="qnum' + (q.part === 2 ? ' p2' : '') + '">' + esc(q.num) + '</span>' + esc(q.q) + '</div>' +
-    '<button type="button" class="qtick' + (isBm ? ' on' : '') + '" data-bm="' + q.id + '" aria-pressed="' + (isBm ? 'true' : 'false') + '" aria-label="ज़रूरी सवाल पर टिक लगाएँ" title="ज़रूरी सवाल टिक करें">' +
-      '<span class="qtick-box" aria-hidden="true">' + (isBm ? '✓' : '') + '</span>' +
+    '<button type="button" class="qchk' + (isBm ? ' on' : '') + '" data-bm="' + q.id + '" aria-pressed="' + (isBm ? 'true' : 'false') + '" aria-label="ज़रूरी सवाल पर टिक लगाएँ" title="ज़रूरी सवाल टिक करें">' +
+      '<span class="qchk-box" aria-hidden="true">' + (isBm ? '✓' : '') + '</span>' +
     '</button>' +
   '</div>';
 
-  /* Badges (Part 1: topic + exam tags + outside; Part 2: exam tags + outside like PDF pp.33-35) */
+  /* Badges (Exact PDF Pages 2 & 33-35) */
   h += '<div class="tags">';
   if (q.part !== 2 && q.topic) h += '<span class="tg tp">' + esc(q.topic) + '</span>';
   (q.tags || []).forEach(t => {
@@ -1124,20 +996,22 @@ function readCardHtml(ch, q, c) {
   if (q.isOutsideQ) h += '<span class="tg out">🌐 किताब के बाहर</span>';
   h += '</div>';
 
-  /* Options: Box-less PDF twin when open-book (!hideMode); interactive cards when Hide-Answers ON */
+  /* Options: Clean static text divs in PDF Read Mode (!hideMode); interactive buttons when Hide-Answers ON */
   h += '<div class="opts' + (longOpts ? ' one' : '') + (!hideMode ? ' plain' : '') + '">';
   q.o.forEach((op, j) => {
-    let opCls = '';
-    if (hideMode) {
+    if (!hideMode) {
+      h += '<div class="op"><b>' + OPT_L[j] + '</b><span>' + esc(op) + '</span></div>';
+    } else {
+      let opCls = '';
       if (ansHidden) opCls = ' pickable';
       else if (j === q.a) opCls = ' ok';
       else if (pickedJ != null && j === pickedJ && pickedJ !== q.a) opCls = ' bad';
+      h += '<button type="button" class="op' + opCls + '" data-peek-op="' + q.id + '" data-j="' + j + '"><b>' + OPT_L[j] + '</b><span>' + esc(op) + '</span></button>';
     }
-    h += '<button type="button" class="op' + opCls + '" data-peek-op="' + q.id + '" data-j="' + j + '"><b>' + OPT_L[j] + '</b><span>' + esc(op) + '</span></button>';
   });
   h += '</div>';
 
-  /* Answer & Explanation */
+  /* Answer & Explanation (Card ends right after .exp — ZERO extra footer!) */
   if (ansHidden) {
     h += '<button type="button" class="ans-peek" data-peek="' + q.id + '">👁️ सीधा उत्तर देखें</button>';
   } else {
@@ -1168,20 +1042,11 @@ function readCardHtml(ch, q, c) {
     h += '</div>';
   }
 
-  /* Whisper-Quiet Minimal Footer (Pin Stop + Voice Note) */
-  h += '<div class="qacts-min">' +
-    '<button type="button" class="qg' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 यहीं से खुलेगा' : '📌 यहीं रोकें') + '</button>' +
-    '<button type="button" class="qg' + (vnCnt ? ' vn-has' : '') + '" data-vn="' + q.id + '">🎙️ आवाज़' + (vnCnt ? ' (' + vnCnt + ')' : '') + '</button>' +
-  '</div>';
-
-  /* Inline Voice Note Drawer Slot when open */
-  if (ui.openVnQid === q.id) h += '<div id="vnSlotInline" style="margin-top:8px;"></div>';
-
   h += '</article>';
   return h;
 }
 
-/* ===== Render Chapter (Book Mode + Test Mode) ===== */
+/* ===== Render Chapter (Single Slim Top Bar — Zero Extra Chrome!) ===== */
 function renderChapter(preserveScroll, bootOpts) {
   const ch = getChapter(ui.chId);
   if (!ch) { renderShelf(); return; }
@@ -1192,77 +1057,51 @@ function renderChapter(preserveScroll, bootOpts) {
   const oldScr = preserveScroll ? document.getElementById(ui.mode === 'read' ? 'chBody' : 'testBody') : null;
   const prevTop = oldScr ? oldScr.scrollTop : 0;
 
-  /* Counts for chips */
   const bmCnt = Object.keys(c.bm).length;
-  const wrCnt = Object.keys(c.wr).length;
-  const htetCnt = ch.qs.filter(q => q.htet).length;
-  const pyqCnt = ch.qs.filter(q => (q.tags && q.tags.length) || q.part === 2).length;
   const peekedCnt = Object.keys(ui.peeked || {}).length;
+
+  let rightBtns = '';
+  if (ui.mode === 'read') {
+    rightBtns = '<button type="button" class="hb' + (ui.filter === 'bm' ? ' on' : '') + '" id="btnTickFlt" aria-pressed="' + (ui.filter === 'bm' ? 'true' : 'false') + '">☑️ टिक (' + bmCnt + ')</button>';
+  } else {
+    const pLbl = ui.testPool === 'pyq' ? '⭐ परीक्षा' : (ui.testPool === 'bm' ? '☑️ टिक' : (ui.testPool === 'wr' ? '✗ गलत' : 'सभी ' + ch.qs.length));
+    rightBtns = '<button type="button" class="hb" id="btnPool">' + pLbl + ' ▾</button>';
+  }
 
   let h = '<div class="hd">' +
       '<button type="button" class="hb" id="btnBack">← किताबें</button>' +
-      '<span class="hd-ttl">' + esc(ch.title) + '</span>' +
-      '<button type="button" class="hb" id="btnJump" aria-label="सवाल सूची">📋 सूची</button>' +
-      '<button type="button" class="hb" id="btnSet" aria-label="अक्षर और रंग सेटिंग्स">अ+ रंग</button>' +
-    '</div>' +
-    '<div class="rprog"><i id="rprogFill" style="width:0%"></i></div>' +
-    '<div class="tbar">' +
       '<div class="mseg" role="tablist" aria-label="पढ़ने का तरीका">' +
         '<button type="button" role="tab" aria-selected="' + (ui.mode === 'read') + '" class="mbtn' + (ui.mode === 'read' ? ' on' : '') + '" data-mode="read">📖 पढ़ाई</button>' +
         '<button type="button" role="tab" aria-selected="' + (ui.mode === 'test') + '" class="mbtn' + (ui.mode === 'test' ? ' on' : '') + '" data-mode="test">🎯 टेस्ट</button>' +
       '</div>' +
-      '<div class="tbar-r">';
+      '<div class="hd-r">' + rightBtns +
+        '<button type="button" class="hb ico" id="btnSet" aria-label="सेटिंग्स">अ+</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="rprog"><i id="rprogFill" style="width:0%"></i></div>';
 
-  if (ui.mode === 'read') {
-    h += '<button type="button" class="tpill' + (st.pref.hideAns ? ' hide-on' : '') + '" id="btnHideAns">' + (st.pref.hideAns ? '👁️ उत्तर दिखाएँ' : '🙈 उत्तर छुपाएँ') + '</button>';
-  } else {
-    const pLbl = ui.testPool === 'pyq' ? '⭐ परीक्षा वाले' : (ui.testPool === 'bm' ? '☑️ टिक किए' : (ui.testPool === 'wr' ? '✗ गलत वाले' : 'सभी ' + ch.qs.length));
-    h += '<button type="button" class="tpill" id="btnPool">' + pLbl + ' ▾</button>';
-  }
-  h += '</div></div>';
-
-  /* Re-Hide All Bar (ONLY when Hide-Answers ON and >=1 Q revealed in this session) */
-  if (ui.mode === 'read' && st.pref.hideAns && peekedCnt > 0) {
+  /* Slim Bar ONLY when Hide-Answers self-test mode is explicitly ON */
+  if (ui.mode === 'read' && st.pref.hideAns) {
     h += '<div class="rehide-bar">' +
-      '<span class="rehide-txt">🙈 ' + peekedCnt + ' उत्तर खुल चुके हैं</span>' +
-      '<button type="button" class="rehide-btn" id="btnReHide">🔄 फिर से छुपाएँ</button>' +
-    '</div>';
+      '<span class="rehide-txt">🙈 उत्तर छुपे हैं' + (peekedCnt ? ' (' + peekedCnt + ' खुले)' : '') + '</span>' +
+      '<div class="rehide-acts">' +
+        (peekedCnt ? '<button type="button" class="rehide-btn" id="btnReHide">🔄 फिर से छुपाएँ</button>' : '') +
+        '<button type="button" class="rehide-btn sec" id="btnShowAns">👁️ दिखाएँ</button>' +
+      '</div></div>';
   }
 
   /* ===== READ / BOOK MODE BODY ===== */
   if (ui.mode === 'read') {
-    const filtered = (ui.filter === 'sum') ? [] : filterQs(ch, ui.filter, ui.search);
+    const filtered = filterQs(ch, ui.filter);
     h += '<div class="body scr" id="chBody">';
 
-    /* Search + 6 Clean Plain-Hindi Chips */
-    h += '<div class="srch-wrap">' +
-      '<input type="search" class="srch-inp" id="srchInp" value="' + esc(ui.search) + '" placeholder="🔍 खोजें (जैसे: शुक्र, HTET, ध्रुव)…" aria-label="सवालों में खोजें">' +
-      (ui.search ? '<button type="button" class="srch-clr" id="srchClr" aria-label="खोज साफ़ करें">✕</button>' : '') +
-    '</div>';
+    if (ui.filter !== 'all') {
+      const fltTxt = ui.filter === 'bm' ? ('☑️ टिक किए सवाल (' + filtered.length + ')') : ('✗ कठिन सवाल (' + filtered.length + ')');
+      h += '<div class="flt-ban"><span>' + fltTxt + '</span><button type="button" class="flt-clr" id="clrFltTop">सभी ' + ch.qs.length + ' दिखाएँ</button></div>';
+    }
 
-    const chipList = [
-      ['all', 'सभी (' + ch.qs.length + ')', ''],
-      ['pyq', '⭐ परीक्षा वाले (' + pyqCnt + ')', ''],
-      ['htet', '🏆 HTET (' + htetCnt + ')', 'gold'],
-      ['bm', '☑️ टिक किए (' + bmCnt + ')', ''],
-      ['wr', '✗ कठिन (' + wrCnt + ')', ''],
-      ['sum', '📋 1-पन्ना दोहराओ', '']
-    ];
-    h += '<div class="chips">' + chipList.map(([id, lbl, cls]) =>
-      '<button type="button" class="chip ' + cls + (ui.filter === id ? ' on' : '') + '" data-flt="' + id + '">' + lbl + '</button>'
-    ).join('') + '</div>';
-
-    /* Show Cover Card (PDF Page 1 Twin) when All + no search */
-    if (ui.filter === 'all' && !ui.search) {
-      const resQid = c.pinQ || c.lastQ;
-      const resQObj = resQid ? ch.qs.find(x => x.id === resQid) : null;
-      if (resQObj && (c.pinQ || resQObj.id !== ch.qs[0].id || (c.lastScrollTop && c.lastScrollTop > 120))) {
-        h += '<button type="button" class="res-ban" id="inChRes">' +
-          '<div style="min-width:0;flex:1;">' +
-            '<div style="font-size:14px;font-weight:900;">' + (c.pinQ ? '📌 यहीं रोका था: ' : '📖 पिछली बार यहाँ थे: ') + esc(resQObj.num) + '</div>' +
-            '<div style="font-size:12px;font-weight:700;">सीधे उस जगह पर जाने के लिए दबाएँ</div>' +
-          '</div><span class="res-go">वहाँ जाएँ ›</span></button>';
-      }
+    /* Show Cover Card (PDF Page 1 Exact Twin) when viewing full chapter */
+    if (ui.filter === 'all') {
       const p1Cnt = ch.qs.filter(q => q.part === 1).length;
       const p1Pyq = ch.qs.filter(q => q.part === 1 && q.tags && q.tags.length).length;
       const p2Cnt = ch.qs.filter(q => q.part === 2).length;
@@ -1284,17 +1123,15 @@ function renderChapter(preserveScroll, bootOpts) {
       '</div>';
     }
 
-    if (ui.filter === 'sum') {
-      h += renderAppendixHtml(ch);
-    } else if (!filtered.length) {
+    if (!filtered.length) {
       h += '<div class="sh-card" style="text-align:center;padding:22px 14px;">' +
-        '<div style="font-size:28px;margin-bottom:6px;">🔎</div>' +
-        '<div style="font-weight:900;font-size:15.5px;">इस सूची में अभी कोई सवाल नहीं है</div>' +
-        '<div style="font-size:13px;color:#64748B;margin-top:4px;">सभी सवाल देखने के लिए नीचे दबाएँ।</div>' +
+        '<div style="font-size:28px;margin-bottom:6px;">☑️</div>' +
+        '<div style="font-weight:900;font-size:15px;">अभी कोई सवाल टिक नहीं किया गया है</div>' +
+        '<div style="font-size:12.5px;color:#64748B;margin-top:4px;">किसी भी सवाल के ऊपर-दाएँ खाने (☐) को दबाकर टिक लगाएँ।</div>' +
         '<button type="button" class="sh-b" style="margin-top:11px;max-width:200px;" id="clrFltBtn">सभी सवाल दिखाएँ</button></div>';
     } else {
       let lastPart = 0, lastSec = '';
-      const fullFlow = (ui.filter === 'all' && !ui.search);
+      const fullFlow = (ui.filter === 'all');
       filtered.forEach(q => {
         if (fullFlow) {
           if (q.part !== lastPart) {
@@ -1314,7 +1151,7 @@ function renderChapter(preserveScroll, bootOpts) {
       });
       if (fullFlow) h += renderAppendixHtml(ch);
     }
-    h += '<div style="height:26px;"></div></div>';
+    h += '<div style="height:22px;"></div></div>';
   } else {
     /* ===== TEST / ACTIVE RECALL MODE ===== */
     h += renderTestBodyHtml(ch, c);
@@ -1334,7 +1171,7 @@ function renderGkBoxHtml(ch) {
 function renderSummaryCardHtml(ch) {
   return '<div id="sec-summary" class="sum-sec"><div class="sum-ban">' + esc(ch.summary.title) + '</div>' +
     '<div class="twrap" tabindex="0" role="region" aria-label="सौरमंडल ग्रह तुलना तालिका"><table class="ntab planet-tab">' +
-    '<thead><tr><th>ग्रह</th><th>सूर्य से दूरी (मिलियन किमी)</th><th>एक परिक्रमा</th><th>अक्ष पर घूर्णन</th><th>चंद्रमा (NCERT)</th></tr></thead><tbody>' +
+    '<thead><tr><th>ग्रह</th><th>दूरी (मि. किमी)</th><th>एक परिक्रमा</th><th>घूर्णन</th><th>चंद्रमा (NCERT)</th></tr></thead><tbody>' +
     ch.planets.map((p, i) => '<tr class="' + (i < 4 ? 'inner-pl' : 'outer-pl') + '"><th scope="row">' + esc(p.name) + '</th><td>' + esc(p.dist) + '</td><td>' + esc(p.rev) + '</td><td>' + esc(p.rot) + '</td><td>' + esc(p.moons.replace(' (NCERT)', '')) + '</td></tr>').join('') +
     '</tbody></table></div>' +
     '<div class="sum-fn">' + esc(ch.summary.tableFootnote) + '</div>' +
@@ -1405,7 +1242,6 @@ function renderTestBodyHtml(ch, c) {
   const q = list[idx];
   const chosen = c.test.a[q.id];
   const isBm = !!c.bm[q.id];
-  const isPin = c.pinQ === q.id;
   const longOpts = q.o.some(x => x.length > 26);
 
   let h = '<div class="body scr" id="testBody">' +
@@ -1448,7 +1284,6 @@ function renderTestBodyHtml(ch, c) {
   }
   h += '<div class="qacts">' +
       '<button type="button" class="qa' + (isBm ? ' bm-on' : '') + '" data-bm="' + q.id + '">' + (isBm ? '☑️ टिक किया' : '☐ ज़रूरी टिक') + '</button>' +
-      '<button type="button" class="qa' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 यहीं से खुलेगा' : '📌 यहीं रोकें') + '</button>' +
     '</div>' +
     '<div id="vnSlotTest" style="margin-top:8px;"></div>' +
     '</div><div style="height:14px;"></div></div>' +
@@ -1463,8 +1298,6 @@ function renderTestBodyHtml(ch, c) {
 function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
   const backBtn = document.getElementById('btnBack');
   if (backBtn) backBtn.addEventListener('click', () => { flushReadScroll(); renderShelf(); });
-  const jBtn = document.getElementById('btnJump');
-  if (jBtn) jBtn.addEventListener('click', () => openJumpDialog(ch));
   const sBtn = document.getElementById('btnSet');
   if (sBtn) sBtn.addEventListener('click', openToolDialog);
 
@@ -1472,25 +1305,25 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
     const nm = b.getAttribute('data-mode');
     if (nm === ui.mode) return;
     if (ui.mode === 'read') flushReadScroll();
-    ui.mode = nm; ui.testEnd = false; ui.openVnQid = null;
+    ui.mode = nm; ui.testEnd = false;
     c.lastMode = nm;
     /* Sync position smoothly between Read <-> Test */
     if (nm === 'test') {
-      try { if (window.CSS && CSS.highlights) CSS.highlights.delete('ncert-search'); } catch (_) {}
       ui.testIds = computePoolIds(ch, c, ui.testPool);
-      const targetId = c.pinQ || c.lastQ;
+      const targetId = c.lastQ || c.pinQ;
       const list = getTestList(ch, c);
       const pos = targetId ? list.findIndex(x => x.id === targetId) : -1;
       if (pos >= 0) c.test.cur = pos;
     }
     save();
-    renderChapter(false, nm === 'read' ? { jumpQ: c.pinQ || c.lastQ } : null);
+    renderChapter(false, nm === 'read' ? { resume: true } : null);
   }));
 
-  /* Common interactive diagrams (Planet Explorer + Zoom) */
+  /* Common interactive diagrams (Tap planet directly on Solar System SVG + tap other SVGs to zoom) */
   shell.querySelectorAll('[data-pl]').forEach(el => {
     el.addEventListener('click', () => {
-      ui.activePlanet = el.getAttribute('data-pl');
+      const pid = el.getAttribute('data-pl');
+      ui.activePlanet = (ui.activePlanet === pid) ? null : pid;
       renderChapter(true);
     });
   });
@@ -1498,55 +1331,43 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
     b.addEventListener('click', () => openFigDialog(ch, b.getAttribute('data-zoom-fig')));
   });
 
-  /* Common card actions: 1-tap IMP tick box, pin stop */
+  /* 1-tap IMP tick box */
   shell.querySelectorAll('[data-bm]').forEach(b => b.addEventListener('click', () => {
     const qid = b.getAttribute('data-bm');
     if (c.bm[qid]) { delete c.bm[qid]; toast('टिक हटाया गया'); }
-    else { c.bm[qid] = 1; toast('☑️ ज़रूरी टिक लग गया — ऊपर "टिक किए" में दिखेगा'); }
-    save(); renderChapter(true);
-  }));
-  shell.querySelectorAll('[data-pin]').forEach(b => b.addEventListener('click', () => {
-    const qid = b.getAttribute('data-pin');
-    if (c.pinQ === qid) { c.pinQ = null; toast('पिन हटा दिया गया — अब स्क्रॉल की जगह अपने-आप याद रहेगी'); }
-    else { c.pinQ = qid; c.lastQ = qid; toast('📌 यहीं रोक दिया — अगली बार यहीं से खुलेगा!'); }
+    else { c.bm[qid] = 1; toast('☑️ ज़रूरी टिक लग गया — ऊपर "टिक" में दिखेगा'); }
     save(); renderChapter(true);
   }));
 
   if (ui.mode === 'read') {
+    if (window.TGT_VN) window.TGT_VN.unmount();
     const chBody = document.getElementById('chBody');
-    const hideBtn = document.getElementById('btnHideAns');
-    if (hideBtn) hideBtn.addEventListener('click', () => {
-      st.pref.hideAns = !st.pref.hideAns;
-      ui.peeked = {};
-      save();
-      toast(st.pref.hideAns ? '🙈 उत्तर छुप गए — अब खुद विकल्प चुनें!' : '👁️ सभी उत्तर दिख रहे हैं');
-      renderChapter(true);
+
+    const tickFlt = document.getElementById('btnTickFlt');
+    if (tickFlt) tickFlt.addEventListener('click', () => {
+      if (ui.filter === 'all') flushReadScroll();
+      ui.filter = (ui.filter === 'bm') ? 'all' : 'bm';
+      renderChapter(false, ui.filter === 'all' ? { resume: true } : null);
     });
+    const clrFltTop = document.getElementById('clrFltTop');
+    if (clrFltTop) clrFltTop.addEventListener('click', () => { ui.filter = 'all'; renderChapter(false, { resume: true }); });
+    const clrFlt = document.getElementById('clrFltBtn');
+    if (clrFlt) clrFlt.addEventListener('click', () => { ui.filter = 'all'; renderChapter(false, { resume: true }); });
+
     const reHideBtn = document.getElementById('btnReHide');
     if (reHideBtn) reHideBtn.addEventListener('click', () => {
       ui.peeked = {};
       toast('🙈 सभी उत्तर फिर से छुप गए!');
       renderChapter(true);
     });
-    shell.querySelectorAll('[data-flt]').forEach(b => b.addEventListener('click', () => {
-      ui.filter = b.getAttribute('data-flt');
-      renderChapter(false);
-    }));
-    const clrFlt = document.getElementById('clrFltBtn');
-    if (clrFlt) clrFlt.addEventListener('click', () => { ui.filter = 'all'; ui.search = ''; renderChapter(false); });
-
-    const srchInp = document.getElementById('srchInp');
-    if (srchInp) {
-      srchInp.addEventListener('input', () => {
-        const pos = srchInp.selectionStart;
-        ui.search = srchInp.value;
-        renderChapter(false);
-        const ni = document.getElementById('srchInp');
-        if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (_) {} }
-      });
-    }
-    const srchClr = document.getElementById('srchClr');
-    if (srchClr) srchClr.addEventListener('click', () => { ui.search = ''; renderChapter(false); });
+    const showAnsBtn = document.getElementById('btnShowAns');
+    if (showAnsBtn) showAnsBtn.addEventListener('click', () => {
+      st.pref.hideAns = false;
+      ui.peeked = {};
+      save();
+      toast('👁️ सभी उत्तर दिख रहे हैं');
+      renderChapter(true);
+    });
 
     shell.querySelectorAll('[data-rev]').forEach(b => b.addEventListener('click', () => {
       const idx = +b.getAttribute('data-rev');
@@ -1555,16 +1376,6 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
       toast(c.rev[idx] ? '✅ दोहराई ' + (idx + 1) + ' पूरी!' : 'दोहराई ' + (idx + 1) + ' का निशान हटाया');
       renderChapter(true);
     }));
-
-    const inRes = document.getElementById('inChRes');
-    if (inRes) inRes.addEventListener('click', () => {
-      if (c.pinQ) jumpToQ(c.pinQ, true);
-      else if (c.lastScrollTop && c.lastScrollTop > 120 && chBody) {
-        chBody.scrollTop = c.lastScrollTop;
-        const lq = c.lastQ && ch.qs.find(x => x.id === c.lastQ);
-        toast('📖 पिछली बार ' + (lq ? lq.num + ' पर ' : 'जहाँ ') + 'छोड़ा था — वहीं से खुला!');
-      } else jumpToQ(c.lastQ, true);
-    });
 
     /* Active-Recall Tap-to-Reveal when Hide Answers is ON */
     shell.querySelectorAll('[data-peek]').forEach(b => b.addEventListener('click', () => {
@@ -1584,21 +1395,7 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
       renderChapter(true);
     }));
 
-    /* Inline Voice Notes toggle per card */
-    shell.querySelectorAll('[data-vn]').forEach(b => b.addEventListener('click', () => {
-      const qid = b.getAttribute('data-vn');
-      ui.openVnQid = (ui.openVnQid === qid) ? null : qid;
-      renderChapter(true);
-    }));
-    if (ui.openVnQid && window.TGT_VN) {
-      const vq = ch.qs.find(x => x.id === ui.openVnQid);
-      if (vq) mountVoice('vnSlotInline', ch, vq);
-    } else if (window.TGT_VN) {
-      window.TGT_VN.unmount();
-    }
-
     if (chBody) {
-      applySearchHighlight(chBody, ui.search);
       const updProg = () => {
         const max = Math.max(1, chBody.scrollHeight - chBody.clientHeight);
         const pct = Math.min(100, Math.round(100 * chBody.scrollTop / max));
@@ -1610,7 +1407,7 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
       const startTracking = () => {
         trackingReady = true;
         updProg();
-        if ('IntersectionObserver' in window && ui.filter === 'all' && !ui.search) {
+        if ('IntersectionObserver' in window && ui.filter === 'all') {
           scrollObs = new IntersectionObserver((entries) => {
             if (!trackingReady) return;
             for (const en of entries) {
@@ -1627,26 +1424,26 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
 
       chBody.addEventListener('scroll', () => {
         updProg();
-        if (!trackingReady || ui.filter !== 'all' || ui.search) return;
+        if (!trackingReady || ui.filter !== 'all') return;
         clearTimeout(scrollSaveTm);
         scrollSaveTm = setTimeout(flushReadScroll, 250);
       }, { passive: true });
 
-      /* Restore exact scroll / pinned card BEFORE arming scroll-save observers */
+      /* Restore exact scroll / target section BEFORE arming scroll-save observers */
       if (preserveScroll) {
         chBody.scrollTop = prevTop;
         startTracking();
+      } else if (bootOpts && bootOpts.jumpSec) {
+        const secEl = document.getElementById(bootOpts.jumpSec);
+        if (secEl) secEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+        requestAnimationFrame(startTracking);
       } else if (bootOpts && bootOpts.jumpQ) {
         jumpToQ(bootOpts.jumpQ, false);
         requestAnimationFrame(startTracking);
-      } else if (bootOpts && bootOpts.resume && ui.filter === 'all' && !ui.search) {
-        const savedPin = c.pinQ;
+      } else if (bootOpts && bootOpts.resume && ui.filter === 'all') {
         const savedScroll = typeof c.lastScrollTop === 'number' ? c.lastScrollTop : 0;
-        const savedLastQ = c.lastQ;
-        if (savedPin) {
-          jumpToQ(savedPin, true);
-          requestAnimationFrame(startTracking);
-        } else if (savedScroll > 120) {
+        const savedLastQ = c.lastQ || c.pinQ;
+        if (savedScroll > 120) {
           chBody.scrollTop = savedScroll;
           const lqObj = savedLastQ ? ch.qs.find(x => x.id === savedLastQ) : null;
           toast('📖 पिछली बार ' + (lqObj ? lqObj.num + ' पर ' : 'जहाँ ') + 'छोड़ा था — वहीं से खुला!');
@@ -1779,8 +1576,8 @@ function jumpToQ(qid, showNotice) {
     }
     if (idx >= 0) { c.test.cur = idx; ui.testEnd = false; save(); renderChapter(false); return; }
   }
-  if (ui.filter !== 'all' || ui.search) {
-    ui.filter = 'all'; ui.search = '';
+  if (ui.filter !== 'all') {
+    ui.filter = 'all';
     renderChapter(false, { jumpQ: qid });
     return;
   }
@@ -1822,15 +1619,17 @@ function openJumpDialog(ch) {
   bd.querySelectorAll('[data-jsec]').forEach(b => b.addEventListener('click', () => {
     const tid = b.getAttribute('data-jsec');
     dlg.close();
-    if (ui.mode !== 'read' || ui.filter !== 'all' || ui.search) { ui.mode = 'read'; ui.filter = 'all'; ui.search = ''; renderChapter(false); }
-    setTimeout(() => { const el = document.getElementById(tid); if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 60);
+    if (ui.mode !== 'read' || ui.filter !== 'all') { ui.mode = 'read'; ui.filter = 'all'; renderChapter(false, { jumpSec: tid }); return; }
+    const el = document.getElementById(tid);
+    if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
   }));
   dlg.showModal();
 }
 
 function openToolDialog() {
   const bd = document.getElementById('toolBd');
-  const fs = st.pref.fs || 'md', th = st.pref.th || 'light';
+  const fs = st.pref.fs || 'md', th = st.pref.th || 'light', hideOn = !!st.pref.hideAns;
+  const ch = ui.view === 'chapter' ? getChapter(ui.chId) : null;
   bd.innerHTML =
     '<div class="dlg-row"><b>अक्षर का आकार</b><div class="seg3">' +
       '<button type="button" class="' + (fs === 'sm' ? 'on' : '') + '" data-fs="sm">अ-</button>' +
@@ -1842,14 +1641,40 @@ function openToolDialog() {
       '<button type="button" class="' + (th === 'sepia' ? 'on' : '') + '" data-th="sepia">📜 कागज़</button>' +
       '<button type="button" class="' + (th === 'dark' ? 'on' : '') + '" data-th="dark">🌙 रात</button>' +
     '</div></div>' +
-    '<div class="dlg-row"><b>मेरी आवाज़ रिकॉर्डिंग्स</b><button type="button" class="sh-b" style="flex:none;min-width:auto;background:#7C3AED;border-color:#7C3AED;" id="dlgVn">🎙️ खोलें</button></div>' +
-    '<div style="font-size:12.5px;color:#64748B;margin-top:10px;line-height:1.5;">📶 यह पूरी किताब फ़ोन में सुरक्षित है — बिना इंटरनेट भी 100% खुलती है। आपके सारे ज़रूरी सवाल, पढ़ाई की जगह और आवाज़ रिकॉर्डिंग्स अपने-आप सेव रहते हैं।</div>';
+    (ch ? '<div class="dlg-row"><b>🙈 उत्तर छुपाएँ (अभ्यास)</b><button type="button" class="sh-b' + (hideOn ? '' : ' sec') + '" style="flex:none;min-width:auto;padding:6px 12px;" id="dlgHideAns">' + (hideOn ? 'चालू है (बंद करें)' : 'चालू करें') + '</button></div>' : '') +
+    (ch ? '<div style="padding:10px 0 4px;"><div style="font-size:12.5px;font-weight:800;color:#64748B;margin-bottom:7px;">सीधे जाएँ:</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">' +
+        '<button type="button" class="sh-b sec" style="min-width:0;" id="dlgOpenJump">🧭 सवाल सूची (55)</button>' +
+        '<button type="button" class="sh-b sec" style="min-width:0;" data-tsec="sec-gkbox">🌐 GK डिब्बा</button>' +
+        '<button type="button" class="sh-b sec" style="min-width:0;" data-tsec="sec-summary">📋 1-पन्ना दोहराओ</button>' +
+        '<button type="button" class="sh-b" style="min-width:0;background:#7C3AED;border-color:#7C3AED;" id="dlgVn">🎙️ रिकॉर्डिंग्स</button>' +
+      '</div></div>' :
+      '<div class="dlg-row"><b>मेरी आवाज़ रिकॉर्डिंग्स</b><button type="button" class="sh-b" style="flex:none;min-width:auto;background:#7C3AED;border-color:#7C3AED;" id="dlgVn">🎙️ खोलें</button></div>') +
+    '<div style="font-size:12px;color:#64748B;margin-top:10px;line-height:1.48;">📶 पूरी किताब फ़ोन में सुरक्षित है — बिना नेट भी खुलती है। आप जहाँ पढ़ना छोड़ेंगी, अगली बार अपने-आप वहीं से खुलेगा।</div>';
   const dlg = document.getElementById('toolDlg');
   bd.querySelectorAll('[data-fs]').forEach(b => b.addEventListener('click', () => {
     st.pref.fs = b.getAttribute('data-fs'); save(); applyPrefs(); openToolDialog();
   }));
   bd.querySelectorAll('[data-th]').forEach(b => b.addEventListener('click', () => {
     st.pref.th = b.getAttribute('data-th'); st.pref._thSet = true; save(); applyPrefs(); openToolDialog();
+  }));
+  const ha = document.getElementById('dlgHideAns');
+  if (ha && ch) ha.addEventListener('click', () => {
+    st.pref.hideAns = !st.pref.hideAns;
+    ui.peeked = {};
+    if (ui.mode !== 'read') ui.mode = 'read';
+    save(); dlg.close();
+    toast(st.pref.hideAns ? '🙈 उत्तर छुप गए — खुद विकल्प चुनकर जाँचें!' : '👁️ सभी उत्तर दिख रहे हैं');
+    renderChapter(true);
+  });
+  const oj = document.getElementById('dlgOpenJump');
+  if (oj && ch) oj.addEventListener('click', () => { dlg.close(); openJumpDialog(ch); });
+  bd.querySelectorAll('[data-tsec]').forEach(b => b.addEventListener('click', () => {
+    const tid = b.getAttribute('data-tsec');
+    dlg.close();
+    if (ui.mode !== 'read' || ui.filter !== 'all') { ui.mode = 'read'; ui.filter = 'all'; renderChapter(false, { jumpSec: tid }); return; }
+    const el = document.getElementById(tid);
+    if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
   }));
   const vn = document.getElementById('dlgVn');
   if (vn) vn.addEventListener('click', () => { dlg.close(); if (window.TGT_VN) window.TGT_VN.openHub({ sec: 'nc' }); });
@@ -1930,7 +1755,11 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { flu
   if (chP || modeP || fltP || qP) {
     const targetCh = getChapter(chP) || B.chapters[0];
     if (targetCh) {
-      openChapter(targetCh.id, modeP || 'read', { filter: fltP || 'all', jumpQ: qP || '', resume: !qP && !fltP });
+      if (fltP === 'sum') {
+        openChapter(targetCh.id, 'read', { filter: 'all', jumpSec: 'sec-summary' });
+      } else {
+        openChapter(targetCh.id, modeP || 'read', { filter: fltP || 'all', jumpQ: qP || '', resume: !qP && !fltP });
+      }
       return;
     }
   }
