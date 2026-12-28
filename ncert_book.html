@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<meta name="theme-color" content="#142C66">
+<meta name="theme-color" content="#FFFFFF">
 <title>NCERT किताब — ज्ञान ज्योति</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v117, 28 Dec 2026, Antigravity)
-     100% ऑफ़लाइन (data/ncert_ss_books.js) · पिक्सेल-एग्ज़ैक्ट PDF-ट्विन पढ़ाई मोड (1 पतली पट्टी, 0 कार्ड फुटर,
-     2 सवाल/स्क्रीन घनत्व) + दाएँ कोने 1-टैप ✓ ज़रूरी टिक + साइलेंट ऑटो-रिज़्यूम + टेस्ट मोड -->
+<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v118, 28 Dec 2026, Antigravity)
+     100% ऑफ़लाइन (data/ncert_ss_books.js) · 1:1 गणितीय PDF-ट्विन पढ़ाई मोड (सटीक 12.2px/11px Noto Devanagari स्केल,
+     ~235px कार्ड, साइलेंट 14px ✓ टिक बॉक्स, सफ़ेद पतली टॉप पट्टी) + साइलेंट ऑटो-रिज़्यूम + टेस्ट मोड -->
 <style>
   *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100dvh;
-    background: #DCE5EE; color: #0F172A;
-    font-family: Arial, "Noto Sans Devanagari", "Nirmala UI", sans-serif;
-    overflow: hidden; font-size: 14px; line-height: 1.48;
+    background: #DCE5EE; color: #111827;
+    font-family: "Noto Sans Devanagari", "Nirmala UI", system-ui, -apple-system, sans-serif;
+    overflow: hidden; font-size: 12.2px; line-height: 1.44;
   }
   .wrap { position: fixed; inset: 0; display: flex; justify-content: center; }
   .shell {
@@ -28,9 +28,9 @@
     .wrap { padding: 10px 0; }
     .shell { max-width: 460px; border-radius: 26px; border: 5px solid #263238; box-shadow: 0 18px 42px rgba(15,23,42,.24); }
   }
-  .shell.fs-sm { font-size: 13px; }
-  .shell.fs-md { font-size: 14px; }
-  .shell.fs-lg { font-size: 16.5px; }
+  .shell.fs-sm { font-size: 11.22px; }
+  .shell.fs-md { font-size: 12.2px; }
+  .shell.fs-lg { font-size: 13.9px; }
 
   /* Reading Themes: Crisp White Light (PDF default), Sepia Paper, Dark Night */
   .shell.th-sepia { background: #F7F0DF; color: #2B2118; }
@@ -40,82 +40,90 @@
   button, a { font: inherit; }
   button { cursor: pointer; }
   button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex="0"]:focus-visible {
-    outline: 2.5px solid #1D4ED8; outline-offset: 2px;
+    outline: 2px solid #1D4ED8; outline-offset: 2px;
   }
   .th-dark button:focus-visible, .th-dark a:focus-visible { outline-color: #93C5FD; }
-  button:active:not(:disabled) { transform: scale(.982); }
+  button:active:not(:disabled) { transform: scale(.985); }
 
-  /* Single Slim Top Bar (<= 44px total height, 0 extra toolbars!) */
+  /* Ultra-Clean White Minimal Top Bar (36px tall — blends silently into white PDF page!) */
   .hd {
-    display: flex; align-items: center; justify-content: space-between; gap: 5px;
-    padding: 5px 7px; min-height: 42px;
-    background: #0D1F44; color: #FFFFFF; flex: none; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 3px 10px; min-height: 36px;
+    background: #FFFFFF; color: #0F172A; border-bottom: 1px solid #E2E8F0; flex: none; z-index: 10;
   }
-  .th-sepia .hd { background: #4A3520; }
-  .th-dark .hd { background: #0C1326; border-bottom: 1px solid #27324A; }
+  .th-sepia .hd { background: #F7F0DF; color: #2B2118; border-bottom-color: #DFCFA8; }
+  .th-dark .hd { background: #14171F; color: #ECEEF4; border-bottom-color: #27324A; }
   .hd-ttl {
-    font-weight: 900; font-size: 14px; flex: 1; min-width: 0;
+    font-weight: 700; font-size: 13px; flex: 1; min-width: 0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .hd-r { display: flex; align-items: center; gap: 5px; flex: none; }
   .hb {
-    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
-    border-radius: 8px; padding: 4px 7px; min-height: 32px;
-    font-weight: 800; font-size: 12px; color: #FFFFFF; text-decoration: none;
-    white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; flex: none;
+    background: #F8FAFC; border: 1px solid #CBD5E1;
+    border-radius: 7px; padding: 3px 7px; min-height: 26px;
+    font-weight: 700; font-size: 11.5px; color: #334155; text-decoration: none;
+    white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; flex: none; line-height: 1.2;
   }
-  .hb.ico { padding: 4px 8px; min-width: 34px; justify-content: center; }
-  .hb.on { background: #16A34A; border-color: #86EFAC; color: #FFFFFF; }
+  .th-sepia .hb { background: #EFE4CA; border-color: #CEBA90; color: #3B2B1A; }
+  .th-dark .hb { background: #1E2432; border-color: #364158; color: #E2E8F0; }
+  .hb.ico { padding: 3px 7px; min-width: 30px; justify-content: center; }
+  .hb.on { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .th-sepia .hb.on, .th-dark .hb.on { background: #16A34A; border-color: #22C55E; color: #FFFFFF; }
 
-  /* Compact Mode Switch inside Single Header */
+  /* Sleek Tiny Mode Switch inside Minimal White Header */
   .mseg {
-    display: flex; background: rgba(255,255,255,.14); border-radius: 9px; padding: 2px; gap: 2px; flex: none;
+    display: flex; background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 8px; padding: 2px; gap: 2px; flex: none;
   }
+  .th-sepia .mseg { background: #EAE0C4; border-color: #D8C7A0; }
+  .th-dark .mseg { background: #0F131D; border-color: #27324A; }
   .mbtn {
-    border: none; background: transparent; color: #E2E8F0; border-radius: 7px;
-    padding: 4px 8px; font-size: 12px; font-weight: 900; min-height: 28px; white-space: nowrap;
+    border: none; background: transparent; color: #475569; border-radius: 6px;
+    padding: 3px 8px; font-size: 11.5px; font-weight: 700; min-height: 24px; white-space: nowrap; line-height: 1.2;
   }
-  .mbtn.on { background: #FFFFFF; color: #0D1F44; box-shadow: 0 1px 3px rgba(0,0,0,.22); }
-  .th-sepia .mbtn.on { background: #FFFDF7; color: #4A3520; }
+  .th-sepia .mbtn { color: #5C4934; }
+  .th-dark .mbtn { color: #94A3B8; }
+  .mbtn.on { background: #0B1B3A; color: #FFFFFF; }
+  .th-sepia .mbtn.on { background: #5C3D1E; color: #FFFDF7; }
   .th-dark .mbtn.on { background: #2563EB; color: #FFFFFF; }
 
-  /* Ultra-Thin 3px Reading Progress Hairline */
-  .rprog { height: 3px; background: rgba(13,31,68,.12); flex: none; position: relative; }
+  /* Ultra-Thin 2px Reading Progress Hairline */
+  .rprog { height: 2px; background: #F1F5F9; flex: none; position: relative; }
+  .th-sepia .rprog { background: #EAE0C4; }
   .th-dark .rprog { background: #1E293B; }
   .rprog > i { display: block; height: 100%; background: linear-gradient(90deg, #F59E0B, #16A34A); width: 0%; transition: width .2s ease; }
 
   /* Slim Bar ONLY when Hide-Answers self-test mode is explicitly enabled */
   .rehide-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 5px 10px; background: #EFF6FF; border-bottom: 1px solid #93C5FD; flex: none;
+    padding: 4px 12px; background: #EFF6FF; border-bottom: 1px solid #BFDBFE; flex: none;
   }
   .th-sepia .rehide-bar { background: #F4E7C8; border-color: #C79A52; }
   .th-dark .rehide-bar { background: #15223B; border-color: #2563EB; }
-  .rehide-txt { font-size: 12px; font-weight: 800; color: #1E3A8A; }
+  .rehide-txt { font-size: 11.2px; font-weight: 700; color: #1E3A8A; }
   .th-sepia .rehide-txt { color: #5C3D1E; }
   .th-dark .rehide-txt { color: #BFDBFE; }
   .rehide-acts { display: flex; align-items: center; gap: 5px; flex: none; }
   .rehide-btn {
-    border: none; background: #1D4ED8; color: #FFFFFF; border-radius: 8px;
-    padding: 4px 9px; min-height: 30px; font-size: 11.5px; font-weight: 900; white-space: nowrap;
+    border: none; background: #1D4ED8; color: #FFFFFF; border-radius: 7px;
+    padding: 3px 8px; min-height: 26px; font-size: 11px; font-weight: 700; white-space: nowrap;
   }
   .rehide-btn.sec { background: #FFFFFF; color: #1E3A8A; border: 1px solid #93C5FD; }
   .th-dark .rehide-btn.sec { background: #1E293B; color: #DBEAFE; border-color: #3B82F6; }
 
-  /* Scrollable Main Body — Crisp Editorial White Canvas (PDF Scale) */
-  .body { flex: 1; min-height: 0; padding: 8px 11px 22px; }
+  /* Scrollable Main Body — Exact PDF Page Margins (16px left/right -> 328px column at 360px!) */
+  .body { flex: 1; min-height: 0; padding: 10px 16px 24px; }
   #testBody { touch-action: pan-y; }
 
   /* Active Filter Banner (only when viewing Ticked or Difficult subset) */
   .flt-ban {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: #ECFDF5; border: 1px solid #86EFAC; color: #065F46;
-    border-radius: 10px; padding: 6px 10px; margin-bottom: 9px; font-size: 12.5px; font-weight: 800;
+    background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46;
+    border-radius: 8px; padding: 5px 10px; margin-bottom: 9px; font-size: 11.5px; font-weight: 700;
   }
   .th-dark .flt-ban { background: #0E2F23; border-color: #10B981; color: #A7F3D0; }
   .flt-clr {
     border: 1px solid #16A34A; background: #FFFFFF; color: #15803D;
-    border-radius: 7px; padding: 3px 9px; min-height: 28px; font-size: 12px; font-weight: 900; white-space: nowrap;
+    border-radius: 6px; padding: 2px 8px; min-height: 25px; font-size: 11px; font-weight: 700; white-space: nowrap;
   }
   .th-dark .flt-clr { background: #133522; color: #DCFCE7; border-color: #22C55E; }
 
@@ -126,163 +134,158 @@
   }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
-    flex: none; scroll-snap-align: start; min-height: 34px;
-    padding: 5px 11px; border-radius: 999px; border: 1.5px solid #CBD5E1;
-    background: #FFFFFF; color: #334155; font-size: 12.5px; font-weight: 800; white-space: nowrap;
+    flex: none; scroll-snap-align: start; min-height: 32px;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid #CBD5E1;
+    background: #FFFFFF; color: #334155; font-size: 12px; font-weight: 700; white-space: nowrap;
   }
   .th-sepia .chip { background: #FAF3E2; border-color: #CEBA90; color: #3B2B1A; }
   .th-dark .chip { background: #1E2432; border-color: #364158; color: #CBD5E1; }
-  .chip.on { background: #0D1F44; border-color: #0D1F44; color: #FFFFFF; }
+  .chip.on { background: #0B1B3A; border-color: #0B1B3A; color: #FFFFFF; }
   .th-sepia .chip.on { background: #5C3D1E; border-color: #5C3D1E; color: #FFFDF7; }
   .th-dark .chip.on { background: #2563EB; border-color: #60A5FA; color: #FFFFFF; }
 
-  /* Royal Navy Cover Card (PDF Page 1 Exact Twin) */
+  /* Exact PDF Page 1 Cover Card */
   .cov {
-    background: linear-gradient(155deg, #0D1E4C, #1A3A7A); color: #FFFFFF;
-    border-radius: 16px; padding: 18px 15px; margin-bottom: 12px;
+    background: linear-gradient(155deg, #0B1B3A, #1A3A7A); color: #FFFFFF;
+    border-radius: 13px; padding: 18px 18px 16px; margin-bottom: 14px;
   }
   .th-sepia .cov { background: linear-gradient(155deg, #4A3219, #694927); }
-  .cov-k { font-size: 12px; font-weight: 800; color: #FCD34D; letter-spacing: .15px; }
-  .cov-t { font-size: 24px; font-weight: 900; margin: 4px 0 5px; line-height: 1.22; color: #FFFFFF; }
-  .cov-s { font-size: 13px; font-weight: 700; color: #F1F5F9; line-height: 1.46; }
+  .cov-k { font-size: 11px; font-weight: 700; color: #FDE68A; letter-spacing: .1px; }
+  .cov-t { font-size: 26px; font-weight: 700; margin: 4px 0 6px; line-height: 1.25; color: #FFFFFF; }
+  .cov-s { font-size: 11.8px; font-weight: 400; color: #FFFFFF; line-height: 1.45; }
   .cov-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 13px 0; }
   .cov-st {
-    background: rgba(255,255,255,.11); border-radius: 11px; padding: 9px 9px;
+    background: rgba(255,255,255,.11); border-radius: 9px; padding: 9px 9px;
   }
-  .cov-st b { display: block; font-size: 22px; font-weight: 900; color: #FCD34D; line-height: 1.15; }
-  .cov-st span { display: block; font-size: 11px; font-weight: 700; color: #E2E8F0; margin-top: 3px; line-height: 1.32; }
+  .cov-st b { display: block; font-size: 19.5px; font-weight: 700; color: #FDE68A; line-height: 1.18; }
+  .cov-st span { display: block; font-size: 10px; font-weight: 400; color: #FFFFFF; margin-top: 3px; line-height: 1.35; }
   .rev-box {
-    background: rgba(255,255,255,.11); border-radius: 11px; padding: 9px 11px;
+    background: rgba(255,255,255,.10); border-radius: 9px; padding: 9px 10px;
   }
-  .rev-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-  .rev-lbl { font-size: 11.8px; font-weight: 800; color: #F8FAFC; margin-right: 2px; }
+  .rev-row { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+  .rev-lbl { font-size: 10.4px; font-weight: 400; color: #FFFFFF; margin-right: 2px; }
   .rev-ck {
     border: none; background: transparent; color: #FFFFFF;
-    padding: 2px 4px; font-size: 11.8px; font-weight: 800; min-height: 28px;
-    display: inline-flex; align-items: center; gap: 4px; border-radius: 6px;
+    padding: 3px 3px; font-size: 10.4px; font-weight: 400; min-height: 26px;
+    display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;
   }
   .rev-sq {
-    width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid rgba(255,255,255,.78);
+    width: 12.5px; height: 12.5px; border-radius: 2.5px; border: 1px solid #FDE68A;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 10.5px; font-weight: 900; line-height: 1;
+    font-size: 9px; font-weight: 700; line-height: 1;
   }
   .rev-ck.on .rev-sq { background: #16A34A; border-color: #86EFAC; color: #FFFFFF; }
   .rev-help {
-    margin-top: 7px; font-size: 11.8px; font-weight: 700; color: #E2E8F0; line-height: 1.46;
+    margin-top: 6px; font-size: 10px; font-weight: 400; color: #E2E8F0; line-height: 1.45;
   }
   .cov-foot {
-    margin-top: 10px; font-size: 11.2px; color: #E2E8F0; font-weight: 700; line-height: 1.48;
+    margin-top: 10px; font-size: 10px; color: #FFFFFF; font-weight: 400; line-height: 1.45;
   }
 
   /* Resume Banner (Shelf view) */
   .res-ban {
     display: flex; align-items: center; justify-content: space-between; gap: 9px;
-    width: 100%; text-align: left; background: #FEF3C7; border: 1.5px solid #F59E0B;
-    border-radius: 13px; padding: 10px 12px; margin-bottom: 12px; color: #78350F;
+    width: 100%; text-align: left; background: #FEF3C7; border: 1.2px solid #F59E0B;
+    border-radius: 11px; padding: 9px 11px; margin-bottom: 11px; color: #78350F;
   }
   .th-dark .res-ban { background: #332711; border-color: #D97706; color: #FEF3C7; }
-  .res-go { flex: none; background: #D97706; color: #FFFFFF; border-radius: 9px; padding: 7px 10px; font-weight: 900; font-size: 13px; white-space: nowrap; }
+  .res-go { flex: none; background: #D97706; color: #FFFFFF; border-radius: 8px; padding: 6px 9px; font-weight: 700; font-size: 12px; white-space: nowrap; }
 
-  /* Section Ribbons (PDF Page 2 & 33 Pixel-Exact — 1 Single Line at 360px!) */
+  /* Exact PDF Part & Section Ribbons (Page 2 & Page 33) */
   .part-hdr {
-    background: #0D1F44; color: #FCD34D; border-radius: 10px;
-    padding: 9px 12px; font-size: 13.5px; font-weight: 900; line-height: 1.3; margin: 10px 0 8px;
+    background: #0B1B3A; color: #FDE68A; border-radius: 9px;
+    padding: 8px 12px; font-size: 14.2px; font-weight: 700; line-height: 1.3; margin: 10px 0 9px;
   }
   .part-hdr.p2 { background: #7C2D12; color: #FFFFFF; }
   .sec-hdr {
-    background: #FFFDF0; border-left: 4px solid #F59E0B; color: #1E3A8A;
-    border-radius: 6px; padding: 5px 10px; font-size: 13px; font-weight: 900; line-height: 1.3; margin: 8px 0 8px;
+    background: #FFFBEB; border-left: 3.5px solid #F59E0B; color: #1E3A8A;
+    border-radius: 5px; padding: 5px 10px; font-size: 12.2px; font-weight: 700; line-height: 1.35; margin: 9px 0 9px;
   }
   .th-sepia .sec-hdr { background: #EFE4CA; border-left-color: #B45309; color: #4A3219; }
   .th-dark .sec-hdr { background: #1D2436; border-left-color: #F59E0B; color: #FDE68A; }
 
-  /* Question Card (PDF Page 2 Exact Scale — 2 Full Qs per 360x800 Screen!) */
+  /* Exact PDF Question Card (~225–245px height, unchanged dashed border when ticked!) */
   .qcard {
-    background: #FFFFFF; border: 1.25px dashed #CBD5E1; border-radius: 13px;
-    padding: 9px 11px; margin-bottom: 10px; position: relative;
-    box-shadow: none; transition: border-color .15s ease;
+    background: #FFFFFF; border: 1px dashed #94A3B8; border-radius: 10px;
+    padding: 9px 10px 9px; margin-bottom: 10px; position: relative; box-shadow: none;
   }
-  .th-sepia .qcard { background: #FDF9EE; border-color: #D1BE94; }
+  .th-sepia .qcard { background: #FDF9EE; border-color: #C7B286; }
   .th-dark .qcard { background: #1B202C; border-color: #334155; }
-  .qcard.is-bm { border-color: #86EFAC; }
-  .th-dark .qcard.is-bm { border-color: #22C55E; }
   @media (prefers-reduced-motion: no-preference) {
-    .qcard.pulse { animation: ncPulse 1.1s ease-out 2; }
     .q-in-next { animation: ncSlideL 170ms ease-out both; }
     .q-in-prev { animation: ncSlideR 170ms ease-out both; }
   }
-  @keyframes ncPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,.42); } 50% { box-shadow: 0 0 0 8px rgba(16,185,129,.16); } }
   @keyframes ncSlideL { from { opacity: .65; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
   @keyframes ncSlideR { from { opacity: .65; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
 
   .qtop { display: flex; align-items: flex-start; gap: 4px; }
   .qnum {
     display: inline-block; vertical-align: 1px; margin-right: 6px;
-    background: #F59E0B; color: #111827; font-size: .785em; font-weight: 900;
-    padding: 1.5px 7px; border-radius: 5px; line-height: 1.3;
+    background: #F59E0B; color: #111111; font-size: .82em; font-weight: 700;
+    padding: 1.5px 6px; border-radius: 4px; line-height: 1.25;
   }
-  .qnum.p2 { background: #8B3A0E; color: #FFFFFF; }
+  .qnum.p2 { background: #7C2D12; color: #FFFFFF; }
   .qtxt {
-    font-size: 1em; font-weight: 800; line-height: 1.38; flex: 1; min-width: 0;
-    white-space: pre-wrap; color: #0F172A;
+    font-size: 1em; font-weight: 700; line-height: 1.42; flex: 1; min-width: 0;
+    white-space: pre-wrap; color: #111827;
   }
   .th-sepia .qtxt { color: #2B2118; }
   .th-dark .qtxt { color: #F8FAFC; }
 
-  /* Top-Right 1-Tap IMP Tick Box (Exact 21x21 PDF square inside 36x36 invisible tap zone) */
+  /* Top-Right 1-Tap IMP Tick Box (Dainty 14x14px PDF square inside 34x34px invisible tap hit-area!) */
   .qchk {
-    flex: none; width: 36px; height: 36px; margin: -7px -6px -7px 4px; padding: 0;
+    flex: none; width: 34px; height: 34px; margin: -10px -8px -10px 4px; padding: 0;
     border: none; background: transparent;
     display: inline-flex; align-items: center; justify-content: center;
   }
   .qchk-box {
-    width: 21px; height: 21px; border-radius: 5px;
-    border: 1.6px solid #94A3B8; background: #FFFFFF; color: transparent;
-    font-size: 13px; font-weight: 900; line-height: 1;
+    width: 14px; height: 14px; border-radius: 3px;
+    border: 1.2px solid #64748B; background: #FFFFFF; color: transparent;
+    font-size: 10px; font-weight: 700; line-height: 1;
     display: inline-flex; align-items: center; justify-content: center;
-    transition: background .15s ease, border-color .15s ease;
+    transition: background .12s ease, border-color .12s ease;
   }
   .th-sepia .qchk-box { background: #FAF3E2; border-color: #A89368; }
   .th-dark .qchk-box { background: #232A3A; border-color: #64748B; }
   .qchk.on .qchk-box { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
   .th-dark .qchk.on .qchk-box { background: #22C55E; border-color: #22C55E; color: #052E16; }
 
-  /* Exam & Topic Badges (PDF Page 2 Exact Scale) */
-  .tags { display: flex; gap: 5px; flex-wrap: wrap; margin: 5px 0 5px; }
-  .tg { font-size: .75em; font-weight: 800; padding: 1.5px 7px; border-radius: 4px; line-height: 1.35; }
-  .tg.tp { background: #E8EEF5; color: #334155; }
+  /* Exact PDF Exam & Topic Badges (8.8px) */
+  .tags { display: flex; gap: 4px; flex-wrap: wrap; margin: 5px 0 6px; }
+  .tg { font-size: .722em; font-weight: 700; padding: 1.5px 6px; border-radius: 4px; line-height: 1.3; }
+  .tg.tp { background: #E2E8F0; color: #334155; }
   .th-sepia .tg.tp { background: #E6D8B8; color: #4A3219; }
   .th-dark .tg.tp { background: #2D364A; color: #CBD5E1; }
-  .tg.htet { background: #B45309; color: #FFFFFF; }
-  .tg.pyq { background: #7C1D1D; color: #FFFFFF; }
-  .tg.out { background: #047857; color: #FFFFFF; }
+  .tg.htet { background: #B45309; color: #FEF3C7; }
+  .tg.pyq { background: #7F1D1D; color: #FEF3C7; }
+  .tg.out { background: #065F46; color: #ECFDF5; }
 
-  /* Options Grid — Box-Less PDF Default (.opts.plain) + Interactive Cards (HideAns/Test) */
-  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 5px 0 8px; }
+  /* Options Grid — Exact PDF Box-Less Default (.opts.plain) + Interactive Cards (HideAns/Test) */
+  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 5px 0 7px; }
   .opts.one { grid-template-columns: 1fr; }
-  .opts.plain { gap: 4px 10px; margin: 3px 0 6px; }
+  .opts.plain { gap: 4px 10px; margin: 4px 0 7px; }
   .op {
     display: flex; align-items: flex-start; gap: 6px; width: 100%; text-align: left;
-    background: #F8FAFC; border: 1.4px solid #CBD5E1; border-radius: 9px;
-    padding: 7px 8px; font-size: .964em; font-weight: 600; color: inherit; line-height: 1.38;
+    background: #F8FAFC; border: 1.2px solid #CBD5E1; border-radius: 8px;
+    padding: 6px 8px; font-size: .9344em; font-weight: 600; color: inherit; line-height: 1.38;
   }
   .th-sepia .op { background: #F7EFE0; border-color: #D2C098; }
   .th-dark .op { background: #232A3A; border-color: #39445E; color: #F1F5F9; }
   .op b {
-    flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.3px solid #334155;
-    display: inline-flex; align-items: center; justify-content: center; font-size: .76em; font-weight: 800;
+    flex: none; width: 17px; height: 17px; border-radius: 50%; border: 1.1px solid #475569;
+    display: inline-flex; align-items: center; justify-content: center; font-size: .78em; font-weight: 700;
     margin-top: 1px;
   }
   .th-dark .op b { border-color: #94A3B8; }
   .opts.plain .op {
-    background: transparent; border: none; border-radius: 0; padding: 1.5px 0;
-    gap: 6px; font-weight: 400; color: #1E293B; line-height: 1.35;
+    background: transparent; border: none; border-radius: 0; padding: 1px 0;
+    gap: 5px; font-weight: 400; color: #111827; line-height: 1.38;
   }
   .th-sepia .opts.plain .op { color: #2B2118; }
   .th-dark .opts.plain .op { color: #E2E8F0; }
   .opts.plain .op b {
-    width: 19px; height: 19px; font-size: .76em; font-weight: 700;
-    border: 1.25px solid #334155; background: transparent; color: #1E293B;
+    width: 15px; height: 15px; font-size: 8.8px; font-weight: 600;
+    border: 1px solid #475569; background: transparent; color: #111827; margin-top: 1px;
   }
   .th-sepia .opts.plain .op b { color: #2B2118; border-color: #5C4934; }
   .th-dark .opts.plain .op b { color: #F1F5F9; border-color: #94A3B8; }
@@ -295,48 +298,49 @@
   .op.pickable { border-color: #94A3B8; }
   .th-dark .op.pickable { border-color: #475569; }
 
-  /* Iconic PDF Butter-Yellow Answer Pill */
+  /* Exact PDF Iconic Answer Pill (#FEF3C7 / #F59E0B) */
   .ans-bar {
-    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
-    background: #FFF9DB; border: 1.3px solid #EAB308; border-radius: 16px;
-    padding: 4px 10px; margin: 4px 0 6px; color: #111827; font-weight: 800; font-size: .964em; line-height: 1.35;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 999px;
+    padding: 3px 9px; margin: 5px 0 6px; color: #111827; font-weight: 700; font-size: .9672em; line-height: 1.38;
   }
+  .ans-bar.ans-wrap { border-radius: 13px; }
   .th-dark .ans-bar { background: #2D250E; border-color: #CA8A04; color: #FEF08A; }
   .ans-bar.ans-ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
   .ans-bar.ans-bad { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
   .th-dark .ans-bar.ans-ok { background: #133522; border-color: #22C55E; color: #DCFCE7; }
   .th-dark .ans-bar.ans-bad { background: #3E1818; border-color: #EF4444; color: #FEE2E2; }
   .ans-lbl {
-    background: #111827; color: #FEF08A; border-radius: 999px;
-    padding: 1.5px 8px; font-size: .78em; font-weight: 900; flex: none;
+    background: #111827; color: #FDE68A; border-radius: 999px;
+    padding: 1px 7px; font-size: .83em; font-weight: 700; flex: none;
   }
   .th-dark .ans-lbl { background: #F59E0B; color: #111827; }
-  .ans-bar.ans-ok .ans-lbl { background: #FFFFFF; color: #15803D; border: 1.3px solid #16A34A; }
-  .ans-bar.ans-bad .ans-lbl { background: #FFFFFF; color: #B91C1C; border: 1.3px solid #DC2626; }
+  .ans-bar.ans-ok .ans-lbl { background: #FFFFFF; color: #15803D; border: 1px solid #16A34A; }
+  .ans-bar.ans-bad .ans-lbl { background: #FFFFFF; color: #B91C1C; border: 1px solid #DC2626; }
   .th-dark .ans-bar.ans-ok .ans-lbl { background: #0B2216; color: #86EFAC; border: 1px solid #22C55E; }
   .th-dark .ans-bar.ans-bad .ans-lbl { background: #260E0E; color: #FCA5A5; border: 1px solid #EF4444; }
   .ans-peek {
     width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
-    background: #EFF6FF; border: 1.4px dashed #3B82F6; color: #1E40AF; min-height: 38px;
-    border-radius: 10px; padding: 7px 10px; margin-bottom: 4px; font-weight: 900; font-size: .92em;
+    background: #EFF6FF; border: 1.2px dashed #3B82F6; color: #1E40AF; min-height: 34px;
+    border-radius: 9px; padding: 6px 10px; margin-bottom: 3px; font-weight: 700; font-size: .92em;
   }
   .th-dark .ans-peek { background: #172540; border-color: #60A5FA; color: #BFDBFE; }
 
-  /* Borderless Soft Explanation Card (PDF Page 2 Exact Twin) */
+  /* Exact PDF Borderless Soft Explanation Card (11px) */
   .exp {
-    background: #F8FAFC; border: none; border-radius: 8px;
-    padding: 7px 10px; font-size: .905em; line-height: 1.48; font-weight: 400; color: #1E293B;
-    display: flex; flex-direction: column; gap: 4px;
+    background: #F8FAFC; border: none; border-radius: 7px;
+    padding: 7px 9px; font-size: .9016em; line-height: 1.48; font-weight: 400; color: #111827;
+    display: flex; flex-direction: column; gap: 3px;
   }
   .th-sepia .exp { background: #EFE6CE; color: #2B2118; }
   .th-dark .exp { background: #141925; color: #E2E8F0; }
   .e-stmt { font-weight: 600; }
   .e-ncert b { color: #1D4ED8; font-weight: 700; }
   .th-dark .e-ncert b { color: #93C5FD; }
-  .e-near b { color: #991B1B; font-weight: 700; }
+  .e-near b { color: #7C2D12; font-weight: 700; }
   .th-dark .e-near b { color: #FCA5A5; }
   .e-out { color: #065F46; font-weight: 400; }
-  .e-out b { color: #047857; font-weight: 700; }
+  .e-out b { color: #065F46; font-weight: 700; }
   .th-dark .e-out, .th-dark .e-out b { color: #6EE7B7; }
 
   /* Test Mode Clean 1-Row Action Bar */
@@ -348,62 +352,61 @@
   .th-dark .qacts { border-color: #2C354B; }
   .qa {
     flex: 1 0 auto; justify-content: center;
-    border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #334155;
-    border-radius: 9px; padding: 6px 8px; min-height: 36px;
-    font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    border: 1.2px solid #CBD5E1; background: #F8FAFC; color: #334155;
+    border-radius: 8px; padding: 5px 8px; min-height: 34px;
+    font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   }
   .th-sepia .qa { background: #F5EBD4; border-color: #CEBA90; color: #3B2B1A; }
   .th-dark .qa { background: #232A3A; border-color: #39445E; color: #CBD5E1; }
   .qa.bm-on { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
   .th-dark .qa.bm-on { background: #133522; border-color: #22C55E; color: #DCFCE7; }
 
-  /* Borderless Editorial Hindi SVG Diagrams (PDF Pages 8, 14, 29 Exact Twin) */
+  /* Exact PDF Borderless Hindi SVG Diagrams */
   .fig-card {
     background: transparent; border: none; border-radius: 0;
     padding: 0; margin: 10px 0 12px; box-shadow: none;
   }
-  .fig-svg { width: 100%; height: auto; display: block; border-radius: 12px; }
-  .fig-svg.zoomable { cursor: pointer; }
-  .fig-cap { font-size: 12.2px; font-weight: 800; color: #334155; text-align: center; margin-top: 6px; line-height: 1.38; }
-  .th-sepia .fig-cap { color: #4A3219; }
+  .fig-svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .fig-cap { font-size: 10px; font-weight: 700; color: #475569; text-align: center; margin-top: 5px; line-height: 1.38; }
+  .th-sepia .fig-cap { color: #5C4934; }
   .th-dark .fig-cap { color: #CBD5E1; }
   .pl-info {
-    margin-top: 7px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px;
-    padding: 8px 10px; font-size: 12.8px; line-height: 1.44; color: #0F172A;
+    margin-top: 7px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 9px;
+    padding: 7px 9px; font-size: 11.2px; line-height: 1.44; color: #111827;
   }
   .th-sepia .pl-info { background: #EFE4CA; border-color: #CEBA90; color: #2B2118; }
   .th-dark .pl-info { background: #16233B; border-color: #3B82F6; color: #E2E8F0; }
-  .pl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 10px; margin: 4px 0; font-size: 12px; }
+  .pl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 10px; margin: 4px 0; font-size: 10.6px; }
 
-  /* Editorial Fact Tables (PDF Pages 19 & 24 — Pure White Cells) */
+  /* Exact PDF Fact Tables (Pages 19 & 24 — Pure White Rows, 11px) */
   .ftab-card {
-    background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 11px;
-    overflow: hidden; margin: 11px 0 12px; box-shadow: none;
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px;
+    overflow: hidden; margin: 10px 0 12px; box-shadow: none;
   }
   .th-sepia .ftab-card { background: #FDF9EE; border-color: #CEBA90; }
   .th-dark .ftab-card { background: #1B202C; border-color: #334155; }
-  .ftab-hd { padding: 8px 11px; font-weight: 900; font-size: 13.5px; color: #FFFFFF; background: #1D4ED8; }
+  .ftab-hd { padding: 7px 11px; font-weight: 700; font-size: 12.5px; color: #FFFFFF; background: #1D4ED8; }
   .ftab-hd.slate { background: #334155; }
   .twrap { overflow-x: auto; max-width: 100%; }
-  table.ntab { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+  table.ntab { width: 100%; border-collapse: collapse; font-size: 11px; }
   table.ntab th, table.ntab td {
-    padding: 6.5px 9px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: top; line-height: 1.38;
+    padding: 5.5px 9px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: top; line-height: 1.4;
   }
   .th-sepia table.ntab th, .th-sepia table.ntab td { border-color: #DFCFA8; }
   .th-dark table.ntab th, .th-dark table.ntab td { border-color: #2C354B; }
   table.ntab tbody tr:last-child th, table.ntab tbody tr:last-child td { border-bottom: none; }
-  table.ntab tbody th { font-weight: 800; width: 38%; background: #FFFFFF; color: #0F172A; }
+  table.ntab tbody th { font-weight: 700; width: 38%; background: #FFFFFF; color: #111827; }
   .th-sepia table.ntab tbody th { background: #FDF9EE; color: #2B2118; }
   .th-dark table.ntab tbody th { background: #1B202C; color: #F1F5F9; }
 
-  /* GK Dabba (PDF Page 36 Exact Twin — Rounded Forest Header + Mint #ECFDF5 Left Col) */
+  /* Exact PDF GK Dabba (Page 36 — #065F46 banner w/ #D1FAE5 text, #ECFDF5 left col, #A7F3D0 1px borders) */
   .gk-sec { margin: 12px 0 14px; }
   .gk-ban {
-    background: #065F46; color: #FFFFFF; border-radius: 11px;
-    padding: 9px 12px; font-size: 14.5px; font-weight: 900; line-height: 1.35; margin-bottom: 8px;
+    background: #065F46; color: #D1FAE5; border-radius: 10px;
+    padding: 8px 12px; font-size: 14px; font-weight: 700; line-height: 1.35; margin-bottom: 8px;
   }
-  table.ntab.gk-tab th, table.ntab.gk-tab td { border-bottom: 1.3px solid #A7F3D0; padding: 7px 9px; font-size: 12.8px; }
-  table.ntab.gk-tab tbody th { background: #ECFDF5; color: #0F172A; width: 41%; }
+  table.ntab.gk-tab th, table.ntab.gk-tab td { border-bottom: 1px solid #A7F3D0; padding: 6px 8px; font-size: 11px; }
+  table.ntab.gk-tab tbody th { background: #ECFDF5; color: #111827; width: 40%; }
   table.ntab.gk-tab tbody td { background: #FFFFFF; }
   .th-sepia table.ntab.gk-tab tbody th { background: #E7EEDB; color: #2B2118; }
   .th-sepia table.ntab.gk-tab tbody td { background: #F7F0DF; }
@@ -412,26 +415,26 @@
   .th-dark table.ntab.gk-tab tbody td { background: #14171F; color: #E2E8F0; }
   .th-dark table.ntab.gk-tab th, .th-dark table.ntab.gk-tab td { border-bottom-color: #1E4D3B; }
 
-  /* 1-Page Revision Table & Summary (PDF Pages 38 & 39 Crisp Compact Twin) */
+  /* Exact PDF 1-Page Revision Table & Summary (Pages 38 & 39 — #1E3A8A banner/thead, #FFF7ED inner rows) */
   .sum-sec { margin: 12px 0 14px; }
   .sum-ban {
-    background: #142C66; color: #FFFFFF; border-radius: 11px;
-    padding: 9px 12px; font-size: 14.5px; font-weight: 900; margin-bottom: 8px;
+    background: #1E3A8A; color: #DBEAFE; border-radius: 10px;
+    padding: 8px 12px; font-size: 14px; font-weight: 700; margin-bottom: 8px;
   }
-  table.ntab.planet-tab { font-size: 11.8px; }
+  table.ntab.planet-tab { font-size: 11px; }
   table.ntab.planet-tab thead th {
-    background: #142C66; color: #FFFFFF; font-weight: 800; border-bottom: none;
-    padding: 7px 6px; line-height: 1.28; font-size: 11.2px;
+    background: #1E3A8A; color: #FFFFFF; font-weight: 700; border-bottom: none;
+    padding: 6px 6px; line-height: 1.28; font-size: 10px;
   }
   table.ntab.planet-tab th, table.ntab.planet-tab td {
-    border-bottom: 1px solid #CBD5E1; padding: 6px 6px; line-height: 1.32;
+    border-bottom: 1px solid #CBD5E1; padding: 5.5px 6px; line-height: 1.32;
   }
   table.ntab.planet-tab tbody th { width: auto; white-space: nowrap; background: #FFFFFF; }
   table.ntab.planet-tab tbody td:nth-child(2) { white-space: nowrap; }
   table.ntab.planet-tab tbody tr.outer-pl th,
   table.ntab.planet-tab tbody tr.outer-pl td { background: #FFFFFF; }
   table.ntab.planet-tab tbody tr.inner-pl th,
-  table.ntab.planet-tab tbody tr.inner-pl td { background: #FFFBEB; }
+  table.ntab.planet-tab tbody tr.inner-pl td { background: #FFF7ED; }
   .th-sepia table.ntab.planet-tab tbody tr.inner-pl th,
   .th-sepia table.ntab.planet-tab tbody tr.inner-pl td { background: #EFE3C2; }
   .th-sepia table.ntab.planet-tab tbody tr.outer-pl th,
@@ -439,23 +442,25 @@
   .th-dark table.ntab.planet-tab tbody tr.outer-pl th,
   .th-dark table.ntab.planet-tab tbody tr.outer-pl td { background: #14171F; }
   .th-dark table.ntab.planet-tab tbody tr.inner-pl th,
-  .th-dark table.ntab.planet-tab tbody tr.inner-pl td { background: #232015; }
+  .th-dark table.ntab.planet-tab tbody tr.inner-pl td { background: #241D15; }
   .th-dark table.ntab.planet-tab th, .th-dark table.ntab.planet-tab td { border-bottom-color: #2C354B; }
-  .sum-fn { padding: 8px 2px 8px; font-size: 11.5px; color: #475569; line-height: 1.44; }
+  .sum-fn { padding: 7px 1px 7px; font-size: 9.8px; color: #475569; line-height: 1.44; }
   .th-sepia .sum-fn { color: #5C4934; }
   .th-dark .sum-fn { color: #CBD5E1; }
-  .sum-pts { display: flex; flex-direction: column; gap: 5px; font-size: 13px; line-height: 1.48; margin-bottom: 12px; }
-  .sum-pt { padding: 1px 2px; }
+  .sum-pts { display: flex; flex-direction: column; gap: 4px; font-size: 11.2px; line-height: 1.46; margin-bottom: 11px; color: #111827; }
+  .th-sepia .sum-pts { color: #2B2118; }
+  .th-dark .sum-pts { color: #E2E8F0; }
+  .sum-pt { padding: 1px 1px; }
   .next-box {
-    background: #FFFFFF; border: 1.4px solid #1E3A8A; border-radius: 11px;
-    padding: 10px 12px; margin-bottom: 12px; font-size: 12.8px; line-height: 1.45;
+    background: #FFFFFF; border: 1px solid #1E3A8A; border-radius: 10px;
+    padding: 9px 11px; margin-bottom: 12px; font-size: 11.2px; line-height: 1.45;
   }
   .th-sepia .next-box { background: #FDF9EE; border-color: #78350F; }
   .th-dark .next-box { background: #151C2C; border-color: #3B82F6; }
-  .next-ttl { font-weight: 900; margin-bottom: 5px; color: #0F172A; }
+  .next-ttl { font-weight: 700; margin-bottom: 4px; color: #111827; }
   .th-sepia .next-ttl { color: #4A3219; }
   .th-dark .next-ttl { color: #93C5FD; }
-  .t-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 6px; }
+  .t-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 6px; }
   .th-sepia .t-meta { color: #5C4934; }
   .th-dark .t-meta { color: #CBD5E1; }
 
@@ -604,7 +609,6 @@ const toastRoot = document.getElementById('toastRoot');
 function lsGet(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function qBadgeNum(q) { return (q && q.part === 2) ? String(q.num || '').replace(/^PYQ\s*/i, 'परीक्षा ') : String((q && q.num) || ''); }
 
 const uid = (function () {
   const u = lsGet('tgt_gk_active_user_v1', 'm');
@@ -736,7 +740,7 @@ function applyPrefs() {
 /* ===== 3 High-Craft Hindi SVG Diagrams ===== */
 function svgSaptarshi() {
   return '<svg class="fig-svg" viewBox="0 0 420 265" role="img" aria-label="सप्तर्षि के संकेतक तारों से ध्रुव तारा और उत्तर दिशा">' +
-    '<rect width="420" height="265" rx="14" fill="#0F1F44"/>' +
+    '<rect width="420" height="265" rx="14" fill="#0B1B3A"/>' +
     '<text x="20" y="30" fill="#93C5FD" font-size="14" font-weight="700">↑ उत्तर दिशा</text>' +
     '<circle cx="290" cy="44" r="17" fill="none" stroke="#FACC15" stroke-width="2" opacity=".75"/>' +
     '<circle cx="290" cy="44" r="9" fill="#FDE047"/>' +
@@ -775,7 +779,7 @@ function svgSolarSystem(ch, activeId) {
     pNodes += '</g>';
   });
   return '<svg class="fig-svg" viewBox="0 0 430 226" role="img" aria-label="सूर्य से दूरी के क्रम में आठ ग्रह">' +
-    '<rect width="430" height="226" rx="14" fill="#0B193C"/>' +
+    '<rect width="430" height="226" rx="14" fill="#0B1B3A"/>' +
     '<text x="122" y="28" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-weight="800">← आंतरिक ग्रह (चट्टानी, छोटे)</text>' +
     '<text x="315" y="28" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-weight="800">बाह्य ग्रह (गैसीय, बड़े) →</text>' +
     '<circle cx="-8" cy="122" r="46" fill="#F59E0B"/>' +
@@ -978,7 +982,7 @@ function readCardHtml(ch, q, c) {
   const pickedJ = (pk && typeof pk.j === 'number') ? pk.j : null;
   const longOpts = q.o.some(x => x.length > 26);
 
-  let h = '<article class="qcard' + (isBm ? ' is-bm' : '') + '" id="card-' + q.id + '" data-qid="' + q.id + '">';
+  let h = '<article class="qcard" id="card-' + q.id + '" data-qid="' + q.id + '">';
   h += '<div class="qtop">' +
     '<div class="qtxt"><span class="qnum' + (q.part === 2 ? ' p2' : '') + '">' + esc(q.num) + '</span>' + esc(q.q) + '</div>' +
     '<button type="button" class="qchk' + (isBm ? ' on' : '') + '" data-bm="' + q.id + '" aria-pressed="' + (isBm ? 'true' : 'false') + '" aria-label="ज़रूरी सवाल पर टिक लगाएँ" title="ज़रूरी सवाल टिक करें">' +
@@ -1015,13 +1019,14 @@ function readCardHtml(ch, q, c) {
   if (ansHidden) {
     h += '<button type="button" class="ans-peek" data-peek="' + q.id + '">👁️ सीधा उत्तर देखें</button>';
   } else {
+    const longAns = String(q.o[q.a] || '').length > 32;
     if (pickedJ != null) {
       const ok = pickedJ === q.a;
-      h += '<div class="ans-bar ' + (ok ? 'ans-ok' : 'ans-bad') + '">' +
+      h += '<div class="ans-bar ' + (ok ? 'ans-ok' : 'ans-bad') + (longAns ? ' ans-wrap' : '') + '">' +
         '<span class="ans-lbl">' + (ok ? '✅ बिल्कुल सही!' : '❌ गलत — सही उत्तर:') + '</span>' +
         '<span>(' + OPT_L[q.a] + ') ' + esc(q.o[q.a]) + '</span></div>';
     } else {
-      h += '<div class="ans-bar"><span class="ans-lbl">उत्तर</span><span>(' + OPT_L[q.a] + ') ' + esc(q.o[q.a]) + '</span></div>';
+      h += '<div class="ans-bar' + (longAns ? ' ans-wrap' : '') + '"><span class="ans-lbl">उत्तर</span><span>(' + OPT_L[q.a] + ') ' + esc(q.o[q.a]) + '</span></div>';
     }
     h += '<div class="exp">';
     if (Array.isArray(q.stmts)) {
@@ -1071,8 +1076,8 @@ function renderChapter(preserveScroll, bootOpts) {
   let h = '<div class="hd">' +
       '<button type="button" class="hb" id="btnBack">← किताबें</button>' +
       '<div class="mseg" role="tablist" aria-label="पढ़ने का तरीका">' +
-        '<button type="button" role="tab" aria-selected="' + (ui.mode === 'read') + '" class="mbtn' + (ui.mode === 'read' ? ' on' : '') + '" data-mode="read">📖 पढ़ाई</button>' +
-        '<button type="button" role="tab" aria-selected="' + (ui.mode === 'test') + '" class="mbtn' + (ui.mode === 'test' ? ' on' : '') + '" data-mode="test">🎯 टेस्ट</button>' +
+        '<button type="button" role="tab" aria-selected="' + (ui.mode === 'read') + '" class="mbtn' + (ui.mode === 'read' ? ' on' : '') + '" data-mode="read">पढ़ाई</button>' +
+        '<button type="button" role="tab" aria-selected="' + (ui.mode === 'test') + '" class="mbtn' + (ui.mode === 'test' ? ' on' : '') + '" data-mode="test">टेस्ट</button>' +
       '</div>' +
       '<div class="hd-r">' + rightBtns +
         '<button type="button" class="hb ico" id="btnSet" aria-label="सेटिंग्स">अ+</button>' +
@@ -1331,11 +1336,11 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
     b.addEventListener('click', () => openFigDialog(ch, b.getAttribute('data-zoom-fig')));
   });
 
-  /* 1-tap IMP tick box */
+  /* 1-tap IMP tick box — 100% silent instant tick like paper PDF! */
   shell.querySelectorAll('[data-bm]').forEach(b => b.addEventListener('click', () => {
     const qid = b.getAttribute('data-bm');
-    if (c.bm[qid]) { delete c.bm[qid]; toast('टिक हटाया गया'); }
-    else { c.bm[qid] = 1; toast('☑️ ज़रूरी टिक लग गया — ऊपर "टिक" में दिखेगा'); }
+    if (c.bm[qid]) delete c.bm[qid];
+    else c.bm[qid] = 1;
     save(); renderChapter(true);
   }));
 
@@ -1445,14 +1450,12 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
         const savedLastQ = c.lastQ || c.pinQ;
         if (savedScroll > 120) {
           chBody.scrollTop = savedScroll;
-          const lqObj = savedLastQ ? ch.qs.find(x => x.id === savedLastQ) : null;
-          toast('📖 पिछली बार ' + (lqObj ? lqObj.num + ' पर ' : 'जहाँ ') + 'छोड़ा था — वहीं से खुला!');
           requestAnimationFrame(() => {
             chBody.scrollTop = savedScroll;
             startTracking();
           });
         } else if (savedLastQ && savedLastQ !== ch.qs[0].id) {
-          jumpToQ(savedLastQ, true);
+          jumpToQ(savedLastQ, false);
           requestAnimationFrame(startTracking);
         } else {
           startTracking();
@@ -1530,7 +1533,7 @@ function mountVoice(slotId, ch, q) {
     qKey: 'nc:' + q.id,
     sec: 'nc',
     srcTitle: 'NCERT कक्षा ' + ch.cls + ' · ' + ch.title,
-    qNum: qBadgeNum(q),
+    qNum: q.num,
     topic: q.topic || ch.title,
     q: q.q,
     o: q.o,
@@ -1584,11 +1587,6 @@ function jumpToQ(qid, showNotice) {
   const el = document.getElementById('card-' + qid);
   if (el) {
     el.scrollIntoView({ behavior: 'auto', block: 'start' });
-    el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
-    if (showNotice) {
-      const q = ch.qs.find(x => x.id === qid);
-      if (q) toast('📖 पिछली बार ' + q.num + ' पर छोड़ा था — वहीं से खुला!');
-    }
   }
 }
 
