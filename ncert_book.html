@@ -8,9 +8,9 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v113, 28 Dec 2026, Antigravity)
+<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v115, 28 Dec 2026, Antigravity)
      100% ऑफ़लाइन (data/ncert_ss_books.js) · पढ़ाई मोड + टेस्ट मोड · उत्तर छुपाएँ अभ्यास (तुरंत सही/गलत) ·
-     ज़रूरी सवाल · यहाँ तक पढ़ा निशान · निजी नोट · आवाज़ नोट (voice_notes.js) · सुनकर पढ़ें (Hindi TTS) · हिंदी SVG चित्र · ऑटो-रिज़्यूम -->
+     ज़रूरी सवाल · यहाँ तक पढ़ा निशान · आवाज़ नोट (voice_notes.js) · हिंदी SVG चित्र · ऑटो-रिज़्यूम -->
 <style>
   *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -341,22 +341,9 @@
   ::highlight(ncert-search) { background-color: #F97316; color: #FFFFFF; text-decoration: underline; }
   mark.srch-fb { background: #F97316; color: #FFFFFF; border-radius: 3px; padding: 0 2px; }
 
-  /* Personal Note Banner inside Card */
-  .pnote {
-    margin-top: 8px; background: #FFFBEB; border: 1.5px solid #FDE047; border-left: 4px solid #CA8A04;
-    border-radius: 9px; padding: 7px 9px; font-size: .88em; color: #713F12;
-    display: flex; align-items: flex-start; justify-content: space-between; gap: 7px;
-  }
-  .th-dark .pnote { background: #2D2512; border-color: #A16207; color: #FEF08A; }
-  .pnote-ed {
-    flex: none; border: 1px solid #CA8A04; background: #FEF9C3; color: #713F12;
-    border-radius: 8px; padding: 4px 9px; min-height: 32px; font-size: 12px; font-weight: 800;
-  }
-  .th-dark .pnote-ed { background: #3E3114; border-color: #CA8A04; color: #FEF08A; }
-
-  /* Friendly 2-Row Card Utility Action Bar (Generous Touch Targets) */
+  /* Clean 1-Row Card Utility Action Bar (Generous Touch Targets) */
   .qacts {
-    display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 9px;
+    display: flex; align-items: center; gap: 5px; margin-top: 10px; padding-top: 9px;
     border-top: 1px solid #E2E8F0; flex-wrap: wrap;
   }
   .th-sepia .qacts { border-color: #DFCFA8; }
@@ -364,18 +351,16 @@
   .qa {
     flex: 1 0 auto; justify-content: center;
     border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #334155;
-    border-radius: 9px; padding: 6px 9px; min-height: 36px;
-    font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    border-radius: 9px; padding: 6px 7px; min-height: 36px;
+    font-size: 12.2px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   }
   .th-sepia .qa { background: #F5EBD4; border-color: #CEBA90; color: #3B2B1A; }
   .th-dark .qa { background: #232A3A; border-color: #39445E; color: #CBD5E1; }
   .qa.bm-on { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
   .qa.pin-on { background: #ECFDF5; border-color: #10B981; color: #065F46; }
-  .qa.spk-on { background: #DBEAFE; border-color: #2563EB; color: #1E40AF; }
   .qa.vn-has { background: #F5F3FF; border-color: #8B5CF6; color: #5B21B6; }
   .th-dark .qa.bm-on { background: #3A2B0E; border-color: #F59E0B; color: #FDE68A; }
   .th-dark .qa.pin-on { background: #0E2F23; border-color: #10B981; color: #A7F3D0; }
-  .th-dark .qa.spk-on { background: #172540; border-color: #60A5FA; color: #BFDBFE; }
   .th-dark .qa.vn-has { background: #261D3D; border-color: #A78BFA; color: #DDD6FE; }
 
   /* Interactive Hindi SVG Figure Box */
@@ -553,11 +538,6 @@
     border-radius: 9px; padding: 6px 10px; font-weight: 800; font-size: 13px; min-height: 34px;
   }
   .seg3 button.on { background: #142C66; border-color: #142C66; color: #FFFFFF; }
-  .note-ta {
-    width: 100%; min-height: 100px; border: 1.5px solid #CBD5E1; border-radius: 11px;
-    padding: 10px; font: inherit; font-size: 15px; background: #FFFFFF; color: #0F172A; resize: vertical;
-  }
-  .th-dark-dlg .note-ta { background: #141925; border-color: #39445E; color: #F1F5F9; }
 
   /* Toast Mount outside Shell */
   #toastRoot {
@@ -590,11 +570,6 @@
   <div class="dlg-bd" id="toolBd"></div>
 </dialog>
 
-<dialog id="noteDlg" class="ndlg" closedby="any" aria-labelledby="noteTtl">
-  <div class="dlg-hd"><h1 id="noteTtl">📝 निजी नोट लिखें</h1><button type="button" class="dlg-x" data-close="noteDlg">बंद ✕</button></div>
-  <div class="dlg-bd" id="noteBd"></div>
-</dialog>
-
 <dialog id="figDlg" class="ndlg" closedby="any" aria-labelledby="figTtl">
   <div class="dlg-hd"><h1 id="figTtl">🗺️ बड़ा चित्र</h1><button type="button" class="dlg-x" data-close="figDlg">बंद ✕</button></div>
   <div class="dlg-bd" id="figBd"></div>
@@ -621,7 +596,7 @@ const uid = (function () {
 })();
 const SKEY = 'tgt_ncert_v1_' + uid;
 const st = lsGet(SKEY, null) || {};
-if (!st.ch) st.ch = {};       /* chId -> { pinQ, lastQ, lastMode, rev:[bool*5], bm:{qId:1}, wr:{qId:1}, notes:{qId:'str'}, test:{a:{}, cur:0} } */
+if (!st.ch) st.ch = {};       /* chId -> { pinQ, lastQ, lastMode, rev:[bool*5], bm:{qId:1}, wr:{qId:1}, test:{a:{}, cur:0} } */
 if (!st.pref) st.pref = { fs: 'md', th: 'light', hideAns: false };
 
 /* Sync initial sepia preference if user never set NCERT theme explicitly */
@@ -648,7 +623,6 @@ const ui = {
   testPool: 'all',     /* 'all'|'pyq'|'bm'|'wr' */
   testIds: null,       /* snapshotted session IDs so answering right never evicts mid-session */
   testEnd: false,
-  speakingId: null,
   openVnQid: null
 };
 
@@ -667,7 +641,6 @@ function chSt(chId) {
   if (!Array.isArray(c.rev) || c.rev.length !== 5) c.rev = [false, false, false, false, false];
   if (!c.bm) c.bm = {};
   if (!c.wr) c.wr = {};
-  if (!c.notes) c.notes = {};
   if (!c.test) c.test = { a: {}, cur: 0 };
   if (!c.test.a) c.test.a = {};
   return c;
@@ -831,33 +804,6 @@ function factTableHtml(tblKey, tbl) {
     '</tbody></table></div></div>';
 }
 
-/* ===== Speech Synthesis (Hindi Read Aloud) ===== */
-function stopSpeak() {
-  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
-  ui.speakingId = null;
-  document.querySelectorAll('.qa.spk-on').forEach(b => { b.classList.remove('spk-on'); b.textContent = '🔊 सुनें'; });
-}
-function toggleSpeak(q) {
-  if (!('speechSynthesis' in window)) { toast('इस फ़ोन में बोलकर पढ़ने की सुविधा उपलब्ध नहीं है।'); return; }
-  if (ui.speakingId === q.id) { stopSpeak(); return; }
-  stopSpeak();
-  const txt = q.num.replace('प्र.', 'प्रश्न') + '। ' + q.q.replace(/\n/g, ' ') + '। सही उत्तर है: ' + q.o[q.a] + '। ' +
-    (q.ncert || '') + ' ' + (q.near || '') + ' ' + (q.outside || '');
-  try {
-    const u = new SpeechSynthesisUtterance(txt);
-    u.lang = 'hi-IN'; u.rate = 0.96;
-    const vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-    const hiV = vs.find(v => /hi[-_]IN/i.test(v.lang)) || vs.find(v => /^hi/i.test(v.lang));
-    if (hiV) u.voice = hiV;
-    ui.speakingId = q.id;
-    u.onend = () => { if (ui.speakingId === q.id) stopSpeak(); };
-    u.onerror = () => { if (ui.speakingId === q.id) stopSpeak(); };
-    window.speechSynthesis.speak(u);
-    const btn = document.querySelector('[data-spk="' + q.id + '"]');
-    if (btn) { btn.classList.add('spk-on'); btn.textContent = '⏹ रोकें'; }
-  } catch (_) { toast('आवाज़ चलाने में दिक्कत आई।'); }
-}
-
 /* ===== Live Search Highlight using CSS Custom Highlight API + Fallback ===== */
 function applySearchHighlight(container, term) {
   try { if (window.CSS && CSS.highlights) CSS.highlights.delete('ncert-search'); } catch (_) {}
@@ -922,7 +868,6 @@ function filterQs(ch, flt, srch) {
 
 /* ===== Bookshelf View ===== */
 function renderShelf() {
-  stopSpeak();
   try { if (window.CSS && CSS.highlights) CSS.highlights.delete('ncert-search'); } catch (_) {}
   if (scrollObs) { scrollObs.disconnect(); scrollObs = null; }
   if (window.TGT_VN) window.TGT_VN.unmount();
@@ -956,7 +901,7 @@ function renderShelf() {
   h += '<div class="cov" style="padding:13px 14px;">' +
     '<div class="cov-k">HSSC TGT SOCIAL STUDIES · पुरानी NCERT (कक्षा 6–10)</div>' +
     '<div class="cov-t" style="font-size:20px;">किताब पढ़ें और यहीं अभ्यास करें</div>' +
-    '<div class="cov-s">बिना इंटरनेट चलेगा · ज़रूरी सवाल सहेजें, निजी नोट लिखें, आवाज़ रिकॉर्ड करें व हिंदी चित्र देखें</div>' +
+    '<div class="cov-s">बिना इंटरनेट चलेगा · ज़रूरी सवाल सहेजें, आवाज़ रिकॉर्ड करें व हिंदी चित्र देखें</div>' +
     '<div class="cov-stats">' +
       '<div class="cov-st"><b>' + (sm.totAns || 0) + '/' + (sm.totQ || 55) + '</b><span>टेस्ट अभ्यास (सही ' + (sm.totOk || 0) + ')</span></div>' +
       '<div class="cov-st"><b>' + (sm.totBm || 0) + '</b><span>⭐ ज़रूरी सवाल</span></div>' +
@@ -1010,7 +955,7 @@ function renderShelf() {
   /* Quick Voice Hub Card */
   const vnCnt = window.TGT_VN ? (window.TGT_VN.getCounts(uid).totalQ || 0) : 0;
   h += '<button type="button" class="vn-hub-bar" id="shVnBtn" style="margin-top:6px;">' +
-    '<div><div class="vn-hbt">🎙️ मेरी रिकॉर्डिंग्स (' + vnCnt + ')</div><div class="vn-hbs">किसी भी NCERT सवाल पर अपनी आवाज़ में नोट जोड़ें</div></div>' +
+    '<div><div class="vn-hbt">🎙️ मेरी रिकॉर्डिंग्स (' + vnCnt + ')</div><div class="vn-hbs">किसी भी NCERT सवाल पर अपनी आवाज़ रिकॉर्ड करें</div></div>' +
     '<span class="vn-hbgo">सुनें ›</span></button>';
 
   h += '</div>';
@@ -1053,7 +998,6 @@ function readCardHtml(ch, q, c) {
   const isBm = !!c.bm[q.id];
   const isWr = !!c.wr[q.id];
   const isPin = c.pinQ === q.id;
-  const noteTxt = c.notes[q.id] || '';
   const vnCnt = window.TGT_VN ? window.TGT_VN.countFor('nc:' + q.id, uid) : 0;
   const pk = st.pref.hideAns ? ui.peeked[q.id] : null;
   const ansHidden = !!st.pref.hideAns && !pk;
@@ -1123,17 +1067,10 @@ function readCardHtml(ch, q, c) {
     h += '</div>';
   }
 
-  /* Personal Note if exists */
-  if (noteTxt) {
-    h += '<div class="pnote"><div><b>📝 मेरा नोट:</b> ' + esc(noteTxt) + '</div><button type="button" class="pnote-ed" data-note="' + q.id + '" aria-label="नोट बदलें">✏️ बदलें</button></div>';
-  }
-
-  /* Friendly Touch-Target Card Action Bar (Plain Hindi) */
+  /* Clean 1-Row Card Action Bar (Plain Hindi) */
   h += '<div class="qacts">' +
     '<button type="button" class="qa' + (isBm ? ' bm-on' : '') + '" data-bm="' + q.id + '">' + (isBm ? '⭐ ज़रूरी' : '☆ ज़रूरी') + '</button>' +
     '<button type="button" class="qa' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 यहाँ तक पढ़ा ✓' : '📌 यहाँ तक पढ़ा') + '</button>' +
-    '<button type="button" class="qa' + (ui.speakingId === q.id ? ' spk-on' : '') + '" data-spk="' + q.id + '">' + (ui.speakingId === q.id ? '⏹ रोकें' : '🔊 सुनें') + '</button>' +
-    '<button type="button" class="qa" data-note="' + q.id + '">📝 ' + (noteTxt ? 'नोट ✓' : 'नोट') + '</button>' +
     '<button type="button" class="qa' + (vnCnt ? ' vn-has' : '') + '" data-vn="' + q.id + '">🎙️ आवाज़' + (vnCnt ? ' (' + vnCnt + ')' : '') + '</button>' +
   '</div>';
 
@@ -1369,7 +1306,6 @@ function renderTestBodyHtml(ch, c) {
   const chosen = c.test.a[q.id];
   const isBm = !!c.bm[q.id];
   const isPin = c.pinQ === q.id;
-  const noteTxt = c.notes[q.id] || '';
   const longOpts = q.o.some(x => x.length > 26);
 
   let h = '<div class="body scr" id="testBody">' +
@@ -1411,13 +1347,9 @@ function renderTestBodyHtml(ch, c) {
     h += '</div>';
     if (q.figAfter) h += '<div style="margin-top:9px;">' + figBlockHtml(ch, q.figAfter, false) + '</div>';
   }
-  if (noteTxt) h += '<div class="pnote"><div><b>📝 मेरा नोट:</b> ' + esc(noteTxt) + '</div><button type="button" class="pnote-ed" data-note="' + q.id + '" aria-label="नोट बदलें">✏️ बदलें</button></div>';
-
   h += '<div class="qacts">' +
       '<button type="button" class="qa' + (isBm ? ' bm-on' : '') + '" data-bm="' + q.id + '">' + (isBm ? '⭐ ज़रूरी' : '☆ ज़रूरी') + '</button>' +
       '<button type="button" class="qa' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 यहाँ तक पढ़ा ✓' : '📌 यहाँ तक पढ़ा') + '</button>' +
-      '<button type="button" class="qa' + (ui.speakingId === q.id ? ' spk-on' : '') + '" data-spk="' + q.id + '">' + (ui.speakingId === q.id ? '⏹ रोकें' : '🔊 सुनें') + '</button>' +
-      '<button type="button" class="qa" data-note="' + q.id + '">📝 ' + (noteTxt ? 'नोट ✓' : 'नोट') + '</button>' +
     '</div>' +
     '<div id="vnSlotTest" style="margin-top:8px;"></div>' +
     '</div><div style="height:14px;"></div></div>' +
@@ -1440,7 +1372,6 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
   shell.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
     const nm = b.getAttribute('data-mode');
     if (nm === ui.mode) return;
-    stopSpeak();
     ui.mode = nm; ui.testEnd = false; ui.openVnQid = null;
     c.lastMode = nm;
     /* Sync position smoothly between Read <-> Test */
@@ -1467,7 +1398,7 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
     b.addEventListener('click', () => openFigDialog(ch, b.getAttribute('data-zoom-fig')));
   });
 
-  /* Common card actions: important star, difficult mark, read-till pin, note, speak */
+  /* Common card actions: important star, difficult mark, read-till pin */
   shell.querySelectorAll('[data-bm]').forEach(b => b.addEventListener('click', () => {
     const qid = b.getAttribute('data-bm');
     if (c.bm[qid]) { delete c.bm[qid]; toast('ज़रूरी सूची से हटा दिया गया'); }
@@ -1485,13 +1416,6 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
     if (c.pinQ === qid) { c.pinQ = null; toast('यहाँ तक पढ़ा निशान हटा दिया गया'); }
     else { c.pinQ = qid; c.lastQ = qid; toast('📌 यहाँ तक पढ़ा निशान लग गया — कल यहीं से खुलेगा!'); }
     save(); renderChapter(true);
-  }));
-  shell.querySelectorAll('[data-note]').forEach(b => b.addEventListener('click', () => {
-    openNoteDialog(ch, b.getAttribute('data-note'));
-  }));
-  shell.querySelectorAll('[data-spk]').forEach(b => b.addEventListener('click', () => {
-    const q = ch.qs.find(x => x.id === b.getAttribute('data-spk'));
-    if (q) toggleSpeak(q);
   }));
 
   if (ui.mode === 'read') {
@@ -1692,7 +1616,6 @@ function stepTest(dir) {
   const c = chSt(ch.id);
   const list = getTestList(ch, c);
   if (!list.length) return;
-  stopSpeak();
   if (dir > 0) {
     if (c.test.cur < list.length - 1) { c.test.cur++; save(); renderChapter(false); animTest('next'); }
     else { ui.testEnd = true; save(); if (typeof window.tgtSync === 'function') window.tgtSync(true, 'nc_end'); renderChapter(false); }
@@ -1784,7 +1707,7 @@ function openToolDialog() {
       '<button type="button" class="' + (th === 'dark' ? 'on' : '') + '" data-th="dark">🌙 रात</button>' +
     '</div></div>' +
     '<div class="dlg-row"><b>मेरी आवाज़ रिकॉर्डिंग्स</b><button type="button" class="sh-b" style="flex:none;min-width:auto;background:#7C3AED;border-color:#7C3AED;" id="dlgVn">🎙️ खोलें</button></div>' +
-    '<div style="font-size:12.5px;color:#64748B;margin-top:10px;line-height:1.5;">📶 यह पूरी किताब फ़ोन में सुरक्षित है — बिना इंटरनेट भी 100% खुलती है। आपके सारे ज़रूरी सवाल, पढ़ाई की जगह और नोट अपने-आप सेव रहते हैं।</div>';
+    '<div style="font-size:12.5px;color:#64748B;margin-top:10px;line-height:1.5;">📶 यह पूरी किताब फ़ोन में सुरक्षित है — बिना इंटरनेट भी 100% खुलती है। आपके सारे ज़रूरी सवाल, पढ़ाई की जगह और आवाज़ रिकॉर्डिंग्स अपने-आप सेव रहते हैं।</div>';
   const dlg = document.getElementById('toolDlg');
   bd.querySelectorAll('[data-fs]').forEach(b => b.addEventListener('click', () => {
     st.pref.fs = b.getAttribute('data-fs'); save(); applyPrefs(); openToolDialog();
@@ -1795,29 +1718,6 @@ function openToolDialog() {
   const vn = document.getElementById('dlgVn');
   if (vn) vn.addEventListener('click', () => { dlg.close(); if (window.TGT_VN) window.TGT_VN.openHub({ sec: 'nc' }); });
   if (!dlg.open) dlg.showModal();
-}
-
-function openNoteDialog(ch, qid) {
-  const c = chSt(ch.id);
-  const q = ch.qs.find(x => x.id === qid);
-  if (!q) return;
-  const bd = document.getElementById('noteBd');
-  bd.innerHTML = '<div style="font-size:13px;font-weight:800;color:#475569;margin-bottom:8px;">' + esc(qBadgeNum(q)) + ': ' + esc(q.q.slice(0, 90)) + '</div>' +
-    '<textarea class="note-ta" id="noteTa" placeholder="अपनी याद रखने की ट्रिक या खास बात यहाँ लिखें…">' + esc(c.notes[qid] || '') + '</textarea>' +
-    '<div style="display:flex;gap:8px;margin-top:10px;">' +
-      (c.notes[qid] ? '<button type="button" class="sh-b sec" style="border-color:#FCA5A5;color:#B91C1C;" id="noteDel">हटाएँ</button>' : '') +
-      '<button type="button" class="sh-b" id="noteSave">💾 सहेजें</button>' +
-    '</div>';
-  const dlg = document.getElementById('noteDlg');
-  document.getElementById('noteSave').addEventListener('click', () => {
-    const val = (document.getElementById('noteTa').value || '').trim();
-    if (val) c.notes[qid] = val; else delete c.notes[qid];
-    save(); dlg.close(); toast(val ? '📝 नोट सहेजा गया!' : 'नोट हटाया गया'); renderChapter(true);
-  });
-  const del = document.getElementById('noteDel');
-  if (del) del.addEventListener('click', () => { delete c.notes[qid]; save(); dlg.close(); toast('नोट हटाया गया'); renderChapter(true); });
-  dlg.showModal();
-  setTimeout(() => { const ta = document.getElementById('noteTa'); if (ta) ta.focus(); }, 40);
 }
 
 function openFigDialog(ch, figKey) {
@@ -1864,8 +1764,8 @@ function openFigDialog(ch, figKey) {
   }, { passive: true });
 })();
 
-window.addEventListener('pagehide', () => { stopSpeak(); save(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { stopSpeak(); save(); } });
+window.addEventListener('pagehide', () => { save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); } });
 
 /* ===== Boot URL Params (?ch=, ?mode=, ?resume=1, ?filter=, ?q=) ===== */
 (function initBoot() {
