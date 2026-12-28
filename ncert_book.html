@@ -8,9 +8,9 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v115, 28 Dec 2026, Antigravity)
-     100% ऑफ़लाइन (data/ncert_ss_books.js) · पढ़ाई मोड + टेस्ट मोड · उत्तर छुपाएँ अभ्यास (तुरंत सही/गलत) ·
-     ज़रूरी सवाल · यहाँ तक पढ़ा निशान · आवाज़ नोट (voice_notes.js) · हिंदी SVG चित्र · ऑटो-रिज़्यूम -->
+<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v116, 28 Dec 2026, Antigravity)
+     100% ऑफ़लाइन (data/ncert_ss_books.js) · PDF-ट्विन साफ़ पढ़ाई मोड + टेस्ट मोड · 1-टैप ✓ ज़रूरी टिक ·
+     ऑटो-रिज़्यूम (सटीक स्क्रॉल + सवाल याद) · उत्तर छुपाएँ अभ्यास · आवाज़ नोट (voice_notes.js) · हिंदी SVG चित्र -->
 <style>
   *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -21,7 +21,7 @@
   }
   .wrap { position: fixed; inset: 0; display: flex; justify-content: center; }
   .shell {
-    width: 100%; height: 100%; background: #F4F6FA;
+    width: 100%; height: 100%; background: #FFFFFF;
     display: flex; flex-direction: column; overflow: hidden; position: relative;
   }
   @media (min-width: 900px) {
@@ -32,8 +32,8 @@
   .shell.fs-md { font-size: 17px; }
   .shell.fs-lg { font-size: 19.5px; }
 
-  /* Reading Themes: Light (default), Sepia Paper, Dark Night */
-  .shell.th-sepia { background: #F4ECD8; color: #2B2118; }
+  /* Reading Themes: Crisp White Light (PDF default), Sepia Paper, Dark Night */
+  .shell.th-sepia { background: #F7F0DF; color: #2B2118; }
   .shell.th-dark { background: #14171F; color: #ECEEF4; }
 
   .scr { overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -117,8 +117,8 @@
   .th-sepia .rehide-btn { background: #78350F; color: #FFFBEB; }
   .th-dark .rehide-btn { background: #2563EB; color: #FFFFFF; }
 
-  /* Scrollable Main Body */
-  .body { flex: 1; min-height: 0; padding: 10px 10px 26px; }
+  /* Scrollable Main Body — Crisp Editorial White Canvas */
+  .body { flex: 1; min-height: 0; padding: 11px 12px 28px; }
   #testBody { touch-action: pan-y; }
 
   /* Search + Horizontal Snap Filter Chips */
@@ -139,7 +139,7 @@
   .th-dark .srch-clr { background: #232A3A; border-color: #39445E; color: #CBD5E1; }
 
   .chips {
-    display: flex; gap: 6px; overflow-x: auto; padding: 2px 1px 8px;
+    display: flex; gap: 6px; overflow-x: auto; padding: 2px 1px 10px;
     scroll-snap-type: x proximity; scrollbar-width: none;
   }
   .chips::-webkit-scrollbar { display: none; }
@@ -150,163 +150,185 @@
   }
   .th-sepia .chip { background: #FAF3E2; border-color: #CEBA90; color: #3B2B1A; }
   .th-dark .chip { background: #1E2432; border-color: #364158; color: #CBD5E1; }
-  .chip.on { background: #142C66; border-color: #142C66; color: #FFFFFF; }
+  .chip.on { background: #0D1F44; border-color: #0D1F44; color: #FFFFFF; }
   .th-sepia .chip.on { background: #5C3D1E; border-color: #5C3D1E; color: #FFFDF7; }
   .th-dark .chip.on { background: #2563EB; border-color: #60A5FA; color: #FFFFFF; }
   .chip.gold.on { background: #B45309; border-color: #F59E0B; color: #FFFFFF; }
 
-  /* Royal Navy Cover Card (Matching v2 Book Aesthetic) */
+  /* Royal Navy Cover Card (PDF Page 1 Exact Twin) */
   .cov {
-    background: linear-gradient(155deg, #102454, #1C3A7E); color: #FFFFFF;
-    border-radius: 16px; padding: 15px 14px; margin-bottom: 12px;
-    box-shadow: 0 6px 18px rgba(16,36,84,.2);
+    background: linear-gradient(155deg, #0B1E47, #1A3A7A); color: #FFFFFF;
+    border-radius: 18px; padding: 18px 16px 16px; margin-bottom: 16px;
   }
   .th-sepia .cov { background: linear-gradient(155deg, #4A3219, #694927); }
-  .cov-k { font-size: 12px; font-weight: 800; color: #FDE68A; letter-spacing: .2px; }
-  .cov-t { font-size: 23px; font-weight: 900; margin: 3px 0 4px; line-height: 1.25; }
-  .cov-s { font-size: 13px; font-weight: 700; color: #DBEAFE; line-height: 1.45; }
-  .cov-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 11px 0; }
+  .cov-k { font-size: 12.5px; font-weight: 800; color: #FCD34D; letter-spacing: .15px; }
+  .cov-t { font-size: 25px; font-weight: 900; margin: 4px 0 5px; line-height: 1.22; color: #FFFFFF; }
+  .cov-s { font-size: 13px; font-weight: 700; color: #F1F5F9; line-height: 1.48; }
+  .cov-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 13px 0; }
   .cov-st {
-    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
-    border-radius: 11px; padding: 8px 8px;
+    background: rgba(255,255,255,.11); border-radius: 12px; padding: 10px 9px;
   }
-  .cov-st b { display: block; font-size: 20px; font-weight: 900; color: #FDE047; line-height: 1.15; }
-  .cov-st span { display: block; font-size: 11px; font-weight: 700; color: #E2E8F0; margin-top: 2px; line-height: 1.3; }
+  .cov-st b { display: block; font-size: 21px; font-weight: 900; color: #FCD34D; line-height: 1.15; }
+  .cov-st span { display: block; font-size: 11px; font-weight: 700; color: #E2E8F0; margin-top: 3px; line-height: 1.32; }
   .rev-box {
-    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16);
-    border-radius: 11px; padding: 9px 10px;
+    background: rgba(255,255,255,.11); border-radius: 12px; padding: 10px 11px;
   }
-  .rev-ttl { font-size: 12px; font-weight: 800; color: #FEF9C3; margin-bottom: 6px; }
-  .rev-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .rev-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .rev-lbl { font-size: 12px; font-weight: 800; color: #F8FAFC; margin-right: 2px; }
   .rev-ck {
-    border: 1.5px solid rgba(255,255,255,.45); background: rgba(255,255,255,.08);
-    color: #FFFFFF; border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 800;
-    min-height: 31px; display: inline-flex; align-items: center; gap: 4px;
+    border: none; background: transparent; color: #FFFFFF;
+    padding: 3px 4px; font-size: 12px; font-weight: 800; min-height: 30px;
+    display: inline-flex; align-items: center; gap: 4px; border-radius: 7px;
   }
-  .rev-ck.on { background: #16A34A; border-color: #86EFAC; color: #FFFFFF; }
-  .cov-guide {
-    margin-top: 9px; padding: 8px 10px; border-radius: 10px;
-    background: rgba(254,249,195,.14); border: 1px solid rgba(253,224,71,.36);
-    color: #FEF9C3; font-size: 12.5px; font-weight: 700; line-height: 1.48;
+  .rev-sq {
+    width: 17px; height: 17px; border-radius: 4px; border: 1.6px solid rgba(255,255,255,.78);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; line-height: 1;
   }
-  .cov-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-top: 9px; font-size: 11.5px; color: #CBD5E1; font-weight: 700; }
-  .off-pill {
-    display: inline-flex; align-items: center; gap: 4px; background: rgba(22,163,74,.25);
-    border: 1px solid #86EFAC; color: #DCFCE7; border-radius: 99px; padding: 2px 8px; font-size: 11px; font-weight: 800;
+  .rev-ck.on .rev-sq { background: #16A34A; border-color: #86EFAC; color: #FFFFFF; }
+  .rev-help {
+    margin-top: 8px; font-size: 12px; font-weight: 700; color: #E2E8F0; line-height: 1.48;
+  }
+  .cov-foot {
+    margin-top: 11px; font-size: 11.5px; color: #E2E8F0; font-weight: 700; line-height: 1.5;
   }
 
   /* Resume Banner */
   .res-ban {
     display: flex; align-items: center; justify-content: space-between; gap: 9px;
     width: 100%; text-align: left; background: #FEF3C7; border: 1.5px solid #F59E0B;
-    border-radius: 13px; padding: 10px 12px; margin-bottom: 10px; color: #78350F;
+    border-radius: 13px; padding: 10px 12px; margin-bottom: 12px; color: #78350F;
   }
   .th-dark .res-ban { background: #332711; border-color: #D97706; color: #FEF3C7; }
   .res-go { flex: none; background: #D97706; color: #FFFFFF; border-radius: 9px; padding: 7px 10px; font-weight: 900; font-size: 13px; white-space: nowrap; }
 
-  /* Section Ribbons */
+  /* Section Ribbons (PDF Pages 2 & 33 Exact Twin) */
   .part-hdr {
-    background: #142C66; color: #FEF08A; border-radius: 12px;
-    padding: 9px 13px; font-size: 15px; font-weight: 900; margin: 14px 0 9px;
+    background: #0D1F44; color: #FCD34D; border-radius: 11px;
+    padding: 11px 14px; font-size: 15.5px; font-weight: 900; margin: 16px 0 11px; line-height: 1.35;
   }
-  .part-hdr.p2 { background: #7C2D12; color: #FEF3C7; }
+  .part-hdr.p2 { background: #7C2D12; color: #FFFFFF; }
   .sec-hdr {
-    background: #FEF9C3; border-left: 5px solid #EAB308; color: #1E3A8A;
-    border-radius: 8px; padding: 7px 11px; font-size: 14.5px; font-weight: 900; margin: 12px 0 9px;
+    background: #FFFDF0; border-left: 5px solid #F59E0B; color: #1E3A8A;
+    border-radius: 8px; padding: 9px 12px; font-size: 15px; font-weight: 900; margin: 14px 0 11px;
   }
-  .th-sepia .sec-hdr { background: #EAE0C4; border-left-color: #B45309; color: #4A3219; }
-  .th-dark .sec-hdr { background: #20283B; border-left-color: #F59E0B; color: #FDE68A; }
+  .th-sepia .sec-hdr { background: #EFE4CA; border-left-color: #B45309; color: #4A3219; }
+  .th-dark .sec-hdr { background: #1D2436; border-left-color: #F59E0B; color: #FDE68A; }
 
-  /* Question Card (Matches v2 Book Card + Interactive Upgrade) */
+  /* Question Card (PDF Pages 2–35 Exact Editorial Twin) */
   .qcard {
-    background: #FFFFFF; border: 1.5px dashed #CBD5E1; border-radius: 15px;
-    padding: 12px 12px 10px; margin-bottom: 11px; position: relative;
-    box-shadow: 0 2px 7px rgba(15,23,42,.04); transition: border-color .2s ease, box-shadow .2s ease;
+    background: #FFFFFF; border: 1.5px dashed #CBD5E1; border-radius: 16px;
+    padding: 14px 14px 11px; margin-bottom: 14px; position: relative;
+    box-shadow: none; transition: border-color .2s ease;
   }
   .th-sepia .qcard { background: #FDF9EE; border-color: #D1BE94; }
   .th-dark .qcard { background: #1B202C; border-color: #334155; }
-  .qcard.is-pin { border: 2px solid #059669; box-shadow: 0 0 0 3px rgba(16,185,129,.15); }
-  .qcard.is-wrong { border-left: 5px solid #DC2626; }
-  .qcard.is-bm { border-right: 4px solid #F59E0B; }
+  .qcard.is-bm { border-color: #86EFAC; }
+  .th-dark .qcard.is-bm { border-color: #22C55E; }
+  .qcard.is-pin { border: 2px solid #059669; }
+  .th-dark .qcard.is-pin { border-color: #10B981; }
   @media (prefers-reduced-motion: no-preference) {
     .qcard.pulse { animation: ncPulse 1.1s ease-out 2; }
     .q-in-next { animation: ncSlideL 170ms ease-out both; }
     .q-in-prev { animation: ncSlideR 170ms ease-out both; }
   }
-  @keyframes ncPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,.45); } 50% { box-shadow: 0 0 0 8px rgba(16,185,129,.18); } }
+  @keyframes ncPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,.42); } 50% { box-shadow: 0 0 0 8px rgba(16,185,129,.16); } }
   @keyframes ncSlideL { from { opacity: .65; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
   @keyframes ncSlideR { from { opacity: .65; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
 
   .pin-ribbon {
     display: inline-flex; align-items: center; gap: 5px;
     background: #ECFDF5; border: 1px solid #34D399; color: #065F46;
-    font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 99px; margin-bottom: 7px;
+    font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 99px; margin-bottom: 8px;
   }
   .th-dark .pin-ribbon { background: #0E2F23; border-color: #10B981; color: #A7F3D0; }
 
   .qtop { display: flex; align-items: flex-start; gap: 8px; }
   .qnum {
-    background: #F59E0B; color: #1C1917; font-size: 12.5px; font-weight: 900;
-    padding: 3px 8px; border-radius: 7px; flex: none; margin-top: 2px;
+    display: inline-block; background: #F59E0B; color: #111827;
+    font-size: 12.5px; font-weight: 900; padding: 2px 8px; border-radius: 6px;
+    margin-right: 7px; vertical-align: 1px; line-height: 1.35;
   }
-  .qnum.p2 { background: #7C2D12; color: #FEF3C7; }
-  .qtxt { font-weight: 800; font-size: 1.03em; line-height: 1.48; flex: 1; min-width: 0; white-space: pre-wrap; }
-  .qchk {
-    flex: none; width: 32px; height: 32px; border-radius: 8px;
-    border: 2px solid #94A3B8; background: #FFFFFF; color: #DC2626;
-    font-weight: 900; font-size: 16px; display: inline-flex; align-items: center; justify-content: center;
+  .qnum.p2 { background: #8B3A0E; color: #FFFFFF; }
+  .qtxt { font-weight: 800; font-size: 1.02em; line-height: 1.48; flex: 1; min-width: 0; white-space: pre-wrap; color: #0F172A; }
+  .th-sepia .qtxt { color: #2B2118; }
+  .th-dark .qtxt { color: #F8FAFC; }
+
+  /* Top-Right 1-Tap IMP Tick Box (38x38 tap hit-area, crisp 26x26 PDF square) */
+  .qtick {
+    flex: none; width: 38px; height: 38px; margin: -5px -5px 0 0; padding: 0;
+    border: none; background: transparent;
+    display: inline-flex; align-items: center; justify-content: center;
   }
-  .th-sepia .qchk { background: #FAF3E2; border-color: #A89368; }
-  .th-dark .qchk { background: #232A3A; border-color: #4B5563; }
-  .qchk.on { background: #FEE2E2; border-color: #DC2626; color: #B91C1C; }
-  .th-dark .qchk.on { background: #451A1A; border-color: #EF4444; color: #FCA5A5; }
+  .qtick-box {
+    width: 26px; height: 26px; border-radius: 7px;
+    border: 1.8px solid #94A3B8; background: #FFFFFF; color: transparent;
+    font-weight: 900; font-size: 16px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .th-sepia .qtick-box { background: #FAF3E2; border-color: #A89368; }
+  .th-dark .qtick-box { background: #232A3A; border-color: #64748B; }
+  .qtick.on .qtick-box { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .th-dark .qtick.on .qtick-box { background: #22C55E; border-color: #22C55E; color: #052E16; }
 
   /* Exam & Topic Badges */
-  .tags { display: flex; gap: 5px; flex-wrap: wrap; margin: 7px 0 8px; }
-  .tg { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
-  .tg.tp { background: #E2E8F0; color: #334155; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 9px; }
+  .tg { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; line-height: 1.4; }
+  .tg.tp { background: #E8EEF5; color: #334155; }
   .th-sepia .tg.tp { background: #E6D8B8; color: #4A3219; }
   .th-dark .tg.tp { background: #2D364A; color: #CBD5E1; }
-  .tg.htet { background: #B45309; color: #FEF9C3; box-shadow: 0 1px 3px rgba(180,83,9,.28); }
-  .tg.pyq { background: #7F1D1D; color: #FEF2F2; }
-  .tg.out { background: #047857; color: #ECFDF5; }
+  .tg.htet { background: #B45309; color: #FFFFFF; }
+  .tg.pyq { background: #7C1D1D; color: #FFFFFF; }
+  .tg.out { background: #047857; color: #FFFFFF; }
 
-  /* Options Grid */
-  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 6px 0 9px; }
+  /* Options Grid — PDF Box-Less Default (.opts.plain) + Interactive Cards (HideAns/Test) */
+  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 6px 0 10px; }
   .opts.one { grid-template-columns: 1fr; }
+  .opts.plain { gap: 6px 10px; margin: 4px 0 10px; }
   .op {
     display: flex; align-items: flex-start; gap: 7px; width: 100%; text-align: left;
     background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 10px;
-    padding: 8px 9px; font-size: .95em; font-weight: 700; color: inherit; line-height: 1.4;
+    padding: 8px 9px; font-size: .95em; font-weight: 700; color: inherit; line-height: 1.42;
   }
   .th-sepia .op { background: #F7EFE0; border-color: #D2C098; }
   .th-dark .op { background: #232A3A; border-color: #39445E; color: #F1F5F9; }
   .op b {
-    flex: none; width: 23px; height: 23px; border-radius: 50%; border: 1.5px solid #475569;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 900;
+    flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #334155;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
+    margin-top: 1px;
   }
+  .th-dark .op b { border-color: #94A3B8; }
+  .opts.plain .op {
+    background: transparent; border: none; border-radius: 6px; padding: 3px 2px;
+    gap: 8px; cursor: default; font-weight: 600;
+  }
+  .opts.plain .op:active { transform: none; }
+  .opts.plain .op b { background: transparent; color: #0F172A; }
+  .th-sepia .opts.plain .op b { color: #2B2118; border-color: #5C4934; }
+  .th-dark .opts.plain .op b { color: #F1F5F9; border-color: #94A3B8; }
   .op.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
   .op.ok b { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
   .op.bad { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
   .op.bad b { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
   .th-dark .op.ok { background: #133522; border-color: #22C55E; color: #DCFCE7; }
   .th-dark .op.bad { background: #3E1818; border-color: #EF4444; color: #FEE2E2; }
-
   .op.pickable { border-color: #94A3B8; }
   .th-dark .op.pickable { border-color: #475569; }
 
-  /* Answer Pill (Clean Rounded Box — crisp for 1-line and multi-line) */
+  /* Iconic PDF Butter-Yellow Answer Pill */
   .ans-bar {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    background: #FEF9C3; border: 1.5px solid #EAB308; border-radius: 13px;
-    padding: 7px 11px; margin-bottom: 9px; color: #1C1917; font-weight: 900; font-size: .95em;
+    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+    background: #FFF9DB; border: 1.5px solid #EAB308; border-radius: 20px;
+    padding: 7px 12px; margin: 10px 0 10px; color: #111827; font-weight: 900; font-size: .96em;
   }
-  .th-dark .ans-bar { background: #33290E; border-color: #CA8A04; color: #FEF08A; }
+  .th-dark .ans-bar { background: #2D250E; border-color: #CA8A04; color: #FEF08A; }
   .ans-bar.ans-ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
   .ans-bar.ans-bad { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
   .th-dark .ans-bar.ans-ok { background: #133522; border-color: #22C55E; color: #DCFCE7; }
   .th-dark .ans-bar.ans-bad { background: #3E1818; border-color: #EF4444; color: #FEE2E2; }
-  .ans-lbl { background: #1E293B; color: #FFFFFF; border-radius: 99px; padding: 2px 9px; font-size: 12px; font-weight: 900; flex: none; }
+  .ans-lbl { background: #111827; color: #FEF08A; border-radius: 99px; padding: 2px 10px; font-size: 12px; font-weight: 900; flex: none; }
+  .th-dark .ans-lbl { background: #F59E0B; color: #111827; }
   .ans-bar.ans-ok .ans-lbl { background: #FFFFFF; color: #15803D; border: 1.5px solid #16A34A; }
   .ans-bar.ans-bad .ans-lbl { background: #FFFFFF; color: #B91C1C; border: 1.5px solid #DC2626; }
   .th-dark .ans-bar.ans-ok .ans-lbl { background: #0B2216; color: #86EFAC; border: 1px solid #22C55E; }
@@ -314,36 +336,55 @@
   .ans-peek {
     width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
     background: #EFF6FF; border: 1.5px dashed #3B82F6; color: #1E40AF; min-height: 42px;
-    border-radius: 11px; padding: 9px 12px; margin-bottom: 9px; font-weight: 900; font-size: 14px;
+    border-radius: 12px; padding: 9px 12px; margin-bottom: 9px; font-weight: 900; font-size: 14px;
   }
   .th-dark .ans-peek { background: #172540; border-color: #60A5FA; color: #BFDBFE; }
 
-  /* Explanation Box */
+  /* Borderless Soft Explanation Card (PDF Exact Twin) */
   .exp {
-    background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 11px;
-    padding: 9px 10px; font-size: .92em; line-height: 1.56;
+    background: #F8FAFC; border: none; border-radius: 10px;
+    padding: 11px 12px; font-size: .93em; line-height: 1.58;
     display: flex; flex-direction: column; gap: 6px;
   }
-  .th-sepia .exp { background: #F5EBD4; border-color: #D8C7A0; }
-  .th-dark .exp { background: #141925; border-color: #2C354B; }
+  .th-sepia .exp { background: #EFE6CE; }
+  .th-dark .exp { background: #141925; }
   .e-stmt { font-weight: 800; }
   .e-ncert { color: #0F172A; }
   .th-sepia .e-ncert { color: #2B2118; }
   .th-dark .e-ncert { color: #E2E8F0; }
   .e-ncert b { color: #1D4ED8; }
   .th-dark .e-ncert b { color: #93C5FD; }
-  .e-near b { color: #991B1B; }
+  .e-near b { color: #B91C1C; }
   .th-dark .e-near b { color: #FCA5A5; }
-  .e-out { color: #065F46; font-weight: 700; }
+  .e-out { color: #047857; font-weight: 700; }
   .th-dark .e-out { color: #6EE7B7; }
 
   /* CSS Custom Highlight API for Live Search (Modern Web Guidance) */
   ::highlight(ncert-search) { background-color: #F97316; color: #FFFFFF; text-decoration: underline; }
   mark.srch-fb { background: #F97316; color: #FFFFFF; border-radius: 3px; padding: 0 2px; }
 
-  /* Clean 1-Row Card Utility Action Bar (Generous Touch Targets) */
+  /* Whisper-Quiet Minimal Card Footer in Read Mode */
+  .qacts-min {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 9px; padding-top: 7px; border-top: 1px solid #F1F5F9;
+  }
+  .th-sepia .qacts-min { border-color: #E7D9B8; }
+  .th-dark .qacts-min { border-color: #252D3F; }
+  .qg {
+    border: 1px solid transparent; background: transparent; color: #64748B;
+    border-radius: 99px; padding: 4px 10px; min-height: 34px;
+    font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  }
+  .th-sepia .qg { color: #6E583D; }
+  .th-dark .qg { color: #94A3B8; }
+  .qg.pin-on { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+  .qg.vn-has { background: #F5F3FF; border-color: #C4B5FD; color: #5B21B6; }
+  .th-dark .qg.pin-on { background: #0E2F23; border-color: #10B981; color: #A7F3D0; }
+  .th-dark .qg.vn-has { background: #261D3D; border-color: #A78BFA; color: #DDD6FE; }
+
+  /* Test Mode Clean 1-Row Action Bar */
   .qacts {
-    display: flex; align-items: center; gap: 5px; margin-top: 10px; padding-top: 9px;
+    display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 9px;
     border-top: 1px solid #E2E8F0; flex-wrap: wrap;
   }
   .th-sepia .qacts { border-color: #DFCFA8; }
@@ -351,40 +392,40 @@
   .qa {
     flex: 1 0 auto; justify-content: center;
     border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #334155;
-    border-radius: 9px; padding: 6px 7px; min-height: 36px;
-    font-size: 12.2px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    border-radius: 9px; padding: 6px 8px; min-height: 36px;
+    font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   }
   .th-sepia .qa { background: #F5EBD4; border-color: #CEBA90; color: #3B2B1A; }
   .th-dark .qa { background: #232A3A; border-color: #39445E; color: #CBD5E1; }
-  .qa.bm-on { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+  .qa.bm-on { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
   .qa.pin-on { background: #ECFDF5; border-color: #10B981; color: #065F46; }
-  .qa.vn-has { background: #F5F3FF; border-color: #8B5CF6; color: #5B21B6; }
-  .th-dark .qa.bm-on { background: #3A2B0E; border-color: #F59E0B; color: #FDE68A; }
+  .th-dark .qa.bm-on { background: #133522; border-color: #22C55E; color: #DCFCE7; }
   .th-dark .qa.pin-on { background: #0E2F23; border-color: #10B981; color: #A7F3D0; }
-  .th-dark .qa.vn-has { background: #261D3D; border-color: #A78BFA; color: #DDD6FE; }
 
-  /* Interactive Hindi SVG Figure Box */
+  /* Borderless Editorial Hindi SVG Diagrams (PDF Pages 8, 14, 29 Exact Twin) */
   .fig-card {
-    background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 15px;
-    padding: 10px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(15,23,42,.06);
+    background: transparent; border: none; border-radius: 0;
+    padding: 0; margin: 14px 0 16px; box-shadow: none;
   }
-  .th-sepia .fig-card { background: #FDF9EE; border-color: #CEBA90; }
-  .th-dark .fig-card { background: #1B202C; border-color: #334155; }
-  .fig-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
-  .fig-ttl { font-size: 13px; font-weight: 900; color: #1E3A8A; }
-  .th-dark .fig-ttl { color: #93C5FD; }
+  .fig-svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+  .fig-foot {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    flex-wrap: wrap; margin-top: 8px;
+  }
+  .fig-cap { font-size: 13px; font-weight: 800; color: #334155; text-align: center; line-height: 1.42; }
+  .th-sepia .fig-cap { color: #4A3219; }
+  .th-dark .fig-cap { color: #CBD5E1; }
   .fig-zm {
-    border: 1px solid #CBD5E1; background: #F1F5F9; color: #1E293B;
-    border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 800;
+    border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155;
+    border-radius: 99px; padding: 3px 10px; min-height: 28px; font-size: 11.5px; font-weight: 800;
     white-space: nowrap; flex: none;
   }
-  .th-dark .fig-zm { background: #263044; border-color: #475569; color: #E2E8F0; }
-  .fig-svg { width: 100%; height: auto; display: block; border-radius: 11px; }
-  .fig-cap { font-size: 12.5px; font-weight: 800; color: #475569; text-align: center; margin-top: 7px; line-height: 1.4; }
-  .th-dark .fig-cap { color: #CBD5E1; }
+  .th-sepia .fig-zm { background: #EFE4CA; border-color: #CEBA90; color: #4A3219; }
+  .th-dark .fig-zm { background: #232A3A; border-color: #475569; color: #CBD5E1; }
 
   /* Interactive Planet Explorer Strip inside Solar System Figure */
-  .pl-pills { display: flex; gap: 5px; overflow-x: auto; padding: 8px 1px 2px; scroll-snap-type: x proximity; }
+  .pl-pills { display: flex; gap: 5px; overflow-x: auto; padding: 8px 1px 2px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .pl-pills::-webkit-scrollbar { display: none; }
   .pl-btn {
     flex: none; scroll-snap-align: start; border: 1.5px solid #334155;
     background: #0F172A; color: #F8FAFC; border-radius: 99px;
@@ -395,48 +436,84 @@
   .pl-btn.on { background: #F59E0B; border-color: #FEF08A; color: #1C1917; }
   .pl-btn.on i { box-shadow: 0 0 0 1.5px #1C1917; }
   .pl-info {
-    margin-top: 8px; background: #EFF6FF; border: 1.5px solid #93C5FD; border-radius: 11px;
+    margin-top: 8px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 12px;
     padding: 9px 11px; font-size: 13.5px; line-height: 1.48; color: #0F172A;
   }
+  .th-sepia .pl-info { background: #EFE4CA; border-color: #CEBA90; color: #2B2118; }
   .th-dark .pl-info { background: #16233B; border-color: #3B82F6; color: #E2E8F0; }
   .pl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 10px; margin: 5px 0; font-size: 12.5px; }
 
-  /* Responsive Fact Tables & GK Dabba */
+  /* Editorial Fact Tables (PDF Pages 19 & 24 — Crisp White Cells) */
   .ftab-card {
-    background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 14px;
-    overflow: hidden; margin-bottom: 12px; box-shadow: 0 2px 7px rgba(15,23,42,.04);
+    background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 12px;
+    overflow: hidden; margin: 14px 0 16px; box-shadow: none;
   }
   .th-sepia .ftab-card { background: #FDF9EE; border-color: #CEBA90; }
   .th-dark .ftab-card { background: #1B202C; border-color: #334155; }
-  .ftab-hd { padding: 9px 12px; font-weight: 900; font-size: 14.5px; color: #FFFFFF; background: #1D4ED8; }
+  .ftab-hd { padding: 10px 13px; font-weight: 900; font-size: 15px; color: #FFFFFF; background: #1D4ED8; }
   .ftab-hd.slate { background: #334155; }
-  .ftab-hd.gk { background: #065F46; }
-  .ftab-hd.navy { background: #142C66; }
   .twrap { overflow-x: auto; max-width: 100%; }
-  table.ntab { width: 100%; border-collapse: collapse; font-size: .88em; }
+  table.ntab { width: 100%; border-collapse: collapse; font-size: .9em; }
   table.ntab th, table.ntab td {
-    padding: 7px 9px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: top; line-height: 1.4;
+    padding: 8px 10px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: top; line-height: 1.42;
   }
   .th-sepia table.ntab th, .th-sepia table.ntab td { border-color: #DFCFA8; }
   .th-dark table.ntab th, .th-dark table.ntab td { border-color: #2C354B; }
-  table.ntab thead th { background: #1E3A8A; color: #FFFFFF; font-weight: 800; position: sticky; top: 0; z-index: 2; }
-  table.ntab tbody th { font-weight: 800; width: 38%; background: rgba(241,245,249,.65); }
-  .th-sepia table.ntab tbody th { background: rgba(235,222,191,.55); }
-  .th-dark table.ntab tbody th { background: rgba(30,41,59,.7); }
-  table.ntab.planet-tab tbody th { width: auto; position: sticky; left: 0; z-index: 1; background: #F8FAFC; }
-  .th-sepia table.ntab.planet-tab tbody th { background: #F5EBD4; }
-  .th-dark table.ntab.planet-tab tbody th { background: #1E2432; }
-  .sum-pts { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: .9em; }
-  .sum-pt { padding: 4px 6px; border-radius: 7px; }
-  .sum-fn { padding: 8px 11px; font-size: 12px; color: #475569; border-bottom: 1px solid #E2E8F0; line-height: 1.45; }
-  .th-sepia .sum-fn { color: #5C4934; border-color: #DFCFA8; }
-  .th-dark .sum-fn { color: #CBD5E1; border-color: #2C354B; }
-  .next-box {
-    background: #EFF6FF; border: 1.5px solid #93C5FD; border-radius: 13px;
-    padding: 11px 12px; margin-bottom: 12px; font-size: .9em;
+  table.ntab tbody tr:last-child th, table.ntab tbody tr:last-child td { border-bottom: none; }
+  table.ntab tbody th { font-weight: 800; width: 38%; background: #FFFFFF; color: #0F172A; }
+  .th-sepia table.ntab tbody th { background: #FDF9EE; color: #2B2118; }
+  .th-dark table.ntab tbody th { background: #1B202C; color: #F1F5F9; }
+
+  /* GK Dabba (PDF Page 36 Exact Twin — Rounded Forest Header + Mint #ECFDF5 Left Col) */
+  .gk-sec { margin: 16px 0 18px; }
+  .gk-ban {
+    background: #065F46; color: #FFFFFF; border-radius: 12px;
+    padding: 11px 14px; font-size: 16px; font-weight: 900; line-height: 1.38; margin-bottom: 10px;
   }
-  .th-dark .next-box { background: #152238; border-color: #3B82F6; }
-  .next-ttl { font-weight: 900; margin-bottom: 5px; color: #1E3A8A; }
+  table.ntab.gk-tab th, table.ntab.gk-tab td { border-bottom: 1.5px solid #A7F3D0; padding: 9px 10px; }
+  table.ntab.gk-tab tbody th { background: #ECFDF5; color: #0F172A; width: 41%; }
+  table.ntab.gk-tab tbody td { background: #FFFFFF; }
+  .th-sepia table.ntab.gk-tab tbody th { background: #E7EEDB; color: #2B2118; }
+  .th-sepia table.ntab.gk-tab tbody td { background: #F7F0DF; }
+  .th-sepia table.ntab.gk-tab th, .th-sepia table.ntab.gk-tab td { border-bottom-color: #B4C9A4; }
+  .th-dark table.ntab.gk-tab tbody th { background: #0D2920; color: #ECFDF5; }
+  .th-dark table.ntab.gk-tab tbody td { background: #14171F; color: #E2E8F0; }
+  .th-dark table.ntab.gk-tab th, .th-dark table.ntab.gk-tab td { border-bottom-color: #1E4D3B; }
+
+  /* 1-Page Revision Table & Summary (PDF Pages 38 & 39 Exact Twin) */
+  .sum-sec { margin: 16px 0 16px; }
+  .sum-ban {
+    background: #142C66; color: #FFFFFF; border-radius: 12px;
+    padding: 11px 14px; font-size: 16px; font-weight: 900; margin-bottom: 10px;
+  }
+  table.ntab.planet-tab thead th { background: #142C66; color: #FFFFFF; font-weight: 800; border-bottom: none; padding: 9px 8px; }
+  table.ntab.planet-tab th, table.ntab.planet-tab td { border-bottom: 1px solid #CBD5E1; padding: 8px 8px; font-size: .88em; }
+  table.ntab.planet-tab tbody th { width: auto; position: sticky; left: 0; z-index: 1; background: #FFFFFF; }
+  table.ntab.planet-tab tbody tr.outer-pl th,
+  table.ntab.planet-tab tbody tr.outer-pl td { background: #FFFFFF; }
+  table.ntab.planet-tab tbody tr.inner-pl th,
+  table.ntab.planet-tab tbody tr.inner-pl td { background: #FFFBEB; }
+  .th-sepia table.ntab.planet-tab tbody tr.inner-pl th,
+  .th-sepia table.ntab.planet-tab tbody tr.inner-pl td { background: #EFE3C2; }
+  .th-sepia table.ntab.planet-tab tbody tr.outer-pl th,
+  .th-sepia table.ntab.planet-tab tbody tr.outer-pl td { background: #F7F0DF; }
+  .th-dark table.ntab.planet-tab tbody tr.outer-pl th,
+  .th-dark table.ntab.planet-tab tbody tr.outer-pl td { background: #14171F; }
+  .th-dark table.ntab.planet-tab tbody tr.inner-pl th,
+  .th-dark table.ntab.planet-tab tbody tr.inner-pl td { background: #232015; }
+  .th-dark table.ntab.planet-tab th, .th-dark table.ntab.planet-tab td { border-bottom-color: #2C354B; }
+  .sum-fn { padding: 10px 2px 10px; font-size: 12.5px; color: #475569; line-height: 1.5; }
+  .th-sepia .sum-fn { color: #5C4934; }
+  .th-dark .sum-fn { color: #CBD5E1; }
+  .sum-pts { display: flex; flex-direction: column; gap: 7px; font-size: .95em; line-height: 1.55; margin-bottom: 14px; }
+  .sum-pt { padding: 1px 2px; }
+  .next-box {
+    background: #FFFFFF; border: 1.5px solid #1E3A8A; border-radius: 13px;
+    padding: 12px 14px; margin-bottom: 14px; font-size: .93em;
+  }
+  .th-sepia .next-box { background: #FDF9EE; border-color: #78350F; }
+  .th-dark .next-box { background: #151C2C; border-color: #3B82F6; }
+  .next-ttl { font-weight: 900; margin-bottom: 6px; color: #0F172A; }
   .th-sepia .next-ttl { color: #4A3219; }
   .th-dark .next-ttl { color: #93C5FD; }
   .t-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 6px; }
@@ -627,7 +704,27 @@ const ui = {
 };
 
 let scrollObs = null;
+let scrollSaveTm = null;
 let toastTm = null;
+
+function flushReadScroll() {
+  if (ui.view !== 'chapter' || ui.mode !== 'read' || ui.filter !== 'all' || ui.search) return;
+  const ch = getChapter(ui.chId);
+  const chBody = document.getElementById('chBody');
+  if (!ch || !chBody) return;
+  const c = chSt(ch.id);
+  c.lastScrollTop = Math.round(chBody.scrollTop);
+  const br = chBody.getBoundingClientRect();
+  const cards = chBody.querySelectorAll('.qcard[data-qid]');
+  for (let i = 0; i < cards.length; i++) {
+    const r = cards[i].getBoundingClientRect();
+    if (r.bottom > br.top + 36) {
+      c.lastQ = cards[i].getAttribute('data-qid');
+      break;
+    }
+  }
+  save();
+}
 
 function toast(msg) {
   toastRoot.innerHTML = '<div class="nc-toast">' + esc(msg) + '</div>';
@@ -769,36 +866,40 @@ function svgUniverse() {
 function figBlockHtml(ch, figKey, inModal) {
   if (figKey === 'saptarshi') {
     return '<div class="fig-card" id="' + (inModal ? '' : 'fig-saptarshi') + '">' +
-      (!inModal ? '<div class="fig-top"><span class="fig-ttl">🗺️ चित्र 1.1: सप्तर्षि और ध्रुव तारा</span><button type="button" class="fig-zm" data-zoom-fig="saptarshi">🔍 बड़ा देखें</button></div>' : '') +
       svgSaptarshi() +
-      '<div class="fig-cap">सप्तर्षि के दो संकेतक तारों (पीले) की सीध में ऊपर बढ़ो → ध्रुव तारा → उत्तर दिशा (NCERT पृ. 2)</div></div>';
+      '<div class="fig-foot"><span class="fig-cap">चित्र: सप्तर्षि के दो संकेतक तारों (पीले) की सीध में ऊपर बढ़ो → ध्रुव तारा → उत्तर दिशा (NCERT पृ. 2)</span>' +
+      (!inModal ? '<button type="button" class="fig-zm" data-zoom-fig="saptarshi">🔍 बड़ा देखें</button>' : '') +
+      '</div></div>';
   }
   if (figKey === 'solar_system') {
     const pl = (ch.planets || []).find(x => x.id === ui.activePlanet) || (ch.planets && ch.planets[2]);
     return '<div class="fig-card" id="' + (inModal ? '' : 'fig-solar_system') + '">' +
-      (!inModal ? '<div class="fig-top"><span class="fig-ttl">🪐 चित्र 1.2: इंटरैक्टिव सौरमंडल (टैप करके जानें!)</span><button type="button" class="fig-zm" data-zoom-fig="solar_system">🔍 बड़ा देखें</button></div>' : '') +
       svgSolarSystem(ch, ui.activePlanet) +
+      '<div class="fig-foot"><span class="fig-cap">चित्र: सूर्य से दूरी के क्रम में आठ ग्रह (दूरियाँ NCERT चित्र 1.2 से)</span>' +
+      (!inModal ? '<button type="button" class="fig-zm" data-zoom-fig="solar_system">🔍 बड़ा देखें</button>' : '') +
+      '</div>' +
       '<div class="pl-pills">' + (ch.planets || []).map(p =>
         '<button type="button" class="pl-btn' + (p.id === ui.activePlanet ? ' on' : '') + '" data-pl="' + p.id + '"><i style="background:' + p.color + '"></i>' + esc(p.name) + '</button>'
       ).join('') + '</div>' +
       (pl ? '<div class="pl-info">' +
-        '<div style="font-weight:900;font-size:15px;">🪐 ' + esc(pl.name) + ' <span style="font-size:12px;font-weight:800;opacity:.8;">(' + esc(pl.grp) + ')</span></div>' +
+        '<div style="font-weight:900;font-size:14.5px;">🪐 ' + esc(pl.name) + ' <span style="font-size:12px;font-weight:800;opacity:.8;">(' + esc(pl.grp) + ')</span></div>' +
         '<div class="pl-grid"><div><b>सूर्य से दूरी:</b> ' + esc(pl.dist) + ' मि. किमी</div><div><b>परिक्रमा:</b> ' + esc(pl.rev) + '</div><div><b>घूर्णन:</b> ' + esc(pl.rot) + '</div><div><b>चंद्रमा:</b> ' + esc(pl.moons) + '</div></div>' +
         '<div><b>⭐ परीक्षा तथ्य:</b> ' + esc(pl.tip) + '</div></div>' : '') +
-      '<div class="fig-cap">सूर्य से दूरी के क्रम में आठ ग्रह (दूरियाँ NCERT चित्र 1.2 से)</div></div>';
+      '</div>';
   }
   if (figKey === 'universe') {
     return '<div class="fig-card" id="' + (inModal ? '' : 'fig-universe') + '">' +
-      (!inModal ? '<div class="fig-top"><span class="fig-ttl">🌌 चित्र: पृथ्वी से ब्रह्मांड तक</span><button type="button" class="fig-zm" data-zoom-fig="universe">🔍 बड़ा देखें</button></div>' : '') +
       svgUniverse() +
-      '<div class="fig-cap">पृथ्वी → सौरमंडल → आकाशगंगा → ब्रह्मांड (NCERT पृ. 7 पर आधारित)</div></div>';
+      '<div class="fig-foot"><span class="fig-cap">चित्र: पृथ्वी → सौरमंडल → आकाशगंगा → ब्रह्मांड (NCERT पृ. 7 पर आधारित)</span>' +
+      (!inModal ? '<button type="button" class="fig-zm" data-zoom-fig="universe">🔍 बड़ा देखें</button>' : '') +
+      '</div></div>';
   }
   return '';
 }
 
 function factTableHtml(tblKey, tbl) {
   const hdCls = tbl.theme === 'slate' ? 'slate' : '';
-  return '<div class="ftab-card" id="tbl-' + esc(tblKey) + '"><div class="ftab-hd ' + hdCls + '">📋 ' + esc(tbl.title) + '</div>' +
+  return '<div class="ftab-card" id="tbl-' + esc(tblKey) + '"><div class="ftab-hd ' + hdCls + '">' + esc(tbl.title) + '</div>' +
     '<div class="twrap" tabindex="0" role="region" aria-label="' + esc(tbl.title) + '"><table class="ntab"><tbody>' +
     tbl.rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') +
     '</tbody></table></div></div>';
@@ -815,7 +916,7 @@ function applySearchHighlight(container, term) {
   const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
   const nodes = [];
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (n.parentElement && n.parentElement.closest('svg, script, style, button.qchk, button.qa')) continue;
+    if (n.parentElement && n.parentElement.closest('svg, script, style, button.qtick, button.qa, button.qg')) continue;
     if (n.textContent && n.textContent.toLowerCase().indexOf(q) >= 0) nodes.push(n);
   }
   if (window.CSS && CSS.highlights && typeof Highlight === 'function') {
@@ -893,18 +994,18 @@ function renderShelf() {
   if (lastCh && resQObj) {
     h += '<button type="button" class="res-ban" id="shelfRes">' +
       '<div style="min-width:0;flex:1;">' +
-        '<div style="font-size:14.5px;font-weight:900;">📌 यहाँ तक पढ़ा था: ' + esc(lastCh.title) + ' (' + esc(qBadgeNum(resQObj)) + ')</div>' +
+        '<div style="font-size:14.5px;font-weight:900;">' + (lastCs.pinQ ? '📌 यहीं रोका था: ' : '📖 पिछली बार यहाँ थे: ') + esc(lastCh.title) + ' (' + esc(resQObj.num) + ')</div>' +
         '<div style="font-size:12.5px;font-weight:700;margin-top:2px;">जहाँ छोड़ा था वहीं से तुरंत खुलेगा</div>' +
       '</div><span class="res-go">वहीं से खोलें ›</span></button>';
   }
 
-  h += '<div class="cov" style="padding:13px 14px;">' +
+  h += '<div class="cov" style="padding:14px 15px;">' +
     '<div class="cov-k">HSSC TGT SOCIAL STUDIES · पुरानी NCERT (कक्षा 6–10)</div>' +
     '<div class="cov-t" style="font-size:20px;">किताब पढ़ें और यहीं अभ्यास करें</div>' +
-    '<div class="cov-s">बिना इंटरनेट चलेगा · ज़रूरी सवाल सहेजें, आवाज़ रिकॉर्ड करें व हिंदी चित्र देखें</div>' +
+    '<div class="cov-s">बिना इंटरनेट चलेगा · ज़रूरी सवाल पर ✓ टिक लगाएँ, आवाज़ रिकॉर्ड करें व हिंदी चित्र देखें</div>' +
     '<div class="cov-stats">' +
       '<div class="cov-st"><b>' + (sm.totAns || 0) + '/' + (sm.totQ || 55) + '</b><span>टेस्ट अभ्यास (सही ' + (sm.totOk || 0) + ')</span></div>' +
-      '<div class="cov-st"><b>' + (sm.totBm || 0) + '</b><span>⭐ ज़रूरी सवाल</span></div>' +
+      '<div class="cov-st"><b>' + (sm.totBm || 0) + '</b><span>☑️ टिक किए सवाल</span></div>' +
       '<div class="cov-st"><b>' + (sm.totWr || 0) + '</b><span>✗ कठिन सवाल</span></div>' +
     '</div></div>';
 
@@ -938,9 +1039,9 @@ function renderShelf() {
         '<div style="display:flex;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:800;color:#475569;margin-bottom:9px;">' +
           '<span>✅ अभ्यास: ' + ansN + '/' + ch.qs.length + '</span>' +
           '<span>🔁 दोहराई: ' + revN + '/5</span>' +
-          (bmN ? '<span>⭐ ज़रूरी ' + bmN + '</span>' : '') +
+          (bmN ? '<span>☑️ टिक किए ' + bmN + '</span>' : '') +
           (wrN ? '<span style="color:#DC2626;">✗ कठिन ' + wrN + '</span>' : '') +
-          (pinObj ? '<span style="color:#059669;">📌 ' + esc(qBadgeNum(pinObj)) + '</span>' : '') +
+          (pinObj ? '<span style="color:#059669;">📌 ' + esc(pinObj.num) + '</span>' : '') +
         '</div>' +
         '<div class="sh-btns">' +
           '<button type="button" class="sh-b" data-open-ch="' + ch.id + '" data-mode="read">📖 पढ़ना शुरू करें</button>' +
@@ -993,44 +1094,44 @@ function openChapter(chId, mode, opts) {
   renderChapter(false, opts);
 }
 
-/* ===== Question Card HTML (Book / Read Mode) ===== */
+/* ===== Question Card HTML (Book / Read Mode — Exact PDF Editorial Twin) ===== */
 function readCardHtml(ch, q, c) {
   const isBm = !!c.bm[q.id];
-  const isWr = !!c.wr[q.id];
   const isPin = c.pinQ === q.id;
   const vnCnt = window.TGT_VN ? window.TGT_VN.countFor('nc:' + q.id, uid) : 0;
-  const pk = st.pref.hideAns ? ui.peeked[q.id] : null;
-  const ansHidden = !!st.pref.hideAns && !pk;
+  const hideMode = !!st.pref.hideAns;
+  const pk = hideMode ? ui.peeked[q.id] : null;
+  const ansHidden = hideMode && !pk;
   const pickedJ = (pk && typeof pk.j === 'number') ? pk.j : null;
   const longOpts = q.o.some(x => x.length > 26);
 
-  let h = '<article class="qcard' + (isPin ? ' is-pin' : '') + (isWr ? ' is-wrong' : '') + (isBm ? ' is-bm' : '') + '" id="card-' + q.id + '" data-qid="' + q.id + '">';
-  if (isPin) h += '<div class="pin-ribbon">📌 यहाँ तक पढ़ा था</div>';
+  let h = '<article class="qcard' + (isPin ? ' is-pin' : '') + (isBm ? ' is-bm' : '') + '" id="card-' + q.id + '" data-qid="' + q.id + '">';
+  if (isPin) h += '<div class="pin-ribbon">📌 यहीं से खुलेगा</div>';
   h += '<div class="qtop">' +
-    '<span class="qnum' + (q.part === 2 ? ' p2' : '') + '">' + esc(qBadgeNum(q)) + '</span>' +
-    '<div class="qtxt">' + esc(q.q) + '</div>' +
-    '<button type="button" class="qchk' + (isWr ? ' on' : '') + '" data-wr="' + q.id + '" aria-label="कठिन या दोबारा पढ़ें निशान" title="कठिन / दोबारा पढ़ें">' + (isWr ? '✗' : '') + '</button>' +
+    '<div class="qtxt"><span class="qnum' + (q.part === 2 ? ' p2' : '') + '">' + esc(q.num) + '</span>' + esc(q.q) + '</div>' +
+    '<button type="button" class="qtick' + (isBm ? ' on' : '') + '" data-bm="' + q.id + '" aria-pressed="' + (isBm ? 'true' : 'false') + '" aria-label="ज़रूरी सवाल पर टिक लगाएँ" title="ज़रूरी सवाल टिक करें">' +
+      '<span class="qtick-box" aria-hidden="true">' + (isBm ? '✓' : '') + '</span>' +
+    '</button>' +
   '</div>';
 
-  /* Badges */
-  h += '<div class="tags"><span class="tg tp">' + esc(q.topic) + '</span>';
+  /* Badges (Part 1: topic + exam tags + outside; Part 2: exam tags + outside like PDF pp.33-35) */
+  h += '<div class="tags">';
+  if (q.part !== 2 && q.topic) h += '<span class="tg tp">' + esc(q.topic) + '</span>';
   (q.tags || []).forEach(t => {
     const isH = /HTET|HSSC/i.test(t);
-    h += '<span class="tg ' + (isH ? 'htet' : 'pyq') + '">⭐ ' + esc(t) + '</span>';
+    h += '<span class="tg ' + (isH ? 'htet' : 'pyq') + '">' + (q.part === 2 ? esc(t) : ('⭐ ' + esc(t))) + '</span>';
   });
   if (q.isOutsideQ) h += '<span class="tg out">🌐 किताब के बाहर</span>';
   h += '</div>';
 
-  /* Options */
-  h += '<div class="opts' + (longOpts ? ' one' : '') + '">';
+  /* Options: Box-less PDF twin when open-book (!hideMode); interactive cards when Hide-Answers ON */
+  h += '<div class="opts' + (longOpts ? ' one' : '') + (!hideMode ? ' plain' : '') + '">';
   q.o.forEach((op, j) => {
     let opCls = '';
-    if (ansHidden) {
-      opCls = ' pickable';
-    } else if (j === q.a) {
-      opCls = ' ok';
-    } else if (pickedJ != null && j === pickedJ && pickedJ !== q.a) {
-      opCls = ' bad';
+    if (hideMode) {
+      if (ansHidden) opCls = ' pickable';
+      else if (j === q.a) opCls = ' ok';
+      else if (pickedJ != null && j === pickedJ && pickedJ !== q.a) opCls = ' bad';
     }
     h += '<button type="button" class="op' + opCls + '" data-peek-op="' + q.id + '" data-j="' + j + '"><b>' + OPT_L[j] + '</b><span>' + esc(op) + '</span></button>';
   });
@@ -1067,11 +1168,10 @@ function readCardHtml(ch, q, c) {
     h += '</div>';
   }
 
-  /* Clean 1-Row Card Action Bar (Plain Hindi) */
-  h += '<div class="qacts">' +
-    '<button type="button" class="qa' + (isBm ? ' bm-on' : '') + '" data-bm="' + q.id + '">' + (isBm ? '⭐ ज़रूरी' : '☆ ज़रूरी') + '</button>' +
-    '<button type="button" class="qa' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 यहाँ तक पढ़ा ✓' : '📌 यहाँ तक पढ़ा') + '</button>' +
-    '<button type="button" class="qa' + (vnCnt ? ' vn-has' : '') + '" data-vn="' + q.id + '">🎙️ आवाज़' + (vnCnt ? ' (' + vnCnt + ')' : '') + '</button>' +
+  /* Whisper-Quiet Minimal Footer (Pin Stop + Voice Note) */
+  h += '<div class="qacts-min">' +
+    '<button type="button" class="qg' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 यहीं से खुलेगा' : '📌 यहीं रोकें') + '</button>' +
+    '<button type="button" class="qg' + (vnCnt ? ' vn-has' : '') + '" data-vn="' + q.id + '">🎙️ आवाज़' + (vnCnt ? ' (' + vnCnt + ')' : '') + '</button>' +
   '</div>';
 
   /* Inline Voice Note Drawer Slot when open */
@@ -1116,7 +1216,7 @@ function renderChapter(preserveScroll, bootOpts) {
   if (ui.mode === 'read') {
     h += '<button type="button" class="tpill' + (st.pref.hideAns ? ' hide-on' : '') + '" id="btnHideAns">' + (st.pref.hideAns ? '👁️ उत्तर दिखाएँ' : '🙈 उत्तर छुपाएँ') + '</button>';
   } else {
-    const pLbl = ui.testPool === 'pyq' ? '⭐ परीक्षा वाले' : (ui.testPool === 'bm' ? '⭐ ज़रूरी' : (ui.testPool === 'wr' ? '✗ गलत वाले' : 'सभी ' + ch.qs.length));
+    const pLbl = ui.testPool === 'pyq' ? '⭐ परीक्षा वाले' : (ui.testPool === 'bm' ? '☑️ टिक किए' : (ui.testPool === 'wr' ? '✗ गलत वाले' : 'सभी ' + ch.qs.length));
     h += '<button type="button" class="tpill" id="btnPool">' + pLbl + ' ▾</button>';
   }
   h += '</div></div>';
@@ -1144,7 +1244,7 @@ function renderChapter(preserveScroll, bootOpts) {
       ['all', 'सभी (' + ch.qs.length + ')', ''],
       ['pyq', '⭐ परीक्षा वाले (' + pyqCnt + ')', ''],
       ['htet', '🏆 HTET (' + htetCnt + ')', 'gold'],
-      ['bm', '⭐ ज़रूरी (' + bmCnt + ')', ''],
+      ['bm', '☑️ टिक किए (' + bmCnt + ')', ''],
       ['wr', '✗ कठिन (' + wrCnt + ')', ''],
       ['sum', '📋 1-पन्ना दोहराओ', '']
     ];
@@ -1152,15 +1252,15 @@ function renderChapter(preserveScroll, bootOpts) {
       '<button type="button" class="chip ' + cls + (ui.filter === id ? ' on' : '') + '" data-flt="' + id + '">' + lbl + '</button>'
     ).join('') + '</div>';
 
-    /* Show Cover Card when All + no search */
+    /* Show Cover Card (PDF Page 1 Twin) when All + no search */
     if (ui.filter === 'all' && !ui.search) {
       const resQid = c.pinQ || c.lastQ;
       const resQObj = resQid ? ch.qs.find(x => x.id === resQid) : null;
-      if (resQObj && (c.pinQ || resQObj.id !== ch.qs[0].id)) {
+      if (resQObj && (c.pinQ || resQObj.id !== ch.qs[0].id || (c.lastScrollTop && c.lastScrollTop > 120))) {
         h += '<button type="button" class="res-ban" id="inChRes">' +
           '<div style="min-width:0;flex:1;">' +
-            '<div style="font-size:14px;font-weight:900;">📌 यहाँ तक पढ़ा था: ' + esc(qBadgeNum(resQObj)) + '</div>' +
-            '<div style="font-size:12px;font-weight:700;">सीधे उस सवाल पर जाने के लिए दबाएँ</div>' +
+            '<div style="font-size:14px;font-weight:900;">' + (c.pinQ ? '📌 यहीं रोका था: ' : '📖 पिछली बार यहाँ थे: ') + esc(resQObj.num) + '</div>' +
+            '<div style="font-size:12px;font-weight:700;">सीधे उस जगह पर जाने के लिए दबाएँ</div>' +
           '</div><span class="res-go">वहाँ जाएँ ›</span></button>';
       }
       const p1Cnt = ch.qs.filter(q => q.part === 1).length;
@@ -1168,19 +1268,19 @@ function renderChapter(preserveScroll, bootOpts) {
       const p2Cnt = ch.qs.filter(q => q.part === 2).length;
       const revNames = ['पहली', 'दूसरी', 'तीसरी', 'चौथी', 'पाँचवीं'];
       h += '<div class="cov">' +
-        '<div class="cov-k">भूगोल · कक्षा ' + ch.cls + ' · ' + esc(ch.book) + ' · अध्याय ' + ch.chNo + '</div>' +
+        '<div class="cov-k">भूगोल · NCERT से सवाल + असली PYQ</div>' +
         '<div class="cov-t">' + esc(ch.title) + '</div>' +
-        '<div class="cov-s">' + esc(ch.subtitle) + '</div>' +
+        '<div class="cov-s">कक्षा ' + ch.cls + ' · ' + esc(ch.book) + ' · अध्याय ' + ch.chNo + ' · पहले किताब के ' + esc(ch.pages) + ' पढ़ें, फिर ये सवाल</div>' +
         '<div class="cov-stats">' +
           '<div class="cov-st"><b>' + p1Cnt + '</b><span>NCERT से सवाल</span></div>' +
-          '<div class="cov-st"><b>' + p1Pyq + '</b><span>परीक्षा में आए ⭐</span></div>' +
-          '<div class="cov-st"><b>' + p2Cnt + '</b><span>अतिरिक्त परीक्षा सवाल</span></div>' +
+          '<div class="cov-st"><b>' + p1Pyq + '</b><span>सवाल जिनका तथ्य असली परीक्षा में आया ⭐</span></div>' +
+          '<div class="cov-st"><b>' + p2Cnt + '</b><span>असली PYQ (HTET, SSC, रेलवे)</span></div>' +
         '</div>' +
-        '<div class="rev-box"><div class="rev-ttl">दोहराई का निशान (टैप करके टिक लगाएँ):</div><div class="rev-row">' +
-          revNames.map((nm, idx) => '<button type="button" class="rev-ck' + (c.rev[idx] ? ' on' : '') + '" data-rev="' + idx + '">' + (c.rev[idx] ? '✓ ' : '☐ ') + nm + '</button>').join('') +
-        '</div></div>' +
-        '<div class="cov-guide">💡 आसान तरीका: ज़रूरी सवाल पर ⭐ दबाएँ · जहाँ रुकें वहाँ 📌 दबाएँ (कल वहीं से खुलेगा) · बिना उत्तर देखे अभ्यास के लिए ऊपर 🙈 दबाएँ।</div>' +
-        '<div class="cov-foot"><span>📖 NCERT किताब · ⭐ परीक्षा में आया · 🌐 बाहर से</span><span class="off-pill">📶 बिना नेट चलेगा</span></div>' +
+        '<div class="rev-box"><div class="rev-row"><span class="rev-lbl">दोहराई का निशान:</span>' +
+          revNames.map((nm, idx) => '<button type="button" class="rev-ck' + (c.rev[idx] ? ' on' : '') + '" data-rev="' + idx + '">' + nm + '<span class="rev-sq">' + (c.rev[idx] ? '✓' : '') + '</span></button>').join('') +
+        '</div>' +
+        '<div class="rev-help">हर सवाल के दाएँ कोने वाले खाने में ज़रूरी सवाल पर ✓ टिक लगाएँ; अगली दोहराई में वही पहले पढ़ें।</div></div>' +
+        '<div class="cov-foot">📖 = किताब की असली पंक्ति (पृष्ठ के साथ) · ⭐ = यह तथ्य असली परीक्षा में पूछा गया · 🌐 = किताब के बाहर, पर परीक्षा में आता है</div>' +
       '</div>';
     }
 
@@ -1200,7 +1300,7 @@ function renderChapter(preserveScroll, bootOpts) {
           if (q.part !== lastPart) {
             lastPart = q.part;
             h += '<div class="part-hdr' + (q.part === 2 ? ' p2' : '') + '">' +
-              (q.part === 1 ? 'भाग 1 — NCERT से सवाल (किताब के क्रम में)' : 'भाग 2 — और असली परीक्षा सवाल (जो भाग 1 में नहीं आए)') + '</div>';
+              (q.part === 1 ? 'भाग 1 — NCERT से सवाल (किताब के क्रम में)' : 'भाग 2 — और असली PYQ (जिनका तथ्य भाग 1 में नहीं आया)') + '</div>';
           }
           if (q.sec !== lastSec && q.part === 1) {
             lastSec = q.sec;
@@ -1225,17 +1325,17 @@ function renderChapter(preserveScroll, bootOpts) {
 }
 
 function renderGkBoxHtml(ch) {
-  return '<div id="sec-gkbox" class="ftab-card"><div class="ftab-hd gk">🌐 ' + esc(ch.gkBox.title) + '</div>' +
-    '<div class="twrap" tabindex="0" role="region" aria-label="' + esc(ch.gkBox.title) + '"><table class="ntab"><tbody>' +
+  return '<div id="sec-gkbox" class="gk-sec"><div class="gk-ban">🌐 ' + esc(ch.gkBox.title) + '</div>' +
+    '<div class="twrap" tabindex="0" role="region" aria-label="' + esc(ch.gkBox.title) + '"><table class="ntab gk-tab"><tbody>' +
     ch.gkBox.rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') +
     '</tbody></table></div></div>';
 }
 
 function renderSummaryCardHtml(ch) {
-  return '<div id="sec-summary" class="ftab-card"><div class="ftab-hd navy">📋 ' + esc(ch.summary.title) + '</div>' +
+  return '<div id="sec-summary" class="sum-sec"><div class="sum-ban">' + esc(ch.summary.title) + '</div>' +
     '<div class="twrap" tabindex="0" role="region" aria-label="सौरमंडल ग्रह तुलना तालिका"><table class="ntab planet-tab">' +
-    '<thead><tr><th>ग्रह</th><th>दूरी (मि. किमी)</th><th>परिक्रमा</th><th>घूर्णन</th><th>चंद्रमा (NCERT)</th></tr></thead><tbody>' +
-    ch.planets.map(p => '<tr><th scope="row">' + esc(p.name) + '</th><td>' + esc(p.dist) + '</td><td>' + esc(p.rev) + '</td><td>' + esc(p.rot) + '</td><td>' + esc(p.moons.replace(' (NCERT)', '')) + '</td></tr>').join('') +
+    '<thead><tr><th>ग्रह</th><th>सूर्य से दूरी (मिलियन किमी)</th><th>एक परिक्रमा</th><th>अक्ष पर घूर्णन</th><th>चंद्रमा (NCERT)</th></tr></thead><tbody>' +
+    ch.planets.map((p, i) => '<tr class="' + (i < 4 ? 'inner-pl' : 'outer-pl') + '"><th scope="row">' + esc(p.name) + '</th><td>' + esc(p.dist) + '</td><td>' + esc(p.rev) + '</td><td>' + esc(p.rot) + '</td><td>' + esc(p.moons.replace(' (NCERT)', '')) + '</td></tr>').join('') +
     '</tbody></table></div>' +
     '<div class="sum-fn">' + esc(ch.summary.tableFootnote) + '</div>' +
     '<div class="sum-pts">' +
@@ -1314,8 +1414,7 @@ function renderTestBodyHtml(ch, c) {
       '<span>सही ' + okN + '/' + ansN + '</span>' +
     '</div>' +
     '<div class="qcard" id="testCard" style="border-style:solid;">' +
-      '<div class="qtop"><span class="qnum' + (q.part === 2 ? ' p2' : '') + '">' + esc(qBadgeNum(q)) + '</span>' +
-      '<div class="qtxt">' + esc(q.q) + '</div></div>' +
+      '<div class="qtop"><div class="qtxt"><span class="qnum' + (q.part === 2 ? ' p2' : '') + '">' + esc(q.num) + '</span>' + esc(q.q) + '</div></div>' +
       '<div class="tags"><span class="tg tp">' + esc(q.topic) + '</span>' +
         (q.tags || []).map(t => '<span class="tg ' + (/HTET|HSSC/i.test(t) ? 'htet' : 'pyq') + '">⭐ ' + esc(t) + '</span>').join('') +
         (q.isOutsideQ ? '<span class="tg out">🌐 किताब के बाहर</span>' : '') +
@@ -1348,8 +1447,8 @@ function renderTestBodyHtml(ch, c) {
     if (q.figAfter) h += '<div style="margin-top:9px;">' + figBlockHtml(ch, q.figAfter, false) + '</div>';
   }
   h += '<div class="qacts">' +
-      '<button type="button" class="qa' + (isBm ? ' bm-on' : '') + '" data-bm="' + q.id + '">' + (isBm ? '⭐ ज़रूरी' : '☆ ज़रूरी') + '</button>' +
-      '<button type="button" class="qa' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 यहाँ तक पढ़ा ✓' : '📌 यहाँ तक पढ़ा') + '</button>' +
+      '<button type="button" class="qa' + (isBm ? ' bm-on' : '') + '" data-bm="' + q.id + '">' + (isBm ? '☑️ टिक किया' : '☐ ज़रूरी टिक') + '</button>' +
+      '<button type="button" class="qa' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 यहीं से खुलेगा' : '📌 यहीं रोकें') + '</button>' +
     '</div>' +
     '<div id="vnSlotTest" style="margin-top:8px;"></div>' +
     '</div><div style="height:14px;"></div></div>' +
@@ -1363,7 +1462,7 @@ function renderTestBodyHtml(ch, c) {
 /* ===== Bind All Chapter Interactions ===== */
 function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
   const backBtn = document.getElementById('btnBack');
-  if (backBtn) backBtn.addEventListener('click', () => renderShelf());
+  if (backBtn) backBtn.addEventListener('click', () => { flushReadScroll(); renderShelf(); });
   const jBtn = document.getElementById('btnJump');
   if (jBtn) jBtn.addEventListener('click', () => openJumpDialog(ch));
   const sBtn = document.getElementById('btnSet');
@@ -1372,6 +1471,7 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
   shell.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
     const nm = b.getAttribute('data-mode');
     if (nm === ui.mode) return;
+    if (ui.mode === 'read') flushReadScroll();
     ui.mode = nm; ui.testEnd = false; ui.openVnQid = null;
     c.lastMode = nm;
     /* Sync position smoothly between Read <-> Test */
@@ -1398,23 +1498,17 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
     b.addEventListener('click', () => openFigDialog(ch, b.getAttribute('data-zoom-fig')));
   });
 
-  /* Common card actions: important star, difficult mark, read-till pin */
+  /* Common card actions: 1-tap IMP tick box, pin stop */
   shell.querySelectorAll('[data-bm]').forEach(b => b.addEventListener('click', () => {
     const qid = b.getAttribute('data-bm');
-    if (c.bm[qid]) { delete c.bm[qid]; toast('ज़रूरी सूची से हटा दिया गया'); }
-    else { c.bm[qid] = 1; toast('⭐ ज़रूरी सवालों में जुड़ गया!'); }
-    save(); renderChapter(true);
-  }));
-  shell.querySelectorAll('[data-wr]').forEach(b => b.addEventListener('click', () => {
-    const qid = b.getAttribute('data-wr');
-    if (c.wr[qid]) { delete c.wr[qid]; toast('कठिन निशान हटा दिया गया'); }
-    else { c.wr[qid] = 1; toast('✗ "कठिन सवाल" सूची में जुड़ गया'); }
+    if (c.bm[qid]) { delete c.bm[qid]; toast('टिक हटाया गया'); }
+    else { c.bm[qid] = 1; toast('☑️ ज़रूरी टिक लग गया — ऊपर "टिक किए" में दिखेगा'); }
     save(); renderChapter(true);
   }));
   shell.querySelectorAll('[data-pin]').forEach(b => b.addEventListener('click', () => {
     const qid = b.getAttribute('data-pin');
-    if (c.pinQ === qid) { c.pinQ = null; toast('यहाँ तक पढ़ा निशान हटा दिया गया'); }
-    else { c.pinQ = qid; c.lastQ = qid; toast('📌 यहाँ तक पढ़ा निशान लग गया — कल यहीं से खुलेगा!'); }
+    if (c.pinQ === qid) { c.pinQ = null; toast('पिन हटा दिया गया — अब स्क्रॉल की जगह अपने-आप याद रहेगी'); }
+    else { c.pinQ = qid; c.lastQ = qid; toast('📌 यहीं रोक दिया — अगली बार यहीं से खुलेगा!'); }
     save(); renderChapter(true);
   }));
 
@@ -1463,7 +1557,14 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
     }));
 
     const inRes = document.getElementById('inChRes');
-    if (inRes) inRes.addEventListener('click', () => jumpToQ(c.pinQ || c.lastQ, true));
+    if (inRes) inRes.addEventListener('click', () => {
+      if (c.pinQ) jumpToQ(c.pinQ, true);
+      else if (c.lastScrollTop && c.lastScrollTop > 120 && chBody) {
+        chBody.scrollTop = c.lastScrollTop;
+        const lq = c.lastQ && ch.qs.find(x => x.id === c.lastQ);
+        toast('📖 पिछली बार ' + (lq ? lq.num + ' पर ' : 'जहाँ ') + 'छोड़ा था — वहीं से खुला!');
+      } else jumpToQ(c.lastQ, true);
+    });
 
     /* Active-Recall Tap-to-Reveal when Hide Answers is ON */
     shell.querySelectorAll('[data-peek]').forEach(b => b.addEventListener('click', () => {
@@ -1497,35 +1598,70 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
     }
 
     if (chBody) {
-      if (preserveScroll) chBody.scrollTop = prevTop;
       applySearchHighlight(chBody, ui.search);
-      /* Live scroll progress + passive auto-resume tracking */
       const updProg = () => {
         const max = Math.max(1, chBody.scrollHeight - chBody.clientHeight);
         const pct = Math.min(100, Math.round(100 * chBody.scrollTop / max));
         const fill = document.getElementById('rprogFill');
         if (fill) fill.style.width = pct + '%';
       };
-      chBody.addEventListener('scroll', updProg, { passive: true });
-      updProg();
 
-      if ('IntersectionObserver' in window && ui.filter === 'all' && !ui.search) {
-        scrollObs = new IntersectionObserver((entries) => {
-          for (const en of entries) {
-            if (en.isIntersecting) {
-              const qid = en.target.getAttribute('data-qid');
-              if (qid && c.lastQ !== qid) { c.lastQ = qid; save(); }
-              break;
+      let trackingReady = false;
+      const startTracking = () => {
+        trackingReady = true;
+        updProg();
+        if ('IntersectionObserver' in window && ui.filter === 'all' && !ui.search) {
+          scrollObs = new IntersectionObserver((entries) => {
+            if (!trackingReady) return;
+            for (const en of entries) {
+              if (en.isIntersecting) {
+                const qid = en.target.getAttribute('data-qid');
+                if (qid && c.lastQ !== qid) { c.lastQ = qid; save(); }
+                break;
+              }
             }
-          }
-        }, { root: chBody, rootMargin: '-12% 0px -65% 0px', threshold: 0.05 });
-        chBody.querySelectorAll('.qcard[data-qid]').forEach(el => scrollObs.observe(el));
-      }
+          }, { root: chBody, rootMargin: '-12% 0px -65% 0px', threshold: 0.05 });
+          chBody.querySelectorAll('.qcard[data-qid]').forEach(el => scrollObs.observe(el));
+        }
+      };
 
-      /* Auto-resume jump on first open (also honors pinned/deep-linked Q1!) */
-      const targetJump = (bootOpts && bootOpts.jumpQ) || (bootOpts && bootOpts.resume && (c.pinQ || c.lastQ));
-      if (targetJump && ((bootOpts && bootOpts.jumpQ) || c.pinQ || targetJump !== ch.qs[0].id)) {
-        setTimeout(() => jumpToQ(targetJump, !!(bootOpts && bootOpts.resume)), 60);
+      chBody.addEventListener('scroll', () => {
+        updProg();
+        if (!trackingReady || ui.filter !== 'all' || ui.search) return;
+        clearTimeout(scrollSaveTm);
+        scrollSaveTm = setTimeout(flushReadScroll, 250);
+      }, { passive: true });
+
+      /* Restore exact scroll / pinned card BEFORE arming scroll-save observers */
+      if (preserveScroll) {
+        chBody.scrollTop = prevTop;
+        startTracking();
+      } else if (bootOpts && bootOpts.jumpQ) {
+        jumpToQ(bootOpts.jumpQ, false);
+        requestAnimationFrame(startTracking);
+      } else if (bootOpts && bootOpts.resume && ui.filter === 'all' && !ui.search) {
+        const savedPin = c.pinQ;
+        const savedScroll = typeof c.lastScrollTop === 'number' ? c.lastScrollTop : 0;
+        const savedLastQ = c.lastQ;
+        if (savedPin) {
+          jumpToQ(savedPin, true);
+          requestAnimationFrame(startTracking);
+        } else if (savedScroll > 120) {
+          chBody.scrollTop = savedScroll;
+          const lqObj = savedLastQ ? ch.qs.find(x => x.id === savedLastQ) : null;
+          toast('📖 पिछली बार ' + (lqObj ? lqObj.num + ' पर ' : 'जहाँ ') + 'छोड़ा था — वहीं से खुला!');
+          requestAnimationFrame(() => {
+            chBody.scrollTop = savedScroll;
+            startTracking();
+          });
+        } else if (savedLastQ && savedLastQ !== ch.qs[0].id) {
+          jumpToQ(savedLastQ, true);
+          requestAnimationFrame(startTracking);
+        } else {
+          startTracking();
+        }
+      } else {
+        startTracking();
       }
     }
   } else {
@@ -1654,7 +1790,7 @@ function jumpToQ(qid, showNotice) {
     el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
     if (showNotice) {
       const q = ch.qs.find(x => x.id === qid);
-      if (q) toast('📌 पिछली जगह (' + qBadgeNum(q) + ') से जारी');
+      if (q) toast('📖 पिछली बार ' + q.num + ' पर छोड़ा था — वहीं से खुला!');
     }
   }
 }
@@ -1663,12 +1799,12 @@ function jumpToQ(qid, showNotice) {
 function openJumpDialog(ch) {
   const c = chSt(ch.id);
   const bd = document.getElementById('jumpBd');
-  let h = '<div style="font-size:12.5px;font-weight:800;color:#64748B;margin-bottom:8px;">हरा = टेस्ट सही · लाल = कठिन · ⭐ ज़रूरी · 📌 यहाँ तक पढ़ा</div>';
+  let h = '<div style="font-size:12.5px;font-weight:800;color:#64748B;margin-bottom:8px;">हरा = टेस्ट सही · लाल = कठिन · ☑️ टिक किया · 📌 रोका हुआ</div>';
   h += '<div class="jgrid">' + ch.qs.map((q, i) => {
     const a = c.test.a[q.id];
     const cls = (c.wr[q.id] || (a != null && a !== q.a)) ? 'wr' : (a === q.a ? 'ok' : '');
     const pin = c.pinQ === q.id ? ' pin' : '';
-    const dot = c.pinQ === q.id ? '📌' : (c.bm[q.id] ? '⭐' : (window.TGT_VN && window.TGT_VN.countFor('nc:' + q.id, uid) ? '🎙' : ''));
+    const dot = c.pinQ === q.id ? '📌' : (c.bm[q.id] ? '✓' : (window.TGT_VN && window.TGT_VN.countFor('nc:' + q.id, uid) ? '🎙' : ''));
     const lbl = i + 1;
     return '<button type="button" class="jt ' + cls + pin + '" data-jq="' + q.id + '">' + lbl + (dot ? '<span class="dot">' + dot + '</span>' : '') + '</button>';
   }).join('') + '</div>';
@@ -1764,8 +1900,8 @@ function openFigDialog(ch, figKey) {
   }, { passive: true });
 })();
 
-window.addEventListener('pagehide', () => { save(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); } });
+window.addEventListener('pagehide', () => { flushReadScroll(); save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { flushReadScroll(); save(); } });
 
 /* ===== Boot URL Params (?ch=, ?mode=, ?resume=1, ?filter=, ?q=) ===== */
 (function initBoot() {

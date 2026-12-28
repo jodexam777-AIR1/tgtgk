@@ -2416,10 +2416,10 @@ function renderNcertHomeTab() {
   const bmCnt = sm.totBm || (ch1 && ch1.bm ? Object.keys(ch1.bm).length : 0);
   const wrCnt = sm.totWr || (ch1 && ch1.wr ? Object.keys(ch1.wr).length : 0);
   const pinId = ch1 && (ch1.pinQ || ch1.lastQ);
-  const pinLbl = pinId ? (pinId.indexOf('_p') >= 0 ? ('परीक्षा ' + parseInt(pinId.slice(-2), 10)) : ('प्र. ' + parseInt(pinId.slice(-2), 10))) : '';
+  const pinLbl = pinId ? (pinId.indexOf('_p') >= 0 ? ('PYQ ' + parseInt(pinId.slice(-2), 10)) : ('प्र. ' + parseInt(pinId.slice(-2), 10))) : '';
   const resBanHtml = pinId
     ? '<a class="ds-run-ban" href="./ncert_book.html?resume=1">' +
-        '<div style="min-width:0;"><div style="font-size:14px;font-weight:900;">📌 यहाँ तक पढ़ा था: ' + esc(pinLbl) + '</div>' +
+        '<div style="min-width:0;"><div style="font-size:14px;font-weight:900;">' + (ch1.pinQ ? '📌 यहीं रोका था: ' : '📖 पिछली बार यहाँ थे: ') + esc(pinLbl) + '</div>' +
         '<div style="font-size:12px;font-weight:700;">सौरमंडल में पृथ्वी · तुरंत वहीं से खुलेगा</div></div>' +
         '<span class="ds-go run">वहीं से खोलें ›</span>' +
       '</a>'
@@ -2429,11 +2429,11 @@ function renderNcertHomeTab() {
     '<div class="ds-hero nc">' +
       '<div>' +
         '<div class="ds-ht">📖 NCERT किताबें (TGT सामाजिक विज्ञान)</div>' +
-        '<div class="ds-hs">बिना इंटरनेट पढ़ें · ज़रूरी सवाल सहेजें और आवाज़ रिकॉर्ड करें</div>' +
+        '<div class="ds-hs">बिना इंटरनेट पढ़ें · ज़रूरी सवाल पर ✓ टिक लगाएँ और आवाज़ रिकॉर्ड करें</div>' +
       '</div>' +
       '<div class="ds-stat-row">' +
         '<span class="ds-pill">✅ अभ्यास: ' + totAns + '/' + totQ + ' (सही ' + totOk + ')</span>' +
-        '<span class="ds-pill">⭐ ज़रूरी: ' + bmCnt + '</span>' +
+        '<span class="ds-pill">☑️ टिक किए: ' + bmCnt + '</span>' +
         '<span class="ds-pill">✗ कठिन: ' + wrCnt + '</span>' +
       '</div>' +
       resBanHtml +
@@ -2451,7 +2451,7 @@ function renderNcertHomeTab() {
         '<a class="nc-pri test" href="./ncert_book.html?ch=geo_c6_ch1&mode=test">🎯 टेस्ट दें</a>' +
       '</div>' +
       '<div class="gd-qgrid">' +
-        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=bm">⭐ ज़रूरी सवाल (' + bmCnt + ')</a>' +
+        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=bm">☑️ टिक किए सवाल (' + bmCnt + ')</a>' +
         '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=wr">✗ कठिन सवाल (' + wrCnt + ')</a>' +
         '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=sum">📋 1-पन्ना दोहराओ</a>' +
         '<button type="button" class="nc-qpill vn-hub-pill" data-act="open-vn-hub"><span>🎙️ मेरी रिकॉर्डिंग्स (<b data-vn-badge="all">' + vnCnt + '</b>)</span></button>' +
