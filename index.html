@@ -568,15 +568,28 @@
   .ds-go.nc { background: #142C66; }
   .nc-card {
     background: #FFFFFF; border: 1.5px solid #93C5FD; border-radius: 14px;
-    padding: 11px; display: flex; flex-direction: column; gap: 10px;
+    padding: 12px; display: flex; flex-direction: column; gap: 10px;
     box-shadow: 0 2px 8px rgba(15,23,42,.05);
   }
+  .nc-pri-row {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  }
+  .nc-pri {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; border-radius: 11px; padding: 10px 8px;
+    font-size: 14px; font-weight: 900; text-decoration: none; text-align: center;
+    border: 1.5px solid #142C66; line-height: 1.25;
+  }
+  .nc-pri.read { background: #142C66; color: #FFFFFF; }
+  .nc-pri.test { background: #FFFFFF; color: #142C66; border-color: #2563EB; }
+  .nc-pri:focus-visible { outline: 2.5px solid #1D4ED8; outline-offset: 2px; }
   .nc-qpill {
     display: flex; align-items: center; justify-content: center; gap: 4px;
     background: #EFF6FF; border: 1.5px solid #93C5FD; color: #1E3A8A;
-    border-radius: 10px; padding: 8px 6px; font-size: 12.5px; font-weight: 800;
+    border-radius: 10px; padding: 8px 6px; min-height: 40px; font-size: 12.5px; font-weight: 800;
     text-decoration: none; text-align: center; line-height: 1.25;
   }
+  .nc-qpill.vn-hub-pill { font-size: 12.5px; font-weight: 800; }
   .nc-qpill:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
   .ds-num.gd { background: #CCFBF1; color: #0F766E; }
   .ds-go.gd { background: #0F766E; }
@@ -927,6 +940,8 @@
   .app-shell.sepia-night .ds-hero.nc { background: #15213B; border-color: #2563EB; }
   .app-shell.sepia-night .ds-hero.gd { background: #142A27; border-color: #0F766E; }
   .app-shell.sepia-night .nc-card { background: #221D17; border-color: #2563EB; }
+  .app-shell.sepia-night .nc-pri.read { background: #2563EB; border-color: #60A5FA; color: #FFFFFF; }
+  .app-shell.sepia-night .nc-pri.test { background: #18233A; border-color: #60A5FA; color: #DBEAFE; }
   .app-shell.sepia-night .nc-qpill { background: #18233A; border-color: #2563EB; color: #DBEAFE; }
   .app-shell.sepia-night .ds-num.nc { background: #182848; color: #93C5FD; }
   .app-shell.sepia-night .gd-card { background: #221D17; border-color: #0F766E; }
@@ -2400,27 +2415,26 @@ function renderNcertHomeTab() {
   const totQ = sm.totQ || 55;
   const bmCnt = sm.totBm || (ch1 && ch1.bm ? Object.keys(ch1.bm).length : 0);
   const wrCnt = sm.totWr || (ch1 && ch1.wr ? Object.keys(ch1.wr).length : 0);
-  const hlCnt = sm.totHl || 0;
   const pinId = ch1 && (ch1.pinQ || ch1.lastQ);
-  const pinLbl = pinId ? (pinId.indexOf('_p') >= 0 ? ('PYQ ' + parseInt(pinId.slice(-2), 10)) : ('प्र. ' + parseInt(pinId.slice(-2), 10))) : '';
+  const pinLbl = pinId ? (pinId.indexOf('_p') >= 0 ? ('परीक्षा ' + parseInt(pinId.slice(-2), 10)) : ('प्र. ' + parseInt(pinId.slice(-2), 10))) : '';
   const resBanHtml = pinId
     ? '<a class="ds-run-ban" href="./ncert_book.html?resume=1">' +
-        '<div style="min-width:0;"><div style="font-size:14px;font-weight:900;">' + (ch1.pinQ ? '📌 पिन किया हुआ: ' : '⏸️ पिछली बार यहाँ थे: ') + 'सौरमंडल में पृथ्वी (' + esc(pinLbl) + ')</div>' +
-        '<div style="font-size:12px;font-weight:700;">जहाँ छोड़ा था वहीं से तुरंत खुलेगा</div></div>' +
-        '<span class="ds-go run">जारी रखें ›</span>' +
+        '<div style="min-width:0;"><div style="font-size:14px;font-weight:900;">📌 यहाँ तक पढ़ा था: ' + esc(pinLbl) + '</div>' +
+        '<div style="font-size:12px;font-weight:700;">सौरमंडल में पृथ्वी · तुरंत वहीं से खुलेगा</div></div>' +
+        '<span class="ds-go run">वहीं से खोलें ›</span>' +
       '</a>'
     : '';
   const vnCnt = window.TGT_VN ? (window.TGT_VN.getCounts(app.userId).totalQ || 0) : 0;
   return '<div class="body-scr scr"><div class="ds-wrap">' +
     '<div class="ds-hero nc">' +
       '<div>' +
-        '<div class="ds-ht">📖 HSSC TGT Social Studies · NCERT किताबें</div>' +
-        '<div class="ds-hs">100% ऑफ़लाइन · हाइलाइटर, बुकमार्क, पिन, निजी नोट, आवाज़ नोट व हिंदी चित्र</div>' +
+        '<div class="ds-ht">📖 NCERT किताबें (TGT सामाजिक विज्ञान)</div>' +
+        '<div class="ds-hs">बिना इंटरनेट पढ़ें · ज़रूरी सवाल सहेजें, नोट लिखें और आवाज़ रिकॉर्ड करें</div>' +
       '</div>' +
       '<div class="ds-stat-row">' +
-        '<span class="ds-pill">✅ टेस्ट: ' + totAns + '/' + totQ + ' (सही ' + totOk + ')</span>' +
-        '<span class="ds-pill">⭐ बुकमार्क: ' + bmCnt + '</span>' +
-        '<span class="ds-pill">🖍️ हाइलाइट: ' + hlCnt + '</span>' +
+        '<span class="ds-pill">✅ अभ्यास: ' + totAns + '/' + totQ + ' (सही ' + totOk + ')</span>' +
+        '<span class="ds-pill">⭐ ज़रूरी: ' + bmCnt + '</span>' +
+        '<span class="ds-pill">✗ कठिन: ' + wrCnt + '</span>' +
       '</div>' +
       resBanHtml +
     '</div>' +
@@ -2429,24 +2443,25 @@ function renderNcertHomeTab() {
         '<div class="ds-num nc">🌍</div>' +
         '<div class="ds-meta">' +
           '<div class="ds-ct">भूगोल · कक्षा 6 · अ. 1: सौरमंडल में पृथ्वी</div>' +
-          '<div class="ds-cs">55 सवाल (HTET + PYQ) · 3 इंटरैक्टिव हिंदी चित्र · GK डिब्बा · 1-पन्ना दोहराओ</div>' +
+          '<div class="ds-cs">55 सवाल · 3 हिंदी चित्र · GK डिब्बा · 1-पन्ना दोहराओ</div>' +
         '</div>' +
-        '<span class="ds-go nc">पढ़ें ›</span>' +
       '</a>' +
+      '<div class="nc-pri-row">' +
+        '<a class="nc-pri read" href="./ncert_book.html?ch=geo_c6_ch1&mode=read">📖 पढ़ना शुरू करें</a>' +
+        '<a class="nc-pri test" href="./ncert_book.html?ch=geo_c6_ch1&mode=test">🎯 टेस्ट दें</a>' +
+      '</div>' +
       '<div class="gd-qgrid">' +
-        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&mode=read">📖 पढ़ाई मोड</a>' +
-        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&mode=test">🎯 टेस्ट अभ्यास</a>' +
-        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=bm">⭐ बुकमार्क (' + bmCnt + ')</a>' +
-        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=hl">🖍️ हाइलाइट्स (' + hlCnt + ')</a>' +
-        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=wr">✗ गलत / दोबारा (' + wrCnt + ')</a>' +
-        '<a class="nc-qpill" href="./ncert_book.html">📚 सभी किताबें</a>' +
-        '<button type="button" class="gd-qpill vn-hub-pill" data-act="open-vn-hub" style="grid-column:1 / -1;"><span>🎙️ रिकॉर्डिंग्स (<b data-vn-badge="all">' + vnCnt + '</b>)</span></button>' +
+        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=bm">⭐ ज़रूरी सवाल (' + bmCnt + ')</a>' +
+        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=wr">✗ कठिन सवाल (' + wrCnt + ')</a>' +
+        '<a class="nc-qpill" href="./ncert_book.html?ch=geo_c6_ch1&filter=sum">📋 1-पन्ना दोहराओ</a>' +
+        '<button type="button" class="nc-qpill vn-hub-pill" data-act="open-vn-hub"><span>🎙️ मेरी रिकॉर्डिंग्स (<b data-vn-badge="all">' + vnCnt + '</b>)</span></button>' +
       '</div>' +
     '</div>' +
-    '<div class="ds-card" style="opacity:.82;border-style:dashed;">' +
-      '<div class="ds-num nc">🗓️</div>' +
-      '<div class="ds-meta"><div class="ds-ct">अगले अध्याय क्रम से जुड़ेंगे</div><div class="ds-cs">भूगोल (कक्षा 6–10) → इतिहास (NCERT + हरियाणा बोर्ड) → राजनीति → अर्थशास्त्र</div></div>' +
-    '</div>' +
+    '<a class="ds-card" href="./ncert_book.html" style="border-style:dashed;text-decoration:none;color:inherit;">' +
+      '<div class="ds-num nc">📚</div>' +
+      '<div class="ds-meta"><div class="ds-ct">सभी NCERT किताबें देखें</div><div class="ds-cs">भूगोल (कक्षा 6–10) → इतिहास → राजनीति → अर्थशास्त्र क्रम से जुड़ेंगे</div></div>' +
+      '<span class="ds-go nc">खोलें ›</span>' +
+    '</a>' +
   '</div></div>';
 }
 function renderGdHomeTab() {

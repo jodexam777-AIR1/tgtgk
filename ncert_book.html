@@ -8,9 +8,9 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v112, 27 Dec 2026, Antigravity)
-     100% ऑफ़लाइन (data/ncert_ss_books.js) · पढ़ाई मोड + टेस्ट मोड · 3-रंग हाइलाइटर · बुकमार्क · यहाँ तक पढ़ा पिन ·
-     निजी नोट · आवाज़ नोट (voice_notes.js) · सुनकर पढ़ें (Hindi TTS) · इंटरैक्टिव हिंदी SVG चित्र · ऑटो-रिज़्यूम -->
+<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v113, 28 Dec 2026, Antigravity)
+     100% ऑफ़लाइन (data/ncert_ss_books.js) · पढ़ाई मोड + टेस्ट मोड · उत्तर छुपाएँ अभ्यास (तुरंत सही/गलत) ·
+     ज़रूरी सवाल · यहाँ तक पढ़ा निशान · निजी नोट · आवाज़ नोट (voice_notes.js) · सुनकर पढ़ें (Hindi TTS) · हिंदी SVG चित्र · ऑटो-रिज़्यूम -->
 <style>
   *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -47,23 +47,21 @@
 
   /* Compact Single-Row Top Header */
   .hd {
-    display: flex; align-items: center; gap: 6px; padding: 8px 9px;
+    display: flex; align-items: center; gap: 5px; padding: 8px 8px;
     background: #142C66; color: #FFFFFF; flex: none; z-index: 10;
   }
   .th-sepia .hd { background: #4A3520; }
   .th-dark .hd { background: #0C1326; border-bottom: 1px solid #27324A; }
   .hd-ttl {
-    font-weight: 900; font-size: 15.5px; flex: 1; min-width: 0;
+    font-weight: 900; font-size: 14.5px; flex: 1; min-width: 0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .hb {
-    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28);
-    border-radius: 9px; padding: 5px 9px; min-height: 36px;
-    font-weight: 800; font-size: 13.5px; color: #FFFFFF; text-decoration: none;
-    white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; flex: none;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.32);
+    border-radius: 9px; padding: 5px 8px; min-height: 36px;
+    font-weight: 800; font-size: 13px; color: #FFFFFF; text-decoration: none;
+    white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; flex: none;
   }
-  .hb.ico { padding: 5px 8px; font-size: 15px; }
-  .hb.on { background: #F59E0B; border-color: #FCD34D; color: #1E1B08; }
 
   /* Thin Reading Progress Hairline */
   .rprog { height: 3.5px; background: rgba(20,44,102,.14); flex: none; position: relative; }
@@ -72,7 +70,7 @@
 
   /* Compact Study Control Strip */
   .tbar {
-    display: flex; align-items: center; gap: 5px; padding: 6px 8px;
+    display: flex; align-items: center; gap: 6px; padding: 6px 8px;
     background: #FFFFFF; border-bottom: 1px solid #DCE4F0; flex: none;
   }
   .th-sepia .tbar { background: #EFE4CA; border-color: #D8C7A0; }
@@ -84,7 +82,7 @@
   .th-dark .mseg { background: #0F131D; }
   .mbtn {
     border: none; background: transparent; color: #334155; border-radius: 8px;
-    padding: 5px 9px; font-size: 13px; font-weight: 900; min-height: 33px; white-space: nowrap;
+    padding: 5px 10px; font-size: 13.5px; font-weight: 900; min-height: 36px; white-space: nowrap;
   }
   .th-dark .mbtn { color: #CBD5E1; }
   .mbtn.on { background: #142C66; color: #FFFFFF; box-shadow: 0 1px 4px rgba(15,23,42,.2); }
@@ -92,33 +90,32 @@
   .th-dark .mbtn.on { background: #2563EB; color: #FFFFFF; }
   .tpill {
     border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #1E293B;
-    border-radius: 9px; padding: 5px 8px; font-size: 12.5px; font-weight: 800;
-    min-height: 33px; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px;
+    border-radius: 9px; padding: 5px 10px; font-size: 13px; font-weight: 800;
+    min-height: 36px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
   }
   .th-sepia .tpill { background: #FAF3E2; border-color: #CEBA90; color: #3B2B1A; }
   .th-dark .tpill { background: #232A3A; border-color: #39445E; color: #E2E8F0; }
-  .tpill.on { background: #FEF08A; border-color: #CA8A04; color: #422006; }
   .tpill.hide-on { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; }
-  .tbar-r { display: flex; align-items: center; gap: 5px; margin-left: auto; overflow-x: auto; }
+  .th-dark .tpill.hide-on { background: #172540; border-color: #60A5FA; color: #DBEAFE; }
+  .tbar-r { display: flex; align-items: center; gap: 5px; margin-left: auto; min-width: 0; }
 
-  /* Highlighter Ink Drawer (Appears ONLY when Highlighter tool ON) */
-  .hlbar {
-    display: flex; align-items: center; gap: 6px; padding: 6px 9px;
-    background: #FFFBEB; border-bottom: 1.5px solid #F59E0B; flex: none; flex-wrap: wrap;
+  /* Re-Hide Strip (Shows ONLY when Hide-Answers ON and >= 1 answer opened) */
+  .rehide-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 10px; background: #EFF6FF; border-bottom: 1.5px solid #93C5FD; flex: none;
   }
-  .th-sepia .hlbar { background: #F6E9C8; border-color: #B45309; }
-  .th-dark .hlbar { background: #262116; border-color: #B45309; color: #FEF3C7; }
-  .hl-sw {
-    border: 2px solid transparent; border-radius: 99px; padding: 4px 9px;
-    font-size: 12px; font-weight: 900; min-height: 30px; display: inline-flex; align-items: center; gap: 4px;
+  .th-sepia .rehide-bar { background: #F4E7C8; border-color: #C79A52; }
+  .th-dark .rehide-bar { background: #15223B; border-color: #2563EB; }
+  .rehide-txt { font-size: 12.5px; font-weight: 800; color: #1E3A8A; }
+  .th-sepia .rehide-txt { color: #5C3D1E; }
+  .th-dark .rehide-txt { color: #BFDBFE; }
+  .rehide-btn {
+    border: none; background: #1D4ED8; color: #FFFFFF; border-radius: 9px;
+    padding: 5px 11px; min-height: 34px; font-size: 12.5px; font-weight: 900;
+    white-space: nowrap; flex: none;
   }
-  .hl-sw.y { background: #FEF08A; color: #422006; border-color: #CA8A04; }
-  .hl-sw.g { background: #BBF7D0; color: #14532D; border-color: #16A34A; }
-  .hl-sw.p { background: #FBCFE8; color: #831843; border-color: #DB2777; }
-  .hl-sw.on { box-shadow: 0 0 0 2.5px #0F172A; }
-  .th-dark .hl-sw.on { box-shadow: 0 0 0 2.5px #FFFFFF; }
-  .hl-tip { font-size: 11.5px; font-weight: 700; color: #78350F; flex: 1; min-width: 140px; }
-  .th-dark .hl-tip { color: #FDE68A; }
+  .th-sepia .rehide-btn { background: #78350F; color: #FFFBEB; }
+  .th-dark .rehide-btn { background: #2563EB; color: #FFFFFF; }
 
   /* Scrollable Main Body */
   .body { flex: 1; min-height: 0; padding: 10px 10px 26px; }
@@ -187,6 +184,11 @@
     min-height: 31px; display: inline-flex; align-items: center; gap: 4px;
   }
   .rev-ck.on { background: #16A34A; border-color: #86EFAC; color: #FFFFFF; }
+  .cov-guide {
+    margin-top: 9px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(254,249,195,.14); border: 1px solid rgba(253,224,71,.36);
+    color: #FEF9C3; font-size: 12.5px; font-weight: 700; line-height: 1.48;
+  }
   .cov-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-top: 9px; font-size: 11.5px; color: #CBD5E1; font-weight: 700; }
   .off-pill {
     display: inline-flex; align-items: center; gap: 4px; background: rgba(22,163,74,.25);
@@ -290,6 +292,9 @@
   .th-dark .op.ok { background: #133522; border-color: #22C55E; color: #DCFCE7; }
   .th-dark .op.bad { background: #3E1818; border-color: #EF4444; color: #FEE2E2; }
 
+  .op.pickable { border-color: #94A3B8; }
+  .th-dark .op.pickable { border-color: #475569; }
+
   /* Answer Pill (Clean Rounded Box — crisp for 1-line and multi-line) */
   .ans-bar {
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -297,10 +302,18 @@
     padding: 7px 11px; margin-bottom: 9px; color: #1C1917; font-weight: 900; font-size: .95em;
   }
   .th-dark .ans-bar { background: #33290E; border-color: #CA8A04; color: #FEF08A; }
+  .ans-bar.ans-ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+  .ans-bar.ans-bad { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+  .th-dark .ans-bar.ans-ok { background: #133522; border-color: #22C55E; color: #DCFCE7; }
+  .th-dark .ans-bar.ans-bad { background: #3E1818; border-color: #EF4444; color: #FEE2E2; }
   .ans-lbl { background: #1E293B; color: #FFFFFF; border-radius: 99px; padding: 2px 9px; font-size: 12px; font-weight: 900; flex: none; }
+  .ans-bar.ans-ok .ans-lbl { background: #FFFFFF; color: #15803D; border: 1.5px solid #16A34A; }
+  .ans-bar.ans-bad .ans-lbl { background: #FFFFFF; color: #B91C1C; border: 1.5px solid #DC2626; }
+  .th-dark .ans-bar.ans-ok .ans-lbl { background: #0B2216; color: #86EFAC; border: 1px solid #22C55E; }
+  .th-dark .ans-bar.ans-bad .ans-lbl { background: #260E0E; color: #FCA5A5; border: 1px solid #EF4444; }
   .ans-peek {
     width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
-    background: #EFF6FF; border: 1.5px dashed #3B82F6; color: #1E40AF;
+    background: #EFF6FF; border: 1.5px dashed #3B82F6; color: #1E40AF; min-height: 42px;
     border-radius: 11px; padding: 9px 12px; margin-bottom: 9px; font-weight: 900; font-size: 14px;
   }
   .th-dark .ans-peek { background: #172540; border-color: #60A5FA; color: #BFDBFE; }
@@ -324,17 +337,6 @@
   .e-out { color: #065F46; font-weight: 700; }
   .th-dark .e-out { color: #6EE7B7; }
 
-  /* Tap-to-Highlight Interactive Lines & Semantic Word Highlights */
-  .hseg { border-radius: 5px; padding: 2px 3px; transition: background .12s ease; }
-  .hl-mode .hseg { cursor: pointer; }
-  .hl-mode .hseg:hover { outline: 1.5px dashed #CA8A04; }
-  .hseg.hl-y, mark.u-hl-y { background: #FEF08A; color: #1C1917; border-bottom: 2px solid #CA8A04; border-radius: 4px; padding: 0 2px; }
-  .hseg.hl-g, mark.u-hl-g { background: #BBF7D0; color: #052E16; border-bottom: 2px solid #16A34A; border-radius: 4px; padding: 0 2px; }
-  .hseg.hl-p, mark.u-hl-p { background: #FBCFE8; color: #500724; border-bottom: 2px solid #DB2777; border-radius: 4px; padding: 0 2px; }
-  .th-dark .hseg.hl-y, .th-dark mark.u-hl-y { background: #713F12; color: #FEF9C3; border-bottom-color: #FACC15; }
-  .th-dark .hseg.hl-g, .th-dark mark.u-hl-g { background: #14532D; color: #DCFCE7; border-bottom-color: #4ADE80; }
-  .th-dark .hseg.hl-p, .th-dark mark.u-hl-p { background: #831843; color: #FCE7F3; border-bottom-color: #F472B6; }
-
   /* CSS Custom Highlight API for Live Search (Modern Web Guidance) */
   ::highlight(ncert-search) { background-color: #F97316; color: #FFFFFF; text-decoration: underline; }
   mark.srch-fb { background: #F97316; color: #FFFFFF; border-radius: 3px; padding: 0 2px; }
@@ -346,18 +348,24 @@
     display: flex; align-items: flex-start; justify-content: space-between; gap: 7px;
   }
   .th-dark .pnote { background: #2D2512; border-color: #A16207; color: #FEF08A; }
+  .pnote-ed {
+    flex: none; border: 1px solid #CA8A04; background: #FEF9C3; color: #713F12;
+    border-radius: 8px; padding: 4px 9px; min-height: 32px; font-size: 12px; font-weight: 800;
+  }
+  .th-dark .pnote-ed { background: #3E3114; border-color: #CA8A04; color: #FEF08A; }
 
-  /* Card 1-Row Utility Action Bar */
+  /* Friendly 2-Row Card Utility Action Bar (Generous Touch Targets) */
   .qacts {
-    display: flex; align-items: center; gap: 5px; margin-top: 9px; padding-top: 8px;
+    display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 9px;
     border-top: 1px solid #E2E8F0; flex-wrap: wrap;
   }
   .th-sepia .qacts { border-color: #DFCFA8; }
   .th-dark .qacts { border-color: #2C354B; }
   .qa {
-    border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155;
-    border-radius: 8px; padding: 4px 7px; min-height: 32px;
-    font-size: 11.8px; font-weight: 800; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+    flex: 1 0 auto; justify-content: center;
+    border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #334155;
+    border-radius: 9px; padding: 6px 9px; min-height: 36px;
+    font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   }
   .th-sepia .qa { background: #F5EBD4; border-color: #CEBA90; color: #3B2B1A; }
   .th-dark .qa { background: #232A3A; border-color: #39445E; color: #CBD5E1; }
@@ -365,6 +373,10 @@
   .qa.pin-on { background: #ECFDF5; border-color: #10B981; color: #065F46; }
   .qa.spk-on { background: #DBEAFE; border-color: #2563EB; color: #1E40AF; }
   .qa.vn-has { background: #F5F3FF; border-color: #8B5CF6; color: #5B21B6; }
+  .th-dark .qa.bm-on { background: #3A2B0E; border-color: #F59E0B; color: #FDE68A; }
+  .th-dark .qa.pin-on { background: #0E2F23; border-color: #10B981; color: #A7F3D0; }
+  .th-dark .qa.spk-on { background: #172540; border-color: #60A5FA; color: #BFDBFE; }
+  .th-dark .qa.vn-has { background: #261D3D; border-color: #A78BFA; color: #DDD6FE; }
 
   /* Interactive Hindi SVG Figure Box */
   .fig-card {
@@ -458,18 +470,6 @@
   .th-dark .vn-hub-bar .vn-hbt { color: #EDE9FE; }
   .th-dark .vn-hub-bar .vn-hbs { color: #C4B5FD; }
 
-  /* Floating Word-Selection Highlight Bar */
-  .sel-pop {
-    position: fixed; left: 50%; bottom: 68px; transform: translateX(-50%);
-    z-index: 950; background: #0F172A; color: #FFFFFF; border-radius: 99px;
-    padding: 6px 10px; display: none; align-items: center; gap: 6px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.35);
-  }
-  .sel-pop.show { display: flex; }
-  .sel-pop button {
-    border: none; border-radius: 99px; padding: 5px 10px; font-size: 12.5px; font-weight: 900;
-  }
-
   /* Test Mode Footer Navigation */
   .nav-box { background: #FFFFFF; border-top: 1px solid #DCE4F0; flex: none; }
   .th-sepia .nav-box { background: #EFE4CA; border-color: #D8C7A0; }
@@ -553,11 +553,6 @@
     border-radius: 9px; padding: 6px 10px; font-weight: 800; font-size: 13px; min-height: 34px;
   }
   .seg3 button.on { background: #142C66; border-color: #142C66; color: #FFFFFF; }
-  .hl-item {
-    display: block; width: 100%; text-align: left; border: 1px solid #E2E8F0;
-    border-radius: 11px; padding: 9px 10px; margin-bottom: 8px; background: #F8FAFC; color: inherit;
-  }
-  .th-dark-dlg .hl-item { background: #232A3A; border-color: #39445E; }
   .note-ta {
     width: 100%; min-height: 100px; border: 1.5px solid #CBD5E1; border-radius: 11px;
     padding: 10px; font: inherit; font-size: 15px; background: #FFFFFF; color: #0F172A; resize: vertical;
@@ -586,17 +581,12 @@
 
 <!-- Native Modals (outside shell, top-layer) -->
 <dialog id="jumpDlg" class="ndlg" closedby="any" aria-labelledby="jumpTtl">
-  <div class="dlg-hd"><h1 id="jumpTtl">🧭 सीधे सवाल पर जाएँ</h1><button type="button" class="dlg-x" data-close="jumpDlg">बंद ✕</button></div>
+  <div class="dlg-hd"><h1 id="jumpTtl">📋 सवाल सूची (सीधे जाएँ)</h1><button type="button" class="dlg-x" data-close="jumpDlg">बंद ✕</button></div>
   <div class="dlg-bd" id="jumpBd"></div>
 </dialog>
 
-<dialog id="hlDlg" class="ndlg" closedby="any" aria-labelledby="hlTtl">
-  <div class="dlg-hd"><h1 id="hlTtl">🖍️ मेरे हाइलाइट्स और नोट्स</h1><button type="button" class="dlg-x" data-close="hlDlg">बंद ✕</button></div>
-  <div class="dlg-bd" id="hlBd"></div>
-</dialog>
-
 <dialog id="toolDlg" class="ndlg" closedby="any" aria-labelledby="toolTtl">
-  <div class="dlg-hd"><h1 id="toolTtl">⚙️ पढ़ाई सेटिंग्स</h1><button type="button" class="dlg-x" data-close="toolDlg">बंद ✕</button></div>
+  <div class="dlg-hd"><h1 id="toolTtl">अ+ अक्षर और पन्ने का रंग</h1><button type="button" class="dlg-x" data-close="toolDlg">बंद ✕</button></div>
   <div class="dlg-bd" id="toolBd"></div>
 </dialog>
 
@@ -610,12 +600,6 @@
   <div class="dlg-bd" id="figBd"></div>
 </dialog>
 
-<div class="sel-pop" id="selPop">
-  <span style="font-size:12px;font-weight:800;">चुना पाठ:</span>
-  <button type="button" style="background:#FEF08A;color:#422006;" data-sel-c="y">🟡 पीला</button>
-  <button type="button" style="background:#BBF7D0;color:#14532D;" data-sel-c="g">🟢 हरा</button>
-  <button type="button" style="background:#FBCFE8;color:#831843;" data-sel-c="p">🩷 गुलाबी</button>
-</div>
 <div id="toastRoot" aria-live="polite"></div>
 
 <script src="./data/ncert_ss_books.js" onerror="window.__ncFail=1"></script>
@@ -625,11 +609,11 @@
 const B = window.NCERT_SS_BOOKS || { subjects: [], chapters: [] };
 const shell = document.getElementById('shell');
 const toastRoot = document.getElementById('toastRoot');
-const selPop = document.getElementById('selPop');
 
 function lsGet(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function qBadgeNum(q) { return (q && q.part === 2) ? String(q.num || '').replace(/^PYQ\s*/i, 'परीक्षा ') : String((q && q.num) || ''); }
 
 const uid = (function () {
   const u = lsGet('tgt_gk_active_user_v1', 'm');
@@ -637,7 +621,7 @@ const uid = (function () {
 })();
 const SKEY = 'tgt_ncert_v1_' + uid;
 const st = lsGet(SKEY, null) || {};
-if (!st.ch) st.ch = {};       /* chId -> { pinQ, lastQ, lastMode, rev:[bool*5], bm:{qId:1}, wr:{qId:1}, hl:{segKey:'y'|'g'|'p'}, whl:{segKey:[{t,c}]}, notes:{qId:'str'}, test:{a:{}, cur:0} } */
+if (!st.ch) st.ch = {};       /* chId -> { pinQ, lastQ, lastMode, rev:[bool*5], bm:{qId:1}, wr:{qId:1}, notes:{qId:'str'}, test:{a:{}, cur:0} } */
 if (!st.pref) st.pref = { fs: 'md', th: 'light', hideAns: false };
 
 /* Sync initial sepia preference if user never set NCERT theme explicitly */
@@ -651,16 +635,15 @@ if (!st.pref) st.pref = { fs: 'md', th: 'light', hideAns: false };
 })();
 
 const OPT_L = ['क', 'ख', 'ग', 'घ'];
+const VALID_FILTERS = { all: 1, pyq: 1, htet: 1, bm: 1, wr: 1, sum: 1 };
 const ui = {
   view: 'shelf',       /* 'shelf' | 'chapter' */
   subFlt: 'geo',
   chId: null,
   mode: 'read',        /* 'read' | 'test' */
-  filter: 'all',       /* 'all'|'htet'|'pyq'|'out'|'bm'|'wr'|'hl'|'fig'|'sum' */
+  filter: 'all',       /* 'all'|'pyq'|'htet'|'bm'|'wr'|'sum' */
   search: '',
-  hlOn: false,
-  hlColor: 'y',        /* 'y'|'g'|'p' */
-  peeked: {},          /* qId -> true when hideAns is ON */
+  peeked: {},          /* qId -> { j: chosenIdx } | { peek: true } when hideAns is ON */
   activePlanet: 'earth',
   testPool: 'all',     /* 'all'|'pyq'|'bm'|'wr' */
   testIds: null,       /* snapshotted session IDs so answering right never evicts mid-session */
@@ -671,7 +654,6 @@ const ui = {
 
 let scrollObs = null;
 let toastTm = null;
-let pendingSel = null; /* { segKey, text } */
 
 function toast(msg) {
   toastRoot.innerHTML = '<div class="nc-toast">' + esc(msg) + '</div>';
@@ -685,8 +667,6 @@ function chSt(chId) {
   if (!Array.isArray(c.rev) || c.rev.length !== 5) c.rev = [false, false, false, false, false];
   if (!c.bm) c.bm = {};
   if (!c.wr) c.wr = {};
-  if (!c.hl) c.hl = {};
-  if (!c.whl) c.whl = {};
   if (!c.notes) c.notes = {};
   if (!c.test) c.test = { a: {}, cur: 0 };
   if (!c.test.a) c.test.a = {};
@@ -696,21 +676,20 @@ function chSt(chId) {
 function getChapter(id) { return B.chapters.find(c => c.id === id) || B.chapters[0] || null; }
 
 function save() {
-  /* Compute summary for Home Hub & sync.js */
-  let totQ = 0, totAns = 0, totOk = 0, totBm = 0, totWr = 0, totHl = 0;
+  /* Compute summary for Home Hub & sync.js (pre-existing hl/whl keys ignored safely) */
+  let totQ = 0, totAns = 0, totOk = 0, totBm = 0, totWr = 0;
   B.chapters.forEach(ch => {
     totQ += ch.qs.length;
     const c = st.ch[ch.id];
     if (!c) return;
     totBm += Object.keys(c.bm || {}).length;
     totWr += Object.keys(c.wr || {}).length;
-    totHl += Object.keys(c.hl || {}).length + Object.values(c.whl || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
     const ta = (c.test && c.test.a) || {};
     ch.qs.forEach(q => {
       if (ta[q.id] != null) { totAns++; if (ta[q.id] === q.a) totOk++; }
     });
   });
-  st.sum = { totQ, totAns, totOk, totBm, totWr, totHl, at: Date.now() };
+  st.sum = { totQ, totAns, totOk, totBm, totWr, at: Date.now() };
   lsSet(SKEY, st);
 }
 
@@ -719,7 +698,6 @@ function applyPrefs() {
   shell.classList.add('fs-' + (st.pref.fs || 'md'));
   if (st.pref.th === 'sepia') shell.classList.add('th-sepia');
   else if (st.pref.th === 'dark') shell.classList.add('th-dark');
-  shell.classList.toggle('hl-mode', !!ui.hlOn);
   document.querySelectorAll('dialog.ndlg').forEach(d => {
     d.classList.remove('th-sepia-dlg', 'th-dark-dlg');
     if (st.pref.th === 'sepia') d.classList.add('th-sepia-dlg');
@@ -747,38 +725,6 @@ function applyPrefs() {
     });
   });
 })();
-
-/* Render a Tap-Highlightable & Word-Highlightable Segment (Raw-Index Safe) */
-function segHtml(chId, segKey, rawText, extraCls) {
-  const c = chSt(chId);
-  const lineCol = c.hl[segKey] || '';
-  const wh = c.whl[segKey];
-  const raw = String(rawText == null ? '' : rawText);
-  let inner = '';
-  if (Array.isArray(wh) && wh.length) {
-    /* Match on raw text BEFORE escaping so saved phrases never collide with <mark> attributes */
-    const hits = [];
-    wh.forEach(item => {
-      if (!item || !item.t) return;
-      const t = String(item.t);
-      const pos = raw.indexOf(t);
-      if (pos >= 0) hits.push({ s: pos, e: pos + t.length, c: (item.c === 'g' || item.c === 'p') ? item.c : 'y' });
-    });
-    hits.sort((a, b) => a.s - b.s || (b.e - b.s) - (a.e - a.s));
-    let cur = 0;
-    hits.forEach(h => {
-      if (h.s < cur) return;
-      if (h.s > cur) inner += esc(raw.slice(cur, h.s));
-      inner += '<mark class="u-hl-' + h.c + '">' + esc(raw.slice(h.s, h.e)) + '</mark>';
-      cur = h.e;
-    });
-    if (cur < raw.length) inner += esc(raw.slice(cur));
-  } else {
-    inner = esc(raw);
-  }
-  const cls = 'hseg' + (lineCol ? (' hl-' + lineCol) : '') + (extraCls ? (' ' + extraCls) : '');
-  return '<span class="' + cls + '" data-seg="' + esc(segKey) + '">' + inner + '</span>';
-}
 
 /* ===== 3 High-Craft Hindi SVG Diagrams ===== */
 function svgSaptarshi() {
@@ -877,11 +823,11 @@ function figBlockHtml(ch, figKey, inModal) {
   return '';
 }
 
-function factTableHtml(chId, tblKey, tbl) {
+function factTableHtml(tblKey, tbl) {
   const hdCls = tbl.theme === 'slate' ? 'slate' : '';
   return '<div class="ftab-card" id="tbl-' + esc(tblKey) + '"><div class="ftab-hd ' + hdCls + '">📋 ' + esc(tbl.title) + '</div>' +
     '<div class="twrap" tabindex="0" role="region" aria-label="' + esc(tbl.title) + '"><table class="ntab"><tbody>' +
-    tbl.rows.map((r, i) => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + segHtml(chId, 'tbl_' + tblKey + '_' + i, r[1]) + '</td></tr>').join('') +
+    tbl.rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') +
     '</tbody></table></div></div>';
 }
 
@@ -957,60 +903,17 @@ function applySearchHighlight(container, term) {
   }
 }
 
-/* ===== Word-Selection Highlight Popover ===== */
-function checkSelectionPop() {
-  const sel = window.getSelection ? window.getSelection() : null;
-  if (!sel || sel.isCollapsed || !sel.rangeCount) { selPop.classList.remove('show'); pendingSel = null; return; }
-  const txt = sel.toString().trim();
-  if (txt.length < 2 || txt.length > 140) { selPop.classList.remove('show'); pendingSel = null; return; }
-  const node = sel.anchorNode;
-  const el = node && (node.nodeType === 1 ? node : node.parentElement);
-  const seg = el && el.closest ? el.closest('.hseg[data-seg]') : null;
-  if (!seg || !ui.chId) { selPop.classList.remove('show'); pendingSel = null; return; }
-  pendingSel = { segKey: seg.getAttribute('data-seg'), text: txt };
-  selPop.classList.add('show');
-}
-document.addEventListener('selectionchange', () => {
-  if (ui.view === 'chapter') checkSelectionPop();
-});
-selPop.querySelectorAll('[data-sel-c]').forEach(b => {
-  b.addEventListener('click', () => {
-    if (!pendingSel || !ui.chId) return;
-    const col = b.getAttribute('data-sel-c');
-    const c = chSt(ui.chId);
-    if (!Array.isArray(c.whl[pendingSel.segKey])) c.whl[pendingSel.segKey] = [];
-    const arr = c.whl[pendingSel.segKey];
-    const ex = arr.findIndex(x => x.t === pendingSel.text);
-    if (ex >= 0) arr[ex].c = col; else arr.push({ t: pendingSel.text, c: col });
-    save();
-    try { window.getSelection().removeAllRanges(); } catch (_) {}
-    selPop.classList.remove('show');
-    pendingSel = null;
-    toast('🖍️ चुना हुआ अंश हाइलाइट हो गया!');
-    renderChapter(true);
-  });
-});
-
-/* ===== Filtered Questions & Highlight Helpers ===== */
-function hasHlPrefix(c, pfx) {
-  if (Object.keys(c.hl || {}).some(k => k.indexOf(pfx) === 0)) return true;
-  if (Object.keys(c.whl || {}).some(k => k.indexOf(pfx) === 0 && (c.whl[k] || []).length > 0)) return true;
-  return false;
-}
-function chapterHasHlOnQ(c, q) { return hasHlPrefix(c, 'q_' + q.id + '_'); }
+/* ===== Filtered Questions ===== */
 function filterQs(ch, flt, srch) {
   const c = chSt(ch.id);
   const qStr = (srch || '').trim().toLowerCase();
   return ch.qs.filter(q => {
     if (flt === 'htet' && !q.htet) return false;
     if (flt === 'pyq' && !((q.tags && q.tags.length) || q.part === 2)) return false;
-    if (flt === 'out' && !(q.outside || q.isOutsideQ)) return false;
     if (flt === 'bm' && !c.bm[q.id]) return false;
     if (flt === 'wr' && !c.wr[q.id]) return false;
-    if (flt === 'hl' && !chapterHasHlOnQ(c, q)) return false;
-    if (flt === 'fig' && !q.figAfter) return false;
     if (qStr) {
-      const hay = [q.num, q.topic, q.q, ...(q.o || []), q.ncert || '', q.near || '', q.outside || '', ...(q.tags || [])].join(' ').toLowerCase();
+      const hay = [q.num, qBadgeNum(q), q.topic, q.q, ...(q.o || []), q.ncert || '', q.near || '', q.outside || '', ...(q.tags || [])].join(' ').toLowerCase();
       if (hay.indexOf(qStr) < 0) return false;
     }
     return true;
@@ -1033,9 +936,9 @@ function renderShelf() {
   const resQObj = (lastCh && resQid) ? lastCh.qs.find(x => x.id === resQid) : null;
 
   let h = '<div class="hd">' +
-      '<a class="hb" href="./index.html?sec=ncert">← ऐप</a>' +
-      '<span class="hd-ttl">📖 NCERT किताबें (TGT SS)</span>' +
-      '<button type="button" class="hb ico" id="btnSet" aria-label="सेटिंग्स">⚙️</button>' +
+      '<a class="hb" href="./index.html?sec=ncert">← होम</a>' +
+      '<span class="hd-ttl">📖 NCERT किताबें</span>' +
+      '<button type="button" class="hb" id="btnSet" aria-label="अक्षर और रंग सेटिंग्स">अ+ रंग</button>' +
     '</div><div class="body scr">';
 
   if (window.__ncFail || !B.chapters.length) {
@@ -1045,19 +948,19 @@ function renderShelf() {
   if (lastCh && resQObj) {
     h += '<button type="button" class="res-ban" id="shelfRes">' +
       '<div style="min-width:0;flex:1;">' +
-        '<div style="font-size:14.5px;font-weight:900;">' + (lastCs.pinQ ? '📌 पिन किया हुआ: ' : '⏸️ पिछली बार यहाँ थे: ') + esc(lastCh.title) + ' (' + esc(resQObj.num) + ')</div>' +
+        '<div style="font-size:14.5px;font-weight:900;">📌 यहाँ तक पढ़ा था: ' + esc(lastCh.title) + ' (' + esc(qBadgeNum(resQObj)) + ')</div>' +
         '<div style="font-size:12.5px;font-weight:700;margin-top:2px;">जहाँ छोड़ा था वहीं से तुरंत खुलेगा</div>' +
-      '</div><span class="res-go">जारी रखें ›</span></button>';
+      '</div><span class="res-go">वहीं से खोलें ›</span></button>';
   }
 
   h += '<div class="cov" style="padding:13px 14px;">' +
     '<div class="cov-k">HSSC TGT SOCIAL STUDIES · पुरानी NCERT (कक्षा 6–10)</div>' +
-    '<div class="cov-t" style="font-size:20px;">किताब पढ़ें + यहीं दोहराएँ</div>' +
-    '<div class="cov-s">100% ऑफ़लाइन · हाइलाइटर, बुकमार्क, निजी नोट, आवाज़ नोट व इंटरैक्टिव हिंदी चित्र</div>' +
+    '<div class="cov-t" style="font-size:20px;">किताब पढ़ें और यहीं अभ्यास करें</div>' +
+    '<div class="cov-s">बिना इंटरनेट चलेगा · ज़रूरी सवाल सहेजें, निजी नोट लिखें, आवाज़ रिकॉर्ड करें व हिंदी चित्र देखें</div>' +
     '<div class="cov-stats">' +
       '<div class="cov-st"><b>' + (sm.totAns || 0) + '/' + (sm.totQ || 55) + '</b><span>टेस्ट अभ्यास (सही ' + (sm.totOk || 0) + ')</span></div>' +
-      '<div class="cov-st"><b>' + (sm.totBm || 0) + ' / ' + (sm.totHl || 0) + '</b><span>⭐ बुकमार्क / 🖍️ हाइलाइट</span></div>' +
-      '<div class="cov-st"><b>' + (sm.totWr || 0) + '</b><span>✗ गलत / दोबारा पढ़ें</span></div>' +
+      '<div class="cov-st"><b>' + (sm.totBm || 0) + '</b><span>⭐ ज़रूरी सवाल</span></div>' +
+      '<div class="cov-st"><b>' + (sm.totWr || 0) + '</b><span>✗ कठिन सवाल</span></div>' +
     '</div></div>';
 
   /* Subject Tabs */
@@ -1075,7 +978,6 @@ function renderShelf() {
       const revN = (c.rev || []).filter(Boolean).length;
       const bmN = Object.keys(c.bm || {}).length;
       const wrN = Object.keys(c.wr || {}).length;
-      const hlN = Object.keys(c.hl || {}).length + Object.values(c.whl || {}).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
       const pct = ch.qs.length ? Math.round(100 * ansN / ch.qs.length) : 0;
       const pinObj = c.pinQ ? ch.qs.find(x => x.id === c.pinQ) : null;
       h += '<div class="sh-card">' +
@@ -1089,16 +991,15 @@ function renderShelf() {
         '</div>' +
         '<div class="sh-bar"><i style="width:' + pct + '%"></i></div>' +
         '<div style="display:flex;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:800;color:#475569;margin-bottom:9px;">' +
-          '<span>✅ टेस्ट: ' + ansN + '/' + ch.qs.length + '</span>' +
+          '<span>✅ अभ्यास: ' + ansN + '/' + ch.qs.length + '</span>' +
           '<span>🔁 दोहराई: ' + revN + '/5</span>' +
-          (bmN ? '<span>⭐ ' + bmN + '</span>' : '') +
-          (hlN ? '<span>🖍️ ' + hlN + '</span>' : '') +
-          (wrN ? '<span style="color:#DC2626;">✗ ' + wrN + '</span>' : '') +
-          (pinObj ? '<span style="color:#059669;">📌 ' + esc(pinObj.num) + '</span>' : '') +
+          (bmN ? '<span>⭐ ज़रूरी ' + bmN + '</span>' : '') +
+          (wrN ? '<span style="color:#DC2626;">✗ कठिन ' + wrN + '</span>' : '') +
+          (pinObj ? '<span style="color:#059669;">📌 ' + esc(qBadgeNum(pinObj)) + '</span>' : '') +
         '</div>' +
         '<div class="sh-btns">' +
-          '<button type="button" class="sh-b" data-open-ch="' + ch.id + '" data-mode="read">📖 पढ़ाई मोड</button>' +
-          '<button type="button" class="sh-b sec" data-open-ch="' + ch.id + '" data-mode="test">🎯 टेस्ट अभ्यास</button>' +
+          '<button type="button" class="sh-b" data-open-ch="' + ch.id + '" data-mode="read">📖 पढ़ना शुरू करें</button>' +
+          '<button type="button" class="sh-b sec" data-open-ch="' + ch.id + '" data-mode="test">🎯 टेस्ट दें</button>' +
         '</div></div>';
     });
   } else if (curSub) {
@@ -1136,7 +1037,7 @@ function openChapter(chId, mode, opts) {
   ui.chId = ch.id;
   ui.mode = (mode === 'test') ? 'test' : 'read';
   ui.testEnd = false;
-  if (opts && opts.filter) ui.filter = opts.filter;
+  if (opts && opts.filter) ui.filter = VALID_FILTERS[opts.filter] ? opts.filter : 'all';
   else if (!opts || !opts.keepFilter) ui.filter = 'all';
   if (opts && opts.testPool) ui.testPool = opts.testPool;
   st.lastCh = ch.id;
@@ -1154,15 +1055,17 @@ function readCardHtml(ch, q, c) {
   const isPin = c.pinQ === q.id;
   const noteTxt = c.notes[q.id] || '';
   const vnCnt = window.TGT_VN ? window.TGT_VN.countFor('nc:' + q.id, uid) : 0;
-  const ansHidden = !!st.pref.hideAns && !ui.peeked[q.id];
+  const pk = st.pref.hideAns ? ui.peeked[q.id] : null;
+  const ansHidden = !!st.pref.hideAns && !pk;
+  const pickedJ = (pk && typeof pk.j === 'number') ? pk.j : null;
   const longOpts = q.o.some(x => x.length > 26);
 
   let h = '<article class="qcard' + (isPin ? ' is-pin' : '') + (isWr ? ' is-wrong' : '') + (isBm ? ' is-bm' : '') + '" id="card-' + q.id + '" data-qid="' + q.id + '">';
-  if (isPin) h += '<div class="pin-ribbon">📌 पिछली बार यहाँ तक पढ़ा था</div>';
+  if (isPin) h += '<div class="pin-ribbon">📌 यहाँ तक पढ़ा था</div>';
   h += '<div class="qtop">' +
-    '<span class="qnum' + (q.part === 2 ? ' p2' : '') + '">' + esc(q.num) + '</span>' +
-    '<div class="qtxt">' + segHtml(ch.id, 'q_' + q.id + '_q', q.q) + '</div>' +
-    '<button type="button" class="qchk' + (isWr ? ' on' : '') + '" data-wr="' + q.id + '" aria-label="गलत या दोबारा पढ़ें निशान" title="गलत / दोबारा पढ़ें">' + (isWr ? '✗' : '') + '</button>' +
+    '<span class="qnum' + (q.part === 2 ? ' p2' : '') + '">' + esc(qBadgeNum(q)) + '</span>' +
+    '<div class="qtxt">' + esc(q.q) + '</div>' +
+    '<button type="button" class="qchk' + (isWr ? ' on' : '') + '" data-wr="' + q.id + '" aria-label="कठिन या दोबारा पढ़ें निशान" title="कठिन / दोबारा पढ़ें">' + (isWr ? '✗' : '') + '</button>' +
   '</div>';
 
   /* Badges */
@@ -1177,47 +1080,61 @@ function readCardHtml(ch, q, c) {
   /* Options */
   h += '<div class="opts' + (longOpts ? ' one' : '') + '">';
   q.o.forEach((op, j) => {
-    const isOk = !ansHidden && j === q.a;
-    h += '<button type="button" class="op' + (isOk ? ' ok' : '') + '" data-peek-op="' + q.id + '" data-j="' + j + '"><b>' + OPT_L[j] + '</b><span>' + esc(op) + '</span></button>';
+    let opCls = '';
+    if (ansHidden) {
+      opCls = ' pickable';
+    } else if (j === q.a) {
+      opCls = ' ok';
+    } else if (pickedJ != null && j === pickedJ && pickedJ !== q.a) {
+      opCls = ' bad';
+    }
+    h += '<button type="button" class="op' + opCls + '" data-peek-op="' + q.id + '" data-j="' + j + '"><b>' + OPT_L[j] + '</b><span>' + esc(op) + '</span></button>';
   });
   h += '</div>';
 
   /* Answer & Explanation */
   if (ansHidden) {
-    h += '<button type="button" class="ans-peek" data-peek="' + q.id + '">👁️ उत्तर व NCERT व्याख्या देखें (टैप करें)</button>';
+    h += '<button type="button" class="ans-peek" data-peek="' + q.id + '">👁️ सीधा उत्तर देखें</button>';
   } else {
-    h += '<div class="ans-bar"><span class="ans-lbl">उत्तर</span><span>(' + OPT_L[q.a] + ') ' + esc(q.o[q.a]) + '</span></div>';
+    if (pickedJ != null) {
+      const ok = pickedJ === q.a;
+      h += '<div class="ans-bar ' + (ok ? 'ans-ok' : 'ans-bad') + '">' +
+        '<span class="ans-lbl">' + (ok ? '✅ बिल्कुल सही!' : '❌ गलत — सही उत्तर:') + '</span>' +
+        '<span>(' + OPT_L[q.a] + ') ' + esc(q.o[q.a]) + '</span></div>';
+    } else {
+      h += '<div class="ans-bar"><span class="ans-lbl">उत्तर</span><span>(' + OPT_L[q.a] + ') ' + esc(q.o[q.a]) + '</span></div>';
+    }
     h += '<div class="exp">';
     if (Array.isArray(q.stmts)) {
-      q.stmts.forEach((s, idx) => { h += '<div class="e-stmt">' + segHtml(ch.id, 'q_' + q.id + '_st' + idx, s) + '</div>'; });
+      q.stmts.forEach(s => { h += '<div class="e-stmt">' + esc(s) + '</div>'; });
     }
     if (q.ncert) {
       const sp = q.ncert.indexOf(':');
       const lead = sp > 0 ? q.ncert.slice(0, sp + 1) : 'NCERT:';
       const rest = sp > 0 ? q.ncert.slice(sp + 1) : q.ncert;
-      h += '<div class="e-ncert">📖 <b>' + esc(lead) + '</b> ' + segHtml(ch.id, 'q_' + q.id + '_nc', rest.trim()) + '</div>';
+      h += '<div class="e-ncert">📖 <b>' + esc(lead) + '</b> ' + esc(rest.trim()) + '</div>';
     }
     if (q.near) {
-      h += '<div class="e-near"><b>पास के तथ्य:</b> ' + segHtml(ch.id, 'q_' + q.id + '_nr', q.near) + '</div>';
+      h += '<div class="e-near"><b>पास के तथ्य:</b> ' + esc(q.near) + '</div>';
     }
     if (q.outside) {
-      h += '<div class="e-out">🌐 <b>किताब के बाहर:</b> ' + segHtml(ch.id, 'q_' + q.id + '_ou', q.outside) + '</div>';
+      h += '<div class="e-out">🌐 <b>किताब के बाहर:</b> ' + esc(q.outside) + '</div>';
     }
     h += '</div>';
   }
 
   /* Personal Note if exists */
   if (noteTxt) {
-    h += '<div class="pnote"><div><b>📝 मेरा नोट:</b> ' + esc(noteTxt) + '</div><button type="button" class="qa" style="padding:2px 7px;min-height:26px;" data-note="' + q.id + '">✏️</button></div>';
+    h += '<div class="pnote"><div><b>📝 मेरा नोट:</b> ' + esc(noteTxt) + '</div><button type="button" class="pnote-ed" data-note="' + q.id + '" aria-label="नोट बदलें">✏️ बदलें</button></div>';
   }
 
-  /* Utility Strip (Single Clean Row on 360px!) */
+  /* Friendly Touch-Target Card Action Bar (Plain Hindi) */
   h += '<div class="qacts">' +
-    '<button type="button" class="qa' + (isBm ? ' bm-on' : '') + '" data-bm="' + q.id + '">' + (isBm ? '⭐ सेव' : '☆ सेव') + '</button>' +
-    '<button type="button" class="qa' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 पिन है' : '📌 पिन') + '</button>' +
-    '<button type="button" class="qa" data-note="' + q.id + '">📝 ' + (noteTxt ? 'बदलें' : 'नोट') + '</button>' +
+    '<button type="button" class="qa' + (isBm ? ' bm-on' : '') + '" data-bm="' + q.id + '">' + (isBm ? '⭐ ज़रूरी' : '☆ ज़रूरी') + '</button>' +
+    '<button type="button" class="qa' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 यहाँ तक पढ़ा ✓' : '📌 यहाँ तक पढ़ा') + '</button>' +
     '<button type="button" class="qa' + (ui.speakingId === q.id ? ' spk-on' : '') + '" data-spk="' + q.id + '">' + (ui.speakingId === q.id ? '⏹ रोकें' : '🔊 सुनें') + '</button>' +
-    '<button type="button" class="qa' + (vnCnt ? ' vn-has' : '') + '" data-vn="' + q.id + '">🎙️' + (vnCnt ? ' ' + vnCnt : '') + '</button>' +
+    '<button type="button" class="qa" data-note="' + q.id + '">📝 ' + (noteTxt ? 'नोट ✓' : 'नोट') + '</button>' +
+    '<button type="button" class="qa' + (vnCnt ? ' vn-has' : '') + '" data-vn="' + q.id + '">🎙️ आवाज़' + (vnCnt ? ' (' + vnCnt + ')' : '') + '</button>' +
   '</div>';
 
   /* Inline Voice Note Drawer Slot when open */
@@ -1241,17 +1158,15 @@ function renderChapter(preserveScroll, bootOpts) {
   /* Counts for chips */
   const bmCnt = Object.keys(c.bm).length;
   const wrCnt = Object.keys(c.wr).length;
-  const hlCnt = Object.keys(c.hl).length + Object.values(c.whl).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
   const htetCnt = ch.qs.filter(q => q.htet).length;
   const pyqCnt = ch.qs.filter(q => (q.tags && q.tags.length) || q.part === 2).length;
-  const outCnt = ch.qs.filter(q => q.outside || q.isOutsideQ).length;
+  const peekedCnt = Object.keys(ui.peeked || {}).length;
 
   let h = '<div class="hd">' +
       '<button type="button" class="hb" id="btnBack">← किताबें</button>' +
       '<span class="hd-ttl">' + esc(ch.title) + '</span>' +
-      '<button type="button" class="hb ico" id="btnJump" aria-label="सवाल सूची" title="सीधे सवाल पर जाएँ">🧭</button>' +
-      '<button type="button" class="hb ico" id="btnHlDlg" aria-label="मेरे हाइलाइट्स" title="मेरे हाइलाइट्स और नोट्स">🖍️' + (hlCnt ? '<span style="font-size:11px;background:#FDE047;color:#1C1917;border-radius:99px;padding:0 5px;">' + hlCnt + '</span>' : '') + '</button>' +
-      '<button type="button" class="hb ico" id="btnSet" aria-label="सेटिंग्स" title="पढ़ाई सेटिंग्स">⚙️</button>' +
+      '<button type="button" class="hb" id="btnJump" aria-label="सवाल सूची">📋 सूची</button>' +
+      '<button type="button" class="hb" id="btnSet" aria-label="अक्षर और रंग सेटिंग्स">अ+ रंग</button>' +
     '</div>' +
     '<div class="rprog"><i id="rprogFill" style="width:0%"></i></div>' +
     '<div class="tbar">' +
@@ -1262,21 +1177,18 @@ function renderChapter(preserveScroll, bootOpts) {
       '<div class="tbar-r">';
 
   if (ui.mode === 'read') {
-    h += '<button type="button" class="tpill' + (ui.hlOn ? ' on' : '') + '" id="btnHlTog">🖍️ हाइलाइट</button>' +
-         '<button type="button" class="tpill' + (st.pref.hideAns ? ' hide-on' : '') + '" id="btnHideAns">' + (st.pref.hideAns ? '👁️ उत्तर दिखाएँ' : '🙈 उत्तर छुपाएँ') + '</button>';
+    h += '<button type="button" class="tpill' + (st.pref.hideAns ? ' hide-on' : '') + '" id="btnHideAns">' + (st.pref.hideAns ? '👁️ उत्तर दिखाएँ' : '🙈 उत्तर छुपाएँ') + '</button>';
   } else {
-    const pLbl = ui.testPool === 'pyq' ? '⭐ PYQ' : (ui.testPool === 'bm' ? '⭐ बुकमार्क' : (ui.testPool === 'wr' ? '✗ गलत' : 'सभी ' + ch.qs.length));
-    h += '<button type="button" class="tpill" id="btnPool">🎯 ' + pLbl + ' ▾</button>';
+    const pLbl = ui.testPool === 'pyq' ? '⭐ परीक्षा वाले' : (ui.testPool === 'bm' ? '⭐ ज़रूरी' : (ui.testPool === 'wr' ? '✗ गलत वाले' : 'सभी ' + ch.qs.length));
+    h += '<button type="button" class="tpill" id="btnPool">' + pLbl + ' ▾</button>';
   }
   h += '</div></div>';
 
-  /* Highlighter Ink Strip */
-  if (ui.mode === 'read' && ui.hlOn) {
-    h += '<div class="hlbar">' +
-      '<button type="button" class="hl-sw y' + (ui.hlColor === 'y' ? ' on' : '') + '" data-hlc="y">🟡 पीला</button>' +
-      '<button type="button" class="hl-sw g' + (ui.hlColor === 'g' ? ' on' : '') + '" data-hlc="g">🟢 हरा</button>' +
-      '<button type="button" class="hl-sw p' + (ui.hlColor === 'p' ? ' on' : '') + '" data-hlc="p">🩷 गुलाबी</button>' +
-      '<span class="hl-tip">किसी भी पंक्ति पर टैप करें (दोबारा टैप = हटाएँ)</span>' +
+  /* Re-Hide All Bar (ONLY when Hide-Answers ON and >=1 Q revealed in this session) */
+  if (ui.mode === 'read' && st.pref.hideAns && peekedCnt > 0) {
+    h += '<div class="rehide-bar">' +
+      '<span class="rehide-txt">🙈 ' + peekedCnt + ' उत्तर खुल चुके हैं</span>' +
+      '<button type="button" class="rehide-btn" id="btnReHide">🔄 फिर से छुपाएँ</button>' +
     '</div>';
   }
 
@@ -1285,22 +1197,19 @@ function renderChapter(preserveScroll, bootOpts) {
     const filtered = (ui.filter === 'sum') ? [] : filterQs(ch, ui.filter, ui.search);
     h += '<div class="body scr" id="chBody">';
 
-    /* Search + Chips */
+    /* Search + 6 Clean Plain-Hindi Chips */
     h += '<div class="srch-wrap">' +
-      '<input type="search" class="srch-inp" id="srchInp" value="' + esc(ui.search) + '" placeholder="🔍 खोजें (जैसे: शुक्र, HTET, 2006, ध्रुव)…" aria-label="सवालों में खोजें">' +
-      (ui.search ? '<button type="button" class="srch-clr" id="srchClr">✕</button>' : '') +
+      '<input type="search" class="srch-inp" id="srchInp" value="' + esc(ui.search) + '" placeholder="🔍 खोजें (जैसे: शुक्र, HTET, ध्रुव)…" aria-label="सवालों में खोजें">' +
+      (ui.search ? '<button type="button" class="srch-clr" id="srchClr" aria-label="खोज साफ़ करें">✕</button>' : '') +
     '</div>';
 
     const chipList = [
       ['all', 'सभी (' + ch.qs.length + ')', ''],
+      ['pyq', '⭐ परीक्षा वाले (' + pyqCnt + ')', ''],
       ['htet', '🏆 HTET (' + htetCnt + ')', 'gold'],
-      ['pyq', '⭐ PYQ (' + pyqCnt + ')', ''],
-      ['out', '🌐 बाहर (' + outCnt + ')', ''],
-      ['bm', '⭐ बुकमार्क (' + bmCnt + ')', ''],
-      ['wr', '✗ गलत (' + wrCnt + ')', ''],
-      ['hl', '🖍️ हाइलाइट (' + hlCnt + ')', ''],
-      ['fig', '🗺️ चित्र (3)', ''],
-      ['sum', '📋 तथ्य व दोहराओ', '']
+      ['bm', '⭐ ज़रूरी (' + bmCnt + ')', ''],
+      ['wr', '✗ कठिन (' + wrCnt + ')', ''],
+      ['sum', '📋 1-पन्ना दोहराओ', '']
     ];
     h += '<div class="chips">' + chipList.map(([id, lbl, cls]) =>
       '<button type="button" class="chip ' + cls + (ui.filter === id ? ' on' : '') + '" data-flt="' + id + '">' + lbl + '</button>'
@@ -1313,7 +1222,7 @@ function renderChapter(preserveScroll, bootOpts) {
       if (resQObj && (c.pinQ || resQObj.id !== ch.qs[0].id)) {
         h += '<button type="button" class="res-ban" id="inChRes">' +
           '<div style="min-width:0;flex:1;">' +
-            '<div style="font-size:14px;font-weight:900;">' + (c.pinQ ? '📌 पिन की गई जगह: ' : '⏸️ पिछली बार यहाँ थे: ') + esc(resQObj.num) + '</div>' +
+            '<div style="font-size:14px;font-weight:900;">📌 यहाँ तक पढ़ा था: ' + esc(qBadgeNum(resQObj)) + '</div>' +
             '<div style="font-size:12px;font-weight:700;">सीधे उस सवाल पर जाने के लिए दबाएँ</div>' +
           '</div><span class="res-go">वहाँ जाएँ ›</span></button>';
       }
@@ -1327,36 +1236,26 @@ function renderChapter(preserveScroll, bootOpts) {
         '<div class="cov-s">' + esc(ch.subtitle) + '</div>' +
         '<div class="cov-stats">' +
           '<div class="cov-st"><b>' + p1Cnt + '</b><span>NCERT से सवाल</span></div>' +
-          '<div class="cov-st"><b>' + p1Pyq + '</b><span>तथ्य असली परीक्षा में ⭐</span></div>' +
-          '<div class="cov-st"><b>' + p2Cnt + '</b><span>अतिरिक्त असली PYQ</span></div>' +
+          '<div class="cov-st"><b>' + p1Pyq + '</b><span>परीक्षा में आए ⭐</span></div>' +
+          '<div class="cov-st"><b>' + p2Cnt + '</b><span>अतिरिक्त परीक्षा सवाल</span></div>' +
         '</div>' +
         '<div class="rev-box"><div class="rev-ttl">दोहराई का निशान (टैप करके टिक लगाएँ):</div><div class="rev-row">' +
           revNames.map((nm, idx) => '<button type="button" class="rev-ck' + (c.rev[idx] ? ' on' : '') + '" data-rev="' + idx + '">' + (c.rev[idx] ? '✓ ' : '☐ ') + nm + '</button>').join('') +
         '</div></div>' +
-        '<div class="cov-foot"><span>📖 किताब की पंक्ति · ⭐ परीक्षा में आया · 🌐 बाहर से</span><span class="off-pill">📶 ऑफ़लाइन तैयार</span></div>' +
+        '<div class="cov-guide">💡 आसान तरीका: ज़रूरी सवाल पर ⭐ दबाएँ · जहाँ रुकें वहाँ 📌 दबाएँ (कल वहीं से खुलेगा) · बिना उत्तर देखे अभ्यास के लिए ऊपर 🙈 दबाएँ।</div>' +
+        '<div class="cov-foot"><span>📖 NCERT किताब · ⭐ परीक्षा में आया · 🌐 बाहर से</span><span class="off-pill">📶 बिना नेट चलेगा</span></div>' +
       '</div>';
     }
 
-    const hlExtraTblKeys = (ui.filter === 'hl' && !ui.search) ? Object.keys(ch.tables || {}).filter(tk => hasHlPrefix(c, 'tbl_' + tk + '_')) : [];
-    const hlHasGk = (ui.filter === 'hl' && !ui.search) && hasHlPrefix(c, 'gk_');
-    const hlHasSum = (ui.filter === 'hl' && !ui.search) && (hasHlPrefix(c, 'pm_') || hasHlPrefix(c, 'sp_'));
-    const hlHasExtras = hlExtraTblKeys.length > 0 || hlHasGk || hlHasSum;
-
     if (ui.filter === 'sum') {
       h += renderAppendixHtml(ch);
-    } else if (!filtered.length && !hlHasExtras) {
+    } else if (!filtered.length) {
       h += '<div class="sh-card" style="text-align:center;padding:22px 14px;">' +
         '<div style="font-size:28px;margin-bottom:6px;">🔎</div>' +
-        '<div style="font-weight:900;font-size:15.5px;">इस फ़िल्टर में अभी कोई सवाल नहीं मिला</div>' +
+        '<div style="font-weight:900;font-size:15.5px;">इस सूची में अभी कोई सवाल नहीं है</div>' +
         '<div style="font-size:13px;color:#64748B;margin-top:4px;">सभी सवाल देखने के लिए नीचे दबाएँ।</div>' +
         '<button type="button" class="sh-b" style="margin-top:11px;max-width:200px;" id="clrFltBtn">सभी सवाल दिखाएँ</button></div>';
     } else {
-      if (ui.filter === 'hl' && hlCnt > 0) {
-        h += '<button type="button" class="res-ban" id="openHlFromFlt">' +
-          '<div style="min-width:0;flex:1;"><div style="font-size:14px;font-weight:900;">🖍️ कुल ' + hlCnt + ' हाइलाइट सहेजे गए हैं</div>' +
-          '<div style="font-size:12px;font-weight:700;">सारे हाइलाइट्स एक सूची में देखने के लिए टैप करें</div></div>' +
-          '<span class="res-go">सूची खोलें ›</span></button>';
-      }
       let lastPart = 0, lastSec = '';
       const fullFlow = (ui.filter === 'all' && !ui.search);
       filtered.forEach(q => {
@@ -1364,7 +1263,7 @@ function renderChapter(preserveScroll, bootOpts) {
           if (q.part !== lastPart) {
             lastPart = q.part;
             h += '<div class="part-hdr' + (q.part === 2 ? ' p2' : '') + '">' +
-              (q.part === 1 ? 'भाग 1 — NCERT से सवाल (किताब के क्रम में)' : 'भाग 2 — और असली PYQ (जिनका तथ्य भाग 1 में नहीं आया)') + '</div>';
+              (q.part === 1 ? 'भाग 1 — NCERT से सवाल (किताब के क्रम में)' : 'भाग 2 — और असली परीक्षा सवाल (जो भाग 1 में नहीं आए)') + '</div>';
           }
           if (q.sec !== lastSec && q.part === 1) {
             lastSec = q.sec;
@@ -1373,14 +1272,9 @@ function renderChapter(preserveScroll, bootOpts) {
           }
         }
         h += readCardHtml(ch, q, c);
-        if (q.figAfter && (fullFlow || ui.filter === 'fig')) h += figBlockHtml(ch, q.figAfter, false);
-        if (q.tableAfter && fullFlow && ch.tables[q.tableAfter]) h += factTableHtml(ch.id, q.tableAfter, ch.tables[q.tableAfter]);
+        if (q.figAfter && fullFlow) h += figBlockHtml(ch, q.figAfter, false);
+        if (q.tableAfter && fullFlow && ch.tables[q.tableAfter]) h += factTableHtml(q.tableAfter, ch.tables[q.tableAfter]);
       });
-      if (hlHasExtras) {
-        hlExtraTblKeys.forEach(tk => { h += factTableHtml(ch.id, tk, ch.tables[tk]); });
-        if (hlHasGk) h += renderGkBoxHtml(ch);
-        if (hlHasSum) h += renderSummaryCardHtml(ch);
-      }
       if (fullFlow) h += renderAppendixHtml(ch);
     }
     h += '<div style="height:26px;"></div></div>';
@@ -1396,7 +1290,7 @@ function renderChapter(preserveScroll, bootOpts) {
 function renderGkBoxHtml(ch) {
   return '<div id="sec-gkbox" class="ftab-card"><div class="ftab-hd gk">🌐 ' + esc(ch.gkBox.title) + '</div>' +
     '<div class="twrap" tabindex="0" role="region" aria-label="' + esc(ch.gkBox.title) + '"><table class="ntab"><tbody>' +
-    ch.gkBox.rows.map((r, i) => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + segHtml(ch.id, 'gk_' + i, r[1]) + '</td></tr>').join('') +
+    ch.gkBox.rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') +
     '</tbody></table></div></div>';
 }
 
@@ -1404,11 +1298,11 @@ function renderSummaryCardHtml(ch) {
   return '<div id="sec-summary" class="ftab-card"><div class="ftab-hd navy">📋 ' + esc(ch.summary.title) + '</div>' +
     '<div class="twrap" tabindex="0" role="region" aria-label="सौरमंडल ग्रह तुलना तालिका"><table class="ntab planet-tab">' +
     '<thead><tr><th>ग्रह</th><th>दूरी (मि. किमी)</th><th>परिक्रमा</th><th>घूर्णन</th><th>चंद्रमा (NCERT)</th></tr></thead><tbody>' +
-    ch.planets.map((p, i) => '<tr><th scope="row">' + esc(p.name) + '</th><td>' + esc(p.dist) + '</td><td>' + esc(p.rev) + '</td><td>' + esc(p.rot) + '</td><td>' + segHtml(ch.id, 'pm_' + i, p.moons.replace(' (NCERT)', '')) + '</td></tr>').join('') +
+    ch.planets.map(p => '<tr><th scope="row">' + esc(p.name) + '</th><td>' + esc(p.dist) + '</td><td>' + esc(p.rev) + '</td><td>' + esc(p.rot) + '</td><td>' + esc(p.moons.replace(' (NCERT)', '')) + '</td></tr>').join('') +
     '</tbody></table></div>' +
     '<div class="sum-fn">' + esc(ch.summary.tableFootnote) + '</div>' +
     '<div class="sum-pts">' +
-    ch.summary.points.map((pt, i) => '<div class="sum-pt"><b>' + (i + 1) + '.</b> ' + segHtml(ch.id, 'sp_' + i, pt) + '</div>').join('') +
+    ch.summary.points.map((pt, i) => '<div class="sum-pt"><b>' + (i + 1) + '.</b> ' + esc(pt) + '</div>').join('') +
     '</div></div>';
 }
 
@@ -1484,7 +1378,7 @@ function renderTestBodyHtml(ch, c) {
       '<span>सही ' + okN + '/' + ansN + '</span>' +
     '</div>' +
     '<div class="qcard" id="testCard" style="border-style:solid;">' +
-      '<div class="qtop"><span class="qnum' + (q.part === 2 ? ' p2' : '') + '">' + esc(q.num) + '</span>' +
+      '<div class="qtop"><span class="qnum' + (q.part === 2 ? ' p2' : '') + '">' + esc(qBadgeNum(q)) + '</span>' +
       '<div class="qtxt">' + esc(q.q) + '</div></div>' +
       '<div class="tags"><span class="tg tp">' + esc(q.topic) + '</span>' +
         (q.tags || []).map(t => '<span class="tg ' + (/HTET|HSSC/i.test(t) ? 'htet' : 'pyq') + '">⭐ ' + esc(t) + '</span>').join('') +
@@ -1501,9 +1395,9 @@ function renderTestBodyHtml(ch, c) {
 
   if (chosen != null) {
     const ok = chosen === q.a;
-    h += '<div class="ans-bar" style="' + (ok ? 'background:#DCFCE7;border-color:#16A34A;color:#14532D;' : 'background:#FEE2E2;border-color:#DC2626;color:#7F1D1D;') + '">' +
-      '<span class="ans-lbl" style="background:' + (ok ? '#16A34A' : '#DC2626') + ';">' + (ok ? '✅ सही' : '❌ गलत') + '</span>' +
-      '<span>सही उत्तर: (' + OPT_L[q.a] + ') ' + esc(q.o[q.a]) + '</span></div>';
+    h += '<div class="ans-bar ' + (ok ? 'ans-ok' : 'ans-bad') + '">' +
+      '<span class="ans-lbl">' + (ok ? '✅ बिल्कुल सही!' : '❌ गलत — सही उत्तर:') + '</span>' +
+      '<span>(' + OPT_L[q.a] + ') ' + esc(q.o[q.a]) + '</span></div>';
     h += '<div class="exp">';
     if (Array.isArray(q.stmts)) q.stmts.forEach(s => { h += '<div class="e-stmt">' + esc(s) + '</div>'; });
     if (q.ncert) {
@@ -1517,13 +1411,13 @@ function renderTestBodyHtml(ch, c) {
     h += '</div>';
     if (q.figAfter) h += '<div style="margin-top:9px;">' + figBlockHtml(ch, q.figAfter, false) + '</div>';
   }
-  if (noteTxt) h += '<div class="pnote"><div><b>📝 मेरा नोट:</b> ' + esc(noteTxt) + '</div><button type="button" class="qa" style="padding:2px 7px;min-height:26px;" data-note="' + q.id + '">✏️</button></div>';
+  if (noteTxt) h += '<div class="pnote"><div><b>📝 मेरा नोट:</b> ' + esc(noteTxt) + '</div><button type="button" class="pnote-ed" data-note="' + q.id + '" aria-label="नोट बदलें">✏️ बदलें</button></div>';
 
   h += '<div class="qacts">' +
-      '<button type="button" class="qa' + (isBm ? ' bm-on' : '') + '" data-bm="' + q.id + '">' + (isBm ? '⭐ बुकमार्क' : '☆ बुकमार्क') + '</button>' +
-      '<button type="button" class="qa' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 पिन है' : '📌 पिन करें') + '</button>' +
-      '<button type="button" class="qa" data-note="' + q.id + '">📝 नोट</button>' +
+      '<button type="button" class="qa' + (isBm ? ' bm-on' : '') + '" data-bm="' + q.id + '">' + (isBm ? '⭐ ज़रूरी' : '☆ ज़रूरी') + '</button>' +
+      '<button type="button" class="qa' + (isPin ? ' pin-on' : '') + '" data-pin="' + q.id + '">' + (isPin ? '📌 यहाँ तक पढ़ा ✓' : '📌 यहाँ तक पढ़ा') + '</button>' +
       '<button type="button" class="qa' + (ui.speakingId === q.id ? ' spk-on' : '') + '" data-spk="' + q.id + '">' + (ui.speakingId === q.id ? '⏹ रोकें' : '🔊 सुनें') + '</button>' +
+      '<button type="button" class="qa" data-note="' + q.id + '">📝 ' + (noteTxt ? 'नोट ✓' : 'नोट') + '</button>' +
     '</div>' +
     '<div id="vnSlotTest" style="margin-top:8px;"></div>' +
     '</div><div style="height:14px;"></div></div>' +
@@ -1540,8 +1434,6 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
   if (backBtn) backBtn.addEventListener('click', () => renderShelf());
   const jBtn = document.getElementById('btnJump');
   if (jBtn) jBtn.addEventListener('click', () => openJumpDialog(ch));
-  const hBtn = document.getElementById('btnHlDlg');
-  if (hBtn) hBtn.addEventListener('click', () => openHlDialog(ch));
   const sBtn = document.getElementById('btnSet');
   if (sBtn) sBtn.addEventListener('click', openToolDialog);
 
@@ -1575,23 +1467,23 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
     b.addEventListener('click', () => openFigDialog(ch, b.getAttribute('data-zoom-fig')));
   });
 
-  /* Common card actions: bookmark, wrong, pin, note, speak */
+  /* Common card actions: important star, difficult mark, read-till pin, note, speak */
   shell.querySelectorAll('[data-bm]').forEach(b => b.addEventListener('click', () => {
     const qid = b.getAttribute('data-bm');
-    if (c.bm[qid]) { delete c.bm[qid]; toast('बुकमार्क हटा दिया गया'); }
-    else { c.bm[qid] = 1; toast('⭐ बुकमार्क में सहेज लिया!'); }
+    if (c.bm[qid]) { delete c.bm[qid]; toast('ज़रूरी सूची से हटा दिया गया'); }
+    else { c.bm[qid] = 1; toast('⭐ ज़रूरी सवालों में जुड़ गया!'); }
     save(); renderChapter(true);
   }));
   shell.querySelectorAll('[data-wr]').forEach(b => b.addEventListener('click', () => {
     const qid = b.getAttribute('data-wr');
-    if (c.wr[qid]) { delete c.wr[qid]; toast('गलत निशान हटाया गया'); }
-    else { c.wr[qid] = 1; toast('✗ "दोबारा पढ़ें" सूची में जुड़ा'); }
+    if (c.wr[qid]) { delete c.wr[qid]; toast('कठिन निशान हटा दिया गया'); }
+    else { c.wr[qid] = 1; toast('✗ "कठिन सवाल" सूची में जुड़ गया'); }
     save(); renderChapter(true);
   }));
   shell.querySelectorAll('[data-pin]').forEach(b => b.addEventListener('click', () => {
     const qid = b.getAttribute('data-pin');
-    if (c.pinQ === qid) { c.pinQ = null; toast('पिन हटा दिया गया'); }
-    else { c.pinQ = qid; c.lastQ = qid; toast('📌 यहाँ तक पढ़ा पिन हो गया — कल यहीं से खुलेगा!'); }
+    if (c.pinQ === qid) { c.pinQ = null; toast('यहाँ तक पढ़ा निशान हटा दिया गया'); }
+    else { c.pinQ = qid; c.lastQ = qid; toast('📌 यहाँ तक पढ़ा निशान लग गया — कल यहीं से खुलेगा!'); }
     save(); renderChapter(true);
   }));
   shell.querySelectorAll('[data-note]').forEach(b => b.addEventListener('click', () => {
@@ -1604,24 +1496,20 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
 
   if (ui.mode === 'read') {
     const chBody = document.getElementById('chBody');
-    const hlTog = document.getElementById('btnHlTog');
-    if (hlTog) hlTog.addEventListener('click', () => {
-      ui.hlOn = !ui.hlOn;
-      if (ui.hlOn) toast('🖍️ हाइलाइटर चालू — किसी भी पंक्ति पर टैप करें!');
-      renderChapter(true);
-    });
     const hideBtn = document.getElementById('btnHideAns');
     if (hideBtn) hideBtn.addEventListener('click', () => {
       st.pref.hideAns = !st.pref.hideAns;
       ui.peeked = {};
       save();
-      toast(st.pref.hideAns ? '🙈 उत्तर छुप गए — खुद सोचकर टैप करें!' : '👁️ सभी उत्तर दिख रहे हैं');
+      toast(st.pref.hideAns ? '🙈 उत्तर छुप गए — अब खुद विकल्प चुनें!' : '👁️ सभी उत्तर दिख रहे हैं');
       renderChapter(true);
     });
-    shell.querySelectorAll('[data-hlc]').forEach(b => b.addEventListener('click', () => {
-      ui.hlColor = b.getAttribute('data-hlc');
+    const reHideBtn = document.getElementById('btnReHide');
+    if (reHideBtn) reHideBtn.addEventListener('click', () => {
+      ui.peeked = {};
+      toast('🙈 सभी उत्तर फिर से छुप गए!');
       renderChapter(true);
-    }));
+    });
     shell.querySelectorAll('[data-flt]').forEach(b => b.addEventListener('click', () => {
       ui.filter = b.getAttribute('data-flt');
       renderChapter(false);
@@ -1652,40 +1540,24 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
 
     const inRes = document.getElementById('inChRes');
     if (inRes) inRes.addEventListener('click', () => jumpToQ(c.pinQ || c.lastQ, true));
-    const openHlFlt = document.getElementById('openHlFromFlt');
-    if (openHlFlt) openHlFlt.addEventListener('click', () => openHlDialog(ch));
 
-    /* Tap-to-peek when Hide Answers is ON */
+    /* Active-Recall Tap-to-Reveal when Hide Answers is ON */
     shell.querySelectorAll('[data-peek]').forEach(b => b.addEventListener('click', () => {
-      ui.peeked[b.getAttribute('data-peek')] = true;
+      ui.peeked[b.getAttribute('data-peek')] = { peek: true };
       renderChapter(true);
     }));
     shell.querySelectorAll('[data-peek-op]').forEach(b => b.addEventListener('click', () => {
       if (!st.pref.hideAns) return;
       const qid = b.getAttribute('data-peek-op');
+      if (ui.peeked[qid]) return;
       const j = +b.getAttribute('data-j');
       const q = ch.qs.find(x => x.id === qid);
       if (!q) return;
-      ui.peeked[qid] = true;
+      ui.peeked[qid] = { j };
       if (j === q.a) toast('✅ बिल्कुल सही!');
       else { c.wr[qid] = 1; save(); toast('❌ गलत — सही उत्तर: (' + OPT_L[q.a] + ') ' + q.o[q.a]); }
       renderChapter(true);
     }));
-
-    /* Tap-to-highlight segments when Highlighter ON */
-    shell.querySelectorAll('.hseg[data-seg]').forEach(seg => {
-      seg.addEventListener('click', (e) => {
-        if (!ui.hlOn) return;
-        const sel = window.getSelection ? window.getSelection().toString().trim() : '';
-        if (sel.length >= 2) return;
-        e.stopPropagation();
-        const k = seg.getAttribute('data-seg');
-        if (c.hl[k] === ui.hlColor) delete c.hl[k];
-        else c.hl[k] = ui.hlColor;
-        save();
-        renderChapter(true);
-      });
-    });
 
     /* Inline Voice Notes toggle per card */
     shell.querySelectorAll('[data-vn]').forEach(b => b.addEventListener('click', () => {
@@ -1801,7 +1673,7 @@ function mountVoice(slotId, ch, q) {
     qKey: 'nc:' + q.id,
     sec: 'nc',
     srcTitle: 'NCERT कक्षा ' + ch.cls + ' · ' + ch.title,
-    qNum: q.num,
+    qNum: qBadgeNum(q),
     topic: q.topic || ch.title,
     q: q.q,
     o: q.o,
@@ -1859,7 +1731,7 @@ function jumpToQ(qid, showNotice) {
     el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
     if (showNotice) {
       const q = ch.qs.find(x => x.id === qid);
-      if (q) toast('📌 पिछली जगह (' + q.num + ') से जारी');
+      if (q) toast('📌 पिछली जगह (' + qBadgeNum(q) + ') से जारी');
     }
   }
 }
@@ -1868,19 +1740,20 @@ function jumpToQ(qid, showNotice) {
 function openJumpDialog(ch) {
   const c = chSt(ch.id);
   const bd = document.getElementById('jumpBd');
-  let h = '<div style="font-size:12.5px;font-weight:800;color:#64748B;margin-bottom:8px;">हरा = टेस्ट सही · लाल = गलत · ⭐ बुकमार्क · 📌 पिन</div>';
+  let h = '<div style="font-size:12.5px;font-weight:800;color:#64748B;margin-bottom:8px;">हरा = टेस्ट सही · लाल = कठिन · ⭐ ज़रूरी · 📌 यहाँ तक पढ़ा</div>';
   h += '<div class="jgrid">' + ch.qs.map((q, i) => {
     const a = c.test.a[q.id];
     const cls = (c.wr[q.id] || (a != null && a !== q.a)) ? 'wr' : (a === q.a ? 'ok' : '');
     const pin = c.pinQ === q.id ? ' pin' : '';
     const dot = c.pinQ === q.id ? '📌' : (c.bm[q.id] ? '⭐' : (window.TGT_VN && window.TGT_VN.countFor('nc:' + q.id, uid) ? '🎙' : ''));
-    const lbl = q.part === 2 ? ('P' + (i - 49)) : (i + 1);
+    const lbl = i + 1;
     return '<button type="button" class="jt ' + cls + pin + '" data-jq="' + q.id + '">' + lbl + (dot ? '<span class="dot">' + dot + '</span>' : '') + '</button>';
   }).join('') + '</div>';
-  h += '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-    '<button type="button" class="sh-b sec" style="flex:1;" data-jsec="fig-solar_system">🪐 सौरमंडल चित्र</button>' +
-    '<button type="button" class="sh-b sec" style="flex:1;" data-jsec="sec-gkbox">🌐 GK डिब्बा</button>' +
-    '<button type="button" class="sh-b sec" style="flex:1;" data-jsec="sec-summary">📋 1-पन्ना दोहराओ</button>' +
+  h += '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">' +
+    '<button type="button" class="sh-b sec" style="min-width:0;" data-jsec="fig-saptarshi">🗺️ सप्तर्षि चित्र</button>' +
+    '<button type="button" class="sh-b sec" style="min-width:0;" data-jsec="fig-solar_system">🪐 सौरमंडल चित्र</button>' +
+    '<button type="button" class="sh-b sec" style="min-width:0;" data-jsec="sec-gkbox">🌐 GK डिब्बा</button>' +
+    '<button type="button" class="sh-b sec" style="min-width:0;" data-jsec="sec-summary">📋 1-पन्ना दोहराओ</button>' +
   '</div>';
   bd.innerHTML = h;
   const dlg = document.getElementById('jumpDlg');
@@ -1893,79 +1766,6 @@ function openJumpDialog(ch) {
     if (ui.mode !== 'read' || ui.filter !== 'all' || ui.search) { ui.mode = 'read'; ui.filter = 'all'; ui.search = ''; renderChapter(false); }
     setTimeout(() => { const el = document.getElementById(tid); if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 60);
   }));
-  dlg.showModal();
-}
-
-function openHlDialog(ch) {
-  const c = chSt(ch.id);
-  const bd = document.getElementById('hlBd');
-  const items = [];
-  const pushSeg = (target, lbl, k, txt) => {
-    if (c.hl[k] && txt) items.push(Object.assign({}, target, { lbl, col: c.hl[k], txt }));
-    if (Array.isArray(c.whl[k])) {
-      c.whl[k].forEach(w => { if (w && w.t) items.push(Object.assign({}, target, { lbl: lbl + ' (अंश)', col: w.c || 'y', txt: w.t })); });
-    }
-  };
-  ch.qs.forEach(q => {
-    const segs = [
-      ['q_' + q.id + '_q', q.q],
-      ['q_' + q.id + '_nc', q.ncert || ''],
-      ['q_' + q.id + '_nr', q.near || ''],
-      ['q_' + q.id + '_ou', q.outside || '']
-    ];
-    if (Array.isArray(q.stmts)) {
-      q.stmts.forEach((stTxt, idx) => segs.push(['q_' + q.id + '_st' + idx, stTxt]));
-    }
-    segs.forEach(([k, txt]) => pushSeg({ qid: q.id }, q.num, k, txt));
-    if (c.notes[q.id]) items.push({ qid: q.id, lbl: q.num + ' · 📝 नोट', col: 'note', txt: c.notes[q.id] });
-  });
-  Object.keys(ch.tables || {}).forEach(tblKey => {
-    const tbl = ch.tables[tblKey];
-    if (!tbl || !Array.isArray(tbl.rows)) return;
-    tbl.rows.forEach((r, i) => pushSeg({ secId: 'tbl-' + tblKey }, '📋 ' + tbl.title, 'tbl_' + tblKey + '_' + i, r[0] + ': ' + r[1]));
-  });
-  ch.gkBox.rows.forEach((r, i) => {
-    pushSeg({ secId: 'sec-gkbox' }, '🌐 GK डिब्बा', 'gk_' + i, r[0] + ': ' + r[1]);
-  });
-  (ch.planets || []).forEach((p, i) => {
-    pushSeg({ secId: 'sec-summary' }, '🪐 ' + p.name + ' (चंद्रमा)', 'pm_' + i, p.name + ': ' + p.moons.replace(' (NCERT)', ''));
-  });
-  ch.summary.points.forEach((pt, i) => {
-    pushSeg({ secId: 'sec-summary' }, '📋 दोहराओ #' + (i + 1), 'sp_' + i, pt);
-  });
-
-  let h = '';
-  if (!items.length) {
-    h = '<div style="text-align:center;padding:22px 8px;font-weight:800;color:#64748B;">अभी कोई हाइलाइट या नोट नहीं है।<br><br>ऊपर <b>🖍️ हाइलाइट</b> बटन दबाएँ और किसी भी ज़रूरी पंक्ति पर टैप करें — सब यहाँ एक जगह जमा हो जाएँगे!</div>';
-  } else {
-    h = '<div style="font-size:12.5px;font-weight:800;color:#64748B;margin-bottom:9px;">कुल ' + items.length + ' सहेजी हुई बातें (टैप करके सीधे वहीं जाएँ):</div>';
-    items.forEach(it => {
-      const bg = it.col === 'y' ? '#FEF08A' : (it.col === 'g' ? '#BBF7D0' : (it.col === 'p' ? '#FBCFE8' : '#EFF6FF'));
-      h += '<button type="button" class="hl-item" data-go-q="' + esc(it.qid || '') + '" data-go-s="' + esc(it.secId || '') + '">' +
-        '<div style="font-size:11.5px;font-weight:900;margin-bottom:3px;"><span style="background:' + bg + ';color:#0F172A;padding:1px 7px;border-radius:6px;">' + esc(it.lbl) + '</span></div>' +
-        '<div style="font-size:14px;font-weight:700;line-height:1.42;">' + esc(it.txt) + '</div></button>';
-    });
-    h += '<button type="button" class="sh-b sec" style="width:100%;margin-top:6px;border-color:#FCA5A5;color:#B91C1C;" id="clrAllHl">🗑️ इस अध्याय के हाइलाइट्स साफ़ करें</button>';
-  }
-  bd.innerHTML = h;
-  const dlg = document.getElementById('hlDlg');
-  bd.querySelectorAll('.hl-item').forEach(b => b.addEventListener('click', () => {
-    const qid = b.getAttribute('data-go-q'), sid = b.getAttribute('data-go-s');
-    dlg.close();
-    if (qid) jumpToQ(qid, false);
-    else if (sid) {
-      if (ui.mode !== 'read' || ui.filter !== 'all' || ui.search) { ui.mode = 'read'; ui.filter = 'all'; ui.search = ''; renderChapter(false); }
-      setTimeout(() => { const el = document.getElementById(sid); if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 60);
-    }
-  }));
-  const clr = document.getElementById('clrAllHl');
-  if (clr) {
-    let armed = false;
-    clr.addEventListener('click', () => {
-      if (!armed) { armed = true; clr.textContent = '⚠️ पक्का हटाएँ? दोबारा दबाएँ'; return; }
-      c.hl = {}; c.whl = {}; save(); dlg.close(); toast('हाइलाइट्स साफ़ हो गए'); renderChapter(true);
-    });
-  }
   dlg.showModal();
 }
 
@@ -1984,7 +1784,7 @@ function openToolDialog() {
       '<button type="button" class="' + (th === 'dark' ? 'on' : '') + '" data-th="dark">🌙 रात</button>' +
     '</div></div>' +
     '<div class="dlg-row"><b>मेरी आवाज़ रिकॉर्डिंग्स</b><button type="button" class="sh-b" style="flex:none;min-width:auto;background:#7C3AED;border-color:#7C3AED;" id="dlgVn">🎙️ खोलें</button></div>' +
-    '<div style="font-size:12.5px;color:#64748B;margin-top:10px;line-height:1.5;">📶 यह पूरी किताब फ़ोन में सुरक्षित है — बिना इंटरनेट भी 100% खुलती है। आपके सारे बुकमार्क, हाइलाइट और पिन अपने-आप सेव रहते हैं।</div>';
+    '<div style="font-size:12.5px;color:#64748B;margin-top:10px;line-height:1.5;">📶 यह पूरी किताब फ़ोन में सुरक्षित है — बिना इंटरनेट भी 100% खुलती है। आपके सारे ज़रूरी सवाल, पढ़ाई की जगह और नोट अपने-आप सेव रहते हैं।</div>';
   const dlg = document.getElementById('toolDlg');
   bd.querySelectorAll('[data-fs]').forEach(b => b.addEventListener('click', () => {
     st.pref.fs = b.getAttribute('data-fs'); save(); applyPrefs(); openToolDialog();
@@ -2002,7 +1802,7 @@ function openNoteDialog(ch, qid) {
   const q = ch.qs.find(x => x.id === qid);
   if (!q) return;
   const bd = document.getElementById('noteBd');
-  bd.innerHTML = '<div style="font-size:13px;font-weight:800;color:#475569;margin-bottom:8px;">' + esc(q.num) + ': ' + esc(q.q.slice(0, 90)) + '</div>' +
+  bd.innerHTML = '<div style="font-size:13px;font-weight:800;color:#475569;margin-bottom:8px;">' + esc(qBadgeNum(q)) + ': ' + esc(q.q.slice(0, 90)) + '</div>' +
     '<textarea class="note-ta" id="noteTa" placeholder="अपनी याद रखने की ट्रिक या खास बात यहाँ लिखें…">' + esc(c.notes[qid] || '') + '</textarea>' +
     '<div style="display:flex;gap:8px;margin-top:10px;">' +
       (c.notes[qid] ? '<button type="button" class="sh-b sec" style="border-color:#FCA5A5;color:#B91C1C;" id="noteDel">हटाएँ</button>' : '') +
