@@ -8,9 +8,9 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v118, 28 Dec 2026, Antigravity)
-     100% ऑफ़लाइन (data/ncert_ss_books.js) · 1:1 गणितीय PDF-ट्विन पढ़ाई मोड (सटीक 12.2px/11px Noto Devanagari स्केल,
-     ~235px कार्ड, साइलेंट 14px ✓ टिक बॉक्स, सफ़ेद पतली टॉप पट्टी) + साइलेंट ऑटो-रिज़्यूम + टेस्ट मोड -->
+<!-- ज्ञान ज्योति · NCERT किताब रीडर + अभ्यास (v119, 28 Dec 2026, Antigravity)
+     100% ऑफ़लाइन (data/ncert_ss_books.js + data/ncert_pdf_pages.js + kitab/ncert/) ·
+     असली 39-पन्ना PDF व्यूअर + हर खाने (55 सवाल + 5 दोहराई) पर सटीक 1-टैप ✓ टिक + साइलेंट ऑटो-रिज़्यूम + टेस्ट मोड -->
 <style>
   *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -113,6 +113,70 @@
   /* Scrollable Main Body — Exact PDF Page Margins (16px left/right -> 328px column at 360px!) */
   .body { flex: 1; min-height: 0; padding: 10px 16px 24px; }
   #testBody { touch-action: pan-y; }
+
+  /* ===== REAL 39-PAGE PDF VIEWER MODE (.shell.pdf-mode) ===== */
+  .shell.pdf-mode { background: #141820; color: #F8FAFC; }
+  .shell.pdf-mode .hd {
+    background: #181D27; color: #F8FAFC; border-bottom: 1px solid #2A3244;
+    padding: 4px 10px; min-height: 38px; gap: 6px;
+  }
+  .shell.pdf-mode .hb {
+    background: #232A39; border-color: #364158; color: #F1F5F9; min-height: 28px;
+  }
+  .shell.pdf-mode .hb.on { background: #16A34A; border-color: #22C55E; color: #FFFFFF; }
+  .shell.pdf-mode .mseg { background: #0F131B; border-color: #2A3244; }
+  .shell.pdf-mode .mbtn { color: #CBD5E1; min-height: 25px; }
+  .shell.pdf-mode .mbtn.on { background: #2563EB; color: #FFFFFF; }
+  .shell.pdf-mode .rprog { background: #232A39; }
+
+  .pdf-canvas {
+    flex: 1; min-height: 0; background: #141820;
+    padding: 10px 8px 36px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .pdf-page {
+    position: relative; width: 100%; max-width: 440px;
+    background: #FFFFFF; box-shadow: 0 2px 10px rgba(0,0,0,.38);
+    overflow: hidden; flex: none;
+  }
+  .pdf-img {
+    width: 100%; height: 100%; display: block;
+    pointer-events: none; user-select: none; -webkit-user-drag: none;
+  }
+  .pdf-chk {
+    position: absolute; margin: 0; padding: 0; border: none;
+    background: transparent; border-radius: 22%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: manipulation; z-index: 3;
+    transition: background .1s ease;
+  }
+  .pdf-chk::before { content: ""; position: absolute; inset: -12px; }
+  .pdf-chk:active:not(:disabled) { transform: none; }
+  .pdf-chk svg { width: 82%; height: 82%; display: none; pointer-events: none; }
+  .pdf-chk.on { background: #16A34A; box-shadow: 0 0 0 0.75px #16A34A; }
+  .pdf-chk.on svg { display: block; }
+  .pdf-pg-pill {
+    position: absolute; right: 10px; bottom: 14px; z-index: 20;
+    background: rgba(15, 23, 42, .82); color: #F8FAFC;
+    border: 1px solid rgba(255, 255, 255, .15);
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+    pointer-events: none; letter-spacing: .2px;
+  }
+  .pdf-flt-ban {
+    width: 100%; max-width: 440px; flex: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #1E293B; border: 1px solid #334155; color: #F8FAFC;
+    border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 700;
+  }
+  .pdf-flt-clr {
+    border: 1px solid #22C55E; background: #16A34A; color: #FFFFFF;
+    border-radius: 7px; padding: 4px 9px; min-height: 28px;
+    font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  .pdf-empty {
+    width: 100%; max-width: 440px; flex: none;
+    background: #1E2432; border: 1px solid #334155; color: #E2E8F0;
+    border-radius: 12px; padding: 24px 16px; text-align: center;
+  }
 
   /* Active Filter Banner (only when viewing Ticked or Difficult subset) */
   .flt-ban {
@@ -599,10 +663,14 @@
 <div id="toastRoot" aria-live="polite"></div>
 
 <script src="./data/ncert_ss_books.js" onerror="window.__ncFail=1"></script>
+<script src="./data/ncert_pdf_pages.js"></script>
 <script src="./voice_notes.js"></script>
 <script>
 'use strict';
 const B = window.NCERT_SS_BOOKS || { subjects: [], chapters: [] };
+const PDF_PAGES = window.NCERT_PDF_PAGES || {};
+const PDF_TICK_SVG = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.6 11.7L12.9 4.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pdfPrefetched = {};
 const shell = document.getElementById('shell');
 const toastRoot = document.getElementById('toastRoot');
 
@@ -648,12 +716,87 @@ let scrollObs = null;
 let scrollSaveTm = null;
 let toastTm = null;
 
+function getPdfCfg(chId) { return (chId && PDF_PAGES[chId]) || null; }
+function pdfPageUrl(pdfCfg, pageNum) {
+  return pdfCfg.dir + 'p' + String(pageNum).padStart(2, '0') + '.webp';
+}
+function pdfPageForQ(pdfCfg, qid) {
+  if (!pdfCfg || !qid) return 1;
+  const hit = (pdfCfg.qs || []).find(x => x.id === qid);
+  return hit ? hit.p : 1;
+}
+function firstQOnOrBeforePage(pdfCfg, pageNum) {
+  if (!pdfCfg || !Array.isArray(pdfCfg.qs) || !pdfCfg.qs.length) return '';
+  let last = pdfCfg.qs[0].id;
+  for (let i = 0; i < pdfCfg.qs.length; i++) {
+    const q = pdfCfg.qs[i];
+    if (q.p === pageNum) return q.id;
+    if (q.p < pageNum) last = q.id;
+  }
+  return last;
+}
+function prefetchPdfPages(pdfCfg) {
+  if (!pdfCfg || pdfPrefetched[pdfCfg.dir]) return;
+  if (!navigator.onLine || !('caches' in window)) return;
+  pdfPrefetched[pdfCfg.dir] = true;
+  const urls = [];
+  for (let p = 1; p <= pdfCfg.count; p++) urls.push(pdfPageUrl(pdfCfg, p));
+  setTimeout(async () => {
+    try {
+      const cache = await caches.open('tgtgk-kitab');
+      let idx = 0;
+      const worker = async () => {
+        while (idx < urls.length) {
+          const url = urls[idx++];
+          try {
+            const abs = new URL(url, location.href).href;
+            const hit = await cache.match(abs);
+            if (!hit) {
+              const res = await fetch(abs);
+              if (res && res.ok) await cache.put(abs, res.clone());
+            }
+          } catch (_) {}
+        }
+      };
+      await Promise.all([worker(), worker(), worker()]);
+    } catch (_) {}
+  }, 1200);
+}
+
+function getVisiblePdfPage(chBody) {
+  if (!chBody) return 1;
+  const br = chBody.getBoundingClientRect();
+  const pages = chBody.querySelectorAll('.pdf-page[data-page]');
+  let cur = pages.length ? (+pages[0].getAttribute('data-page') || 1) : 1;
+  const cutoff = br.top + br.height * 0.28;
+  for (let i = 0; i < pages.length; i++) {
+    const r = pages[i].getBoundingClientRect();
+    if (r.bottom > cutoff) {
+      cur = +pages[i].getAttribute('data-page') || cur;
+      break;
+    }
+  }
+  return cur;
+}
+
 function flushReadScroll() {
   if (ui.view !== 'chapter' || ui.mode !== 'read' || ui.filter !== 'all') return;
   const ch = getChapter(ui.chId);
   const chBody = document.getElementById('chBody');
   if (!ch || !chBody) return;
   const c = chSt(ch.id);
+  const pdfCfg = getPdfCfg(ch.id);
+  if (pdfCfg && chBody.classList.contains('pdf-canvas')) {
+    const sh = Math.max(1, chBody.scrollHeight);
+    c.lastPdfRatio = +(chBody.scrollTop / sh).toFixed(6);
+    c.lastScrollTop = Math.round(chBody.scrollTop);
+    const curPg = getVisiblePdfPage(chBody);
+    c.lastPage = curPg;
+    const qid = firstQOnOrBeforePage(pdfCfg, curPg);
+    if (qid) c.lastQ = qid;
+    save();
+    return;
+  }
   c.lastScrollTop = Math.round(chBody.scrollTop);
   const br = chBody.getBoundingClientRect();
   const cards = chBody.querySelectorAll('.qcard[data-qid]');
@@ -705,9 +848,11 @@ function save() {
 }
 
 function applyPrefs() {
-  shell.classList.remove('fs-sm', 'fs-md', 'fs-lg', 'th-sepia', 'th-dark');
+  shell.classList.remove('fs-sm', 'fs-md', 'fs-lg', 'th-sepia', 'th-dark', 'pdf-mode');
   shell.classList.add('fs-' + (st.pref.fs || 'md'));
-  if (st.pref.th === 'sepia') shell.classList.add('th-sepia');
+  if (ui.view === 'chapter' && ui.mode === 'read' && getPdfCfg(ui.chId)) {
+    shell.classList.add('pdf-mode');
+  } else if (st.pref.th === 'sepia') shell.classList.add('th-sepia');
   else if (st.pref.th === 'dark') shell.classList.add('th-dark');
   document.querySelectorAll('dialog.ndlg').forEach(d => {
     d.classList.remove('th-sepia-dlg', 'th-dark-dlg');
@@ -1051,11 +1196,102 @@ function readCardHtml(ch, q, c) {
   return h;
 }
 
+function renderPdfReadBodyHtml(ch, c, pdfCfg, bootOpts) {
+  const byPage = {};
+  (pdfCfg.qs || []).forEach(item => {
+    if (!byPage[item.p]) byPage[item.p] = [];
+    byPage[item.p].push(item);
+  });
+  const qNumMap = {};
+  ch.qs.forEach(q => { qNumMap[q.id] = q.num; });
+
+  const pagesToShow = [];
+  let fltCount = 0;
+  if (ui.filter === 'bm' || ui.filter === 'wr') {
+    const map = ui.filter === 'bm' ? c.bm : c.wr;
+    fltCount = Object.keys(map || {}).length;
+    for (let p = 1; p <= pdfCfg.count; p++) {
+      const list = byPage[p];
+      if (list && list.some(item => map[item.id])) pagesToShow.push(p);
+    }
+  } else {
+    for (let p = 1; p <= pdfCfg.count; p++) pagesToShow.push(p);
+  }
+
+  /* Eager-load initial or target resume pages so first paint is instant */
+  const eagerSet = { 1: 1, 2: 1, 3: 1 };
+  let focusPage = 1;
+  if (bootOpts && bootOpts.jumpSec === 'sec-summary') focusPage = pdfCfg.sumPage || 38;
+  else if (bootOpts && bootOpts.jumpSec === 'sec-gkbox') focusPage = pdfCfg.gkPage || 36;
+  else if (bootOpts && bootOpts.jumpQ) focusPage = pdfPageForQ(pdfCfg, bootOpts.jumpQ);
+  else if (bootOpts && bootOpts.resume && ui.filter === 'all' && c.lastPage) focusPage = c.lastPage;
+  for (let dp = -1; dp <= 1; dp++) {
+    const ep = focusPage + dp;
+    if (ep >= 1 && ep <= pdfCfg.count) eagerSet[ep] = 1;
+  }
+
+  const revNames = ['पहली', 'दूसरी', 'तीसरी', 'चौथी', 'पाँचवीं'];
+  let h = '<div class="pdf-canvas scr" id="chBody">';
+
+  if (ui.filter !== 'all') {
+    const lbl = ui.filter === 'bm'
+      ? ('☑️ टिक किए सवाल: ' + fltCount + ' (' + pagesToShow.length + ' पन्ने)')
+      : ('✗ कठिन सवाल: ' + fltCount + ' (' + pagesToShow.length + ' पन्ने)');
+    h += '<div class="pdf-flt-ban"><span id="pdfFltLbl">' + lbl + '</span>' +
+      '<button type="button" class="pdf-flt-clr" id="clrFltTop">सभी ' + pdfCfg.count + ' पन्ने दिखाएँ</button></div>';
+  }
+
+  if (!pagesToShow.length) {
+    h += '<div class="pdf-empty">' +
+      '<div style="font-size:28px;margin-bottom:6px;">' + (ui.filter === 'bm' ? '☑️' : '✗') + '</div>' +
+      '<div style="font-weight:700;font-size:14px;color:#FFFFFF;">' +
+        (ui.filter === 'bm' ? 'अभी कोई सवाल टिक नहीं किया गया' : 'अभी कोई कठिन सवाल नहीं है') +
+      '</div>' +
+      '<div style="font-size:12px;color:#94A3B8;margin-top:5px;line-height:1.45;">' +
+        (ui.filter === 'bm' ? 'किसी भी सवाल के दाएँ कोने वाले खाने (☐) को दबाएँ।' : 'टेस्ट में गलत होने वाले सवाल यहाँ अपने-आप जुड़ते हैं।') +
+      '</div>' +
+      '<button type="button" class="pdf-flt-clr" style="margin-top:12px;padding:7px 14px;" id="clrFltBtn">सभी ' + pdfCfg.count + ' पन्ने दिखाएँ</button>' +
+    '</div>';
+  } else {
+    const aspect = pdfCfg.aspect || '780 / 1418';
+    const imgW = pdfCfg.w || 780;
+    const imgH = pdfCfg.h || 1418;
+    pagesToShow.forEach((p, idx) => {
+      const isEager = !!eagerSet[p] || idx < 3;
+      h += '<div class="pdf-page" id="pdf-p' + p + '" data-page="' + p + '" style="aspect-ratio:' + aspect + ';">' +
+        '<img class="pdf-img" src="' + pdfPageUrl(pdfCfg, p) + '" alt="पृष्ठ ' + p + '" width="' + imgW + '" height="' + imgH + '" loading="' + (isEager ? 'eager' : 'lazy') + '" decoding="async" draggable="false">';
+      if (p === 1 && Array.isArray(pdfCfg.rev)) {
+        pdfCfg.rev.forEach((box, rIdx) => {
+          const on = !!c.rev[rIdx];
+          h += '<button type="button" class="pdf-chk' + (on ? ' on' : '') + '" data-pdf-rev="' + rIdx + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + revNames[rIdx] + ' दोहराई" style="left:' + box[0] + '%;top:' + box[1] + '%;width:' + box[2] + '%;height:' + box[3] + '%;">' + PDF_TICK_SVG + '</button>';
+        });
+      }
+      const qBoxes = byPage[p];
+      if (qBoxes) {
+        qBoxes.forEach(qb => {
+          const on = !!c.bm[qb.id];
+          const lbl = qNumMap[qb.id] || qb.id;
+          h += '<button type="button" class="pdf-chk' + (on ? ' on' : '') + '" data-pdf-q="' + qb.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(lbl) + ' ज़रूरी टिक" style="left:' + qb.x + '%;top:' + qb.y + '%;width:' + qb.w + '%;height:' + qb.h + '%;">' + PDF_TICK_SVG + '</button>';
+        });
+      }
+      h += '</div>';
+    });
+  }
+
+  h += '</div>';
+  if (pagesToShow.length) {
+    h += '<div class="pdf-pg-pill" id="pdfPgPill" aria-hidden="true">' + pagesToShow[0] + ' / ' + pdfCfg.count + '</div>';
+  }
+  return h;
+}
+
 /* ===== Render Chapter (Single Slim Top Bar — Zero Extra Chrome!) ===== */
 function renderChapter(preserveScroll, bootOpts) {
   const ch = getChapter(ui.chId);
   if (!ch) { renderShelf(); return; }
   if (scrollObs) { scrollObs.disconnect(); scrollObs = null; }
+  const pdfCfg = getPdfCfg(ch.id);
+  const isPdfRead = ui.mode === 'read' && !!pdfCfg;
   applyPrefs();
   const c = chSt(ch.id);
 
@@ -1076,17 +1312,17 @@ function renderChapter(preserveScroll, bootOpts) {
   let h = '<div class="hd">' +
       '<button type="button" class="hb" id="btnBack">← किताबें</button>' +
       '<div class="mseg" role="tablist" aria-label="पढ़ने का तरीका">' +
-        '<button type="button" role="tab" aria-selected="' + (ui.mode === 'read') + '" class="mbtn' + (ui.mode === 'read' ? ' on' : '') + '" data-mode="read">पढ़ाई</button>' +
-        '<button type="button" role="tab" aria-selected="' + (ui.mode === 'test') + '" class="mbtn' + (ui.mode === 'test' ? ' on' : '') + '" data-mode="test">टेस्ट</button>' +
+        '<button type="button" role="tab" aria-selected="' + (ui.mode === 'read') + '" class="mbtn' + (ui.mode === 'read' ? ' on' : '') + '" data-mode="read">📖 पढ़ाई</button>' +
+        '<button type="button" role="tab" aria-selected="' + (ui.mode === 'test') + '" class="mbtn' + (ui.mode === 'test' ? ' on' : '') + '" data-mode="test">🎯 टेस्ट</button>' +
       '</div>' +
       '<div class="hd-r">' + rightBtns +
-        '<button type="button" class="hb ico" id="btnSet" aria-label="सेटिंग्स">अ+</button>' +
+        (isPdfRead ? '' : '<button type="button" class="hb ico" id="btnSet" aria-label="सेटिंग्स">अ+</button>') +
       '</div>' +
     '</div>' +
     '<div class="rprog"><i id="rprogFill" style="width:0%"></i></div>';
 
-  /* Slim Bar ONLY when Hide-Answers self-test mode is explicitly ON */
-  if (ui.mode === 'read' && st.pref.hideAns) {
+  /* Slim Bar ONLY in HTML fallback mode when Hide-Answers self-test mode is explicitly ON */
+  if (ui.mode === 'read' && !isPdfRead && st.pref.hideAns) {
     h += '<div class="rehide-bar">' +
       '<span class="rehide-txt">🙈 उत्तर छुपे हैं' + (peekedCnt ? ' (' + peekedCnt + ' खुले)' : '') + '</span>' +
       '<div class="rehide-acts">' +
@@ -1097,66 +1333,70 @@ function renderChapter(preserveScroll, bootOpts) {
 
   /* ===== READ / BOOK MODE BODY ===== */
   if (ui.mode === 'read') {
-    const filtered = filterQs(ch, ui.filter);
-    h += '<div class="body scr" id="chBody">';
-
-    if (ui.filter !== 'all') {
-      const fltTxt = ui.filter === 'bm' ? ('☑️ टिक किए सवाल (' + filtered.length + ')') : ('✗ कठिन सवाल (' + filtered.length + ')');
-      h += '<div class="flt-ban"><span>' + fltTxt + '</span><button type="button" class="flt-clr" id="clrFltTop">सभी ' + ch.qs.length + ' दिखाएँ</button></div>';
-    }
-
-    /* Show Cover Card (PDF Page 1 Exact Twin) when viewing full chapter */
-    if (ui.filter === 'all') {
-      const p1Cnt = ch.qs.filter(q => q.part === 1).length;
-      const p1Pyq = ch.qs.filter(q => q.part === 1 && q.tags && q.tags.length).length;
-      const p2Cnt = ch.qs.filter(q => q.part === 2).length;
-      const revNames = ['पहली', 'दूसरी', 'तीसरी', 'चौथी', 'पाँचवीं'];
-      h += '<div class="cov">' +
-        '<div class="cov-k">भूगोल · NCERT से सवाल + असली PYQ</div>' +
-        '<div class="cov-t">' + esc(ch.title) + '</div>' +
-        '<div class="cov-s">कक्षा ' + ch.cls + ' · ' + esc(ch.book) + ' · अध्याय ' + ch.chNo + ' · पहले किताब के ' + esc(ch.pages) + ' पढ़ें, फिर ये सवाल</div>' +
-        '<div class="cov-stats">' +
-          '<div class="cov-st"><b>' + p1Cnt + '</b><span>NCERT से सवाल</span></div>' +
-          '<div class="cov-st"><b>' + p1Pyq + '</b><span>सवाल जिनका तथ्य असली परीक्षा में आया ⭐</span></div>' +
-          '<div class="cov-st"><b>' + p2Cnt + '</b><span>असली PYQ (HTET, SSC, रेलवे)</span></div>' +
-        '</div>' +
-        '<div class="rev-box"><div class="rev-row"><span class="rev-lbl">दोहराई का निशान:</span>' +
-          revNames.map((nm, idx) => '<button type="button" class="rev-ck' + (c.rev[idx] ? ' on' : '') + '" data-rev="' + idx + '">' + nm + '<span class="rev-sq">' + (c.rev[idx] ? '✓' : '') + '</span></button>').join('') +
-        '</div>' +
-        '<div class="rev-help">हर सवाल के दाएँ कोने वाले खाने में ज़रूरी सवाल पर ✓ टिक लगाएँ; अगली दोहराई में वही पहले पढ़ें।</div></div>' +
-        '<div class="cov-foot">📖 = किताब की असली पंक्ति (पृष्ठ के साथ) · ⭐ = यह तथ्य असली परीक्षा में पूछा गया · 🌐 = किताब के बाहर, पर परीक्षा में आता है</div>' +
-      '</div>';
-    }
-
-    if (!filtered.length) {
-      h += '<div class="sh-card" style="text-align:center;padding:22px 14px;">' +
-        '<div style="font-size:28px;margin-bottom:6px;">☑️</div>' +
-        '<div style="font-weight:900;font-size:15px;">अभी कोई सवाल टिक नहीं किया गया है</div>' +
-        '<div style="font-size:12.5px;color:#64748B;margin-top:4px;">किसी भी सवाल के ऊपर-दाएँ खाने (☐) को दबाकर टिक लगाएँ।</div>' +
-        '<button type="button" class="sh-b" style="margin-top:11px;max-width:200px;" id="clrFltBtn">सभी सवाल दिखाएँ</button></div>';
+    if (isPdfRead) {
+      h += renderPdfReadBodyHtml(ch, c, pdfCfg, bootOpts);
     } else {
-      let lastPart = 0, lastSec = '';
-      const fullFlow = (ui.filter === 'all');
-      filtered.forEach(q => {
-        if (fullFlow) {
-          if (q.part !== lastPart) {
-            lastPart = q.part;
-            h += '<div class="part-hdr' + (q.part === 2 ? ' p2' : '') + '">' +
-              (q.part === 1 ? 'भाग 1 — NCERT से सवाल (किताब के क्रम में)' : 'भाग 2 — और असली PYQ (जिनका तथ्य भाग 1 में नहीं आया)') + '</div>';
+      const filtered = filterQs(ch, ui.filter);
+      h += '<div class="body scr" id="chBody">';
+
+      if (ui.filter !== 'all') {
+        const fltTxt = ui.filter === 'bm' ? ('☑️ टिक किए सवाल (' + filtered.length + ')') : ('✗ कठिन सवाल (' + filtered.length + ')');
+        h += '<div class="flt-ban"><span>' + fltTxt + '</span><button type="button" class="flt-clr" id="clrFltTop">सभी ' + ch.qs.length + ' दिखाएँ</button></div>';
+      }
+
+      /* Show Cover Card (PDF Page 1 Exact Twin) when viewing full chapter */
+      if (ui.filter === 'all') {
+        const p1Cnt = ch.qs.filter(q => q.part === 1).length;
+        const p1Pyq = ch.qs.filter(q => q.part === 1 && q.tags && q.tags.length).length;
+        const p2Cnt = ch.qs.filter(q => q.part === 2).length;
+        const revNames = ['पहली', 'दूसरी', 'तीसरी', 'चौथी', 'पाँचवीं'];
+        h += '<div class="cov">' +
+          '<div class="cov-k">भूगोल · NCERT से सवाल + असली PYQ</div>' +
+          '<div class="cov-t">' + esc(ch.title) + '</div>' +
+          '<div class="cov-s">कक्षा ' + ch.cls + ' · ' + esc(ch.book) + ' · अध्याय ' + ch.chNo + ' · पहले किताब के ' + esc(ch.pages) + ' पढ़ें, फिर ये सवाल</div>' +
+          '<div class="cov-stats">' +
+            '<div class="cov-st"><b>' + p1Cnt + '</b><span>NCERT से सवाल</span></div>' +
+            '<div class="cov-st"><b>' + p1Pyq + '</b><span>सवाल जिनका तथ्य असली परीक्षा में आया ⭐</span></div>' +
+            '<div class="cov-st"><b>' + p2Cnt + '</b><span>असली PYQ (HTET, SSC, रेलवे)</span></div>' +
+          '</div>' +
+          '<div class="rev-box"><div class="rev-row"><span class="rev-lbl">दोहराई का निशान:</span>' +
+            revNames.map((nm, idx) => '<button type="button" class="rev-ck' + (c.rev[idx] ? ' on' : '') + '" data-rev="' + idx + '">' + nm + '<span class="rev-sq">' + (c.rev[idx] ? '✓' : '') + '</span></button>').join('') +
+          '</div>' +
+          '<div class="rev-help">हर सवाल के दाएँ कोने वाले खाने में ज़रूरी सवाल पर ✓ टिक लगाएँ; अगली दोहराई में वही पहले पढ़ें।</div></div>' +
+          '<div class="cov-foot">📖 = किताब की असली पंक्ति (पृष्ठ के साथ) · ⭐ = यह तथ्य असली परीक्षा में पूछा गया · 🌐 = किताब के बाहर, पर परीक्षा में आता है</div>' +
+        '</div>';
+      }
+
+      if (!filtered.length) {
+        h += '<div class="sh-card" style="text-align:center;padding:22px 14px;">' +
+          '<div style="font-size:28px;margin-bottom:6px;">☑️</div>' +
+          '<div style="font-weight:900;font-size:15px;">अभी कोई सवाल टिक नहीं किया गया है</div>' +
+          '<div style="font-size:12.5px;color:#64748B;margin-top:4px;">किसी भी सवाल के ऊपर-दाएँ खाने (☐) को दबाकर टिक लगाएँ।</div>' +
+          '<button type="button" class="sh-b" style="margin-top:11px;max-width:200px;" id="clrFltBtn">सभी सवाल दिखाएँ</button></div>';
+      } else {
+        let lastPart = 0, lastSec = '';
+        const fullFlow = (ui.filter === 'all');
+        filtered.forEach(q => {
+          if (fullFlow) {
+            if (q.part !== lastPart) {
+              lastPart = q.part;
+              h += '<div class="part-hdr' + (q.part === 2 ? ' p2' : '') + '">' +
+                (q.part === 1 ? 'भाग 1 — NCERT से सवाल (किताब के क्रम में)' : 'भाग 2 — और असली PYQ (जिनका तथ्य भाग 1 में नहीं आया)') + '</div>';
+            }
+            if (q.sec !== lastSec && q.part === 1) {
+              lastSec = q.sec;
+              const sObj = ch.sections.find(s => s.id === q.sec);
+              if (sObj) h += '<div class="sec-hdr">' + esc(sObj.title) + '</div>';
+            }
           }
-          if (q.sec !== lastSec && q.part === 1) {
-            lastSec = q.sec;
-            const sObj = ch.sections.find(s => s.id === q.sec);
-            if (sObj) h += '<div class="sec-hdr">' + esc(sObj.title) + '</div>';
-          }
-        }
-        h += readCardHtml(ch, q, c);
-        if (q.figAfter && fullFlow) h += figBlockHtml(ch, q.figAfter, false);
-        if (q.tableAfter && fullFlow && ch.tables[q.tableAfter]) h += factTableHtml(q.tableAfter, ch.tables[q.tableAfter]);
-      });
-      if (fullFlow) h += renderAppendixHtml(ch);
+          h += readCardHtml(ch, q, c);
+          if (q.figAfter && fullFlow) h += figBlockHtml(ch, q.figAfter, false);
+          if (q.tableAfter && fullFlow && ch.tables[q.tableAfter]) h += factTableHtml(q.tableAfter, ch.tables[q.tableAfter]);
+        });
+        if (fullFlow) h += renderAppendixHtml(ch);
+      }
+      h += '<div style="height:22px;"></div></div>';
     }
-    h += '<div style="height:22px;"></div></div>';
   } else {
     /* ===== TEST / ACTIVE RECALL MODE ===== */
     h += renderTestBodyHtml(ch, c);
@@ -1347,6 +1587,7 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
   if (ui.mode === 'read') {
     if (window.TGT_VN) window.TGT_VN.unmount();
     const chBody = document.getElementById('chBody');
+    const pdfCfg = getPdfCfg(ch.id);
 
     const tickFlt = document.getElementById('btnTickFlt');
     if (tickFlt) tickFlt.addEventListener('click', () => {
@@ -1358,6 +1599,100 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
     if (clrFltTop) clrFltTop.addEventListener('click', () => { ui.filter = 'all'; renderChapter(false, { resume: true }); });
     const clrFlt = document.getElementById('clrFltBtn');
     if (clrFlt) clrFlt.addEventListener('click', () => { ui.filter = 'all'; renderChapter(false, { resume: true }); });
+
+    /* ===== REAL PDF MODE BINDINGS (In-Place Zero-Flicker Ticks + Silent Auto-Resume) ===== */
+    if (pdfCfg && chBody && chBody.classList.contains('pdf-canvas')) {
+      shell.querySelectorAll('[data-pdf-rev]').forEach(btn => btn.addEventListener('click', () => {
+        const idx = +btn.getAttribute('data-pdf-rev');
+        c.rev[idx] = !c.rev[idx];
+        btn.classList.toggle('on', c.rev[idx]);
+        btn.setAttribute('aria-pressed', c.rev[idx] ? 'true' : 'false');
+        save();
+      }));
+
+      shell.querySelectorAll('[data-pdf-q]').forEach(btn => btn.addEventListener('click', () => {
+        const qid = btn.getAttribute('data-pdf-q');
+        if (c.bm[qid]) delete c.bm[qid];
+        else c.bm[qid] = 1;
+        const on = !!c.bm[qid];
+        btn.classList.toggle('on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        save();
+        const cnt = Object.keys(c.bm).length;
+        const tb = document.getElementById('btnTickFlt');
+        if (tb) tb.textContent = '☑️ टिक (' + cnt + ')';
+        const fl = document.getElementById('pdfFltLbl');
+        if (fl && ui.filter === 'bm') {
+          const shownPgs = chBody.querySelectorAll('.pdf-page').length;
+          fl.textContent = '☑️ टिक किए सवाल: ' + cnt + ' (' + shownPgs + ' पन्ने)';
+        }
+      }));
+
+      const updPdfChrome = () => {
+        const max = Math.max(1, chBody.scrollHeight - chBody.clientHeight);
+        const pct = Math.min(100, Math.round(100 * chBody.scrollTop / max));
+        const fill = document.getElementById('rprogFill');
+        if (fill) fill.style.width = pct + '%';
+        const pill = document.getElementById('pdfPgPill');
+        if (pill) {
+          const curPg = getVisiblePdfPage(chBody);
+          pill.textContent = curPg + ' / ' + pdfCfg.count;
+        }
+      };
+
+      let trackingReady = false;
+      const startTracking = () => {
+        trackingReady = true;
+        updPdfChrome();
+      };
+
+      chBody.addEventListener('scroll', () => {
+        updPdfChrome();
+        if (!trackingReady || ui.filter !== 'all') return;
+        clearTimeout(scrollSaveTm);
+        scrollSaveTm = setTimeout(flushReadScroll, 200);
+      }, { passive: true });
+
+      const scrollToPageEl = (pageNum) => {
+        const el = document.getElementById('pdf-p' + pageNum);
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      };
+
+      if (preserveScroll) {
+        chBody.scrollTop = prevTop;
+        startTracking();
+      } else if (bootOpts && bootOpts.jumpSec === 'sec-summary') {
+        scrollToPageEl(pdfCfg.sumPage || 38);
+        requestAnimationFrame(startTracking);
+      } else if (bootOpts && bootOpts.jumpSec === 'sec-gkbox') {
+        scrollToPageEl(pdfCfg.gkPage || 36);
+        requestAnimationFrame(startTracking);
+      } else if (bootOpts && bootOpts.jumpQ) {
+        scrollToPageEl(pdfPageForQ(pdfCfg, bootOpts.jumpQ));
+        requestAnimationFrame(startTracking);
+      } else if (bootOpts && bootOpts.resume && ui.filter === 'all') {
+        const ratio = (typeof c.lastPdfRatio === 'number' && c.lastPdfRatio > 0) ? c.lastPdfRatio : 0;
+        const applyResume = () => {
+          if (ratio > 0) {
+            chBody.scrollTop = Math.round(ratio * chBody.scrollHeight);
+          } else if (c.lastPage && c.lastPage > 1) {
+            scrollToPageEl(c.lastPage);
+          } else if (c.lastQ && c.lastQ !== ch.qs[0].id) {
+            scrollToPageEl(pdfPageForQ(pdfCfg, c.lastQ));
+          }
+        };
+        applyResume();
+        requestAnimationFrame(() => {
+          applyResume();
+          startTracking();
+        });
+      } else {
+        startTracking();
+      }
+
+      prefetchPdfPages(pdfCfg);
+      return;
+    }
 
     const reHideBtn = document.getElementById('btnReHide');
     if (reHideBtn) reHideBtn.addEventListener('click', () => {
@@ -1505,7 +1840,7 @@ function bindChapterEvents(ch, c, preserveScroll, prevTop, bootOpts) {
         save(); renderChapter(false);
       });
       const gr = document.getElementById('tGoRead');
-      if (gr) gr.addEventListener('click', () => { ui.mode = 'read'; ui.testEnd = false; save(); renderChapter(false); });
+      if (gr) gr.addEventListener('click', () => { ui.mode = 'read'; ui.testEnd = false; save(); renderChapter(false, { resume: true }); });
     } else if (list.length) {
       const q = list[c.test.cur];
       c.lastQ = q.id; save();
@@ -1582,6 +1917,12 @@ function jumpToQ(qid, showNotice) {
   if (ui.filter !== 'all') {
     ui.filter = 'all';
     renderChapter(false, { jumpQ: qid });
+    return;
+  }
+  const pdfCfg = getPdfCfg(ch.id);
+  if (pdfCfg) {
+    const pgEl = document.getElementById('pdf-p' + pdfPageForQ(pdfCfg, qid));
+    if (pgEl) pgEl.scrollIntoView({ behavior: 'auto', block: 'start' });
     return;
   }
   const el = document.getElementById('card-' + qid);
