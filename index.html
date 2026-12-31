@@ -2462,7 +2462,26 @@ function renderNcertHomeTab() {
       '<div class="ds-meta"><div class="ds-ct">सभी NCERT किताबें देखें</div><div class="ds-cs">भूगोल (कक्षा 6–10) → इतिहास → राजनीति → अर्थशास्त्र क्रम से जुड़ेंगे</div></div>' +
       '<span class="ds-go nc">खोलें ›</span>' +
     '</a>' +
+    renderSwKitabCard() +
   '</div></div>';
+}
+/* SW_KITAB_V1 (31 Dec 2026, Claude): 📗 SW भूगोल — sw_kitab.html (Selection Way ka jaancha bhugol, password ke taale me). Yahan sirf ginti. */
+function renderSwKitabCard() {
+  const cnt = k => { const m = safeLS(k, null); return (m && typeof m === 'object') ? Object.keys(m).length : 0; };
+  const tk = cnt('tgt_sw_tick_v1'), wr = cnt('tgt_sw_wrong_v1'), dn = cnt('tgt_sw_done_v1');
+  return '<div class="nc-card sw-card">' +
+      '<a class="gd-main" href="./sw_kitab.html">' +
+        '<div class="ds-num nc">📗</div>' +
+        '<div class="ds-meta">' +
+          '<div class="ds-ct">📗 SW भूगोल (Selection Way, जाँचा हुआ)</div>' +
+          '<div class="ds-cs">' + (dn || tk || wr ? ('✅ टेस्ट किए ' + dn + ' · ☑️ टिक ' + tk + ' · ✗ कठिन ' + wr) : 'पाठ पढ़ें, हर सवाल पर ✓ टिक, फिर टॉपिक का टेस्ट · 🔒 पासवर्ड से खुलेगा') + '</div>' +
+        '</div>' +
+      '</a>' +
+      '<div class="nc-pri-row">' +
+        '<a class="nc-pri read" href="./sw_kitab.html?m=read">📖 पढ़ना शुरू करें</a>' +
+        '<a class="nc-pri test" href="./sw_kitab.html?m=test">🎯 टेस्ट दें</a>' +
+      '</div>' +
+    '</div>';
 }
 function renderGdHomeTab() {
   const g = safeLS('tgt_gd_sci_v1_' + app.userId, null);
