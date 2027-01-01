@@ -103,6 +103,7 @@
   .ph .t { font-size: 20px; font-weight: 800; line-height: 1.3; margin: 3px 0; }
   .ph .s { font-size: 12.5px; opacity: .95; }
   .flt { display: flex; gap: 7px; margin-bottom: 12px; }
+  .pt-s { margin: -6px 2px 12px; }
   .tp-row { border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 10px 11px; margin-bottom: 9px; background: #FFFFFF; }
   .tp-row.cur { border-color: #F59E0B; background: #FFFBEB; }
   .tp-h { font-size: 16px; font-weight: 800; line-height: 1.35; }
@@ -360,6 +361,9 @@ async function openList(slug) {
   let h = hd('<button type="button" class="hb" id="back">← सूची</button>', 'पाठ ' + d.no + ': ' + esc(d.title)) + '<div class="body">';
   h += '<div class="ph"><div class="k">' + esc(d.gnaam) + ' · पाठ ' + d.no + '</div><div class="t">' + esc(d.title) + '</div>' +
     '<div class="s">' + d.topics.length + ' टॉपिक · ' + nc + ' PYQ कार्ड · ' + nf + ' अभ्यास · हर टॉपिक: पढ़ो, फिर उसी का टेस्ट</div></div>';
+  const nAll = nc + nf, nNew = d.topics.reduce((a, x) => a + x.cards.concat(x.abhyas).filter(c => !DONE[c.id]).length, 0);
+  h += '<div class="flt"><button type="button" class="bt grn" id="fltAll">🎯 पूरे पाठ का टेस्ट (' + Math.min(PT_N, nAll) + ' सवाल)</button></div>' +
+    '<div class="tp-s pt-s">सारे टॉपिक मिलाकर, हर बार नए सवाल · अभी तक टेस्ट नहीं हुए: ' + nNew + '/' + nAll + '</div>';
   h += '<div class="flt"><button type="button" class="bt sec" id="fltBm"' + (t ? '' : ' disabled') + '>☑️ टिक किए सवाल (' + t + ')</button>' +
     '<button type="button" class="bt red" id="fltWr"' + (w ? '' : ' disabled') + '>✗ कठिन सवाल (' + w + ')</button></div>';
   d.topics.forEach((x, ti) => {
@@ -375,6 +379,7 @@ async function openList(slug) {
   h += '</div>';
   shell.innerHTML = h; applyFs();
   document.getElementById('back').addEventListener('click', renderShelf);
+  document.getElementById('fltAll').addEventListener('click', () => startTest(slug, null, 'all'));
   document.getElementById('fltBm').addEventListener('click', () => startTest(slug, null, 'bm'));
   document.getElementById('fltWr').addEventListener('click', () => startTest(slug, null, 'wr'));
 }
@@ -450,6 +455,7 @@ async function startTest(slug, ti, flt, ids) {
   const d = await getPaath(slug);
   let items;
   if (ids) items = ids.map(id => findItem(d, id)).filter(Boolean);
+  else if (flt === 'all') items = pickAll(d);
   else if (flt) {
     const M = flt === 'bm' ? TICK : WR;
     items = []; d.topics.forEach(t => { t.cards.forEach(c => { if (M[c.id]) items.push(c); }); t.abhyas.forEach(f => { if (M[f.id]) items.push(f); }); });
@@ -459,11 +465,20 @@ async function startTest(slug, ti, flt, ids) {
   if (ti != null) { ui.ti = ti; POS = { slug, ti, y: 0 }; lsS(POS_K, POS); }
   renderTest();
 }
+/* poore paath ka test: PT_N sawaal, saare topic mila ke; pehle wo jo abhi tak test nahi hue (DONE me nahi), phir baaki */
+const PT_N = 50;
+function shuf(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pickAll(d) {
+  const all = []; d.topics.forEach(t => { t.cards.forEach(c => all.push(c)); t.abhyas.forEach(f => all.push(f)); });
+  const nw = shuf(all.filter(x => !DONE[x.id])), old = shuf(all.filter(x => DONE[x.id]));
+  return shuf(nw.concat(old).slice(0, PT_N));
+}
 function findItem(d, id) {
   for (const t of d.topics) { for (const c of t.cards) if (c.id === id) return c; for (const f of t.abhyas) if (f.id === id) return f; }
   return null;
 }
 function testTitle(T, d) {
+  if (T.flt === 'all') return '🎯 पूरे पाठ का टेस्ट';
   if (T.flt === 'bm') return '☑️ टिक किए सवाल';
   if (T.flt === 'wr') return '✗ कठिन सवाल';
   if (T.flt === 'again') return '✗ गलत वाले दोबारा';
@@ -522,11 +537,13 @@ function renderResult() {
     (wrong.length ? '<button type="button" class="bt red" id="resWrong">✗ गलत वाले दोबारा (' + wrong.length + ')</button>' : '') +
     (T.flt === '' && T.ti != null ? '<button type="button" class="bt sec" id="resRead">📖 टॉपिक फिर पढ़ो</button>' : '') +
     (hasNext ? '<button type="button" class="bt" id="resNext">अगला टॉपिक पढ़ो ›</button>' : '') +
+    (T.flt === 'all' ? '<button type="button" class="bt grn" id="resMore">🎯 अगला पूरे पाठ का टेस्ट</button>' : '') +
     '<button type="button" class="bt sec" id="resList">📋 टॉपिक सूची</button></div></div></div>';
   shell.innerHTML = h; applyFs();
   document.getElementById('back').addEventListener('click', () => openList(T.slug));
   document.getElementById('resList').addEventListener('click', () => openList(T.slug));
-  const rw = document.getElementById('resWrong'), rr = document.getElementById('resRead'), rn = document.getElementById('resNext');
+  const rw = document.getElementById('resWrong'), rr = document.getElementById('resRead'), rn = document.getElementById('resNext'), rm = document.getElementById('resMore');
+  if (rm) rm.addEventListener('click', () => startTest(T.slug, null, 'all'));
   if (rw) rw.addEventListener('click', () => startTest(T.slug, null, 'again', wrong.map(x => x.id)));
   if (rr) rr.addEventListener('click', () => openRead(T.slug, T.ti));
   if (rn) rn.addEventListener('click', () => openRead(T.slug, T.ti + 1));
