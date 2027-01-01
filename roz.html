@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0F766E">
+<title>आज का लक्ष्य — ज्ञान ज्योति</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- ROZ_V1 (1 Jan 2027, Duet; prompt duet-ss mummy_dsssb/B1_ROZ_PAGE/PROMPT.md): मम्मी का "आज का लक्ष्य" + 🌙 रात का टेस्ट (25 सवाल, 20 मिनट, उत्तर अंत में)
+     + पिछले 7 दिन. roz.html?report=1 = नितेश के फ़ोन की रिपोर्ट (Firebase /sync/<dev>.json पढ़ती है, कुछ लिखती नहीं).
+     Data: data/roz_lakshya.js, data/roz_reasoning.js, data/roz_maths.js; संस्कृत सवाल data/dsssb_mocks.js के DS25–DS50 से (DS01–DS24 कभी नहीं).
+     localStorage: tgt_roz_tick_v1, tgt_roz_test_v1, tgt_roz_wrong_v1, tgt_roz_run_v1 (सब tgt_, इसलिए sync.js अपने-आप भेजता है); रिपोर्ट: roz_report_dev (tgt_ नहीं). -->
+<style>
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100dvh; background: #DCE5EE; color: #0F172A;
+    font-family: Arial, "Noto Sans Devanagari", "Nirmala UI", sans-serif; overflow: hidden; font-size: 18px; line-height: 1.55; }
+  .wrap { position: fixed; inset: 0; display: flex; justify-content: center; }
+  .shell { width: 100%; height: 100%; background: #F5F8FA; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  @media (min-width: 900px) { .wrap { padding: 10px 0; } .shell { max-width: 460px; border-radius: 26px; border: 5px solid #263238; box-shadow: 0 12px 36px rgba(15,23,42,.18); } }
+  .scr { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  button { font: inherit; cursor: pointer; }
+  .hd { display: flex; align-items: center; gap: 8px; padding: 9px 10px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; flex: none; }
+  .hd-ttl { font-weight: 800; font-size: 19px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hb { background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 10px; padding: 7px 11px; font-weight: 800; font-size: 16px; color: #334155;
+        text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; }
+  .tm { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 18px; background: #F1F5F9; border-radius: 9px; padding: 6px 10px; }
+  .tm.low { color: #fff; background: #DC2626; }
+  .body { flex: 1; min-height: 0; padding: 12px; }
+  .card { background: #fff; border: 1px solid #E3E8EE; border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 5px rgba(15,23,42,.05); }
+  .top { background: linear-gradient(140deg, #0F766E, #115E59); color: #fff; border: none; }
+  .top .d1 { font-size: 21px; font-weight: 800; }
+  .top .d2 { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .pill { background: rgba(255,255,255,.16); border-radius: 99px; padding: 4px 12px; font-weight: 800; font-size: 16px; }
+  .h2 { font-weight: 800; font-size: 20px; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .cnt { font-size: 16px; color: #0F766E; background: #CCFBF1; border-radius: 99px; padding: 2px 11px; white-space: nowrap; }
+  .li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 4px; border-top: 1px solid #EEF2F6; }
+  .li:first-of-type { border-top: none; }
+  .li input { width: 28px; height: 28px; flex: none; margin: 3px 0 0; accent-color: #0F766E; }
+  .li label { flex: 1; min-width: 0; }
+  .li .v { font-size: 15px; font-weight: 800; color: #0F766E; }
+  .li .t { font-size: 18px; font-weight: 700; }
+  .li.done .t { color: #64748B; text-decoration: line-through; text-decoration-color: #94A3B8; }
+  .btn { border: 1px solid #CBD5E1; background: #fff; color: #334155; border-radius: 12px; padding: 12px 14px; font-weight: 800; font-size: 18px;
+         display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; text-decoration: none; }
+  .btn.p { background: #4338CA; border-color: #4338CA; color: #fff; }
+  .btn.g { background: #0F766E; border-color: #0F766E; color: #fff; }
+  .btn.r { color: #B91C1C; border-color: #FCA5A5; background: #FEF2F2; }
+  .btn.w { width: 100%; }
+  .btn.sm { min-height: 42px; font-size: 16px; padding: 8px 12px; }
+  .raat { background: #EEF2FF; border-color: #C7D2FE; }
+  .sub { font-size: 16px; color: #475569; font-weight: 700; line-height: 1.5; }
+  .row7 { display: grid; grid-template-columns: 1.3fr 0.8fr 1.2fr; gap: 6px; padding: 9px 2px; border-top: 1px solid #EEF2F6; font-size: 16px; font-weight: 700; align-items: center; }
+  .row7.h { border-top: none; color: #64748B; font-size: 14px; }
+  .row7.today { background: #F0FDFA; border-radius: 8px; }
+  .dev { font-size: 13px; color: #94A3B8; text-align: center; margin: 6px 0 18px; }
+  /* टेस्ट */
+  .qno { font-size: 15px; font-weight: 800; color: #4338CA; display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .qt { font-size: 19px; font-weight: 700; white-space: pre-line; }
+  .ser { font-family: "Courier New", monospace; font-size: 21px; font-weight: 800; background: #F1F5F9; border-radius: 10px; padding: 8px 10px; margin: 8px 0 2px; letter-spacing: 1px; word-break: break-word; }
+  .op { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; border: 2px solid #CBD5E1; background: #fff; color: #0F172A;
+        border-radius: 12px; padding: 12px; margin-top: 9px; font-size: 18px; font-weight: 700; line-height: 1.45; }
+  .op .pl { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #E2E8F0; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+  .op.sel { border-color: #4338CA; background: #EEF2FF; } .op.sel .pl { background: #4338CA; color: #fff; }
+  .op.ok { border-color: #16A34A; background: #F0FDF4; } .op.ok .pl { background: #16A34A; color: #fff; }
+  .op.bad { border-color: #DC2626; background: #FEF2F2; } .op.bad .pl { background: #DC2626; color: #fff; }
+  .nav { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1px solid #E2E8F0; flex: none; }
+  .nav .btn { flex: 1; }
+  .pal { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 2px; background: #fff; border-bottom: 1px solid #E2E8F0; flex: none; }
+  .pal button { width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid #CBD5E1; background: #fff; font-weight: 800; font-size: 14px; color: #334155; padding: 0; }
+  .pal button.a { background: #C7D2FE; border-color: #818CF8; }
+  .pal button.c { outline: 3px solid #4338CA; outline-offset: 1px; }
+  .exp { background: #F8FAFC; border-left: 4px solid #0794C7; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 17px; white-space: pre-line; line-height: 1.6; }
+  .big { font-size: 46px; font-weight: 900; line-height: 1.1; }
+  .res-g { background: #F0FDF4; border-color: #86EFAC; } .res-y { background: #FEFCE8; border-color: #FDE047; } .res-r { background: #FEF2F2; border-color: #FCA5A5; }
+  table.tp { width: 100%; border-collapse: collapse; font-size: 16px; } table.tp td { padding: 6px 4px; border-bottom: 1px solid #EEF2F6; font-weight: 700; }
+  table.tq { border-collapse: collapse; font-size: 15px; margin: 8px 0; } table.tq td { border: 1px solid #CBD5E1; padding: 3px 6px; text-align: center; }
+  .conf { position: absolute; inset: 0; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+  .conf .card { width: 100%; max-width: 420px; }
+  .ldg { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
+  .ldg-r { width: 46px; height: 46px; border-radius: 50%; border: 5px solid #CBD5E1; border-top-color: #0F766E; animation: ldgs 0.9s linear infinite; }
+  @keyframes ldgs { to { transform: rotate(360deg); } }
+  .ldg-t { font-weight: 800; font-size: 19px; } .ldg-s { font-size: 16px; color: #475569; font-weight: 700; line-height: 1.6; }
+  .ldg-b { margin-top: 12px; background: #0F766E; color: #fff; border: none; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 800; font-size: 17px; }
+  .warn { color: #B45309; font-weight: 800; }
+  input.dev-in { width: 100%; font-size: 18px; padding: 12px; border: 2px solid #94A3B8; border-radius: 12px; }
+  sup { font-size: 70%; line-height: 0; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="shell" id="root"><div class="hd"><a class="hb" href="./index.html">← ऐप</a><span class="hd-ttl">📅 आज का लक्ष्य</span></div><div class="ldg" id="ldg"><div class="ldg-r"></div><div class="ldg-t">आज का लक्ष्य खुल रहा है…</div><div class="ldg-s" id="ldgS">पहली बार, या नया अपडेट आने पर, थोड़ा समय लगता है।</div></div></div></div>
+<script>
+/* LOADER_V1 जैसा (22 Dec 2026 वाला): डेटा आने तक पन्ना खाली न दिखे; कोड रुके तो "दोबारा खोलें" बटन। */
+window.__ldFail = [];
+function ldFail(n) { window.__ldFail.push(n); }
+(function () {
+  var t0 = Date.now();
+  function set(h) { var e = document.getElementById('ldgS'); if (e) e.innerHTML = h; }
+  var iv = setInterval(function () {
+    if (!document.getElementById('ldg')) { clearInterval(iv); return; }
+    var n = Math.round((Date.now() - t0) / 1000);
+    if (n >= 8) set('इंटरनेट धीमा है, सवाल आ रहे हैं… <b>' + n + ' सेकंड</b><br>इसी पन्ने पर रुकें, अपने-आप खुल जाएगा।');
+  }, 1000);
+  window.addEventListener('error', function () {
+    setTimeout(function () {
+      if (!document.getElementById('ldg')) return;
+      clearInterval(iv);
+      set('पन्ना पूरा नहीं खुल पाया। इंटरनेट देखकर दोबारा खोलें।<br><button type="button" class="ldg-b" onclick="location.reload()">🔄 दोबारा खोलें</button>');
+    }, 300);
+  });
+})();
+</script>
+<script src="./data/roz_lakshya.js" onerror="ldFail('roz_lakshya')"></script>
+<script src="./data/roz_reasoning.js" onerror="ldFail('roz_reasoning')"></script>
+<script src="./data/roz_maths.js" onerror="ldFail('roz_maths')"></script>
+<script>
+'use strict';
+const REPORT = /(?:^|[?&])report=1(?:&|$)/.test(location.search);
+/* sync.js वाला ही Firebase BASE (sync.js में बदले तो यहाँ भी बदलें; B1 की जाँच स्क्रिप्ट दोनों मिलाती है) */
+const SYNC_BASE = 'https://tgtgk-live-default-rtdb.asia-southeast1.firebasedatabase.app/tgtgk_mp_live_84k9x2';
+const K = { tick: 'tgt_roz_tick_v1', test: 'tgt_roz_test_v1', wrong: 'tgt_roz_wrong_v1', run: 'tgt_roz_run_v1', dev: 'roz_report_dev' };
+const META = window.ROZ_META || { start: '2027-01-02', hafta2: '2027-01-11', kul_hafte: 16, exam: '2027-04-25', min: 20, n: 25, aaj: 15, galat: 10 };
+const LAK = window.ROZ_LAKSHYA || {};
+const TPN = window.ROZ_TP || {};
+const S_BAHAR = new Set(window.ROZ_S_BAHAR || []);
+const RB = {}; (window.ROZ_R || []).forEach(q => { RB[q.id] = q; });
+const MB = {}; (window.ROZ_M || []).forEach(q => { MB[q.id] = q; });
+const MAH = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
+const VAAR = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+const VAAR_S = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+const MAH_S = ['जन', 'फ़र', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नव', 'दिस'];
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function lsGet(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+function lsSet(k, v) { if (REPORT && k !== K.dev) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function dkey(dt) { return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()); }
+function today() { return dkey(new Date()); }
+function toDate(k) { const p = k.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 12); }
+function addDays(k, n) { const d = toDate(k); d.setDate(d.getDate() + n); return dkey(d); }
+function diffDays(a, b) { return Math.round((toDate(b) - toDate(a)) / 86400000); }
+function fmtDate(k) { const d = toDate(k); return VAAR[d.getDay()] + ', ' + d.getDate() + ' ' + MAH[d.getMonth()] + ' ' + d.getFullYear(); }
+function fmtShort(k) { const d = toDate(k); return VAAR_S[d.getDay()] + ' ' + d.getDate() + ' ' + MAH_S[d.getMonth()]; }
+function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + pad(s % 60); }
+function hafta(k) {
+  if (k < META.start) return 0;
+  if (k < META.hafta2) return 1;
+  return Math.min(META.kul_hafte, 2 + Math.floor(diffDays(META.hafta2, k) / 7));
+}
+function rang(p) { return p >= 80 ? { e: '🟢', c: 'res-g', t: 'पक्का — आगे बढ़ें' } : (p >= 60 ? { e: '🟡', c: 'res-y', t: 'अगली सुबह 15 मिनट इसी की दोहराई' } : { e: '🔴', c: 'res-r', t: 'कल यही टॉपिक फिर, नया टॉपिक एक दिन आगे' }); }
+function pct(r) { return r && r.n ? Math.round(r.sahi * 100 / r.n) : 0; }
+function tpName(k) { return TPN[k] || k; }
+
+/* ---------- बैंक ---------- */
+let DS = null;   /* DS_MOCKS, टेस्ट खुलने पर ही लोड (10 MB) */
+function loadDS() {
+  return new Promise((res, rej) => {
+    if (window.DS_MOCKS) { DS = window.DS_MOCKS; res(); return; }
+    const s = document.createElement('script'); s.src = './data/dsssb_mocks.js';
+    s.onload = () => { DS = window.DS_MOCKS || null; DS ? res() : rej(new Error('ds')); };
+    s.onerror = () => rej(new Error('ds'));
+    document.head.appendChild(s);
+  });
+}
+function bankOf(id) { return /^DS\d\d-\d+$/.test(id) ? 'S' : (/^R01-\d+$/.test(id) ? 'R' : (/^M\d-\d\d$/.test(id) ? 'M' : '')); }
+function dsNo(id) { return parseInt(id.slice(2, 4), 10); }
+function getQ(id) {
+  const b = bankOf(id);
+  if (b === 'R') return RB[id] || null;
+  if (b === 'M') return MB[id] || null;
+  if (b === 'S') {
+    if (!DS || dsNo(id) < 25 || S_BAHAR.has(id)) return null;   /* DS01–DS24 कभी नहीं */
+    const m = DS.find(x => x.code === id.slice(0, 4)); const i = parseInt(id.slice(5), 10) - 1;
+    return m && m.qs[i] ? m.qs[i] : null;
+  }
+  return null;
+}
+function qTp(id, q) { const b = bankOf(id); return b === 'R' ? 'R01' : q.tp; }
+let _sPool = null;
+function poolS() {
+  if (_sPool) return _sPool;
+  _sPool = [];
+  (DS || []).forEach(m => { const no = parseInt(m.code.slice(2), 10); if (no < 25 || no > 50) return;
+    m.qs.forEach((q, i) => { const id = m.code + '-' + (i + 1); if (!S_BAHAR.has(id)) _sPool.push({ id, tp: q.tp }); }); });
+  return _sPool;
+}
+function poolFor(spec) {
+  const tps = spec.tp || (spec.topic ? [spec.topic] : []);
+  if (spec.bank === 'S') return poolS().filter(x => tps.indexOf(x.tp) >= 0).map(x => x.id);
+  if (spec.bank === 'R') { const a = spec.from || 1, b = spec.to || 999;
+    return (window.ROZ_R || []).filter(q => tps.indexOf(q.tp) >= 0 && (+q.id.split('-')[1]) >= a && (+q.id.split('-')[1]) <= b).map(q => q.id); }
+  if (spec.bank === 'M') return (window.ROZ_M || []).filter(q => tps.indexOf(q.tp) >= 0).map(q => q.id);
+  return [];
+}
+function specsOf(k) { const out = []; (LAK[k] || []).forEach(it => (it.test || []).forEach(t => out.push(t))); return out; }
+
+/* ---------- टेस्ट बनाना ---------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function lastSeenMap(tests) {
+  const m = {};
+  Object.keys(tests).forEach(d => { const r = tests[d]; [r].concat(r.abhyas || []).forEach(x => (x.qs || []).forEach(id => { if (!m[id] || m[id] < d) m[id] = d; })); });
+  return m;
+}
+function buildTest(d) {
+  const tests = lsGet(K.test, {}) || {}, wrong = lsGet(K.wrong, {}) || {};
+  const seen = lastSeenMap(tests), used = new Set(), out = [];
+  const order = ids => shuffle(ids.slice()).sort((a, b) => (seen[a] || '').localeCompare(seen[b] || ''));  /* पहले अनदेखे, फिर सबसे पुराने देखे */
+  function take(spec, k) {
+    const c = order(poolFor(spec).filter(id => !used.has(id) && getQ(id)));
+    for (let i = 0; i < c.length && k > 0; i++) { used.add(c[i]); out.push(c[i]); k--; }
+    return k;
+  }
+  specsOf(d).forEach(s => take(s, s.n));
+  const nAaj = out.length;
+  /* 10: पिछले गलत (आज से पहले के), सबसे ज़्यादा बार गलत पहले */
+  let need = META.n - nAaj;
+  const w = Object.keys(wrong).filter(id => !used.has(id) && wrong[id] && wrong[id].d < d && getQ(id))
+    .sort((a, b) => (wrong[b].n || 1) - (wrong[a].n || 1) || String(wrong[a].d).localeCompare(String(wrong[b].d)));
+  for (let i = 0; i < w.length && need > 0; i++) { used.add(w[i]); out.push(w[i]); need--; }
+  /* कम हों तो कल/परसों के टॉपिक से (जिस दिन टेस्ट था), फिर आज के टॉपिक से */
+  if (need > 0) {
+    const prev = []; for (let i = 1; i <= 6 && prev.length < 2; i++) { const s = specsOf(addDays(d, -i)); if (s.length) prev.push(s); }
+    const fill = prev.concat([specsOf(d)]);
+    fill.forEach(specs => {
+      let moved = true;
+      while (need > 0 && moved) { moved = false; specs.forEach(s => { if (need > 0 && take(s, 1) === 0) { need--; moved = true; } }); }
+    });
+  }
+  const rank = { S: 0, R: 1, M: 2 };
+  return { qs: out.sort((a, b) => rank[bankOf(a)] - rank[bankOf(b)]), nAaj };
+}
+
+/* ---------- हालत ---------- */
+const V = { view: 'home', run: null, cur: 0, conf: false, resDay: null, resIdx: -1 };
+let timer = null;
+function saveRun() { if (V.run) lsSet(K.run, V.run); }
+function el(h) { const r = document.getElementById('root'); r.innerHTML = h; }
+function hd(title, right) { return '<div class="hd">' + (V.view === 'test' ? '<button class="hb" data-act="later">⏸ बाद में</button>' : '<a class="hb" href="./index.html">← ऐप</a>') + '<span class="hd-ttl">' + title + '</span>' + (right || '') + '</div>'; }
+
+function grade(run) {
+  const r = { n: run.qs.length, sahi: 0, galat: 0, khali: 0, sec: Math.round(run.used || 0), tp: {}, wrong: [], qs: run.qs.slice(), wa: {}, t: Date.now() };
+  run.qs.forEach(id => {
+    const q = getQ(id); if (!q) { r.n--; return; }
+    const a = run.ans[id], tp = qTp(id, q);
+    if (!r.tp[tp]) r.tp[tp] = [0, 0];
+    r.tp[tp][1]++;
+    if (a === undefined || a === null) { r.khali++; r.wrong.push(id); }
+    else if (a === q.a) { r.sahi++; r.tp[tp][0]++; }
+    else { r.galat++; r.wrong.push(id); r.wa[id] = a; }
+  });
+  if (run.adhoora) r.adhoora = 1;
+  return r;
+}
+function submit(auto) {
+  const run = V.run; if (!run) return;
+  stopTimer();
+  const res = grade(run), d = run.d;
+  const tests = lsGet(K.test, {}) || {};
+  let idx = -1;
+  if (!tests[d]) tests[d] = res;
+  else { if (!tests[d].abhyas) tests[d].abhyas = []; res.abhyas_mark = 1; tests[d].abhyas.push(res); idx = tests[d].abhyas.length - 1; }
+  lsSet(K.test, tests);
+  const wrong = lsGet(K.wrong, {}) || {};
+  run.qs.forEach(id => { const q = getQ(id); if (!q) return;
+    if (run.ans[id] === q.a) delete wrong[id];
+    else { const o = wrong[id] || { n: 0 }; wrong[id] = { d, n: (o.n || 0) + 1 }; } });
+  lsSet(K.wrong, wrong);
+  try { localStorage.removeItem(K.run); } catch (_) {}
+  V.run = null; V.view = 'result'; V.resDay = d; V.resIdx = idx; V.auto = !!auto;
+  if (window.tgtSync) window.tgtSync(true, 'roz_test');
+  render();
+}
+function startTimer() {
+  stopTimer();
+  let last = Date.now();
+  timer = setInterval(() => {
+    if (!V.run) return stopTimer();
+    const now = Date.now();
+    if (!document.hidden) V.run.used = (V.run.used || 0) + (now - last) / 1000;
+    last = now;
+    const left = META.min * 60 - V.run.used;
+    const t = document.getElementById('tmr');
+    if (t) { t.textContent = '⏱ ' + mmss(left); t.className = 'tm' + (left < 120 ? ' low' : ''); }
+    if (Math.floor(V.run.used) % 5 === 0) saveRun();
+    if (left <= 0) submit(true);
+  }, 1000);
+}
+function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+
+/* ---------- दिखाना ---------- */
+function fmtM(s) { /* गणित: ^ की घात ऊपर; | वाली तालिका */
+  const lines = String(s).split('\n'); let out = '', tb = [];
+  const flush = () => { if (tb.length) { out += '<table class="tq">' + tb.map(r => '<tr>' + r.map(c => '<td>' + sup(esc(c)) + '</td>').join('') + '</tr>').join('') + '</table>'; tb = []; } };
+  lines.forEach(L => { if (/^\s*\|.*\|\s*$/.test(L)) { if (!/^\s*\|[\s\-:|]+\|\s*$/.test(L)) tb.push(L.trim().slice(1, -1).split('|').map(x => x.trim())); }
+    else { flush(); out += (out && !out.endsWith('</table>') ? '\n' : '') + sup(esc(L)); } });
+  flush(); return out;
+}
+function sup(h) { return h.replace(/\^\{?(-?[0-9.]+|[a-z])\}?/g, '<sup>$1</sup>'); }
+function qHtml(id, q) {
+  const b = bankOf(id);
+  if (b === 'R') return '<div class="qt">' + esc(q.q) + '</div><div class="ser">' + esc(q.s) + '</div>';
+  if (b === 'M') return '<div class="qt">' + fmtM(q.q) + '</div>';
+  return '<div class="qt">' + esc(q.q) + '</div>';
+}
+function optTxt(id, o) { return bankOf(id) === 'M' ? sup(esc(o)) : esc(o); }
+
+function renderHome() {
+  const d = today(), items = LAK[d] || [], ticks = lsGet(K.tick, {}) || {}, mine = ticks[d] || [];
+  const tests = lsGet(K.test, {}) || {}, res = tests[d], specs = specsOf(d);
+  const h = hafta(d), left = diffDays(d, META.exam);
+  let html = hd('📅 आज का लक्ष्य') + '<div class="body scr">';
+  html += '<div class="card top"><div class="d1">' + esc(fmtDate(d)) + '</div><div class="d2">' +
+    (h ? '<span class="pill">हफ़्ता ' + h + ' / ' + META.kul_hafte + '</span>' : '<span class="pill">शुरुआत 2 जनवरी से</span>') +
+    (left >= 0 ? '<span class="pill">25 अप्रैल तक ' + left + ' दिन</span>' : '') + '</div>' +
+    '<div class="sub" style="color:#CCFBF1;margin-top:6px;">परीक्षा की तारीख़ मान के 25 अप्रैल (अभी नोटिस नहीं आया)।</div></div>';
+  /* आज का लक्ष्य */
+  const done = items.filter(it => mine.indexOf(it.id) >= 0).length;
+  html += '<div class="card"><div class="h2"><span>✅ आज का लक्ष्य</span>' + (items.length ? '<span class="cnt" id="tcnt">' + done + ' / ' + items.length + '</span>' : '') + '</div>';
+  if (!items.length) html += '<div class="sub">आज के लिए लक्ष्य अभी नहीं डाला गया। नितेश से पूछें।</div>';
+  items.forEach(it => {
+    const on = mine.indexOf(it.id) >= 0;
+    html += '<div class="li' + (on ? ' done' : '') + '"><input type="checkbox" id="c_' + esc(it.id) + '" data-tick="' + esc(it.id) + '"' + (on ? ' checked' : '') + '>' +
+      '<label for="c_' + esc(it.id) + '"><div class="v">' + esc(it.vishay) + (it.samay ? ' · ' + esc(it.samay) : '') + '</div><div class="t">' + esc(it.text) + '</div></label></div>';
+  });
+  html += '</div>';
+  /* रात का टेस्ट */
+  const run = lsGet(K.run, null);
+  html += '<div class="card raat"><div class="h2"><span>🌙 रात का टेस्ट</span></div>';
+  if (run && run.d === d) {
+    html += '<div class="sub">टेस्ट अधूरा है: ' + Object.keys(run.ans || {}).length + ' / ' + run.qs.length + ' सवाल किए, समय बचा ' + mmss(META.min * 60 - (run.used || 0)) + '।</div>' +
+      '<button class="btn p w" style="margin-top:10px;" data-act="resume">▶ टेस्ट जारी रखें</button>';
+  } else if (!specs.length) {
+    html += '<div class="sub">आज रात का टेस्ट नहीं है।' + (items.length ? ' (आज मॉक/आराम का दिन)' : '') + '</div>';
+  } else if (res) {
+    const p = pct(res), rg = rang(p);
+    html += '<div class="card ' + rg.c + '" style="margin:0 0 10px;"><div style="font-size:24px;font-weight:900;">' + rg.e + ' ' + res.sahi + ' / ' + res.n + ' सही (' + p + '%)</div>' +
+      '<div class="sub">समय ' + mmss(res.sec) + ' · ' + esc(rg.t) + '</div></div>' +
+      '<button class="btn g w" data-act="res" data-d="' + d + '">📋 नतीजा और गलत सवाल देखें</button>' +
+      '<button class="btn w sm" style="margin-top:8px;" data-act="start" data-abhyas="1">🔁 दोबारा दें (अभ्यास; पहला नतीजा ही असली)</button>';
+  } else {
+    const parts = {}; specs.forEach(s => { (s.tp || []).forEach(t => { parts[t] = (parts[t] || 0) + s.n / (s.tp || [1]).length; }); });
+    html += '<div class="sub">25 सवाल · ' + META.min + ' मिनट · उत्तर टेस्ट के अंत में।<br>15 आज के टॉपिक से (' +
+      Object.keys(parts).map(t => esc(tpName(t).replace(/^गणित: /, '').replace(/^रीज़निंग: /, ''))).join(', ') + ') + 10 पिछले गलत सवाल (कम हों तो कल/परसों के टॉपिक से)।</div>' +
+      '<button class="btn p w" style="margin-top:10px;" data-act="start">🌙 टेस्ट शुरू करें</button>';
+  }
+  html += '</div>';
+  /* पिछले 7 दिन */
+  html += '<div class="card"><div class="h2"><span>📆 पिछले 7 दिन</span></div><div class="row7 h"><span>दिन</span><span>लक्ष्य</span><span>टेस्ट</span></div>';
+  for (let i = 6; i >= 0; i--) {
+    const k = addDays(d, -i), its = LAK[k] || [], tk = (ticks[k] || []).filter(x => its.some(it => it.id === x)).length, r = tests[k];
+    const tcell = r ? (rang(pct(r)).e + ' ' + pct(r) + '%' + ((r.abhyas && r.abhyas.length) ? ' <small>+' + r.abhyas.length + '</small>' : '')) : (specsOf(k).length ? (k < d ? '— नहीं दिया' : '—') : 'टेस्ट नहीं');
+    html += '<div class="row7' + (k === d ? ' today' : '') + '"><span>' + esc(fmtShort(k)) + (k === d ? ' (आज)' : '') + '</span><span>' + (its.length ? '✓ ' + tk + '/' + its.length : '—') + '</span><span>' +
+      (r ? '<a href="#" data-act="res" data-d="' + k + '" style="color:inherit;">' + tcell + '</a>' : tcell) + '</span></div>';
+  }
+  html += '</div>';
+  let dev = ''; try { dev = localStorage.getItem('tgt_sync_dev_v1') || ''; } catch (_) {}
+  html += '<div class="dev">फ़ोन की पहचान (नितेश की रिपोर्ट के लिए): ' + (dev ? esc(dev) : 'थोड़ी देर में बनेगी') + '</div>';
+  html += '</div>';
+  el(html);
+}
+
+function renderTest() {
+  const run = V.run, id = run.qs[V.cur], q = getQ(id), a = run.ans[id];
+  const left = META.min * 60 - (run.used || 0);
+  let html = hd('🌙 रात का टेस्ट', '<span id="tmr" class="tm' + (left < 120 ? ' low' : '') + '">⏱ ' + mmss(left) + '</span>');
+  html += '<div class="pal">' + run.qs.map((x, i) => '<button data-act="go" data-i="' + i + '" class="' + (run.ans[x] !== undefined ? 'a' : '') + (i === V.cur ? ' c' : '') + '">' + (i + 1) + '</button>').join('') + '</div>';
+  html += '<div class="body scr"><div class="card"><div class="qno"><span>प्रश्न ' + (V.cur + 1) + ' / ' + run.qs.length + '</span><span>' + esc(tpName(qTp(id, q))) + '</span></div>' + qHtml(id, q) +
+    q.o.map((o, i) => '<button class="op' + (a === i ? ' sel' : '') + '" data-act="ans" data-i="' + i + '"><span class="pl">' + (i + 1) + '</span><span style="flex:1;min-width:0;">' + optTxt(id, o) + '</span></button>').join('') +
+    (a !== undefined ? '<div style="text-align:right;margin-top:8px;"><button class="btn sm" data-act="clear">✕ उत्तर हटाएँ</button></div>' : '') +
+    '</div><div class="sub" style="text-align:center;">गलत पर सिर्फ़ −0.25 है, कोई सवाल खाली न छोड़ें।</div></div>';
+  html += '<div class="nav"><button class="btn" data-act="prev"' + (V.cur === 0 ? ' disabled' : '') + '>← पिछला</button>' +
+    (V.cur < run.qs.length - 1 ? '<button class="btn p" data-act="next">अगला →</button>' : '') +
+    '<button class="btn g" data-act="ask">✔ जमा</button></div>';
+  if (V.conf) {
+    const kh = run.qs.filter(x => run.ans[x] === undefined).length;
+    html += '<div class="conf"><div class="card"><div class="h2">टेस्ट जमा करें?</div><div class="sub">' + (kh ? '<span class="warn">' + kh + ' सवाल खाली हैं।</span> खाली पर 0, गलत पर −0.25 — अंदाज़े से भी लगा दें।' : 'सारे सवाल हो गए।') + '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:12px;"><button class="btn" style="flex:1;" data-act="noconf">वापस</button><button class="btn g" style="flex:1;" data-act="submit">हाँ, जमा करें</button></div></div></div>';
+  }
+  el(html);
+}
+
+function renderResult() {
+  const tests = lsGet(K.test, {}) || {}, day = tests[V.resDay];
+  if (!day) { V.view = 'home'; return render(); }
+  const r = V.resIdx >= 0 && day.abhyas ? day.abhyas[V.resIdx] : day;
+  const p = pct(r), rg = rang(p), ank = r.sahi - 0.25 * r.galat;
+  let html = hd('📋 टेस्ट का नतीजा') + '<div class="body scr">';
+  html += '<div class="card ' + rg.c + '"><div class="sub">' + esc(fmtDate(V.resDay)) + (V.resIdx >= 0 ? ' · <b>अभ्यास</b> (असली नतीजा पहला वाला)' : (day.abhyas && day.abhyas.length ? ' · असली नतीजा' : '')) + '</div>' +
+    '<div class="big">' + rg.e + ' ' + p + '%</div><div style="font-weight:800;font-size:19px;">' + esc(rg.t) + '</div>' +
+    '<div class="sub" style="margin-top:6px;">सही ' + r.sahi + ' · गलत ' + r.galat + ' · खाली ' + r.khali + ' · समय ' + mmss(r.sec) + '<br>अंक (−0.25 काटकर): ' + ank + ' / ' + r.n + (V.auto ? '<br><span class="warn">समय पूरा हुआ, टेस्ट अपने-आप जमा हुआ।</span>' : '') + (r.adhoora ? '<br><span class="warn">पिछले दिन का अधूरा टेस्ट अपने-आप जमा हुआ।</span>' : '') + '</div></div>';
+  html += '<div class="card"><div class="h2">टॉपिक</div><table class="tp">' + Object.keys(r.tp).map(t => { const x = r.tp[t], pp = Math.round(x[0] * 100 / x[1]);
+    return '<tr><td>' + esc(tpName(t)) + '</td><td style="text-align:right;">' + x[0] + '/' + x[1] + '</td><td style="text-align:right;">' + rang(pp).e + '</td></tr>'; }).join('') + '</table></div>';
+  const needS = (r.wrong || []).some(id => bankOf(id) === 'S');
+  const wr = (r.wrong || []).filter(id => getQ(id));
+  if (!DS && needS) {
+    html += '<div class="card"><div class="sub">संस्कृत के सवाल खुल रहे हैं…</div></div>';
+    loadDS().then(render).catch(() => {});
+  } else {
+    html += '<div class="h2" style="margin:4px 2px 8px;">' + (wr.length ? '✗ गलत / खाली (' + wr.length + '): सही उत्तर और व्याख्या' : '🎉 सारे सही!') + '</div>';
+    wr.forEach((id, i) => {
+      const q = getQ(id), mine = r.wa ? r.wa[id] : undefined;
+      html += '<div class="card"><div class="qno"><span>' + (i + 1) + '. ' + esc(tpName(qTp(id, q))) + '</span><span>' + (mine === undefined ? 'खाली' : 'गलत') + '</span></div>' + qHtml(id, q) +
+        q.o.map((o, j) => '<div class="op' + (j === q.a ? ' ok' : (j === mine ? ' bad' : '')) + '"><span class="pl">' + (j + 1) + '</span><span style="flex:1;min-width:0;">' + optTxt(id, o) + (j === mine ? ' <b>(आपका)</b>' : '') + '</span></div>').join('') +
+        '<div class="exp"><b>सही उत्तर:</b> ' + optTxt(id, q.o[q.a]) + (q.e ? '\n\n<b>व्याख्या:</b> ' + (bankOf(id) === 'M' ? sup(esc(q.e)) : esc(q.e)) : '') + (q.src ? '\n<small>(' + esc(q.src) + ')</small>' : '') + '</div></div>';
+    });
+  }
+  html += '<button class="btn g w" data-act="home" style="margin-bottom:16px;">← आज का लक्ष्य</button></div>';
+  el(html);
+}
+
+/* ---------- रिपोर्ट (नितेश) ---------- */
+let REP = { st: 'idle', data: null, err: '' };
+function renderReport() {
+  let dev = ''; try { dev = JSON.parse(localStorage.getItem(K.dev) || '""'); } catch (_) { dev = ''; }
+  let html = '<div class="hd"><a class="hb" href="./roz.html">← पन्ना</a><span class="hd-ttl">📊 मम्मी की रोज़ की रिपोर्ट</span></div><div class="body scr">';
+  if (!dev || REP.st === 'edit') {
+    html += '<div class="card"><div class="h2">मम्मी के फ़ोन की पहचान</div><div class="sub">मम्मी के फ़ोन पर "📅 आज का लक्ष्य" पन्ने के सबसे नीचे लिखी है (d… से शुरू)। एक बार डालें, यह फ़ोन याद रखेगा।</div>' +
+      '<input class="dev-in" id="devin" value="' + esc(dev) + '" placeholder="d…" autocomplete="off" style="margin-top:10px;">' +
+      '<button class="btn g w" style="margin-top:10px;" data-act="devsave">रिपोर्ट देखें</button></div></div>';
+    el(html); return;
+  }
+  if (REP.st === 'idle') { REP.st = 'load'; fetchReport(dev); }
+  if (REP.st === 'load') { html += '<div class="card"><div class="sub">मम्मी का डेटा आ रहा है…</div></div></div>'; el(html); return; }
+  if (REP.st === 'err') {
+    html += '<div class="card res-r"><div class="sub">डेटा नहीं आया: ' + esc(REP.err) + '<br>इंटरनेट और पहचान (' + esc(dev) + ') देखें।</div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px;"><button class="btn" style="flex:1;" data-act="devedit">पहचान बदलें</button><button class="btn g" style="flex:1;" data-act="reload">🔄 दोबारा</button></div></div></div>';
+    el(html); return;
+  }
+  const S = REP.data || {}, data = S.data || {};
+  const pj = k => { try { return JSON.parse(data[k] || 'null'); } catch (_) { return null; } };
+  const ticks = pj(K.tick) || {}, tests = pj(K.test) || {}, run = pj(K.run);
+  html += '<div class="card"><div class="sub">फ़ोन: ' + esc(dev) + ' <a href="#" data-act="devedit">बदलें</a><br>आख़िरी बार डेटा आया: ' + (S.t ? esc(fmtShort(dkey(new Date(S.t)))) + ' ' + pad(new Date(S.t).getHours()) + ':' + pad(new Date(S.t).getMinutes()) : '—') + '</div>' +
+    (run && run.d ? '<div class="sub warn">अभी चल रहा टेस्ट: ' + esc(fmtShort(run.d)) + ', ' + Object.keys(run.ans || {}).length + '/' + (run.qs || []).length + ' किए</div>' : '') +
+    '<button class="btn sm" style="margin-top:8px;" data-act="reload">🔄 ताज़ा करें</button></div>';
+  const days = {}; Object.keys(LAK).forEach(k => { if (k <= today()) days[k] = 1; }); Object.keys(ticks).forEach(k => days[k] = 1); Object.keys(tests).forEach(k => days[k] = 1);
+  const list = Object.keys(days).sort().reverse().slice(0, 21);
+  if (!list.length) html += '<div class="card"><div class="sub">अभी कोई दिन नहीं।</div></div>';
+  list.forEach(k => {
+    const its = LAK[k] || [], tk = (ticks[k] || []).filter(x => its.some(it => it.id === x)).length, r = tests[k];
+    let body = '<div style="font-weight:800;font-size:18px;">' + esc(fmtDate(k)) + '</div>' + '<div class="sub">लक्ष्य: ' + (its.length ? '✓ ' + tk + ' / ' + its.length : '—') + '</div>';
+    if (r) {
+      const p = pct(r), rg = rang(p), weak = Object.keys(r.tp || {}).filter(t => r.tp[t][1] && r.tp[t][0] * 100 / r.tp[t][1] < 60);
+      const shak = [];
+      if (r.n && r.sec < r.n * 14.4) shak.push(r.n + ' सवाल ' + mmss(r.sec) + ' में (6 मिनट से कम)');
+      if (r.abhyas && r.abhyas.length) shak.push('एक दिन में ' + (1 + r.abhyas.length) + ' टेस्ट');
+      if (r.adhoora) shak.push('अधूरा टेस्ट अपने-आप जमा');
+      body += '<div class="sub">टेस्ट: ' + rg.e + ' ' + r.sahi + '/' + r.n + ' (' + p + '%) · गलत ' + r.galat + ' · खाली ' + r.khali + ' · समय ' + mmss(r.sec) +
+        (r.t ? ' · ' + pad(new Date(r.t).getHours()) + ':' + pad(new Date(r.t).getMinutes()) + ' बजे' : '') + '</div>' +
+        (weak.length ? '<div class="sub">कमज़ोर: ' + weak.map(t => esc(tpName(t)) + ' ' + r.tp[t][0] + '/' + r.tp[t][1]).join(', ') + '</div>' : '') +
+        (r.abhyas && r.abhyas.length ? '<div class="sub">अभ्यास: ' + r.abhyas.map(x => pct(x) + '% (' + mmss(x.sec) + ')').join(', ') + '</div>' : '') +
+        (shak.length ? '<div class="sub warn">⚠ शक: ' + esc(shak.join('; ')) + '</div>' : '');
+    } else body += '<div class="sub">टेस्ट: ' + (specsOf(k).length ? 'नहीं दिया' : 'उस दिन टेस्ट नहीं था') + '</div>';
+    html += '<div class="card' + (r ? ' ' + rang(pct(r)).c : '') + '">' + body + '</div>';
+  });
+  html += '</div>';
+  el(html);
+}
+function fetchReport(dev) {
+  if (typeof fetch !== 'function') { REP = { st: 'err', err: 'fetch नहीं' }; return; }
+  fetch(SYNC_BASE + '/sync/' + encodeURIComponent(dev) + '.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { if (!j) throw new Error('इस पहचान का कोई डेटा नहीं'); REP = { st: 'ok', data: j }; render(); })
+    .catch(e => { REP = { st: 'err', err: String(e && e.message || e) }; render(); });
+}
+
+function render() {
+  if (REPORT) return renderReport();
+  if (V.view === 'test' && V.run) return renderTest();
+  if (V.view === 'result') return renderResult();
+  V.view = 'home'; return renderHome();
+}
+
+function startTest(abhyas) {
+  const d = today();
+  el(hd('🌙 रात का टेस्ट') + '<div class="ldg"><div class="ldg-r"></div><div class="ldg-t">सवाल आ रहे हैं…</div><div class="ldg-s">संस्कृत के सवाल पहली बार खुलने में थोड़ा समय लगता है।</div></div>');
+  loadDS().then(() => {
+    _sPool = null;
+    const t = buildTest(d);
+    if (!t.qs.length) { V.view = 'home'; render(); return; }
+    V.run = { d, qs: t.qs, ans: {}, used: 0, t0: Date.now(), abhyas: abhyas ? 1 : 0 };
+    V.cur = 0; V.view = 'test'; saveRun(); startTimer(); render();
+  }).catch(() => { el(hd('🌙 रात का टेस्ट') + '<div class="ldg"><div class="ldg-t">सवाल नहीं खुल पाए।</div><div class="ldg-s">इंटरनेट देखकर दोबारा खोलें।</div><button class="ldg-b" onclick="location.reload()">🔄 दोबारा खोलें</button></div>'); });
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.getAttribute('data-act');
+  if (act === 'start') return startTest(!!b.getAttribute('data-abhyas'));
+  if (act === 'resume') { loadDS().then(() => { V.run = lsGet(K.run, null); V.cur = 0; V.view = 'test'; startTimer(); render(); }).catch(() => {}); return; }
+  if (!V.run && ['ans', 'clear', 'go', 'prev', 'next', 'ask', 'noconf', 'submit', 'later'].indexOf(act) >= 0) return;
+  if (act === 'ans') { const id = V.run.qs[V.cur]; V.run.ans[id] = +b.getAttribute('data-i'); saveRun(); return render(); }
+  if (act === 'clear') { delete V.run.ans[V.run.qs[V.cur]]; saveRun(); return render(); }
+  if (act === 'go') { V.cur = +b.getAttribute('data-i'); return render(); }
+  if (act === 'prev') { if (V.cur > 0) V.cur--; return render(); }
+  if (act === 'next') { if (V.cur < V.run.qs.length - 1) V.cur++; return render(); }
+  if (act === 'ask') { V.conf = true; return render(); }
+  if (act === 'later') { saveRun(); stopTimer(); V.run = null; V.view = 'home'; return render(); }
+  if (act === 'noconf') { V.conf = false; return render(); }
+  if (act === 'submit') { V.conf = false; return submit(false); }
+  if (act === 'res') { e.preventDefault(); V.view = 'result'; V.resDay = b.getAttribute('data-d'); V.resIdx = -1; V.auto = false; return render(); }
+  if (act === 'home') { V.view = 'home'; return render(); }
+  if (act === 'devsave') { const v = (document.getElementById('devin') || {}).value || ''; if (v.trim()) { lsSet(K.dev, v.trim()); REP = { st: 'idle' }; } return render(); }
+  if (act === 'devedit') { e.preventDefault(); REP = { st: 'edit' }; return render(); }
+  if (act === 'reload') { REP = { st: 'idle' }; return render(); }
+});
+document.addEventListener('change', e => {
+  const c = e.target; if (!c || !c.getAttribute || !c.getAttribute('data-tick')) return;
+  const d = today(), id = c.getAttribute('data-tick'), ticks = lsGet(K.tick, {}) || {};
+  const s = new Set(ticks[d] || []); c.checked ? s.add(id) : s.delete(id);
+  ticks[d] = (LAK[d] || []).map(it => it.id).filter(x => s.has(x)); lsSet(K.tick, ticks);
+  render();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveRun(); });
+
+(function boot() {
+  if (!REPORT) {
+    /* पिछले दिन का अधूरा टेस्ट: जितना किया उतना अपने-आप जमा (उसी दिन की तारीख़ पर) */
+    const run = lsGet(K.run, null);
+    if (run && run.d && run.d < today() && Array.isArray(run.qs)) {
+      const needS = run.qs.some(id => bankOf(id) === 'S');
+      const fin = () => { V.run = run; run.adhoora = 1; submit(false); V.view = 'home'; render(); };
+      if (needS) loadDS().then(fin).catch(() => render()); else fin();
+    } else if (run && run.d === today()) {
+      /* आज का अधूरा: होम पर "जारी रखें" */
+    }
+    const s = document.createElement('script'); s.src = './sync.js'; document.body.appendChild(s);
+  }
+  render();
+})();
+</script>
+<script>
+if (!/(?:^|[?&])report=1(?:&|$)/.test(location.search) && 'serviceWorker' in navigator) {
+  const _hadSw = !!navigator.serviceWorker.controller; let _swDone = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!_hadSw || _swDone) return;
+    if (!(V && V.view === 'test')) { _swDone = true; location.reload(); }
+  });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
+</script>
+</body>
+</html>
